@@ -8,10 +8,13 @@ namespace {
 using Recognizer = const SherpaOnnxOnlineRecognizer;
 using Stream = const SherpaOnnxOnlineStream;
 
-void decode_ready(Recognizer *recognizer, Stream *stream) {
+int decode_ready(Recognizer *recognizer, Stream *stream) {
+    int iterations = 0;
     while (SherpaOnnxIsOnlineStreamReady(recognizer, stream)) {
         SherpaOnnxDecodeOnlineStream(recognizer, stream);
+        ++iterations;
     }
+    return iterations;
 }
 } // namespace
 
@@ -50,37 +53,38 @@ Java_com_jancoo_hebrewlearning_asr_ZipformerBackend_newStream(JNIEnv *, jclass, 
     }
 }
 
-extern "C" JNIEXPORT jboolean JNICALL
+extern "C" JNIEXPORT jint JNICALL
 Java_com_jancoo_hebrewlearning_asr_ZipformerBackend_feed(
         JNIEnv *env, jclass, jlong model, jlong stream, jshortArray samples, jint count) {
     std::array<jshort, 320> pcm{};
     std::array<float, 320> waveform{};
-    if (count < 0 || count > static_cast<jint>(pcm.size())) return JNI_FALSE;
+    if (count <= 0 || count > static_cast<jint>(pcm.size())) return -1;
     env->GetShortArrayRegion(samples, 0, count, pcm.data());
-    if (env->ExceptionCheck()) return JNI_FALSE;
+    if (env->ExceptionCheck()) return -1;
     for (int i = 0; i < count; ++i) waveform[i] = pcm[i] / 32768.0f;
     auto *recognizer = reinterpret_cast<Recognizer *>(model);
     auto *utterance = reinterpret_cast<Stream *>(stream);
     try {
         SherpaOnnxOnlineStreamAcceptWaveform(utterance, 16000, waveform.data(), count);
-        decode_ready(recognizer, utterance);
-        return JNI_TRUE;
+        return decode_ready(recognizer, utterance);
     } catch (const std::exception &) {
-        return JNI_FALSE;
+        return -1;
     }
 }
 
 extern "C" JNIEXPORT jbyteArray JNICALL
 Java_com_jancoo_hebrewlearning_asr_ZipformerBackend_finishStream(
-        JNIEnv *env, jclass, jlong model, jlong stream) {
+        JNIEnv *env, jclass, jlong model, jlong stream, jintArray iterations) {
     auto *recognizer = reinterpret_cast<Recognizer *>(model);
     auto *utterance = reinterpret_cast<Stream *>(stream);
     try {
-        // Supply right context after the last real frame, as in sherpa-onnx streaming examples.
+        // The ivrit.ai model example appends 1.5 s to flush the final Zipformer2 chunk.
         const std::array<float, 24000> tail{};
         SherpaOnnxOnlineStreamAcceptWaveform(utterance, 16000, tail.data(), tail.size());
         SherpaOnnxOnlineStreamInputFinished(utterance);
-        decode_ready(recognizer, utterance);
+        const jint decoded = decode_ready(recognizer, utterance);
+        env->SetIntArrayRegion(iterations, 0, 1, &decoded);
+        if (env->ExceptionCheck()) return nullptr;
         auto *result = SherpaOnnxGetOnlineStreamResult(recognizer, utterance);
         if (!result) return nullptr;
         auto text = utf8_bytes(env, result->text);

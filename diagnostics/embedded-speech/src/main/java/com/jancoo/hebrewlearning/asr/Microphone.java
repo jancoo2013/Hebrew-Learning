@@ -1,16 +1,20 @@
 package com.jancoo.hebrewlearning.asr;
 
 import android.annotation.SuppressLint;
+import android.media.AudioDeviceInfo;
 import android.media.AudioFormat;
+import android.media.AudioRecordingConfiguration;
 import android.media.AudioRecord;
 import android.media.MediaRecorder;
+import android.os.Build;
 import android.os.SystemClock;
 import java.util.Arrays;
 import java.util.concurrent.ArrayBlockingQueue;
 import java.util.concurrent.TimeUnit;
+import java.util.function.IntConsumer;
 
 final class Microphone implements AutoCloseable {
-    static final int FRAME_SAMPLES = 320;
+    static final int FRAME_SAMPLES = PcmMetrics.FRAME_SAMPLES;
     static final long CAPTURE_MS = 8000;
     static final long FINALIZE_MS = 10000;
     private static final int FRAME_LIMIT = (int) (CAPTURE_MS / 20);
@@ -33,13 +37,21 @@ final class Microphone implements AutoCloseable {
     volatile boolean finished;
     volatile long endNanos;
     volatile boolean manualEnd;
-    volatile int voicedFrames;
+    final PcmMetrics metrics = new PcmMetrics();
+    private final IntConsumer onLevel;
+    private long nextLevelMs;
+    volatile int sampleRate;
+    volatile long startedNanos;
+    volatile String route = "unavailable";
+    volatile boolean clientSilenced;
+    private boolean recordingConfigObserved;
     volatile String failure = "";
 
-    Microphone(Recognition.Control control, Runnable onReady, Runnable onEndpoint) {
+    Microphone(Recognition.Control control, Runnable onReady, Runnable onEndpoint, IntConsumer onLevel) {
         this.control = control;
         this.onReady = onReady;
         this.onEndpoint = onEndpoint;
+        this.onLevel = onLevel;
         thread = new Thread(this::capture, "hebrew-microphone");
         thread.start();
     }
@@ -66,11 +78,17 @@ final class Microphone implements AutoCloseable {
                     || audio.getSampleRate() != Recognition.SAMPLE_RATE) {
                 throw new IllegalStateException("16 kHz microphone initialization failed");
             }
+            sampleRate = audio.getSampleRate();
+            if (audio.getChannelCount() != 1 || audio.getAudioFormat() != AudioFormat.ENCODING_PCM_16BIT) {
+                throw new IllegalStateException("Unexpected microphone PCM format");
+            }
             if (control.cancelled()) return;
             audio.startRecording();
             if (audio.getRecordingState() != AudioRecord.RECORDSTATE_RECORDING) {
                 throw new IllegalStateException("Microphone did not start");
             }
+            startedNanos = System.nanoTime();
+            inspectRoute(audio);
             onReady.run();
             long until = SystemClock.elapsedRealtime() + CAPTURE_MS;
             int accepted = 0;
@@ -86,7 +104,7 @@ final class Microphone implements AutoCloseable {
                 }
                 filled += count;
                 if (filled == pcm.length) {
-                    emit(pcm, filled);
+                    emit(audio, pcm, filled);
                     pcm = new short[FRAME_SAMPLES];
                     filled = 0;
                     accepted++;
@@ -96,10 +114,11 @@ final class Microphone implements AutoCloseable {
             endNanos = System.nanoTime();
             control.deadline(endNanos + TimeUnit.MILLISECONDS.toNanos(FINALIZE_MS));
             onEndpoint.run();
-            if (filled > 0 && !control.cancelled()) emit(pcm, filled);
+            if (filled > 0 && !control.cancelled()) emit(audio, pcm, filled);
         } catch (RuntimeException error) {
             failure = error.toString();
         } finally {
+            if (startedNanos != 0 && endNanos == 0) endNanos = System.nanoTime();
             if (audio != null) {
                 try {
                     if (audio.getRecordingState() == AudioRecord.RECORDSTATE_RECORDING) audio.stop();
@@ -113,12 +132,39 @@ final class Microphone implements AutoCloseable {
         }
     }
 
-    private void emit(short[] samples, int count) {
-        // A minimum RMS rejects digital silence. Energy alone cannot establish speech or speaker.
-        long power = 0;
-        for (int i = 0; i < count; i++) power += (long) samples[i] * samples[i];
-        if (count == FRAME_SAMPLES && power >= 160L * 160 * count) voicedFrames++;
+    private void emit(AudioRecord audio, short[] samples, int count) {
+        double rms = metrics.add(samples, count);
         if (!frames.offer(new Frame(samples, count))) throw new IllegalStateException("PCM queue full");
+        long now = SystemClock.elapsedRealtime();
+        if (now >= nextLevelMs) {
+            nextLevelMs = now + 80;
+            inspectRoute(audio);
+            onLevel.accept(PcmMetrics.meter(rms));
+        }
+    }
+
+    private void inspectRoute(AudioRecord audio) {
+        AudioDeviceInfo device = audio.getRoutedDevice();
+        if (device != null) {
+            String current = device.getType() + ":" + device.getId();
+            String latest = route.substring(route.lastIndexOf('>') + 1);
+            if (!current.equals(latest)) route = route.equals("unavailable") ? current : route + ">" + current;
+        }
+        if (Build.VERSION.SDK_INT >= 29) {
+            AudioRecordingConfiguration config = audio.getActiveRecordingConfiguration();
+            if (config != null) {
+                recordingConfigObserved = true;
+                clientSilenced |= config.isClientSilenced();
+            }
+        }
+    }
+
+    String describe() {
+        long wallMs = startedNanos == 0 || endNanos == 0
+                ? -1 : TimeUnit.NANOSECONDS.toMillis(endNanos - startedNanos);
+        return "source=VOICE_RECOGNITION | route_type:id=" + route
+                + " | android_client_silenced=" + (recordingConfigObserved ? clientSilenced : "unknown")
+                + " | capture_wall_ms=" + wallMs + " | " + metrics.describe(sampleRate);
     }
 
     @Override public void close() {

@@ -18,6 +18,7 @@ import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.LinearLayout;
+import android.widget.ProgressBar;
 import android.widget.ScrollView;
 import android.widget.Spinner;
 import android.widget.TextView;
@@ -51,6 +52,9 @@ public final class ComparisonActivity extends Activity {
     private TextView fixtureSpeech;
     private TextView details;
     private Button microphone;
+    private Button selfTest;
+    private TextView microphoneLevelLabel;
+    private ProgressBar microphoneLevel;
     private Button cancel;
     private Button guide;
     private Button detailsToggle;
@@ -107,6 +111,14 @@ public final class ComparisonActivity extends Activity {
         microphone.setOnClickListener(view -> microphoneAction());
         add(sheet, microphone, 14, 64);
 
+        microphoneLevelLabel = label(13, "Уровень микрофона");
+        add(sheet, microphoneLevelLabel, 6, -2);
+        microphoneLevel = new ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal);
+        microphoneLevel.setMax(100);
+        microphoneLevel.setProgressTintList(ColorStateList.valueOf(accent));
+        microphoneLevel.setContentDescription("Уровень микрофона");
+        add(sheet, microphoneLevel, 2, 12);
+
         cancel = button("Отмена", () -> {
             if (report != null) report.event("CANCEL | " + kind + " | user");
             session.cancelAttempt();
@@ -132,6 +144,8 @@ public final class ComparisonActivity extends Activity {
             update();
         });
         add(sheet, guide, 14, 48);
+        selfTest = button("Самопроверка без микрофона", this::runSelfTest);
+        add(sheet, selfTest, 3, 48);
         fixtureText = label(16, "");
         add(sheet, fixtureText, 6, -2);
         fixtureSpeech = label(24, "");
@@ -146,7 +160,7 @@ public final class ComparisonActivity extends Activity {
                 return;
             }
             ClipboardManager clipboard = getSystemService(ClipboardManager.class);
-            clipboard.setPrimaryClip(ClipData.newPlainText("HEB-07B", report.format(this, availableEngines)));
+            clipboard.setPrimaryClip(ClipData.newPlainText("HEB-07C", report.format(this, availableEngines)));
             if (Build.VERSION.SDK_INT < 33) {
                 Toast.makeText(this, "Отчёт скопирован", Toast.LENGTH_SHORT).show();
             }
@@ -288,6 +302,8 @@ public final class ComparisonActivity extends Activity {
         }, () -> {
             state = State.DECODING;
             update();
+        }, level -> {
+            if (state == State.RECORDING) microphoneLevel.setProgress(level);
         }, trial -> {
             if (report != null) report.trial(selected, fixture, trial);
             state = State.READY;
@@ -295,6 +311,28 @@ public final class ComparisonActivity extends Activity {
             transcript.setText(trial.result.text);
             latency.setText(trial.elapsedMs >= 0 ? "После остановки · " + trial.elapsedMs + " мс" : "");
             fillDetails();
+            update();
+        });
+    }
+
+    private void runSelfTest() {
+        state = State.DECODING;
+        problem = "";
+        transcript.setText("");
+        latency.setText("");
+        update();
+        session.selfTest(results -> {
+            int passed = 0;
+            for (String line : results) {
+                if (report != null) report.event(line);
+                if (line.contains(" | PASS | ")) passed++;
+            }
+            state = State.READY;
+            problem = "Самопроверка · совпало " + passed + " из " + results.size();
+            details.setVisibility(View.VISIBLE);
+            detailsToggle.setText("Скрыть диагностику");
+            if (report == null) details.setText(String.join("\n", results));
+            else fillDetails();
             update();
         });
     }
@@ -315,6 +353,12 @@ public final class ComparisonActivity extends Activity {
         GuidedReport.Fixture fixture = guided && report != null ? report.current(kind) : null;
         microphone.setEnabled(state == State.RECORDING || state == State.FAILED
                 || state == State.READY && (!guided || fixture != null));
+        boolean recording = state == State.RECORDING;
+        microphoneLevelLabel.setVisibility(recording ? View.VISIBLE : View.GONE);
+        microphoneLevel.setVisibility(recording ? View.VISIBLE : View.GONE);
+        if (!recording) microphoneLevel.setProgress(0);
+        selfTest.setVisibility(kind == Recognition.Kind.ZIPFORMER ? View.VISIBLE : View.GONE);
+        selfTest.setEnabled(state == State.READY);
         if (engines != null) engines.setEnabled(!isTrial());
         guide.setText(guided ? "Выйти из проверки" : "Начать проверку HEB-07A");
         guide.setEnabled(!isTrial() && report != null);
@@ -341,6 +385,9 @@ public final class ComparisonActivity extends Activity {
     private static String message(Recognition.Status status) {
         switch (status) {
             case NO_SPEECH: return "Речь не распознана. Попробуй ещё раз.";
+            case MICROPHONE_SILENCE: return "Микрофон не передал звук. Проверь доступ и маршрут.";
+            case INSUFFICIENT_SIGNAL: return "Слишком мало сигнала для оценки ответа.";
+            case EMPTY_DECODER_OUTPUT: return "Звук записан, но Zipformer не вернул текст.";
             case UNRELIABLE: return "Ответ распознан неуверенно. Попробуй ещё раз.";
             case MODEL_MISSING: return "В этом APK нет выбранной модели.";
             case MODEL_CORRUPT: return "Файлы модели повреждены.";

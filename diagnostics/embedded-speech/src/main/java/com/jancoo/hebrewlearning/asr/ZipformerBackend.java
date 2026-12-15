@@ -15,15 +15,22 @@ final class ZipformerBackend implements Recognition.Backend {
         long stream = newStream(model);
         if (stream == 0) throw new IOException("sherpa-onnx stream initialization failed");
         return new Recognition.Utterance() {
+            private int iterations;
+
             @Override public void accept(short[] pcm, int count) throws IOException {
-                if (!control.cancelled() && !control.expired() && !feed(model, stream, pcm, count)) {
-                    throw new IOException("sherpa-onnx streaming decode failed");
-                }
+                int decoded = feed(model, stream, pcm, count);
+                if (decoded < 0) throw new IOException("sherpa-onnx streaming decode failed");
+                iterations += decoded;
             }
 
             @Override public Recognition.Result finish() {
-                return RecognitionSession.transcript(finishStream(model, stream));
+                int[] decoded = new int[1];
+                byte[] text = finishStream(model, stream, decoded);
+                iterations += decoded[0];
+                return Recognition.transcript(text, Recognition.Status.EMPTY_DECODER_OUTPUT);
             }
+
+            @Override public int decoderIterations() { return iterations; }
 
             @Override public void close() {
                 freeStream(stream);
@@ -40,8 +47,8 @@ final class ZipformerBackend implements Recognition.Backend {
 
     private static native long open(String directory);
     private static native long newStream(long model);
-    private static native boolean feed(long model, long stream, short[] pcm, int count);
-    private static native byte[] finishStream(long model, long stream);
+    private static native int feed(long model, long stream, short[] pcm, int count);
+    private static native byte[] finishStream(long model, long stream, int[] iterations);
     private static native void freeStream(long stream);
     private static native void free(long model);
 }

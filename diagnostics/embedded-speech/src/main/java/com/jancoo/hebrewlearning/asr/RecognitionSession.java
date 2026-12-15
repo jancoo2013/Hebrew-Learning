@@ -5,7 +5,10 @@ import android.os.Debug;
 import android.os.Handler;
 import android.os.Looper;
 import java.io.IOException;
-import java.nio.charset.StandardCharsets;
+import java.io.BufferedInputStream;
+import java.io.InputStream;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Arrays;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -14,6 +17,7 @@ import java.util.concurrent.ScheduledFuture;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicLong;
 import java.util.function.Consumer;
+import java.util.function.IntConsumer;
 
 public final class RecognitionSession {
     private static final ExecutorService MODEL_WORKER = Executors.newSingleThreadExecutor(
@@ -117,15 +121,52 @@ public final class RecognitionSession {
         });
     }
 
-    public void record(Runnable ready, Runnable endpoint, Consumer<Trial> callback) {
+    public void record(Runnable ready, Runnable endpoint, IntConsumer level, Consumer<Trial> callback) {
         Recognition.Control control = replaceOperation();
         MODEL_WORKER.execute(() -> {
             if (control.cancelled()) return;
             try (Memory memory = new Memory()) {
-                Trial trial = runTrial(control, ready, endpoint, memory);
+                Trial trial = runTrial(control, ready, endpoint, level, memory);
                 deliver(control, callback, trial);
             }
         });
+    }
+
+    public void selfTest(Consumer<List<String>> callback) {
+        Recognition.Control control = replaceOperation();
+        MODEL_WORKER.execute(() -> {
+            if (control.cancelled()) return;
+            List<String> results = new ArrayList<>();
+            if (backend instanceof ZipformerBackend) {
+                results.add(runFixture("adish", "אדיש", control));
+                if (!control.cancelled()) results.add(runFixture("tov", "טוב", control));
+                if (!control.cancelled()) results.add(runFixture("astronaut", "טייס חלל", control));
+            } else {
+                results.add("SELF_TEST | ENGINE_ERROR | Zipformer2 unavailable");
+            }
+            deliver(control, callback, results);
+        });
+    }
+
+    private String runFixture(String name, String expected, Recognition.Control control) {
+        control.deadline(System.nanoTime() + TimeUnit.MILLISECONDS.toNanos(Microphone.FINALIZE_MS));
+        String label = "SELF_TEST | " + name + " | expected=" + expected;
+        PcmMetrics metrics = new PcmMetrics();
+        DecoderInput decoder = null;
+        try (Recognition.Utterance utterance = backend.begin(control);
+             InputStream pcm = new BufferedInputStream(context.getAssets().open("self-test/" + name + ".pcm"))) {
+            decoder = new DecoderInput(utterance, control, true);
+            Recognition.Result result = OfflineSpeechFixture.decode(pcm, decoder, metrics, control);
+            boolean match = result.status == Recognition.Status.TRANSCRIPT
+                    && AnswerAssessment.normalize(result.text).equals(AnswerAssessment.normalize(expected));
+            return label + " | " + (match ? "PASS" : "FAIL") + " | " + result.status
+                    + " | top=" + result.text + " | " + metrics.describe(Recognition.SAMPLE_RATE)
+                    + " | " + decoder.describe();
+        } catch (IOException | RuntimeException | LinkageError error) {
+            return label + " | FAIL | ENGINE_ERROR | " + error
+                    + " | " + metrics.describe(Recognition.SAMPLE_RATE)
+                    + (decoder == null ? "" : " | " + decoder.describe());
+        }
     }
 
     public void stopRecording() {
@@ -155,23 +196,26 @@ public final class RecognitionSession {
         }
     }
 
-    private Trial runTrial(Recognition.Control control, Runnable ready, Runnable endpoint, Memory memory) {
+    private Trial runTrial(Recognition.Control control, Runnable ready, Runnable endpoint, IntConsumer level, Memory memory) {
         if (backend == null) return new Trial(
                 Recognition.Result.failure(Recognition.Status.MODEL_MISSING), null, -1, memory, "");
         Recognition.Result result;
         String detail = "";
         long elapsed = -1;
         Microphone microphone = null;
+        DecoderInput decoder = null;
         try (Recognition.Utterance utterance = backend.begin(control)) {
+            decoder = new DecoderInput(utterance, control, backend instanceof ZipformerBackend);
             try (Microphone capture = new Microphone(control,
                     () -> deliver(control, ignored -> ready.run(), null),
-                    () -> deliver(control, ignored -> endpoint.run(), null))) {
+                    () -> deliver(control, ignored -> endpoint.run(), null),
+                    value -> deliver(control, level::accept, value))) {
                 microphone = capture;
                 while (!control.cancelled() && !control.expired() && !capture.drained()) {
                     Microphone.Frame frame = capture.poll();
                     if (frame != null) {
                         try {
-                            utterance.accept(frame.samples, frame.count);
+                            decoder.accept(frame.samples, frame.count);
                         } finally {
                             Arrays.fill(frame.samples, (short) 0);
                         }
@@ -180,12 +224,8 @@ public final class RecognitionSession {
                 if (!capture.failure.isEmpty()) {
                     result = Recognition.Result.failure(Recognition.Status.MICROPHONE);
                     detail = capture.failure;
-                } else if (control.cancelled() || control.expired()) {
-                    result = Recognition.Result.failure(Recognition.Status.TIMEOUT);
-                } else if (capture.voicedFrames < 4) {
-                    result = Recognition.Result.failure(Recognition.Status.NO_SPEECH);
                 } else {
-                    result = utterance.finish();
+                    result = decoder.finish(capture.metrics);
                 }
                 if (capture.endNanos != 0) elapsed = millisSince(capture.endNanos);
             }
@@ -198,7 +238,10 @@ public final class RecognitionSession {
         }
         if (control.cancelled()) result = Recognition.Result.failure(Recognition.Status.CANCELLED);
         else if (control.expired()) result = Recognition.Result.failure(Recognition.Status.TIMEOUT);
-        return new Trial(result, microphone, elapsed, memory, detail);
+        String metrics = microphone == null ? "" : microphone.describe();
+        if (decoder != null) metrics += " | " + decoder.describe();
+        if (!detail.isEmpty()) metrics += " | " + detail;
+        return new Trial(result, microphone, elapsed, memory, metrics);
     }
 
     private <T> void deliver(Recognition.Control control, Consumer<T> callback, T result) {
@@ -211,12 +254,4 @@ public final class RecognitionSession {
         return TimeUnit.NANOSECONDS.toMillis(System.nanoTime() - nanos);
     }
 
-    static Recognition.Result transcript(byte[] utf8) {
-        if (utf8 == null) return Recognition.Result.failure(Recognition.Status.ENGINE_ERROR);
-        String text = new String(utf8, StandardCharsets.UTF_8).trim();
-        if (text.isEmpty()) return Recognition.Result.failure(Recognition.Status.NO_SPEECH);
-        Recognition.Status status = AnswerAssessment.isHebrewAnswer(AnswerAssessment.normalize(text))
-                ? Recognition.Status.TRANSCRIPT : Recognition.Status.UNRELIABLE;
-        return new Recognition.Result(status, text);
-    }
 }

@@ -26,7 +26,7 @@ final class WhisperBackend implements Recognition.Backend {
             }
 
             @Override public Recognition.Result finish() {
-                return RecognitionSession.transcript(decode(model, buffer, length, control));
+                return Recognition.transcript(decode(model, buffer, length, control), Recognition.Status.NO_SPEECH);
             }
 
             @Override public void close() {

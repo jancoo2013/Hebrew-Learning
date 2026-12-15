@@ -111,7 +111,7 @@ final class GuidedReport {
     void event(String event) { events.add(event); }
 
     String format(Context context, List<Recognition.Kind> engines) {
-        StringBuilder text = new StringBuilder("HEB-07B | диагностика распознавания\n");
+        StringBuilder text = new StringBuilder("HEB-07C | диагностика распознавания\n");
         text.append(Build.MANUFACTURER).append(' ').append(Build.MODEL).append(" | Android ")
                 .append(Build.VERSION.RELEASE).append(" | SDK ").append(Build.VERSION.SDK_INT)
                 .append(" | ").append(Build.DISPLAY).append(" | ABI ")
