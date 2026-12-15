@@ -1,0 +1,2713 @@
+{
+  "schema_version": 1,
+  "status": "provisional_semantic_screening_not_visual_validation",
+  "source": "data/hebrew-core-300-enriched.json",
+  "source_blob_sha": "7ea87b168d85a3346fa142bf47c154fc6251c568",
+  "counts": {
+    "image_candidate": 74,
+    "context_required": 178,
+    "text_or_audio_preferred": 48
+  },
+  "entries": [
+    {
+      "id": "he-001",
+      "he": "בית",
+      "ru": "дом",
+      "category": "home_objects",
+      "preliminary_prompt_class": "image_candidate",
+      "image_only_approved": false,
+      "note": "Distinguish house from apartment/building."
+    },
+    {
+      "id": "he-002",
+      "he": "מים",
+      "ru": "вода",
+      "category": "food_drink",
+      "preliminary_prompt_class": "image_candidate",
+      "image_only_approved": false,
+      "note": "Emphasize water rather than glass or drinking."
+    },
+    {
+      "id": "he-003",
+      "he": "לאכול",
+      "ru": "есть; кушать",
+      "category": "verbs_basic",
+      "preliminary_prompt_class": "image_candidate",
+      "image_only_approved": false,
+      "note": "Show eating with food entering the mouth; distinguish from food."
+    },
+    {
+      "id": "he-004",
+      "he": "אני",
+      "ru": "я",
+      "category": "communication",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-005",
+      "he": "אתה",
+      "ru": "ты (м.)",
+      "category": "communication",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-006",
+      "he": "את",
+      "ru": "ты (ж.)",
+      "category": "communication",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-007",
+      "he": "הוא",
+      "ru": "он",
+      "category": "communication",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-008",
+      "he": "היא",
+      "ru": "она",
+      "category": "communication",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-009",
+      "he": "אנחנו",
+      "ru": "мы",
+      "category": "communication",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-010",
+      "he": "אתם",
+      "ru": "вы (м. или смешанная группа)",
+      "category": "communication",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-011",
+      "he": "אתן",
+      "ru": "вы (ж.)",
+      "category": "communication",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-012",
+      "he": "הם",
+      "ru": "они (м. или смешанная группа)",
+      "category": "communication",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-013",
+      "he": "הן",
+      "ru": "они (ж.)",
+      "category": "communication",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-014",
+      "he": "זה",
+      "ru": "это; этот",
+      "category": "communication",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-015",
+      "he": "זאת",
+      "ru": "эта",
+      "category": "communication",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-016",
+      "he": "אלה",
+      "ru": "эти",
+      "category": "communication",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-017",
+      "he": "מי",
+      "ru": "кто",
+      "category": "communication",
+      "preliminary_prompt_class": "text_or_audio_preferred",
+      "image_only_approved": false,
+      "note": "Standalone image unlikely to uniquely identify intended grammatical or abstract meaning."
+    },
+    {
+      "id": "he-018",
+      "he": "מה",
+      "ru": "что",
+      "category": "communication",
+      "preliminary_prompt_class": "text_or_audio_preferred",
+      "image_only_approved": false,
+      "note": "Standalone image unlikely to uniquely identify intended grammatical or abstract meaning."
+    },
+    {
+      "id": "he-019",
+      "he": "איפה",
+      "ru": "где",
+      "category": "communication",
+      "preliminary_prompt_class": "text_or_audio_preferred",
+      "image_only_approved": false,
+      "note": "Standalone image unlikely to uniquely identify intended grammatical or abstract meaning."
+    },
+    {
+      "id": "he-020",
+      "he": "מתי",
+      "ru": "когда",
+      "category": "communication",
+      "preliminary_prompt_class": "text_or_audio_preferred",
+      "image_only_approved": false,
+      "note": "Standalone image unlikely to uniquely identify intended grammatical or abstract meaning."
+    },
+    {
+      "id": "he-021",
+      "he": "למה",
+      "ru": "почему; зачем",
+      "category": "communication",
+      "preliminary_prompt_class": "text_or_audio_preferred",
+      "image_only_approved": false,
+      "note": "Standalone image unlikely to uniquely identify intended grammatical or abstract meaning."
+    },
+    {
+      "id": "he-022",
+      "he": "איך",
+      "ru": "как",
+      "category": "communication",
+      "preliminary_prompt_class": "text_or_audio_preferred",
+      "image_only_approved": false,
+      "note": "Standalone image unlikely to uniquely identify intended grammatical or abstract meaning."
+    },
+    {
+      "id": "he-023",
+      "he": "כמה",
+      "ru": "сколько",
+      "category": "communication",
+      "preliminary_prompt_class": "text_or_audio_preferred",
+      "image_only_approved": false,
+      "note": "Standalone image unlikely to uniquely identify intended grammatical or abstract meaning."
+    },
+    {
+      "id": "he-024",
+      "he": "כן",
+      "ru": "да",
+      "category": "communication",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-025",
+      "he": "לא",
+      "ru": "нет; не",
+      "category": "communication",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-026",
+      "he": "יש",
+      "ru": "есть; имеется",
+      "category": "communication",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-027",
+      "he": "אין",
+      "ru": "нет; отсутствует",
+      "category": "communication",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-028",
+      "he": "שלום",
+      "ru": "привет; мир",
+      "category": "communication",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-029",
+      "he": "תודה",
+      "ru": "спасибо",
+      "category": "communication",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-030",
+      "he": "בבקשה",
+      "ru": "пожалуйста",
+      "category": "communication",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-031",
+      "he": "סליחה",
+      "ru": "извини; извините",
+      "category": "communication",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-032",
+      "he": "אולי",
+      "ru": "может быть",
+      "category": "communication",
+      "preliminary_prompt_class": "text_or_audio_preferred",
+      "image_only_approved": false,
+      "note": "Standalone image unlikely to uniquely identify intended grammatical or abstract meaning."
+    },
+    {
+      "id": "he-033",
+      "he": "באמת",
+      "ru": "действительно",
+      "category": "communication",
+      "preliminary_prompt_class": "text_or_audio_preferred",
+      "image_only_approved": false,
+      "note": "Standalone image unlikely to uniquely identify intended grammatical or abstract meaning."
+    },
+    {
+      "id": "he-034",
+      "he": "של",
+      "ru": "принадлежность; предлог «of», чей-то",
+      "category": "relations",
+      "preliminary_prompt_class": "text_or_audio_preferred",
+      "image_only_approved": false,
+      "note": "Standalone image unlikely to uniquely identify intended grammatical or abstract meaning."
+    },
+    {
+      "id": "he-035",
+      "he": "עם",
+      "ru": "с; вместе с",
+      "category": "relations",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-036",
+      "he": "בלי",
+      "ru": "без",
+      "category": "relations",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-037",
+      "he": "על",
+      "ru": "на; о",
+      "category": "relations",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-038",
+      "he": "אל",
+      "ru": "к",
+      "category": "relations",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-039",
+      "he": "עד",
+      "ru": "до",
+      "category": "relations",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-040",
+      "he": "בין",
+      "ru": "между",
+      "category": "relations",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-041",
+      "he": "אצל",
+      "ru": "у кого-то",
+      "category": "relations",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-042",
+      "he": "ליד",
+      "ru": "рядом с",
+      "category": "relations",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-043",
+      "he": "מול",
+      "ru": "напротив",
+      "category": "relations",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-044",
+      "he": "לפני",
+      "ru": "перед; до",
+      "category": "relations",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-045",
+      "he": "אחרי",
+      "ru": "после; за",
+      "category": "relations",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-046",
+      "he": "בתוך",
+      "ru": "внутри",
+      "category": "relations",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-047",
+      "he": "מעל",
+      "ru": "над",
+      "category": "relations",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-048",
+      "he": "מתחת",
+      "ru": "под",
+      "category": "relations",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-049",
+      "he": "פה",
+      "ru": "здесь",
+      "category": "relations",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-050",
+      "he": "שם",
+      "ru": "там",
+      "category": "relations",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-051",
+      "he": "גם",
+      "ru": "тоже",
+      "category": "relations",
+      "preliminary_prompt_class": "text_or_audio_preferred",
+      "image_only_approved": false,
+      "note": "Standalone image unlikely to uniquely identify intended grammatical or abstract meaning."
+    },
+    {
+      "id": "he-052",
+      "he": "רק",
+      "ru": "только",
+      "category": "relations",
+      "preliminary_prompt_class": "text_or_audio_preferred",
+      "image_only_approved": false,
+      "note": "Standalone image unlikely to uniquely identify intended grammatical or abstract meaning."
+    },
+    {
+      "id": "he-053",
+      "he": "עוד",
+      "ru": "ещё",
+      "category": "relations",
+      "preliminary_prompt_class": "text_or_audio_preferred",
+      "image_only_approved": false,
+      "note": "Standalone image unlikely to uniquely identify intended grammatical or abstract meaning."
+    },
+    {
+      "id": "he-054",
+      "he": "כבר",
+      "ru": "уже",
+      "category": "relations",
+      "preliminary_prompt_class": "text_or_audio_preferred",
+      "image_only_approved": false,
+      "note": "Standalone image unlikely to uniquely identify intended grammatical or abstract meaning."
+    },
+    {
+      "id": "he-055",
+      "he": "תמיד",
+      "ru": "всегда",
+      "category": "relations",
+      "preliminary_prompt_class": "text_or_audio_preferred",
+      "image_only_approved": false,
+      "note": "Standalone image unlikely to uniquely identify intended grammatical or abstract meaning."
+    },
+    {
+      "id": "he-056",
+      "he": "לפעמים",
+      "ru": "иногда",
+      "category": "relations",
+      "preliminary_prompt_class": "text_or_audio_preferred",
+      "image_only_approved": false,
+      "note": "Standalone image unlikely to uniquely identify intended grammatical or abstract meaning."
+    },
+    {
+      "id": "he-057",
+      "he": "עכשיו",
+      "ru": "сейчас",
+      "category": "relations",
+      "preliminary_prompt_class": "text_or_audio_preferred",
+      "image_only_approved": false,
+      "note": "Standalone image unlikely to uniquely identify intended grammatical or abstract meaning."
+    },
+    {
+      "id": "he-058",
+      "he": "אז",
+      "ru": "тогда",
+      "category": "relations",
+      "preliminary_prompt_class": "text_or_audio_preferred",
+      "image_only_approved": false,
+      "note": "Standalone image unlikely to uniquely identify intended grammatical or abstract meaning."
+    },
+    {
+      "id": "he-059",
+      "he": "אבל",
+      "ru": "но",
+      "category": "relations",
+      "preliminary_prompt_class": "text_or_audio_preferred",
+      "image_only_approved": false,
+      "note": "Standalone image unlikely to uniquely identify intended grammatical or abstract meaning."
+    },
+    {
+      "id": "he-060",
+      "he": "כי",
+      "ru": "потому что",
+      "category": "relations",
+      "preliminary_prompt_class": "text_or_audio_preferred",
+      "image_only_approved": false,
+      "note": "Standalone image unlikely to uniquely identify intended grammatical or abstract meaning."
+    },
+    {
+      "id": "he-061",
+      "he": "אם",
+      "ru": "если",
+      "category": "relations",
+      "preliminary_prompt_class": "text_or_audio_preferred",
+      "image_only_approved": false,
+      "note": "Standalone image unlikely to uniquely identify intended grammatical or abstract meaning."
+    },
+    {
+      "id": "he-062",
+      "he": "או",
+      "ru": "или",
+      "category": "relations",
+      "preliminary_prompt_class": "text_or_audio_preferred",
+      "image_only_approved": false,
+      "note": "Standalone image unlikely to uniquely identify intended grammatical or abstract meaning."
+    },
+    {
+      "id": "he-063",
+      "he": "לכן",
+      "ru": "поэтому",
+      "category": "relations",
+      "preliminary_prompt_class": "text_or_audio_preferred",
+      "image_only_approved": false,
+      "note": "Standalone image unlikely to uniquely identify intended grammatical or abstract meaning."
+    },
+    {
+      "id": "he-064",
+      "he": "להיות",
+      "ru": "быть",
+      "category": "verbs_basic",
+      "preliminary_prompt_class": "text_or_audio_preferred",
+      "image_only_approved": false,
+      "note": "Standalone image unlikely to uniquely identify intended grammatical or abstract meaning."
+    },
+    {
+      "id": "he-065",
+      "he": "לעשות",
+      "ru": "делать",
+      "category": "verbs_basic",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-066",
+      "he": "ללכת",
+      "ru": "идти",
+      "category": "verbs_basic",
+      "preliminary_prompt_class": "image_candidate",
+      "image_only_approved": false,
+      "note": "Potential concrete target; blind-test against related vocabulary."
+    },
+    {
+      "id": "he-067",
+      "he": "לבוא",
+      "ru": "приходить",
+      "category": "verbs_basic",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-068",
+      "he": "לחזור",
+      "ru": "возвращаться",
+      "category": "verbs_basic",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-069",
+      "he": "לצאת",
+      "ru": "выходить",
+      "category": "verbs_basic",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-070",
+      "he": "להיכנס",
+      "ru": "входить",
+      "category": "verbs_basic",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-071",
+      "he": "לראות",
+      "ru": "видеть",
+      "category": "verbs_basic",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-072",
+      "he": "לשמוע",
+      "ru": "слышать",
+      "category": "verbs_basic",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-073",
+      "he": "לדבר",
+      "ru": "говорить",
+      "category": "verbs_basic",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-074",
+      "he": "להגיד",
+      "ru": "сказать",
+      "category": "verbs_basic",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-075",
+      "he": "לשאול",
+      "ru": "спрашивать",
+      "category": "verbs_basic",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-076",
+      "he": "לענות",
+      "ru": "отвечать",
+      "category": "verbs_basic",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-077",
+      "he": "לדעת",
+      "ru": "знать",
+      "category": "verbs_basic",
+      "preliminary_prompt_class": "text_or_audio_preferred",
+      "image_only_approved": false,
+      "note": "Standalone image unlikely to uniquely identify intended grammatical or abstract meaning."
+    },
+    {
+      "id": "he-078",
+      "he": "להבין",
+      "ru": "понимать",
+      "category": "verbs_basic",
+      "preliminary_prompt_class": "text_or_audio_preferred",
+      "image_only_approved": false,
+      "note": "Standalone image unlikely to uniquely identify intended grammatical or abstract meaning."
+    },
+    {
+      "id": "he-079",
+      "he": "לחשוב",
+      "ru": "думать",
+      "category": "verbs_basic",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-080",
+      "he": "לרצות",
+      "ru": "хотеть",
+      "category": "verbs_basic",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-081",
+      "he": "לאהוב",
+      "ru": "любить",
+      "category": "verbs_basic",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-082",
+      "he": "לשתות",
+      "ru": "пить",
+      "category": "verbs_basic",
+      "preliminary_prompt_class": "image_candidate",
+      "image_only_approved": false,
+      "note": "Potential concrete target; blind-test against related vocabulary."
+    },
+    {
+      "id": "he-083",
+      "he": "לישון",
+      "ru": "спать",
+      "category": "verbs_basic",
+      "preliminary_prompt_class": "image_candidate",
+      "image_only_approved": false,
+      "note": "Potential concrete target; blind-test against related vocabulary."
+    },
+    {
+      "id": "he-084",
+      "he": "לקום",
+      "ru": "вставать",
+      "category": "verbs_basic",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-085",
+      "he": "לשבת",
+      "ru": "сидеть",
+      "category": "verbs_basic",
+      "preliminary_prompt_class": "image_candidate",
+      "image_only_approved": false,
+      "note": "Potential concrete target; blind-test against related vocabulary."
+    },
+    {
+      "id": "he-086",
+      "he": "לעמוד",
+      "ru": "стоять",
+      "category": "verbs_basic",
+      "preliminary_prompt_class": "image_candidate",
+      "image_only_approved": false,
+      "note": "Potential concrete target; blind-test against related vocabulary."
+    },
+    {
+      "id": "he-087",
+      "he": "לקחת",
+      "ru": "брать",
+      "category": "verbs_basic",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-088",
+      "he": "לתת",
+      "ru": "давать",
+      "category": "verbs_basic",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-089",
+      "he": "להביא",
+      "ru": "приносить",
+      "category": "verbs_basic",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-090",
+      "he": "לשים",
+      "ru": "класть; ставить",
+      "category": "verbs_basic",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-091",
+      "he": "לפתוח",
+      "ru": "открывать",
+      "category": "verbs_basic",
+      "preliminary_prompt_class": "image_candidate",
+      "image_only_approved": false,
+      "note": "Potential concrete target; blind-test against related vocabulary."
+    },
+    {
+      "id": "he-092",
+      "he": "לסגור",
+      "ru": "закрывать",
+      "category": "verbs_basic",
+      "preliminary_prompt_class": "image_candidate",
+      "image_only_approved": false,
+      "note": "Potential concrete target; blind-test against related vocabulary."
+    },
+    {
+      "id": "he-093",
+      "he": "לעבוד",
+      "ru": "работать",
+      "category": "verbs_daily",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-094",
+      "he": "ללמוד",
+      "ru": "учиться; изучать",
+      "category": "verbs_daily",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-095",
+      "he": "לקרוא",
+      "ru": "читать; звать",
+      "category": "verbs_daily",
+      "preliminary_prompt_class": "image_candidate",
+      "image_only_approved": false,
+      "note": "Show reading, not holding a book; target reading sense."
+    },
+    {
+      "id": "he-096",
+      "he": "לכתוב",
+      "ru": "писать",
+      "category": "verbs_daily",
+      "preliminary_prompt_class": "image_candidate",
+      "image_only_approved": false,
+      "note": "Potential concrete target; blind-test against related vocabulary."
+    },
+    {
+      "id": "he-097",
+      "he": "לקנות",
+      "ru": "покупать",
+      "category": "verbs_daily",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-098",
+      "he": "למכור",
+      "ru": "продавать",
+      "category": "verbs_daily",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-099",
+      "he": "לשלם",
+      "ru": "платить",
+      "category": "verbs_daily",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-100",
+      "he": "לקבל",
+      "ru": "получать",
+      "category": "verbs_daily",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-101",
+      "he": "לחכות",
+      "ru": "ждать",
+      "category": "verbs_daily",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-102",
+      "he": "לחפש",
+      "ru": "искать",
+      "category": "verbs_daily",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-103",
+      "he": "למצוא",
+      "ru": "находить",
+      "category": "verbs_daily",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-104",
+      "he": "להתחיל",
+      "ru": "начинать",
+      "category": "verbs_daily",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-105",
+      "he": "לסיים",
+      "ru": "заканчивать",
+      "category": "verbs_daily",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-106",
+      "he": "לעזור",
+      "ru": "помогать",
+      "category": "verbs_daily",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-107",
+      "he": "להשתמש",
+      "ru": "использовать",
+      "category": "verbs_daily",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-108",
+      "he": "לנסוע",
+      "ru": "ехать",
+      "category": "verbs_daily",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-109",
+      "he": "לנהוג",
+      "ru": "водить машину",
+      "category": "verbs_daily",
+      "preliminary_prompt_class": "image_candidate",
+      "image_only_approved": false,
+      "note": "Potential concrete target; blind-test against related vocabulary."
+    },
+    {
+      "id": "he-110",
+      "he": "להגיע",
+      "ru": "прибывать; добираться",
+      "category": "verbs_daily",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-111",
+      "he": "לעבור",
+      "ru": "проходить; переходить",
+      "category": "verbs_daily",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-112",
+      "he": "להישאר",
+      "ru": "оставаться",
+      "category": "verbs_daily",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-113",
+      "he": "לגור",
+      "ru": "жить; проживать",
+      "category": "verbs_daily",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-114",
+      "he": "לחיות",
+      "ru": "жить; быть живым",
+      "category": "verbs_daily",
+      "preliminary_prompt_class": "text_or_audio_preferred",
+      "image_only_approved": false,
+      "note": "Standalone image unlikely to uniquely identify intended grammatical or abstract meaning."
+    },
+    {
+      "id": "he-115",
+      "he": "לזכור",
+      "ru": "помнить",
+      "category": "verbs_daily",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-116",
+      "he": "לשכוח",
+      "ru": "забывать",
+      "category": "verbs_daily",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-117",
+      "he": "להרגיש",
+      "ru": "чувствовать",
+      "category": "verbs_daily",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-118",
+      "he": "להכיר",
+      "ru": "знать; быть знакомым",
+      "category": "verbs_daily",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-119",
+      "he": "להראות",
+      "ru": "показывать",
+      "category": "verbs_daily",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-120",
+      "he": "לבחור",
+      "ru": "выбирать",
+      "category": "verbs_daily",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-121",
+      "he": "לשחק",
+      "ru": "играть",
+      "category": "verbs_daily",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-122",
+      "he": "להתקשר",
+      "ru": "звонить; связываться",
+      "category": "verbs_daily",
+      "preliminary_prompt_class": "image_candidate",
+      "image_only_approved": false,
+      "note": "Show making a phone call, not merely holding a phone."
+    },
+    {
+      "id": "he-123",
+      "he": "אדם",
+      "ru": "человек",
+      "category": "people_health",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-124",
+      "he": "איש",
+      "ru": "мужчина; человек",
+      "category": "people_health",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-125",
+      "he": "אישה",
+      "ru": "женщина; жена",
+      "category": "people_health",
+      "preliminary_prompt_class": "image_candidate",
+      "image_only_approved": false,
+      "note": "Potential concrete target; blind-test against related vocabulary."
+    },
+    {
+      "id": "he-126",
+      "he": "ילד",
+      "ru": "мальчик; ребёнок",
+      "category": "people_health",
+      "preliminary_prompt_class": "image_candidate",
+      "image_only_approved": false,
+      "note": "Potential concrete target; blind-test against related vocabulary."
+    },
+    {
+      "id": "he-127",
+      "he": "ילדה",
+      "ru": "девочка",
+      "category": "people_health",
+      "preliminary_prompt_class": "image_candidate",
+      "image_only_approved": false,
+      "note": "Potential concrete target; blind-test against related vocabulary."
+    },
+    {
+      "id": "he-128",
+      "he": "משפחה",
+      "ru": "семья",
+      "category": "people_health",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-129",
+      "he": "אמא",
+      "ru": "мама",
+      "category": "people_health",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-130",
+      "he": "אבא",
+      "ru": "папа",
+      "category": "people_health",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-131",
+      "he": "אח",
+      "ru": "брат",
+      "category": "people_health",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-132",
+      "he": "אחות",
+      "ru": "сестра; медсестра",
+      "category": "people_health",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-133",
+      "he": "בן",
+      "ru": "сын",
+      "category": "people_health",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-134",
+      "he": "בת",
+      "ru": "дочь",
+      "category": "people_health",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-135",
+      "he": "חבר",
+      "ru": "друг",
+      "category": "people_health",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-136",
+      "he": "חברה",
+      "ru": "подруга",
+      "category": "people_health",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-137",
+      "he": "גוף",
+      "ru": "тело",
+      "category": "people_health",
+      "preliminary_prompt_class": "image_candidate",
+      "image_only_approved": false,
+      "note": "Potential concrete target; blind-test against related vocabulary."
+    },
+    {
+      "id": "he-138",
+      "he": "ראש",
+      "ru": "голова",
+      "category": "people_health",
+      "preliminary_prompt_class": "image_candidate",
+      "image_only_approved": false,
+      "note": "Potential concrete target; blind-test against related vocabulary."
+    },
+    {
+      "id": "he-139",
+      "he": "פנים",
+      "ru": "лицо",
+      "category": "people_health",
+      "preliminary_prompt_class": "image_candidate",
+      "image_only_approved": false,
+      "note": "Highlight face rather than head."
+    },
+    {
+      "id": "he-140",
+      "he": "עין",
+      "ru": "глаз",
+      "category": "people_health",
+      "preliminary_prompt_class": "image_candidate",
+      "image_only_approved": false,
+      "note": "Potential concrete target; blind-test against related vocabulary."
+    },
+    {
+      "id": "he-141",
+      "he": "אוזן",
+      "ru": "ухо",
+      "category": "people_health",
+      "preliminary_prompt_class": "image_candidate",
+      "image_only_approved": false,
+      "note": "Potential concrete target; blind-test against related vocabulary."
+    },
+    {
+      "id": "he-142",
+      "he": "אף",
+      "ru": "нос",
+      "category": "people_health",
+      "preliminary_prompt_class": "image_candidate",
+      "image_only_approved": false,
+      "note": "Potential concrete target; blind-test against related vocabulary."
+    },
+    {
+      "id": "he-143",
+      "he": "יד",
+      "ru": "рука; кисть руки",
+      "category": "people_health",
+      "preliminary_prompt_class": "image_candidate",
+      "image_only_approved": false,
+      "note": "Hand/arm distinction; target accepted sense."
+    },
+    {
+      "id": "he-144",
+      "he": "רגל",
+      "ru": "нога; ступня",
+      "category": "people_health",
+      "preliminary_prompt_class": "image_candidate",
+      "image_only_approved": false,
+      "note": "Leg/foot distinction; target accepted sense."
+    },
+    {
+      "id": "he-145",
+      "he": "לב",
+      "ru": "сердце",
+      "category": "people_health",
+      "preliminary_prompt_class": "image_candidate",
+      "image_only_approved": false,
+      "note": "Potential concrete target; blind-test against related vocabulary."
+    },
+    {
+      "id": "he-146",
+      "he": "בטן",
+      "ru": "живот",
+      "category": "people_health",
+      "preliminary_prompt_class": "image_candidate",
+      "image_only_approved": false,
+      "note": "Potential concrete target; blind-test against related vocabulary."
+    },
+    {
+      "id": "he-147",
+      "he": "גב",
+      "ru": "спина",
+      "category": "people_health",
+      "preliminary_prompt_class": "image_candidate",
+      "image_only_approved": false,
+      "note": "Potential concrete target; blind-test against related vocabulary."
+    },
+    {
+      "id": "he-148",
+      "he": "שן",
+      "ru": "зуб",
+      "category": "people_health",
+      "preliminary_prompt_class": "image_candidate",
+      "image_only_approved": false,
+      "note": "Potential concrete target; blind-test against related vocabulary."
+    },
+    {
+      "id": "he-149",
+      "he": "רופא",
+      "ru": "врач",
+      "category": "people_health",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-150",
+      "he": "כאב",
+      "ru": "боль",
+      "category": "people_health",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-151",
+      "he": "בריאות",
+      "ru": "здоровье",
+      "category": "people_health",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-152",
+      "he": "תרופה",
+      "ru": "лекарство",
+      "category": "people_health",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-153",
+      "he": "דירה",
+      "ru": "квартира",
+      "category": "home_objects",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-154",
+      "he": "חדר",
+      "ru": "комната",
+      "category": "home_objects",
+      "preliminary_prompt_class": "image_candidate",
+      "image_only_approved": false,
+      "note": "Distinguish room from apartment."
+    },
+    {
+      "id": "he-155",
+      "he": "דלת",
+      "ru": "дверь",
+      "category": "home_objects",
+      "preliminary_prompt_class": "image_candidate",
+      "image_only_approved": false,
+      "note": "Potential concrete target; blind-test against related vocabulary."
+    },
+    {
+      "id": "he-156",
+      "he": "חלון",
+      "ru": "окно",
+      "category": "home_objects",
+      "preliminary_prompt_class": "image_candidate",
+      "image_only_approved": false,
+      "note": "Potential concrete target; blind-test against related vocabulary."
+    },
+    {
+      "id": "he-157",
+      "he": "שולחן",
+      "ru": "стол",
+      "category": "home_objects",
+      "preliminary_prompt_class": "image_candidate",
+      "image_only_approved": false,
+      "note": "Potential concrete target; blind-test against related vocabulary."
+    },
+    {
+      "id": "he-158",
+      "he": "כיסא",
+      "ru": "стул",
+      "category": "home_objects",
+      "preliminary_prompt_class": "image_candidate",
+      "image_only_approved": false,
+      "note": "Potential concrete target; blind-test against related vocabulary."
+    },
+    {
+      "id": "he-159",
+      "he": "מיטה",
+      "ru": "кровать",
+      "category": "home_objects",
+      "preliminary_prompt_class": "image_candidate",
+      "image_only_approved": false,
+      "note": "Potential concrete target; blind-test against related vocabulary."
+    },
+    {
+      "id": "he-160",
+      "he": "מטבח",
+      "ru": "кухня",
+      "category": "home_objects",
+      "preliminary_prompt_class": "image_candidate",
+      "image_only_approved": false,
+      "note": "Potential concrete target; blind-test against related vocabulary."
+    },
+    {
+      "id": "he-161",
+      "he": "שירותים",
+      "ru": "туалет",
+      "category": "home_objects",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-162",
+      "he": "מקלחת",
+      "ru": "душ",
+      "category": "home_objects",
+      "preliminary_prompt_class": "image_candidate",
+      "image_only_approved": false,
+      "note": "Potential concrete target; blind-test against related vocabulary."
+    },
+    {
+      "id": "he-163",
+      "he": "מפתח",
+      "ru": "ключ",
+      "category": "home_objects",
+      "preliminary_prompt_class": "image_candidate",
+      "image_only_approved": false,
+      "note": "Potential concrete target; blind-test against related vocabulary."
+    },
+    {
+      "id": "he-164",
+      "he": "אור",
+      "ru": "свет",
+      "category": "home_objects",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-165",
+      "he": "חשמל",
+      "ru": "электричество",
+      "category": "home_objects",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-166",
+      "he": "טלפון",
+      "ru": "телефон",
+      "category": "home_objects",
+      "preliminary_prompt_class": "image_candidate",
+      "image_only_approved": false,
+      "note": "Potential concrete target; blind-test against related vocabulary."
+    },
+    {
+      "id": "he-167",
+      "he": "מחשב",
+      "ru": "компьютер",
+      "category": "home_objects",
+      "preliminary_prompt_class": "image_candidate",
+      "image_only_approved": false,
+      "note": "Potential concrete target; blind-test against related vocabulary."
+    },
+    {
+      "id": "he-168",
+      "he": "ספר",
+      "ru": "книга",
+      "category": "home_objects",
+      "preliminary_prompt_class": "image_candidate",
+      "image_only_approved": false,
+      "note": "Potential concrete target; blind-test against related vocabulary."
+    },
+    {
+      "id": "he-169",
+      "he": "תיק",
+      "ru": "сумка; портфель",
+      "category": "home_objects",
+      "preliminary_prompt_class": "image_candidate",
+      "image_only_approved": false,
+      "note": "Potential concrete target; blind-test against related vocabulary."
+    },
+    {
+      "id": "he-170",
+      "he": "כסף",
+      "ru": "деньги",
+      "category": "home_objects",
+      "preliminary_prompt_class": "image_candidate",
+      "image_only_approved": false,
+      "note": "Distinguish money from price/payment."
+    },
+    {
+      "id": "he-171",
+      "he": "בגדים",
+      "ru": "одежда",
+      "category": "home_objects",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-172",
+      "he": "חולצה",
+      "ru": "рубашка; футболка",
+      "category": "home_objects",
+      "preliminary_prompt_class": "image_candidate",
+      "image_only_approved": false,
+      "note": "Potential concrete target; blind-test against related vocabulary."
+    },
+    {
+      "id": "he-173",
+      "he": "מכנסיים",
+      "ru": "брюки",
+      "category": "home_objects",
+      "preliminary_prompt_class": "image_candidate",
+      "image_only_approved": false,
+      "note": "Potential concrete target; blind-test against related vocabulary."
+    },
+    {
+      "id": "he-174",
+      "he": "נעליים",
+      "ru": "обувь; туфли",
+      "category": "home_objects",
+      "preliminary_prompt_class": "image_candidate",
+      "image_only_approved": false,
+      "note": "Potential concrete target; blind-test against related vocabulary."
+    },
+    {
+      "id": "he-175",
+      "he": "כביסה",
+      "ru": "стирка; бельё",
+      "category": "home_objects",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-176",
+      "he": "סבון",
+      "ru": "мыло",
+      "category": "home_objects",
+      "preliminary_prompt_class": "image_candidate",
+      "image_only_approved": false,
+      "note": "Potential concrete target; blind-test against related vocabulary."
+    },
+    {
+      "id": "he-177",
+      "he": "מגבת",
+      "ru": "полотенце",
+      "category": "home_objects",
+      "preliminary_prompt_class": "image_candidate",
+      "image_only_approved": false,
+      "note": "Potential concrete target; blind-test against related vocabulary."
+    },
+    {
+      "id": "he-178",
+      "he": "נייר",
+      "ru": "бумага",
+      "category": "home_objects",
+      "preliminary_prompt_class": "image_candidate",
+      "image_only_approved": false,
+      "note": "Potential concrete target; blind-test against related vocabulary."
+    },
+    {
+      "id": "he-179",
+      "he": "עט",
+      "ru": "ручка",
+      "category": "home_objects",
+      "preliminary_prompt_class": "image_candidate",
+      "image_only_approved": false,
+      "note": "Potential concrete target; blind-test against related vocabulary."
+    },
+    {
+      "id": "he-180",
+      "he": "שעון",
+      "ru": "часы",
+      "category": "home_objects",
+      "preliminary_prompt_class": "image_candidate",
+      "image_only_approved": false,
+      "note": "Choose clock or watch sense and accept intended meaning."
+    },
+    {
+      "id": "he-181",
+      "he": "משקפיים",
+      "ru": "очки",
+      "category": "home_objects",
+      "preliminary_prompt_class": "image_candidate",
+      "image_only_approved": false,
+      "note": "Potential concrete target; blind-test against related vocabulary."
+    },
+    {
+      "id": "he-182",
+      "he": "אוכל",
+      "ru": "еда",
+      "category": "food_drink",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-183",
+      "he": "לחם",
+      "ru": "хлеб",
+      "category": "food_drink",
+      "preliminary_prompt_class": "image_candidate",
+      "image_only_approved": false,
+      "note": "Potential concrete target; blind-test against related vocabulary."
+    },
+    {
+      "id": "he-184",
+      "he": "חלב",
+      "ru": "молоко",
+      "category": "food_drink",
+      "preliminary_prompt_class": "image_candidate",
+      "image_only_approved": false,
+      "note": "Milk vs water or other white drinks."
+    },
+    {
+      "id": "he-185",
+      "he": "קפה",
+      "ru": "кофе",
+      "category": "food_drink",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-186",
+      "he": "תה",
+      "ru": "чай",
+      "category": "food_drink",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-187",
+      "he": "סוכר",
+      "ru": "сахар",
+      "category": "food_drink",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-188",
+      "he": "מלח",
+      "ru": "соль",
+      "category": "food_drink",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-189",
+      "he": "ביצה",
+      "ru": "яйцо",
+      "category": "food_drink",
+      "preliminary_prompt_class": "image_candidate",
+      "image_only_approved": false,
+      "note": "Potential concrete target; blind-test against related vocabulary."
+    },
+    {
+      "id": "he-190",
+      "he": "בשר",
+      "ru": "мясо",
+      "category": "food_drink",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-191",
+      "he": "עוף",
+      "ru": "птица; курица",
+      "category": "food_drink",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-192",
+      "he": "דג",
+      "ru": "рыба",
+      "category": "food_drink",
+      "preliminary_prompt_class": "image_candidate",
+      "image_only_approved": false,
+      "note": "Potential concrete target; blind-test against related vocabulary."
+    },
+    {
+      "id": "he-193",
+      "he": "אורז",
+      "ru": "рис",
+      "category": "food_drink",
+      "preliminary_prompt_class": "image_candidate",
+      "image_only_approved": false,
+      "note": "Rice vs other grains."
+    },
+    {
+      "id": "he-194",
+      "he": "ירק",
+      "ru": "овощ",
+      "category": "food_drink",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-195",
+      "he": "פרי",
+      "ru": "фрукт; плод",
+      "category": "food_drink",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-196",
+      "he": "תפוח",
+      "ru": "яблоко",
+      "category": "food_drink",
+      "preliminary_prompt_class": "image_candidate",
+      "image_only_approved": false,
+      "note": "Potential concrete target; blind-test against related vocabulary."
+    },
+    {
+      "id": "he-197",
+      "he": "בננה",
+      "ru": "банан",
+      "category": "food_drink",
+      "preliminary_prompt_class": "image_candidate",
+      "image_only_approved": false,
+      "note": "Potential concrete target; blind-test against related vocabulary."
+    },
+    {
+      "id": "he-198",
+      "he": "עגבנייה",
+      "ru": "помидор",
+      "category": "food_drink",
+      "preliminary_prompt_class": "image_candidate",
+      "image_only_approved": false,
+      "note": "Potential concrete target; blind-test against related vocabulary."
+    },
+    {
+      "id": "he-199",
+      "he": "מלפפון",
+      "ru": "огурец",
+      "category": "food_drink",
+      "preliminary_prompt_class": "image_candidate",
+      "image_only_approved": false,
+      "note": "Potential concrete target; blind-test against related vocabulary."
+    },
+    {
+      "id": "he-200",
+      "he": "גבינה",
+      "ru": "сыр",
+      "category": "food_drink",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-201",
+      "he": "שמן",
+      "ru": "масло",
+      "category": "food_drink",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-202",
+      "he": "מרק",
+      "ru": "суп",
+      "category": "food_drink",
+      "preliminary_prompt_class": "image_candidate",
+      "image_only_approved": false,
+      "note": "Potential concrete target; blind-test against related vocabulary."
+    },
+    {
+      "id": "he-203",
+      "he": "סלט",
+      "ru": "салат",
+      "category": "food_drink",
+      "preliminary_prompt_class": "image_candidate",
+      "image_only_approved": false,
+      "note": "Potential concrete target; blind-test against related vocabulary."
+    },
+    {
+      "id": "he-204",
+      "he": "כוס",
+      "ru": "стакан; чашка",
+      "category": "food_drink",
+      "preliminary_prompt_class": "image_candidate",
+      "image_only_approved": false,
+      "note": "Potential concrete target; blind-test against related vocabulary."
+    },
+    {
+      "id": "he-205",
+      "he": "צלחת",
+      "ru": "тарелка",
+      "category": "food_drink",
+      "preliminary_prompt_class": "image_candidate",
+      "image_only_approved": false,
+      "note": "Potential concrete target; blind-test against related vocabulary."
+    },
+    {
+      "id": "he-206",
+      "he": "כפית",
+      "ru": "чайная ложка",
+      "category": "food_drink",
+      "preliminary_prompt_class": "image_candidate",
+      "image_only_approved": false,
+      "note": "Potential concrete target; blind-test against related vocabulary."
+    },
+    {
+      "id": "he-207",
+      "he": "סכין",
+      "ru": "нож",
+      "category": "food_drink",
+      "preliminary_prompt_class": "image_candidate",
+      "image_only_approved": false,
+      "note": "Potential concrete target; blind-test against related vocabulary."
+    },
+    {
+      "id": "he-208",
+      "he": "מזלג",
+      "ru": "вилка",
+      "category": "food_drink",
+      "preliminary_prompt_class": "image_candidate",
+      "image_only_approved": false,
+      "note": "Potential concrete target; blind-test against related vocabulary."
+    },
+    {
+      "id": "he-209",
+      "he": "בקבוק",
+      "ru": "бутылка",
+      "category": "food_drink",
+      "preliminary_prompt_class": "image_candidate",
+      "image_only_approved": false,
+      "note": "Potential concrete target; blind-test against related vocabulary."
+    },
+    {
+      "id": "he-210",
+      "he": "ארוחה",
+      "ru": "приём пищи",
+      "category": "food_drink",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-211",
+      "he": "רחוב",
+      "ru": "улица",
+      "category": "city_work_services",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-212",
+      "he": "עיר",
+      "ru": "город",
+      "category": "city_work_services",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-213",
+      "he": "מדינה",
+      "ru": "страна; государство",
+      "category": "city_work_services",
+      "preliminary_prompt_class": "text_or_audio_preferred",
+      "image_only_approved": false,
+      "note": "Standalone image unlikely to uniquely identify intended grammatical or abstract meaning."
+    },
+    {
+      "id": "he-214",
+      "he": "דבר",
+      "ru": "вещь; дело",
+      "category": "city_work_services",
+      "preliminary_prompt_class": "text_or_audio_preferred",
+      "image_only_approved": false,
+      "note": "Standalone image unlikely to uniquely identify intended grammatical or abstract meaning."
+    },
+    {
+      "id": "he-215",
+      "he": "מקום",
+      "ru": "место",
+      "category": "city_work_services",
+      "preliminary_prompt_class": "text_or_audio_preferred",
+      "image_only_approved": false,
+      "note": "Standalone image unlikely to uniquely identify intended grammatical or abstract meaning."
+    },
+    {
+      "id": "he-216",
+      "he": "חנות",
+      "ru": "магазин",
+      "category": "city_work_services",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-217",
+      "he": "שוק",
+      "ru": "рынок",
+      "category": "city_work_services",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-218",
+      "he": "סופרמרקט",
+      "ru": "супермаркет",
+      "category": "city_work_services",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-219",
+      "he": "עבודה",
+      "ru": "работа",
+      "category": "city_work_services",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-220",
+      "he": "מפעל",
+      "ru": "завод; предприятие",
+      "category": "city_work_services",
+      "preliminary_prompt_class": "image_candidate",
+      "image_only_approved": false,
+      "note": "Potential concrete target; blind-test against related vocabulary."
+    },
+    {
+      "id": "he-221",
+      "he": "משרד",
+      "ru": "офис; ведомство",
+      "category": "city_work_services",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-222",
+      "he": "תחנה",
+      "ru": "станция; остановка",
+      "category": "city_work_services",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-223",
+      "he": "אוטובוס",
+      "ru": "автобус",
+      "category": "city_work_services",
+      "preliminary_prompt_class": "image_candidate",
+      "image_only_approved": false,
+      "note": "Potential concrete target; blind-test against related vocabulary."
+    },
+    {
+      "id": "he-224",
+      "he": "רכבת",
+      "ru": "поезд",
+      "category": "city_work_services",
+      "preliminary_prompt_class": "image_candidate",
+      "image_only_approved": false,
+      "note": "Potential concrete target; blind-test against related vocabulary."
+    },
+    {
+      "id": "he-225",
+      "he": "מכונית",
+      "ru": "автомобиль",
+      "category": "city_work_services",
+      "preliminary_prompt_class": "image_candidate",
+      "image_only_approved": false,
+      "note": "Potential concrete target; blind-test against related vocabulary."
+    },
+    {
+      "id": "he-226",
+      "he": "דרך",
+      "ru": "путь; дорога; способ",
+      "category": "city_work_services",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-227",
+      "he": "כביש",
+      "ru": "шоссе; проезжая дорога",
+      "category": "city_work_services",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-228",
+      "he": "בעיה",
+      "ru": "проблема",
+      "category": "city_work_services",
+      "preliminary_prompt_class": "text_or_audio_preferred",
+      "image_only_approved": false,
+      "note": "Standalone image unlikely to uniquely identify intended grammatical or abstract meaning."
+    },
+    {
+      "id": "he-229",
+      "he": "כרטיס",
+      "ru": "билет; карточка",
+      "category": "city_work_services",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-230",
+      "he": "מחיר",
+      "ru": "цена",
+      "category": "city_work_services",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-231",
+      "he": "חשבון",
+      "ru": "счёт",
+      "category": "city_work_services",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-232",
+      "he": "בנק",
+      "ru": "банк",
+      "category": "city_work_services",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-233",
+      "he": "דואר",
+      "ru": "почта",
+      "category": "city_work_services",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-234",
+      "he": "מרפאה",
+      "ru": "поликлиника",
+      "category": "city_work_services",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-235",
+      "he": "מסעדה",
+      "ru": "ресторан",
+      "category": "city_work_services",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-236",
+      "he": "שפה",
+      "ru": "язык",
+      "category": "city_work_services",
+      "preliminary_prompt_class": "text_or_audio_preferred",
+      "image_only_approved": false,
+      "note": "Standalone image unlikely to uniquely identify intended grammatical or abstract meaning."
+    },
+    {
+      "id": "he-237",
+      "he": "ים",
+      "ru": "море",
+      "category": "city_work_services",
+      "preliminary_prompt_class": "image_candidate",
+      "image_only_approved": false,
+      "note": "Distinguish sea from water or beach."
+    },
+    {
+      "id": "he-238",
+      "he": "עברית",
+      "ru": "иврит",
+      "category": "city_work_services",
+      "preliminary_prompt_class": "text_or_audio_preferred",
+      "image_only_approved": false,
+      "note": "Standalone image unlikely to uniquely identify intended grammatical or abstract meaning."
+    },
+    {
+      "id": "he-239",
+      "he": "כתובת",
+      "ru": "адрес",
+      "category": "city_work_services",
+      "preliminary_prompt_class": "text_or_audio_preferred",
+      "image_only_approved": false,
+      "note": "Standalone image unlikely to uniquely identify intended grammatical or abstract meaning."
+    },
+    {
+      "id": "he-240",
+      "he": "שאלה",
+      "ru": "вопрос",
+      "category": "city_work_services",
+      "preliminary_prompt_class": "text_or_audio_preferred",
+      "image_only_approved": false,
+      "note": "Standalone image unlikely to uniquely identify intended grammatical or abstract meaning."
+    },
+    {
+      "id": "he-241",
+      "he": "אפס",
+      "ru": "ноль",
+      "category": "time_numbers",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Quantity is visual; Hebrew gender/form requires noun context or explicit counting convention."
+    },
+    {
+      "id": "he-242",
+      "he": "אחד",
+      "ru": "один (м.)",
+      "category": "time_numbers",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Quantity is visual; Hebrew gender/form requires noun context or explicit counting convention."
+    },
+    {
+      "id": "he-243",
+      "he": "שניים",
+      "ru": "два (м.)",
+      "category": "time_numbers",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Quantity is visual; Hebrew gender/form requires noun context or explicit counting convention."
+    },
+    {
+      "id": "he-244",
+      "he": "שלושה",
+      "ru": "три (м.)",
+      "category": "time_numbers",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Quantity is visual; Hebrew gender/form requires noun context or explicit counting convention."
+    },
+    {
+      "id": "he-245",
+      "he": "ארבעה",
+      "ru": "четыре (м.)",
+      "category": "time_numbers",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Quantity is visual; Hebrew gender/form requires noun context or explicit counting convention."
+    },
+    {
+      "id": "he-246",
+      "he": "חמישה",
+      "ru": "пять (м.)",
+      "category": "time_numbers",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Quantity is visual; Hebrew gender/form requires noun context or explicit counting convention."
+    },
+    {
+      "id": "he-247",
+      "he": "שישה",
+      "ru": "шесть (м.)",
+      "category": "time_numbers",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Quantity is visual; Hebrew gender/form requires noun context or explicit counting convention."
+    },
+    {
+      "id": "he-248",
+      "he": "שבעה",
+      "ru": "семь (м.)",
+      "category": "time_numbers",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Quantity is visual; Hebrew gender/form requires noun context or explicit counting convention."
+    },
+    {
+      "id": "he-249",
+      "he": "שמונה",
+      "ru": "восемь (м.)",
+      "category": "time_numbers",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Quantity is visual; Hebrew gender/form requires noun context or explicit counting convention."
+    },
+    {
+      "id": "he-250",
+      "he": "תשעה",
+      "ru": "девять (м.)",
+      "category": "time_numbers",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Quantity is visual; Hebrew gender/form requires noun context or explicit counting convention."
+    },
+    {
+      "id": "he-251",
+      "he": "עשרה",
+      "ru": "десять (м.)",
+      "category": "time_numbers",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Quantity is visual; Hebrew gender/form requires noun context or explicit counting convention."
+    },
+    {
+      "id": "he-252",
+      "he": "יום",
+      "ru": "день",
+      "category": "time_numbers",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-253",
+      "he": "לילה",
+      "ru": "ночь",
+      "category": "time_numbers",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-254",
+      "he": "בוקר",
+      "ru": "утро",
+      "category": "time_numbers",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-255",
+      "he": "ערב",
+      "ru": "вечер",
+      "category": "time_numbers",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-256",
+      "he": "צהריים",
+      "ru": "полдень",
+      "category": "time_numbers",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-257",
+      "he": "שעה",
+      "ru": "час",
+      "category": "time_numbers",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-258",
+      "he": "דקה",
+      "ru": "минута",
+      "category": "time_numbers",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-259",
+      "he": "שבוע",
+      "ru": "неделя",
+      "category": "time_numbers",
+      "preliminary_prompt_class": "text_or_audio_preferred",
+      "image_only_approved": false,
+      "note": "Standalone image unlikely to uniquely identify intended grammatical or abstract meaning."
+    },
+    {
+      "id": "he-260",
+      "he": "חודש",
+      "ru": "месяц",
+      "category": "time_numbers",
+      "preliminary_prompt_class": "text_or_audio_preferred",
+      "image_only_approved": false,
+      "note": "Standalone image unlikely to uniquely identify intended grammatical or abstract meaning."
+    },
+    {
+      "id": "he-261",
+      "he": "שנה",
+      "ru": "год",
+      "category": "time_numbers",
+      "preliminary_prompt_class": "text_or_audio_preferred",
+      "image_only_approved": false,
+      "note": "Standalone image unlikely to uniquely identify intended grammatical or abstract meaning."
+    },
+    {
+      "id": "he-262",
+      "he": "היום",
+      "ru": "сегодня",
+      "category": "time_numbers",
+      "preliminary_prompt_class": "text_or_audio_preferred",
+      "image_only_approved": false,
+      "note": "Standalone image unlikely to uniquely identify intended grammatical or abstract meaning."
+    },
+    {
+      "id": "he-263",
+      "he": "אתמול",
+      "ru": "вчера",
+      "category": "time_numbers",
+      "preliminary_prompt_class": "text_or_audio_preferred",
+      "image_only_approved": false,
+      "note": "Standalone image unlikely to uniquely identify intended grammatical or abstract meaning."
+    },
+    {
+      "id": "he-264",
+      "he": "מחר",
+      "ru": "завтра",
+      "category": "time_numbers",
+      "preliminary_prompt_class": "text_or_audio_preferred",
+      "image_only_approved": false,
+      "note": "Standalone image unlikely to uniquely identify intended grammatical or abstract meaning."
+    },
+    {
+      "id": "he-265",
+      "he": "זמן",
+      "ru": "время",
+      "category": "time_numbers",
+      "preliminary_prompt_class": "text_or_audio_preferred",
+      "image_only_approved": false,
+      "note": "Standalone image unlikely to uniquely identify intended grammatical or abstract meaning."
+    },
+    {
+      "id": "he-266",
+      "he": "רגע",
+      "ru": "момент; мгновение",
+      "category": "time_numbers",
+      "preliminary_prompt_class": "text_or_audio_preferred",
+      "image_only_approved": false,
+      "note": "Standalone image unlikely to uniquely identify intended grammatical or abstract meaning."
+    },
+    {
+      "id": "he-267",
+      "he": "פעם",
+      "ru": "раз; однажды",
+      "category": "time_numbers",
+      "preliminary_prompt_class": "text_or_audio_preferred",
+      "image_only_approved": false,
+      "note": "Standalone image unlikely to uniquely identify intended grammatical or abstract meaning."
+    },
+    {
+      "id": "he-268",
+      "he": "מוקדם",
+      "ru": "рано; ранний",
+      "category": "time_numbers",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-269",
+      "he": "מאוחר",
+      "ru": "поздно; поздний",
+      "category": "time_numbers",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-270",
+      "he": "חופש",
+      "ru": "свобода; отпуск",
+      "category": "time_numbers",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-271",
+      "he": "טוב",
+      "ru": "хороший; хорошо",
+      "category": "qualities_states",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-272",
+      "he": "רע",
+      "ru": "плохой",
+      "category": "qualities_states",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-273",
+      "he": "גדול",
+      "ru": "большой",
+      "category": "qualities_states",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-274",
+      "he": "קטן",
+      "ru": "маленький",
+      "category": "qualities_states",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-275",
+      "he": "חדש",
+      "ru": "новый",
+      "category": "qualities_states",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-276",
+      "he": "ישן",
+      "ru": "старый",
+      "category": "qualities_states",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-277",
+      "he": "חם",
+      "ru": "горячий; тёплый",
+      "category": "qualities_states",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-278",
+      "he": "קר",
+      "ru": "холодный",
+      "category": "qualities_states",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-279",
+      "he": "קל",
+      "ru": "лёгкий",
+      "category": "qualities_states",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-280",
+      "he": "קשה",
+      "ru": "трудный; твёрдый",
+      "category": "qualities_states",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-281",
+      "he": "מהיר",
+      "ru": "быстрый",
+      "category": "qualities_states",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-282",
+      "he": "איטי",
+      "ru": "медленный",
+      "category": "qualities_states",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-283",
+      "he": "יפה",
+      "ru": "красивый",
+      "category": "qualities_states",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-284",
+      "he": "יקר",
+      "ru": "дорогой",
+      "category": "qualities_states",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-285",
+      "he": "זול",
+      "ru": "дешёвый",
+      "category": "qualities_states",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-286",
+      "he": "פתוח",
+      "ru": "открытый",
+      "category": "qualities_states",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-287",
+      "he": "סגור",
+      "ru": "закрытый",
+      "category": "qualities_states",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-288",
+      "he": "מלא",
+      "ru": "полный",
+      "category": "qualities_states",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-289",
+      "he": "ריק",
+      "ru": "пустой",
+      "category": "qualities_states",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-290",
+      "he": "נקי",
+      "ru": "чистый",
+      "category": "qualities_states",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-291",
+      "he": "מלוכלך",
+      "ru": "грязный",
+      "category": "qualities_states",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-292",
+      "he": "שמח",
+      "ru": "радостный",
+      "category": "qualities_states",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-293",
+      "he": "עצוב",
+      "ru": "грустный",
+      "category": "qualities_states",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-294",
+      "he": "עייף",
+      "ru": "уставший",
+      "category": "qualities_states",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-295",
+      "he": "רעב",
+      "ru": "голодный",
+      "category": "qualities_states",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-296",
+      "he": "צמא",
+      "ru": "испытывающий жажду",
+      "category": "qualities_states",
+      "preliminary_prompt_class": "context_required",
+      "image_only_approved": false,
+      "note": "Scene, contrast, relation or explicit linguistic context needed; not approved for standalone image prompt."
+    },
+    {
+      "id": "he-297",
+      "he": "צריך",
+      "ru": "нуждаться; быть должным; нужно",
+      "category": "qualities_states",
+      "preliminary_prompt_class": "text_or_audio_preferred",
+      "image_only_approved": false,
+      "note": "Standalone image unlikely to uniquely identify intended grammatical or abstract meaning."
+    },
+    {
+      "id": "he-298",
+      "he": "יכול",
+      "ru": "может; способен",
+      "category": "qualities_states",
+      "preliminary_prompt_class": "text_or_audio_preferred",
+      "image_only_approved": false,
+      "note": "Standalone image unlikely to uniquely identify intended grammatical or abstract meaning."
+    },
+    {
+      "id": "he-299",
+      "he": "חשוב",
+      "ru": "важный",
+      "category": "qualities_states",
+      "preliminary_prompt_class": "text_or_audio_preferred",
+      "image_only_approved": false,
+      "note": "Standalone image unlikely to uniquely identify intended grammatical or abstract meaning."
+    },
+    {
+      "id": "he-300",
+      "he": "נכון",
+      "ru": "правильный; верно",
+      "category": "qualities_states",
+      "preliminary_prompt_class": "text_or_audio_preferred",
+      "image_only_approved": false,
+      "note": "Standalone image unlikely to uniquely identify intended grammatical or abstract meaning."
+    }
+  ]
+}
