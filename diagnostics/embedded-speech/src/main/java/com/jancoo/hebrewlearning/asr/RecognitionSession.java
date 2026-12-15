@@ -53,6 +53,7 @@ public final class RecognitionSession {
         public final long peakPssKb;
         public final long steadyPssKb;
         public final String detail;
+        public short[] pcm = new short[0]; // Transient diagnostic audio, never persisted.
 
         Trial(Recognition.Result result, Microphone microphone, long endpointMs,
               Memory memory, String detail) {
@@ -121,13 +122,16 @@ public final class RecognitionSession {
         });
     }
 
-    public void record(Runnable ready, Runnable endpoint, IntConsumer level, Consumer<Trial> callback) {
+    public void record(int source, Runnable ready, Runnable endpoint, IntConsumer level, Consumer<Trial> callback) {
         Recognition.Control control = replaceOperation();
         MODEL_WORKER.execute(() -> {
             if (control.cancelled()) return;
             try (Memory memory = new Memory()) {
-                Trial trial = runTrial(control, ready, endpoint, level, memory);
-                deliver(control, callback, trial);
+                Trial trial = runTrial(control, source, ready, endpoint, level, memory);
+                main.post(() -> {
+                    if (active == control && !control.cancelled()) callback.accept(trial);
+                    else Arrays.fill(trial.pcm, (short) 0);
+                });
             }
         });
     }
@@ -196,7 +200,7 @@ public final class RecognitionSession {
         }
     }
 
-    private Trial runTrial(Recognition.Control control, Runnable ready, Runnable endpoint, IntConsumer level, Memory memory) {
+    private Trial runTrial(Recognition.Control control, int source, Runnable ready, Runnable endpoint, IntConsumer level, Memory memory) {
         if (backend == null) return new Trial(
                 Recognition.Result.failure(Recognition.Status.MODEL_MISSING), null, -1, memory, "");
         Recognition.Result result;
@@ -204,9 +208,11 @@ public final class RecognitionSession {
         long elapsed = -1;
         Microphone microphone = null;
         DecoderInput decoder = null;
+        short[] captured = new short[(int) (Recognition.SAMPLE_RATE * Microphone.CAPTURE_MS / 1000) + Microphone.FRAME_SAMPLES];
+        int capturedCount = 0;
         try (Recognition.Utterance utterance = backend.begin(control)) {
             decoder = new DecoderInput(utterance, control, backend instanceof ZipformerBackend);
-            try (Microphone capture = new Microphone(control,
+            try (Microphone capture = new Microphone(control, source,
                     () -> deliver(control, ignored -> ready.run(), null),
                     () -> deliver(control, ignored -> endpoint.run(), null),
                     value -> deliver(control, level::accept, value))) {
@@ -215,6 +221,8 @@ public final class RecognitionSession {
                     Microphone.Frame frame = capture.poll();
                     if (frame != null) {
                         try {
+                            System.arraycopy(frame.samples, 0, captured, capturedCount, frame.count);
+                            capturedCount += frame.count;
                             decoder.accept(frame.samples, frame.count);
                         } finally {
                             Arrays.fill(frame.samples, (short) 0);
@@ -241,7 +249,50 @@ public final class RecognitionSession {
         String metrics = microphone == null ? "" : microphone.describe();
         if (decoder != null) metrics += " | " + decoder.describe();
         if (!detail.isEmpty()) metrics += " | " + detail;
-        return new Trial(result, microphone, elapsed, memory, metrics);
+        Trial trial = new Trial(result, microphone, elapsed, memory, metrics);
+        if (!control.cancelled() && capturedCount > 0) trial.pcm = Arrays.copyOf(captured, capturedCount);
+        Arrays.fill(captured, (short) 0);
+        return trial;
+    }
+
+    /** Repeat inference on exactly the last captured PCM; no microphone or scoring. */
+    public void redecode(short[] pcm, Consumer<Trial> callback) {
+        Recognition.Control control = replaceOperation();
+        short[] copy = pcm.clone();
+        MODEL_WORKER.execute(() -> {
+            try (Memory memory = new Memory()) {
+                long start = System.nanoTime();
+                control.deadline(start + TimeUnit.MILLISECONDS.toNanos(Microphone.FINALIZE_MS));
+                PcmMetrics metrics = new PcmMetrics();
+                DecoderInput decoder = null;
+                Recognition.Result result;
+                String detail = "REDECODE | ";
+                if (backend == null) {
+                    result = Recognition.Result.failure(Recognition.Status.MODEL_MISSING);
+                } else {
+                    try (Recognition.Utterance utterance = backend.begin(control)) {
+                        decoder = new DecoderInput(utterance, control, backend instanceof ZipformerBackend);
+                        for (int offset = 0; offset < copy.length && !control.cancelled()
+                                && !control.expired(); offset += PcmMetrics.FRAME_SAMPLES) {
+                            int end = Math.min(copy.length, offset + PcmMetrics.FRAME_SAMPLES);
+                            short[] frame = Arrays.copyOfRange(copy, offset, end);
+                            try {
+                                metrics.add(frame, frame.length);
+                                decoder.accept(frame, frame.length);
+                            } finally { Arrays.fill(frame, (short) 0); }
+                        }
+                        result = decoder.finish(metrics);
+                        detail += decoder.describe();
+                    } catch (IOException | RuntimeException | LinkageError error) {
+                        result = Recognition.Result.failure(Recognition.Status.ENGINE_ERROR);
+                        detail += error;
+                    }
+                }
+                if (control.expired()) result = Recognition.Result.failure(Recognition.Status.TIMEOUT);
+                deliver(control, callback, new Trial(result, null, millisSince(start), memory,
+                        detail + " | " + metrics.describe(Recognition.SAMPLE_RATE)));
+            } finally { Arrays.fill(copy, (short) 0); }
+        });
     }
 
     private <T> void deliver(Recognition.Control control, Consumer<T> callback, T result) {

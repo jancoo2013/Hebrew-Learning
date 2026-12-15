@@ -17,7 +17,7 @@ sed -e "s/<manifest /<manifest package=\"$package\" /" \
     "$module/src/main/AndroidManifest.xml" > "$out/AndroidManifest.xml"
 "$tools/aapt2" compile --dir "$module/src/main/res" -o "$out/resources.zip"
 "$tools/aapt2" link -I "$platform" --min-sdk-version 26 --target-sdk-version 35 \
-    --version-code 2 --version-name 0.7c --manifest "$out/AndroidManifest.xml" \
+    --version-code 3 --version-name 0.7d --manifest "$out/AndroidManifest.xml" \
     --java "$out/generated" -o "$out/unsigned.apk" "$out/resources.zip"
 mapfile -d '' sources < <(find "$module/src/main/java" "$out/generated" -name '*.java' -print0)
 javac --release 17 -Xlint:all -cp "$platform" -d "$out/classes" "${sources[@]}"

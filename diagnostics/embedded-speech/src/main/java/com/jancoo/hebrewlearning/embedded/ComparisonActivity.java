@@ -10,6 +10,11 @@ import android.content.res.ColorStateList;
 import android.graphics.Color;
 import android.graphics.Insets;
 import android.os.Build;
+import android.media.AudioAttributes;
+import android.media.AudioFormat;
+import android.media.AudioTrack;
+import android.media.MediaRecorder;
+import java.util.Arrays;
 import android.os.Bundle;
 import android.view.Gravity;
 import android.view.View;
@@ -58,6 +63,12 @@ public final class ComparisonActivity extends Activity {
     private Button cancel;
     private Button guide;
     private Button detailsToggle;
+    private Spinner sourceSelector;
+    private Button playback;
+    private Button repeat;
+    private AudioTrack audioTrack;
+    private short[] lastPcm = new short[0];
+    private static final int[] SOURCES = {MediaRecorder.AudioSource.MIC, MediaRecorder.AudioSource.VOICE_RECOGNITION, MediaRecorder.AudioSource.UNPROCESSED};
 
     @Override protected void onCreate(Bundle saved) {
         super.onCreate(saved);
@@ -99,6 +110,15 @@ public final class ComparisonActivity extends Activity {
             addEngineSelector(sheet);
         }
 
+        add(sheet, label(13, "Источник микрофона"), 10, -2);
+        sourceSelector = new Spinner(this);
+        ArrayAdapter<String> sourceAdapter = new ArrayAdapter<>(this,
+                android.R.layout.simple_spinner_item, new String[]{"MIC (обычный)", "VOICE_RECOGNITION", "UNPROCESSED (без обработки, если поддерживается)"});
+        sourceAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+        sourceSelector.setAdapter(sourceAdapter);
+        if (saved != null) sourceSelector.setSelection(Math.max(0, Math.min(2, saved.getInt("source", 0))));
+        add(sheet, sourceSelector, 2, 48);
+
         status = label(15, "");
         status.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
         add(sheet, status, 8, -2);
@@ -139,6 +159,10 @@ public final class ComparisonActivity extends Activity {
 
         latency = label(15, "");
         add(sheet, latency, 4, -2);
+        playback = button("Прослушать последнюю запись", this::playLast);
+        add(sheet, playback, 8, 48);
+        repeat = button("Распознать ту же запись повторно", this::repeatLast);
+        add(sheet, repeat, 3, 48);
         guide = button("", () -> {
             guided = !guided;
             update();
@@ -160,7 +184,7 @@ public final class ComparisonActivity extends Activity {
                 return;
             }
             ClipboardManager clipboard = getSystemService(ClipboardManager.class);
-            clipboard.setPrimaryClip(ClipData.newPlainText("HEB-07C", report.format(this, availableEngines)));
+            clipboard.setPrimaryClip(ClipData.newPlainText("HEB-07D", report.format(this, availableEngines)));
             if (Build.VERSION.SDK_INT < 33) {
                 Toast.makeText(this, "Отчёт скопирован", Toast.LENGTH_SHORT).show();
             }
@@ -233,6 +257,7 @@ public final class ComparisonActivity extends Activity {
     @Override protected void onStop() {
         visible = false;
         if (isTrial() && report != null) report.event("CANCEL | " + kind + " | background");
+        clearAudio();
         session.unload();
         super.onStop();
     }
@@ -240,10 +265,12 @@ public final class ComparisonActivity extends Activity {
     @Override protected void onSaveInstanceState(Bundle state) {
         state.putInt("engine", kind.ordinal());
         state.putBoolean("guided", guided);
+        state.putInt("source", sourceSelector.getSelectedItemPosition());
         super.onSaveInstanceState(state);
     }
 
     private void load() {
+        clearAudio();
         state = State.LOADING;
         transcript.setText("");
         latency.setText("");
@@ -291,12 +318,13 @@ public final class ComparisonActivity extends Activity {
         Recognition.Kind selected = kind;
         GuidedReport.Fixture fixture = guided && report != null ? report.current(kind) : null;
         if (guided && fixture == null) return;
+        clearAudio();
         state = State.STARTING;
         problem = "";
         transcript.setText("");
         latency.setText("");
         update();
-        session.record(() -> {
+        session.record(SOURCES[sourceSelector.getSelectedItemPosition()], () -> {
             state = State.RECORDING;
             update();
         }, () -> {
@@ -305,6 +333,7 @@ public final class ComparisonActivity extends Activity {
         }, level -> {
             if (state == State.RECORDING) microphoneLevel.setProgress(level);
         }, trial -> {
+            lastPcm = trial.pcm;
             if (report != null) report.trial(selected, fixture, trial);
             state = State.READY;
             problem = trial.result.status == Recognition.Status.TRANSCRIPT ? "" : message(trial.result.status);
@@ -316,6 +345,7 @@ public final class ComparisonActivity extends Activity {
     }
 
     private void runSelfTest() {
+        stopPlayback();
         state = State.DECODING;
         problem = "";
         transcript.setText("");
@@ -359,6 +389,9 @@ public final class ComparisonActivity extends Activity {
         if (!recording) microphoneLevel.setProgress(0);
         selfTest.setVisibility(kind == Recognition.Kind.ZIPFORMER ? View.VISIBLE : View.GONE);
         selfTest.setEnabled(state == State.READY);
+        sourceSelector.setEnabled(state == State.READY || state == State.FAILED);
+        playback.setEnabled(state == State.READY && lastPcm.length > 0);
+        repeat.setEnabled(state == State.READY && lastPcm.length > 0);
         if (engines != null) engines.setEnabled(!isTrial());
         guide.setText(guided ? "Выйти из проверки" : "Начать проверку HEB-07A");
         guide.setEnabled(!isTrial() && report != null);
@@ -372,6 +405,66 @@ public final class ComparisonActivity extends Activity {
         } else if (guided) {
             fixtureText.setText("Проверка для этого движка завершена");
         }
+    }
+
+    private void stopPlayback() {
+        if (audioTrack != null) {
+            try { audioTrack.stop(); } catch (IllegalStateException ignored) {}
+            audioTrack.release();
+            audioTrack = null;
+        }
+        if (playback != null) playback.setText("Прослушать последнюю запись");
+    }
+
+    private void clearAudio() {
+        stopPlayback();
+        Arrays.fill(lastPcm, (short) 0);
+        lastPcm = new short[0];
+    }
+
+    private void playLast() {
+        if (state != State.READY || lastPcm.length == 0) return;
+        if (audioTrack != null && audioTrack.getPlaybackHeadPosition() < lastPcm.length
+                && audioTrack.getPlayState() == AudioTrack.PLAYSTATE_PLAYING) {
+            stopPlayback();
+            return;
+        }
+        stopPlayback();
+        try {
+            audioTrack = new AudioTrack.Builder()
+                    .setAudioAttributes(new AudioAttributes.Builder()
+                            .setUsage(AudioAttributes.USAGE_MEDIA).setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).build())
+                    .setAudioFormat(new AudioFormat.Builder().setSampleRate(16000)
+                            .setEncoding(AudioFormat.ENCODING_PCM_16BIT)
+                            .setChannelMask(AudioFormat.CHANNEL_OUT_MONO).build())
+                    .setTransferMode(AudioTrack.MODE_STATIC)
+                    .setBufferSizeInBytes(lastPcm.length * 2).build();
+            int written = audioTrack.write(lastPcm, 0, lastPcm.length);
+            if (written != lastPcm.length) throw new IllegalStateException("AudioTrack.write=" + written);
+            audioTrack.play();
+            playback.setText("Остановить воспроизведение / повторить");
+        } catch (RuntimeException error) {
+            stopPlayback();
+            problem = "Ошибка воспроизведения: " + error.getMessage();
+            update();
+        }
+    }
+
+    private void repeatLast() {
+        if (state != State.READY || lastPcm.length == 0) return;
+        stopPlayback();
+        state = State.DECODING;
+        update();
+        session.redecode(lastPcm, trial -> {
+            if (report != null) report.event("REDECODE | " + trial.result.status + " | top="
+                    + trial.result.text + " | ms=" + trial.elapsedMs + " | " + trial.detail);
+            state = State.READY;
+            problem = trial.result.status == Recognition.Status.TRANSCRIPT ? "" : message(trial.result.status);
+            transcript.setText(trial.result.text);
+            latency.setText("Повторное распознавание · " + trial.elapsedMs + " мс");
+            fillDetails();
+            update();
+        });
     }
 
     private boolean isTrial() {

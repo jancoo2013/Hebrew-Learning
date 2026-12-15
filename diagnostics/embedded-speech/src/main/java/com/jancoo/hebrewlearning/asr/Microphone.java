@@ -29,6 +29,7 @@ final class Microphone implements AutoCloseable {
         }
     }
 
+    private final int source;
     private final Recognition.Control control;
     private final ArrayBlockingQueue<Frame> frames = new ArrayBlockingQueue<>(FRAME_LIMIT + 1);
     private final Thread thread;
@@ -47,7 +48,8 @@ final class Microphone implements AutoCloseable {
     private boolean recordingConfigObserved;
     volatile String failure = "";
 
-    Microphone(Recognition.Control control, Runnable onReady, Runnable onEndpoint, IntConsumer onLevel) {
+    Microphone(Recognition.Control control, int source, Runnable onReady, Runnable onEndpoint, IntConsumer onLevel) {
+        this.source = source;
         this.control = control;
         this.onReady = onReady;
         this.onEndpoint = onEndpoint;
@@ -71,7 +73,7 @@ final class Microphone implements AutoCloseable {
             int minBytes = AudioRecord.getMinBufferSize(Recognition.SAMPLE_RATE,
                     AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT);
             if (minBytes <= 0) throw new IllegalStateException("PCM16 mono is unavailable");
-            audio = new AudioRecord(MediaRecorder.AudioSource.VOICE_RECOGNITION,
+            audio = new AudioRecord(source,
                     Recognition.SAMPLE_RATE, AudioFormat.CHANNEL_IN_MONO,
                     AudioFormat.ENCODING_PCM_16BIT, Math.max(minBytes * 2, FRAME_SAMPLES * 8));
             if (audio.getState() != AudioRecord.STATE_INITIALIZED
@@ -162,9 +164,18 @@ final class Microphone implements AutoCloseable {
     String describe() {
         long wallMs = startedNanos == 0 || endNanos == 0
                 ? -1 : TimeUnit.NANOSECONDS.toMillis(endNanos - startedNanos);
-        return "source=VOICE_RECOGNITION | route_type:id=" + route
+        return "source=" + sourceName(source) + " | route_type:id=" + route
                 + " | android_client_silenced=" + (recordingConfigObserved ? clientSilenced : "unknown")
                 + " | capture_wall_ms=" + wallMs + " | " + metrics.describe(sampleRate);
+    }
+
+    private static String sourceName(int source) {
+        switch (source) {
+            case MediaRecorder.AudioSource.MIC: return "MIC";
+            case MediaRecorder.AudioSource.UNPROCESSED: return "UNPROCESSED";
+            case MediaRecorder.AudioSource.VOICE_RECOGNITION: return "VOICE_RECOGNITION";
+            default: return Integer.toString(source);
+        }
     }
 
     @Override public void close() {

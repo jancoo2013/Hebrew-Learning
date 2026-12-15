@@ -7,6 +7,8 @@ final class PcmMetrics {
     private int samples;
     private int zeros;
     private int peak;
+    private int clipped;
+    private long sum;
     private int voicedFrames;
     private long power;
 
@@ -16,6 +18,8 @@ final class PcmMetrics {
         for (int i = 0; i < count; i++) {
             int value = pcm[i];
             if (value == 0) zeros++;
+            if (value == Short.MIN_VALUE || value == Short.MAX_VALUE) clipped++;
+            sum += value;
             peak = Math.max(peak, Math.abs(value));
             framePower += (long) value * value;
         }
@@ -33,10 +37,11 @@ final class PcmMetrics {
     synchronized String describe(int rate) {
         return String.format(Locale.ROOT,
                 "sample_rate_Hz=%d | pcm_ms=%.1f | samples=%d | rms_pcm16=%.2f"
-                + " | peak_pcm16=%d | zero_pct=%.2f | voiced_frames=%d",
+                + " | peak_pcm16=%d | zero_pct=%.2f | voiced_frames=%d | clipped_pct=%.4f | dc_mean=%.2f",
                 rate, rate == 0 ? 0 : samples * 1000.0 / rate, samples,
                 samples == 0 ? 0 : Math.sqrt((double) power / samples),
-                peak, samples == 0 ? Double.NaN : zeros * 100.0 / samples, voicedFrames);
+                peak, samples == 0 ? Double.NaN : zeros * 100.0 / samples, voicedFrames,
+                samples == 0 ? 0 : clipped * 100.0 / samples, samples == 0 ? 0 : (double) sum / samples);
     }
 
     static int meter(double rms) {
