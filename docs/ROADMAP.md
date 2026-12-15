@@ -60,6 +60,13 @@ Use authentic Hebrew audio as optional learning material rather than relying exc
 - During production voice integration, keep the ASR input contract independent of microphone capture so future file decoding can feed the same engine. The 30-second microphone safety limit and automatic pause endpoint must not be applied to imported files. Preserve streaming/chunked processing and bounded memory for low-cost devices.
 - Acceptance criteria and UI are deferred. No commitment to a particular translation engine, model download mechanism, audio format list, speaker diarization, release date or stage order.
 
+## Future: shared Android foundation for separate language apps
+
+- Finish and review HEB-07F before starting this follow-up. Keep Hebrew Learning as the first standalone app. Each future language gets a separate Android app and APK with its own application ID and only the assets needed for that language.
+- Reuse the app infrastructure for navigation, learning cards, exercises, local progress and review scheduling, and microphone capture. Supply the target language through build configuration. Keep the vocabulary, lessons, grammar examples, accepted answers, writing direction, answer normalization, and offline speech assets and model configuration specific to each language.
+- Validate the design with a separate Spanish pilot APK containing one short lesson. Acceptance: the same shared code displays the cards, runs an exercise, and saves and restores its result. Verify that the Spanish APK contains only its own course assets and that Hebrew behavior and existing vocabulary IDs are preserved.
+- Validate Spanish offline speech recognition on the target device separately from the first pilot. The pilot is a planning milestone and does not commit to a full Spanish course or a release.
+
 ## Coordination and acceptance
 - Keep HEB-07A and design work isolated; review/accept before merging. The design branch design/heb-04-adaptive-assessment contains detailed assessment rules and preliminary image eligibility, not a completed visual test.
 - Design approval precedes production UI and mass illustration generation. Review linguistic content before mass audio/illustration production.
