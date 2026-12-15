@@ -1,0 +1,59 @@
+name: HEB-07D diagnostic APK
+on:
+  push:
+    branches: [feat/heb-07d-microphone-diagnostics]
+    paths:
+      - 'diagnostics/embedded-speech/**'
+      - '.github/workflows/heb-07d.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install pinned Android build tools
+        shell: bash
+        run: |
+          sdkmanager --install "platforms;android-35" "build-tools;35.0.0" "ndk;28.2.13676358" "cmake;3.22.1"
+          java -version
+          python3 --version
+      - name: Prepare verified Zipformer2-only bundle
+        run: python3 diagnostics/embedded-speech/tools/prepare.py zipformer --work "$RUNNER_TEMP/heb-build"
+      - name: Assemble and verify diagnostic APK
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/heb-output"
+          apk="$RUNNER_TEMP/heb-output/HEB-07D-Zipformer2-INT8.apk"
+          bash diagnostics/embedded-speech/tools/assemble-sdk.sh "$RUNNER_TEMP/heb-build/zipformer" "$apk"
+          perms="$("$ANDROID_HOME/build-tools/35.0.0/aapt2" dump permissions "$apk")"
+          printf '%s\n' "$perms"
+          if grep -q 'android.permission.INTERNET' <<<"$perms"; then exit 1; fi
+          python3 - "$apk" <<'PY'
+          import sys, zipfile
+          with zipfile.ZipFile(sys.argv[1]) as z:
+              assert z.testzip() is None
+              names = z.namelist()
+              assert 'assets/models/zipformer/encoder.int8.onnx' in names
+              assert not any(n.startswith('assets/models/whisper/') or n.endswith('libheb_whisper.so') for n in names)
+          PY
+          cd "$RUNNER_TEMP/heb-output"
+          sha256sum HEB-07D-Zipformer2-INT8.apk > SHA256SUMS.txt
+      - name: Upload installable APK
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: HEB-07D-Zipformer2-INT8
+          path: |
+            ${{ runner.temp }}/heb-output/HEB-07D-Zipformer2-INT8.apk
+            ${{ runner.temp }}/heb-output/SHA256SUMS.txt
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 0
+      - name: Diagnostic unit tests and lint
+        shell: bash
+        run: |
+          bash ./gradlew -p diagnostics/embedded-speech -PhebModelBundle="$RUNNER_TEMP/heb-build/zipformer" testDebugUnitTest lintDebug --stacktrace
