@@ -19,7 +19,25 @@ jobs:
       - name: Install pinned Android build tools
         shell: bash
         run: |
-          sdkmanager --install "platforms;android-35" "build-tools;35.0.0" "ndk;28.2.13676358" "cmake;3.22.1"
+          sdk="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-$RUNNER_TEMP/android-sdk}}"
+          mkdir -p "$sdk"
+          manager="$(command -v sdkmanager || true)"
+          if [[ -z "$manager" ]]; then
+            manager="$(find "$sdk/cmdline-tools" -path '*/bin/sdkmanager' -type f -print -quit 2>/dev/null || true)"
+          fi
+          if [[ -z "$manager" ]]; then
+            curl --fail --location --retry 2 https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip -o "$RUNNER_TEMP/cmdtools.zip"
+            unzip -q "$RUNNER_TEMP/cmdtools.zip" -d "$RUNNER_TEMP/cmdtools"
+            mkdir -p "$sdk/cmdline-tools"
+            mv "$RUNNER_TEMP/cmdtools/cmdline-tools" "$sdk/cmdline-tools/heb-pinned"
+            manager="$sdk/cmdline-tools/heb-pinned/bin/sdkmanager"
+          fi
+          echo "ANDROID_HOME=$sdk" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$sdk" >> "$GITHUB_ENV"
+          set +o pipefail
+          yes | "$manager" --sdk_root="$sdk" --licenses
+          set -o pipefail
+          "$manager" --sdk_root="$sdk" --install "platforms;android-35" "build-tools;35.0.0" "ndk;28.2.13676358" "cmake;3.22.1"
           java -version
           python3 --version
       - name: Prepare verified Zipformer2-only bundle
