@@ -1,0 +1,115 @@
+package com.jancoo.hebrewlearning.data
+
+import java.io.IOException
+import java.io.InputStream
+import java.io.InputStreamReader
+import java.nio.charset.CharacterCodingException
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonArray
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.intOrNull
+
+data class VocabularyEntry(
+    val id: String,
+    val categoryId: String,
+    val hebrew: String,
+    val pronunciation: String,
+    val translation: String,
+    val hebrewWithNiqqud: String?,
+)
+
+data class VocabularyCategory(
+    val id: String,
+    val title: String,
+    val backgroundColor: Int,
+    val borderColor: Int,
+    val wordCount: Int,
+)
+
+data class Catalog(
+    val categories: List<VocabularyCategory>,
+    val entries: List<VocabularyEntry>,
+)
+
+sealed interface CatalogState {
+    data object Loading : CatalogState
+    data object Unavailable : CatalogState
+    data object Invalid : CatalogState
+    data class Ready(val catalog: Catalog) : CatalogState
+}
+
+class CatalogRepository(private val openAsset: (String) -> InputStream) {
+    fun load(): CatalogState = try {
+        val vocabulary = readObject("hebrew-core-300.json")
+        val palette = readObject("card-style.json").requiredObject("palette")
+        CatalogState.Ready(parseCatalog(vocabulary, palette))
+    } catch (_: CharacterCodingException) {
+        CatalogState.Invalid
+    } catch (_: IOException) {
+        CatalogState.Unavailable
+    } catch (_: IllegalArgumentException) {
+        CatalogState.Invalid
+    }
+
+    private fun readObject(fileName: String): JsonObject {
+        val text = InputStreamReader(openAsset(fileName), Charsets.UTF_8.newDecoder()).use {
+            it.readText()
+        }
+        return requireNotNull(Json.parseToJsonElement(text) as? JsonObject)
+    }
+
+    private fun parseCatalog(vocabulary: JsonObject, palette: JsonObject): Catalog {
+        val categoryNames = vocabulary.requiredObject("categories")
+        require(categoryNames.isNotEmpty() && categoryNames.keys == palette.keys)
+
+        val records = requireNotNull(vocabulary["entries"] as? JsonArray)
+        val declaredCount = requireNotNull(vocabulary["entry_count"] as? JsonPrimitive)
+        require(records.isNotEmpty() && !declaredCount.isString && records.size == declaredCount.intOrNull)
+
+        val entryIds = HashSet<String>()
+        val entries = records.map { record ->
+            val entry = requireNotNull(record as? JsonObject)
+            val id = entry.requiredText("id")
+            val categoryId = entry.requiredText("category")
+            require(entryIds.add(id) && categoryId in categoryNames)
+
+            VocabularyEntry(
+                id = id,
+                categoryId = categoryId,
+                hebrew = entry.requiredText("he"),
+                pronunciation = entry.requiredText("pronunciation_ru"),
+                translation = entry.requiredText("ru"),
+                hebrewWithNiqqud = entry.optionalText("he_niqqud"),
+            )
+        }
+        val counts = entries.groupingBy(VocabularyEntry::categoryId).eachCount()
+        val categories = categoryNames.keys.map { id ->
+            val colors = palette.requiredObject(id)
+            VocabularyCategory(
+                id = id,
+                title = categoryNames.requiredText(id),
+                backgroundColor = colors.requiredColor("background"),
+                borderColor = colors.requiredColor("border"),
+                wordCount = counts[id] ?: 0,
+            )
+        }
+        return Catalog(categories, entries)
+    }
+}
+
+private val rgbHexColor = Regex("#[0-9a-fA-F]{6}")
+
+private fun JsonObject.requiredObject(key: String): JsonObject =
+    requireNotNull(this[key] as? JsonObject)
+
+private fun JsonObject.optionalText(key: String): String? =
+    (this[key] as? JsonPrimitive)?.takeIf { it.isString }?.content?.takeIf { it.isNotBlank() }
+
+private fun JsonObject.requiredText(key: String): String = requireNotNull(optionalText(key))
+
+private fun JsonObject.requiredColor(key: String): Int {
+    val hex = requiredText(key)
+    require(rgbHexColor.matches(hex))
+    return hex.substring(1).toInt(radix = 16) or 0xFF000000.toInt()
+}

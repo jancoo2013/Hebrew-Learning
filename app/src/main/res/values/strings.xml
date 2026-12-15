@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="ru">
+    <string name="app_name">Hebrew Learning</string>
+    <string name="tab_study">Обучение</string>
+    <string name="tab_dictionary">Словарь</string>
+    <string name="tab_settings">Настройки</string>
+    <string name="theme_setting">Оформление</string>
+    <string name="theme_system">Как в системе</string>
+    <string name="catalog_loading">Загружаем словарь…</string>
+    <string name="catalog_unavailable">Не удалось открыть локальный словарь.</string>
+    <string name="catalog_invalid">Данные локального словаря повреждены.</string>
+    <string name="retry">Повторить</string>
+    <plurals name="word_count">
+        <item quantity="one">%d слово</item>
+        <item quantity="few">%d слова</item>
+        <item quantity="many">%d слов</item>
+        <item quantity="other">%d слов</item>
+    </plurals>
+</resources>
