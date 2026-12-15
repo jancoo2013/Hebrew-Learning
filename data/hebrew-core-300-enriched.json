@@ -103,7 +103,9 @@
       "example": {
         "he": "בית גדול",
         "ru": "большой дом",
-        "en": "a big house"
+        "en": "a big house",
+        "he_niqqud": "בַּיִת גָּדוֹל",
+        "pronunciation_ru": "ба́йит гадо́ль"
       }
     },
     {
@@ -118,7 +120,9 @@
       "example": {
         "he": "מים קרים",
         "ru": "холодная вода",
-        "en": "cold water"
+        "en": "cold water",
+        "he_niqqud": "מַיִם קָרִים",
+        "pronunciation_ru": "ма́йим кари́м"
       }
     },
     {
@@ -133,7 +137,9 @@
       "example": {
         "he": "לאכול לחם",
         "ru": "есть хлеб",
-        "en": "to eat bread"
+        "en": "to eat bread",
+        "he_niqqud": "לֶאֱכֹל לֶחֶם",
+        "pronunciation_ru": "леэхо́ль лэ́хэм"
       },
       "forms": {
         "present_m_niqqud": "אוֹכֵל",
@@ -152,7 +158,9 @@
       "example": {
         "he": "אני בבית",
         "ru": "я дома",
-        "en": "I am at home"
+        "en": "I am at home",
+        "he_niqqud": "אֲנִי בַּבַּיִת",
+        "pronunciation_ru": "ани́ баба́йит"
       }
     },
     {
@@ -167,7 +175,9 @@
       "example": {
         "he": "אתה כאן",
         "ru": "ты здесь",
-        "en": "you are here"
+        "en": "you are here",
+        "he_niqqud": "אַתָּה כָּאן",
+        "pronunciation_ru": "ата́ кан"
       }
     },
     {
@@ -182,7 +192,9 @@
       "example": {
         "he": "את כאן",
         "ru": "ты здесь",
-        "en": "you are here"
+        "en": "you are here",
+        "he_niqqud": "אַתְּ כָּאן",
+        "pronunciation_ru": "ат кан"
       }
     },
     {
@@ -197,7 +209,9 @@
       "example": {
         "he": "הוא עובד",
         "ru": "он работает",
-        "en": "he works"
+        "en": "he works",
+        "he_niqqud": "הוּא עוֹבֵד",
+        "pronunciation_ru": "hу овэ́д"
       }
     },
     {
@@ -212,7 +226,9 @@
       "example": {
         "he": "היא עובדת",
         "ru": "она работает",
-        "en": "she works"
+        "en": "she works",
+        "he_niqqud": "הִיא עוֹבֶדֶת",
+        "pronunciation_ru": "hи овэ́дэт"
       }
     },
     {
@@ -227,7 +243,9 @@
       "example": {
         "he": "אנחנו בבית",
         "ru": "мы дома",
-        "en": "we are at home"
+        "en": "we are at home",
+        "he_niqqud": "אֲנַחְנוּ בַּבַּיִת",
+        "pronunciation_ru": "ана́хну баба́йит"
       }
     },
     {
@@ -242,7 +260,9 @@
       "example": {
         "he": "אתם מוכנים",
         "ru": "вы готовы",
-        "en": "you are ready"
+        "en": "you are ready",
+        "he_niqqud": "אַתֶּם מוּכָנִים",
+        "pronunciation_ru": "атэ́м мухани́м"
       }
     },
     {
@@ -257,7 +277,9 @@
       "example": {
         "he": "אתן מוכנות",
         "ru": "вы готовы",
-        "en": "you are ready"
+        "en": "you are ready",
+        "he_niqqud": "אַתֶּן מוּכָנוֹת",
+        "pronunciation_ru": "атэ́н мухано́т"
       }
     },
     {
@@ -272,7 +294,9 @@
       "example": {
         "he": "הם כאן",
         "ru": "они здесь",
-        "en": "they are here"
+        "en": "they are here",
+        "he_niqqud": "הֵם כָּאן",
+        "pronunciation_ru": "hэм кан"
       }
     },
     {
@@ -287,7 +311,9 @@
       "example": {
         "he": "הן כאן",
         "ru": "они здесь",
-        "en": "they are here"
+        "en": "they are here",
+        "he_niqqud": "הֵן כָּאן",
+        "pronunciation_ru": "hэн кан"
       }
     },
     {
@@ -301,8 +327,10 @@
       "grammar": "pron:m",
       "example": {
         "he": "זה הבית",
-        "ru": "это дом",
-        "en": "this is the house"
+        "ru": "это и есть дом",
+        "en": "this is the house",
+        "he_niqqud": "זֶה הַבַּיִת",
+        "pronunciation_ru": "зэ hаба́йит"
       }
     },
     {
@@ -317,7 +345,9 @@
       "example": {
         "he": "זאת דירה",
         "ru": "это квартира",
-        "en": "this is an apartment"
+        "en": "this is an apartment",
+        "he_niqqud": "זֹאת דִּירָה",
+        "pronunciation_ru": "зот дира́"
       }
     },
     {
@@ -331,8 +361,10 @@
       "grammar": "pron",
       "example": {
         "he": "אלה הספרים",
-        "ru": "это книги",
-        "en": "these are the books"
+        "ru": "это те самые книги",
+        "en": "these are the books",
+        "he_niqqud": "אֵלֶּה הַסְּפָרִים",
+        "pronunciation_ru": "э́лэ hасфари́м"
       }
     },
     {
@@ -347,7 +379,9 @@
       "example": {
         "he": "מי זה?",
         "ru": "кто это?",
-        "en": "who is it?"
+        "en": "who is it?",
+        "he_niqqud": "מִי זֶה?",
+        "pronunciation_ru": "ми зэ?"
       }
     },
     {
@@ -362,7 +396,9 @@
       "example": {
         "he": "מה זה?",
         "ru": "что это?",
-        "en": "what is it?"
+        "en": "what is it?",
+        "he_niqqud": "מָה זֶה?",
+        "pronunciation_ru": "ма зэ?"
       }
     },
     {
@@ -377,7 +413,9 @@
       "example": {
         "he": "איפה הבית?",
         "ru": "где дом?",
-        "en": "where is the house?"
+        "en": "where is the house?",
+        "he_niqqud": "אֵיפֹה הַבַּיִת?",
+        "pronunciation_ru": "э́йфо hаба́йит?"
       }
     },
     {
@@ -392,7 +430,9 @@
       "example": {
         "he": "מתי אתה בא?",
         "ru": "когда ты придёшь?",
-        "en": "when are you coming?"
+        "en": "when are you coming?",
+        "he_niqqud": "מָתַי אַתָּה בָּא?",
+        "pronunciation_ru": "мата́й ата́ ба?"
       }
     },
     {
@@ -407,7 +447,9 @@
       "example": {
         "he": "למה לא?",
         "ru": "почему нет?",
-        "en": "why not?"
+        "en": "why not?",
+        "he_niqqud": "לָמָּה לֹא?",
+        "pronunciation_ru": "ла́ма ло?"
       }
     },
     {
@@ -422,7 +464,9 @@
       "example": {
         "he": "איך אתה?",
         "ru": "как ты?",
-        "en": "how are you?"
+        "en": "how are you?",
+        "he_niqqud": "אֵיךְ אַתָּה?",
+        "pronunciation_ru": "эйх ата́?"
       }
     },
     {
@@ -437,7 +481,9 @@
       "example": {
         "he": "כמה זה עולה?",
         "ru": "сколько это стоит?",
-        "en": "how much does it cost?"
+        "en": "how much does it cost?",
+        "he_niqqud": "כַּמָּה זֶה עוֹלֶה?",
+        "pronunciation_ru": "ка́ма зэ олэ́?"
       }
     },
     {
@@ -452,7 +498,9 @@
       "example": {
         "he": "כן, תודה",
         "ru": "да, спасибо",
-        "en": "yes, thank you"
+        "en": "yes, thank you",
+        "he_niqqud": "כֵּן, תּוֹדָה",
+        "pronunciation_ru": "кэн, тода́"
       }
     },
     {
@@ -467,7 +515,9 @@
       "example": {
         "he": "לא, תודה",
         "ru": "нет, спасибо",
-        "en": "no, thank you"
+        "en": "no, thank you",
+        "he_niqqud": "לֹא, תּוֹדָה",
+        "pronunciation_ru": "ло, тода́"
       }
     },
     {
@@ -482,7 +532,9 @@
       "example": {
         "he": "יש מים",
         "ru": "есть вода",
-        "en": "there is water"
+        "en": "there is water",
+        "he_niqqud": "יֵשׁ מַיִם",
+        "pronunciation_ru": "еш ма́йим"
       }
     },
     {
@@ -497,7 +549,9 @@
       "example": {
         "he": "אין מים",
         "ru": "воды нет",
-        "en": "there is no water"
+        "en": "there is no water",
+        "he_niqqud": "אֵין מַיִם",
+        "pronunciation_ru": "эйн ма́йим"
       }
     },
     {
@@ -512,7 +566,9 @@
       "example": {
         "he": "שלום, מה נשמע?",
         "ru": "привет, как дела?",
-        "en": "hello, how are you?"
+        "en": "hello, how are you?",
+        "he_niqqud": "שָׁלוֹם, מַה נִּשְׁמָע?",
+        "pronunciation_ru": "шало́м, ма нишма́?"
       }
     },
     {
@@ -527,7 +583,9 @@
       "example": {
         "he": "תודה רבה",
         "ru": "большое спасибо",
-        "en": "thank you very much"
+        "en": "thank you very much",
+        "he_niqqud": "תּוֹדָה רַבָּה",
+        "pronunciation_ru": "тода́ раба́"
       }
     },
     {
@@ -542,7 +600,9 @@
       "example": {
         "he": "מים, בבקשה",
         "ru": "воды, пожалуйста",
-        "en": "water, please"
+        "en": "water, please",
+        "he_niqqud": "מַיִם, בְּבַקָּשָׁה",
+        "pronunciation_ru": "ма́йим, бэвакаша́"
       }
     },
     {
@@ -557,7 +617,9 @@
       "example": {
         "he": "סליחה על האיחור",
         "ru": "извини за опоздание",
-        "en": "sorry for being late"
+        "en": "sorry for being late",
+        "he_niqqud": "סְלִיחָה עַל הָאִחוּר",
+        "pronunciation_ru": "слиха́ аль hаиху́р"
       }
     },
     {
@@ -572,14 +634,16 @@
       "example": {
         "he": "אולי מחר",
         "ru": "может быть, завтра",
-        "en": "maybe tomorrow"
+        "en": "maybe tomorrow",
+        "he_niqqud": "אוּלַי מָחָר",
+        "pronunciation_ru": "ула́й маха́р"
       }
     },
     {
       "id": "he-033",
       "category": "communication",
       "he": "באמת",
-      "pronunciation_ru": "бээме́т",
+      "pronunciation_ru": "бээмэ́т",
       "ru": "действительно",
       "he_niqqud": "בֶּאֱמֶת",
       "en": "really; truly",
@@ -587,7 +651,9 @@
       "example": {
         "he": "באמת?",
         "ru": "правда?",
-        "en": "really?"
+        "en": "really?",
+        "he_niqqud": "בֶּאֱמֶת?",
+        "pronunciation_ru": "бээмэ́т?"
       }
     },
     {
@@ -602,7 +668,9 @@
       "example": {
         "he": "הספר של דני",
         "ru": "книга Дани",
-        "en": "Dani's book"
+        "en": "Dani's book",
+        "he_niqqud": "הַסֵּפֶר שֶׁל דָּנִי",
+        "pronunciation_ru": "hасэ́фэр шэль да́ни"
       }
     },
     {
@@ -617,7 +685,9 @@
       "example": {
         "he": "קפה עם חלב",
         "ru": "кофе с молоком",
-        "en": "coffee with milk"
+        "en": "coffee with milk",
+        "he_niqqud": "קָפֶה עִם חָלָב",
+        "pronunciation_ru": "кафэ́ им хала́в"
       }
     },
     {
@@ -632,7 +702,9 @@
       "example": {
         "he": "תה בלי סוכר",
         "ru": "чай без сахара",
-        "en": "tea without sugar"
+        "en": "tea without sugar",
+        "he_niqqud": "תֵּה בְּלִי סֻכָּר",
+        "pronunciation_ru": "тэ бли сука́р"
       }
     },
     {
@@ -647,7 +719,9 @@
       "example": {
         "he": "על השולחן",
         "ru": "на столе",
-        "en": "on the table"
+        "en": "on the table",
+        "he_niqqud": "עַל הַשֻּׁלְחָן",
+        "pronunciation_ru": "аль hашульха́н"
       }
     },
     {
@@ -662,7 +736,9 @@
       "example": {
         "he": "אל הבית",
         "ru": "к дому",
-        "en": "toward the house"
+        "en": "toward the house",
+        "he_niqqud": "אֶל הַבַּיִת",
+        "pronunciation_ru": "эль hаба́йит"
       }
     },
     {
@@ -677,7 +753,9 @@
       "example": {
         "he": "עד מחר",
         "ru": "до завтра",
-        "en": "until tomorrow"
+        "en": "until tomorrow",
+        "he_niqqud": "עַד מָחָר",
+        "pronunciation_ru": "ад маха́р"
       }
     },
     {
@@ -692,14 +770,16 @@
       "example": {
         "he": "בין שני בתים",
         "ru": "между двумя домами",
-        "en": "between two houses"
+        "en": "between two houses",
+        "he_niqqud": "בֵּין שְׁנֵי בָתִּים",
+        "pronunciation_ru": "бэйн шнэй бати́м"
       }
     },
     {
       "id": "he-041",
       "category": "relations",
       "he": "אצל",
-      "pronunciation_ru": "э́цель",
+      "pronunciation_ru": "э́цэль",
       "ru": "у кого-то",
       "he_niqqud": "אֵצֶל",
       "en": "at someone's place",
@@ -707,7 +787,9 @@
       "example": {
         "he": "אצל הרופא",
         "ru": "у врача",
-        "en": "at the doctor's"
+        "en": "at the doctor's",
+        "he_niqqud": "אֵצֶל הָרוֹפֵא",
+        "pronunciation_ru": "э́цэль hарофэ́"
       }
     },
     {
@@ -722,7 +804,9 @@
       "example": {
         "he": "ליד הדלת",
         "ru": "рядом с дверью",
-        "en": "next to the door"
+        "en": "next to the door",
+        "he_niqqud": "לְיַד הַדֶּלֶת",
+        "pronunciation_ru": "лэя́д hадэ́лет"
       }
     },
     {
@@ -737,7 +821,9 @@
       "example": {
         "he": "מול הבית",
         "ru": "напротив дома",
-        "en": "opposite the house"
+        "en": "opposite the house",
+        "he_niqqud": "מוּל הַבַּיִת",
+        "pronunciation_ru": "муль hаба́йит"
       }
     },
     {
@@ -752,7 +838,9 @@
       "example": {
         "he": "לפני העבודה",
         "ru": "до работы",
-        "en": "before work"
+        "en": "before work",
+        "he_niqqud": "לִפְנֵי הָעֲבוֹדָה",
+        "pronunciation_ru": "лифнэ́й hаавода́"
       }
     },
     {
@@ -767,7 +855,9 @@
       "example": {
         "he": "אחרי העבודה",
         "ru": "после работы",
-        "en": "after work"
+        "en": "after work",
+        "he_niqqud": "אַחֲרֵי הָעֲבוֹדָה",
+        "pronunciation_ru": "ахарэ́й hаавода́"
       }
     },
     {
@@ -782,7 +872,9 @@
       "example": {
         "he": "בתוך התיק",
         "ru": "внутри сумки",
-        "en": "inside the bag"
+        "en": "inside the bag",
+        "he_niqqud": "בְּתוֹךְ הַתִּיק",
+        "pronunciation_ru": "бэто́х hати́к"
       }
     },
     {
@@ -797,7 +889,9 @@
       "example": {
         "he": "מעל השולחן",
         "ru": "над столом",
-        "en": "above the table"
+        "en": "above the table",
+        "he_niqqud": "מֵעַל הַשֻּׁלְחָן",
+        "pronunciation_ru": "мэа́ль hашульха́н"
       }
     },
     {
@@ -812,7 +906,9 @@
       "example": {
         "he": "מתחת למיטה",
         "ru": "под кроватью",
-        "en": "under the bed"
+        "en": "under the bed",
+        "he_niqqud": "מִתַּחַת לַמִּטָּה",
+        "pronunciation_ru": "мита́хат ламита́"
       }
     },
     {
@@ -827,7 +923,9 @@
       "example": {
         "he": "שב פה",
         "ru": "сядь здесь",
-        "en": "sit here"
+        "en": "sit here",
+        "he_niqqud": "שֵׁב פֹּה",
+        "pronunciation_ru": "шэв по"
       }
     },
     {
@@ -842,7 +940,9 @@
       "example": {
         "he": "הבית שם",
         "ru": "дом там",
-        "en": "the house is there"
+        "en": "the house is there",
+        "he_niqqud": "הַבַּיִת שָׁם",
+        "pronunciation_ru": "hаба́йит шам"
       }
     },
     {
@@ -857,7 +957,9 @@
       "example": {
         "he": "גם אני",
         "ru": "я тоже",
-        "en": "me too"
+        "en": "me too",
+        "he_niqqud": "גַּם אֲנִי",
+        "pronunciation_ru": "гам ани́"
       }
     },
     {
@@ -872,7 +974,9 @@
       "example": {
         "he": "רק מים",
         "ru": "только вода",
-        "en": "only water"
+        "en": "only water",
+        "he_niqqud": "רַק מַיִם",
+        "pronunciation_ru": "рак ма́йим"
       }
     },
     {
@@ -887,7 +991,9 @@
       "example": {
         "he": "עוד מים",
         "ru": "ещё воды",
-        "en": "more water"
+        "en": "more water",
+        "he_niqqud": "עוֹד מַיִם",
+        "pronunciation_ru": "од ма́йим"
       }
     },
     {
@@ -902,7 +1008,9 @@
       "example": {
         "he": "כבר בבית",
         "ru": "уже дома",
-        "en": "already at home"
+        "en": "already at home",
+        "he_niqqud": "כְּבָר בַּבַּיִת",
+        "pronunciation_ru": "квар баба́йит"
       }
     },
     {
@@ -917,7 +1025,9 @@
       "example": {
         "he": "תמיד כאן",
         "ru": "всегда здесь",
-        "en": "always here"
+        "en": "always here",
+        "he_niqqud": "תָּמִיד כָּאן",
+        "pronunciation_ru": "тами́д кан"
       }
     },
     {
@@ -932,7 +1042,9 @@
       "example": {
         "he": "לפעמים אני עובד בלילה",
         "ru": "иногда я работаю ночью",
-        "en": "sometimes I work at night"
+        "en": "sometimes I work at night",
+        "he_niqqud": "לִפְעָמִים אֲנִי עוֹבֵד בַּלַּיְלָה",
+        "pronunciation_ru": "лифъами́м ани́ овэ́д бала́йла"
       }
     },
     {
@@ -947,7 +1059,9 @@
       "example": {
         "he": "עכשיו או מחר?",
         "ru": "сейчас или завтра?",
-        "en": "now or tomorrow?"
+        "en": "now or tomorrow?",
+        "he_niqqud": "עַכְשָׁו אוֹ מָחָר?",
+        "pronunciation_ru": "ахша́в о маха́р?"
       }
     },
     {
@@ -962,7 +1076,9 @@
       "example": {
         "he": "אז מה?",
         "ru": "ну и что?",
-        "en": "so what?"
+        "en": "so what?",
+        "he_niqqud": "אָז מָה?",
+        "pronunciation_ru": "аз ма?"
       }
     },
     {
@@ -977,7 +1093,9 @@
       "example": {
         "he": "קטן אבל טוב",
         "ru": "маленький, но хороший",
-        "en": "small but good"
+        "en": "small but good",
+        "he_niqqud": "קָטָן אֲבָל טוֹב",
+        "pronunciation_ru": "ката́н ава́ль тов"
       }
     },
     {
@@ -992,7 +1110,9 @@
       "example": {
         "he": "כי אני עייף",
         "ru": "потому что я устал",
-        "en": "because I am tired"
+        "en": "because I am tired",
+        "he_niqqud": "כִּי אֲנִי עָיֵף",
+        "pronunciation_ru": "ки ани́ айэ́ф"
       }
     },
     {
@@ -1007,7 +1127,9 @@
       "example": {
         "he": "אם יש זמן",
         "ru": "если есть время",
-        "en": "if there is time"
+        "en": "if there is time",
+        "he_niqqud": "אִם יֵשׁ זְמַן",
+        "pronunciation_ru": "им еш зман"
       }
     },
     {
@@ -1022,7 +1144,9 @@
       "example": {
         "he": "תה או קפה?",
         "ru": "чай или кофе?",
-        "en": "tea or coffee?"
+        "en": "tea or coffee?",
+        "he_niqqud": "תֵּה אוֹ קָפֶה?",
+        "pronunciation_ru": "тэ о кафэ́?"
       }
     },
     {
@@ -1037,14 +1161,16 @@
       "example": {
         "he": "לכן אני כאן",
         "ru": "поэтому я здесь",
-        "en": "that is why I am here"
+        "en": "that is why I am here",
+        "he_niqqud": "לָכֵן אֲנִי כָּאן",
+        "pronunciation_ru": "лахэ́н ани́ кан"
       }
     },
     {
       "id": "he-064",
       "category": "verbs_basic",
       "he": "להיות",
-      "pronunciation_ru": "лиhьо́т",
+      "pronunciation_ru": "лиhйо́т",
       "ru": "быть",
       "he_niqqud": "לִהְיוֹת",
       "en": "to be",
@@ -1052,9 +1178,11 @@
       "example": {
         "he": "להיות בבית",
         "ru": "быть дома",
-        "en": "to be at home"
+        "en": "to be at home",
+        "he_niqqud": "לִהְיוֹת בַּבַּיִת",
+        "pronunciation_ru": "лиhйо́т баба́йит"
       },
-      "notes_ru": "В обычном именном предложении в настоящем времени глагол-связка опускается: אני בבית. Формы הווה/הווה редки и не являются обычной разговорной связкой."
+      "notes_ru": "В обычных именных предложениях в настоящем времени связка опускается: אני בבית. Формы הווה не используются как обычная разговорная связка."
     },
     {
       "id": "he-065",
@@ -1068,7 +1196,9 @@
       "example": {
         "he": "לעשות קפה",
         "ru": "делать кофе",
-        "en": "to make coffee"
+        "en": "to make coffee",
+        "he_niqqud": "לַעֲשׂוֹת קָפֶה",
+        "pronunciation_ru": "лаасо́т кафэ́"
       },
       "forms": {
         "present_m_niqqud": "עוֹשֶׂה",
@@ -1087,7 +1217,9 @@
       "example": {
         "he": "ללכת הביתה",
         "ru": "идти домой",
-        "en": "to go home"
+        "en": "to go home",
+        "he_niqqud": "לָלֶכֶת הַבַּיְתָה",
+        "pronunciation_ru": "лале́хет hаба́йта"
       },
       "forms": {
         "present_m_niqqud": "הוֹלֵךְ",
@@ -1106,7 +1238,9 @@
       "example": {
         "he": "לבוא מחר",
         "ru": "прийти завтра",
-        "en": "to come tomorrow"
+        "en": "to come tomorrow",
+        "he_niqqud": "לָבוֹא מָחָר",
+        "pronunciation_ru": "лаво́ маха́р"
       },
       "forms": {
         "present_m_niqqud": "בָּא",
@@ -1125,7 +1259,9 @@
       "example": {
         "he": "לחזור הביתה",
         "ru": "вернуться домой",
-        "en": "to return home"
+        "en": "to return home",
+        "he_niqqud": "לַחֲזֹר הַבַּיְתָה",
+        "pronunciation_ru": "лахзо́р hаба́йта"
       },
       "forms": {
         "present_m_niqqud": "חוֹזֵר",
@@ -1144,7 +1280,9 @@
       "example": {
         "he": "לצאת מהבית",
         "ru": "выйти из дома",
-        "en": "to leave the house"
+        "en": "to leave the house",
+        "he_niqqud": "לָצֵאת מֵהַבַּיִת",
+        "pronunciation_ru": "лацэ́т мэhаба́йит"
       },
       "forms": {
         "present_m_niqqud": "יוֹצֵא",
@@ -1163,7 +1301,9 @@
       "example": {
         "he": "להיכנס לחדר",
         "ru": "войти в комнату",
-        "en": "to enter the room"
+        "en": "to enter the room",
+        "he_niqqud": "לְהִכָּנֵס לַחֶדֶר",
+        "pronunciation_ru": "лэhиканэ́с лахэ́дэр"
       },
       "forms": {
         "present_m_niqqud": "נִכְנָס",
@@ -1182,7 +1322,9 @@
       "example": {
         "he": "לראות את הים",
         "ru": "видеть море",
-        "en": "to see the sea"
+        "en": "to see the sea",
+        "he_niqqud": "לִרְאוֹת אֶת הַיָּם",
+        "pronunciation_ru": "лиръо́т эт hая́м"
       },
       "forms": {
         "present_m_niqqud": "רוֹאֶה",
@@ -1201,7 +1343,9 @@
       "example": {
         "he": "לשמוע מוזיקה",
         "ru": "слушать музыку",
-        "en": "to listen to music"
+        "en": "to listen to music",
+        "he_niqqud": "לִשְׁמֹעַ מוּזִיקָה",
+        "pronunciation_ru": "лишмо́а му́зика"
       },
       "forms": {
         "present_m_niqqud": "שׁוֹמֵעַ",
@@ -1220,7 +1364,9 @@
       "example": {
         "he": "לדבר עברית",
         "ru": "говорить на иврите",
-        "en": "to speak Hebrew"
+        "en": "to speak Hebrew",
+        "he_niqqud": "לְדַבֵּר עִבְרִית",
+        "pronunciation_ru": "лэдабэ́р иври́т"
       },
       "forms": {
         "present_m_niqqud": "מְדַבֵּר",
@@ -1239,7 +1385,9 @@
       "example": {
         "he": "להגיד תודה",
         "ru": "сказать спасибо",
-        "en": "to say thank you"
+        "en": "to say thank you",
+        "he_niqqud": "לְהַגִּיד תּוֹדָה",
+        "pronunciation_ru": "лэhаги́д тода́"
       },
       "notes_ru": "В разговорной речи в настоящем времени обычно употребляются אוֹמֵר / אוֹמֶרֶת от לומר; не представлять их как регулярное спряжение להגיד."
     },
@@ -1255,7 +1403,9 @@
       "example": {
         "he": "לשאול שאלה",
         "ru": "задать вопрос",
-        "en": "to ask a question"
+        "en": "to ask a question",
+        "he_niqqud": "לִשְׁאֹל שְׁאֵלָה",
+        "pronunciation_ru": "лишъо́ль шээла́"
       },
       "forms": {
         "present_m_niqqud": "שׁוֹאֵל",
@@ -1274,7 +1424,9 @@
       "example": {
         "he": "לענות על שאלה",
         "ru": "ответить на вопрос",
-        "en": "to answer a question"
+        "en": "to answer a question",
+        "he_niqqud": "לַעֲנוֹת עַל שְׁאֵלָה",
+        "pronunciation_ru": "лаано́т аль шээла́"
       },
       "forms": {
         "present_m_niqqud": "עוֹנֶה",
@@ -1293,7 +1445,9 @@
       "example": {
         "he": "לדעת את התשובה",
         "ru": "знать ответ",
-        "en": "to know the answer"
+        "en": "to know the answer",
+        "he_niqqud": "לָדַעַת אֶת הַתְּשׁוּבָה",
+        "pronunciation_ru": "лада́ат эт hатшува́"
       },
       "forms": {
         "present_m_niqqud": "יוֹדֵעַ",
@@ -1312,7 +1466,9 @@
       "example": {
         "he": "להבין עברית",
         "ru": "понимать иврит",
-        "en": "to understand Hebrew"
+        "en": "to understand Hebrew",
+        "he_niqqud": "לְהָבִין עִבְרִית",
+        "pronunciation_ru": "лэhави́н иври́т"
       },
       "forms": {
         "present_m_niqqud": "מֵבִין",
@@ -1331,7 +1487,9 @@
       "example": {
         "he": "לחשוב על זה",
         "ru": "думать об этом",
-        "en": "to think about it"
+        "en": "to think about it",
+        "he_niqqud": "לַחְשֹׁב עַל זֶה",
+        "pronunciation_ru": "лахшо́в аль зэ"
       },
       "forms": {
         "present_m_niqqud": "חוֹשֵׁב",
@@ -1350,7 +1508,9 @@
       "example": {
         "he": "לרצות מים",
         "ru": "хотеть воды",
-        "en": "to want water"
+        "en": "to want water",
+        "he_niqqud": "לִרְצוֹת מַיִם",
+        "pronunciation_ru": "лирцо́т ма́йим"
       },
       "forms": {
         "present_m_niqqud": "רוֹצֶה",
@@ -1361,7 +1521,7 @@
       "id": "he-081",
       "category": "verbs_basic",
       "he": "לאהוב",
-      "pronunciation_ru": "леэхо́в",
+      "pronunciation_ru": "леэhо́в",
       "ru": "любить",
       "he_niqqud": "לֶאֱהֹב",
       "en": "to love; like",
@@ -1369,7 +1529,9 @@
       "example": {
         "he": "לאהוב קפה",
         "ru": "любить кофе",
-        "en": "to like coffee"
+        "en": "to like coffee",
+        "he_niqqud": "לֶאֱהֹב קָפֶה",
+        "pronunciation_ru": "леэhо́в кафэ́"
       },
       "forms": {
         "present_m_niqqud": "אוֹהֵב",
@@ -1388,7 +1550,9 @@
       "example": {
         "he": "לשתות מים",
         "ru": "пить воду",
-        "en": "to drink water"
+        "en": "to drink water",
+        "he_niqqud": "לִשְׁתּוֹת מַיִם",
+        "pronunciation_ru": "лишто́т ма́йим"
       },
       "forms": {
         "present_m_niqqud": "שׁוֹתֶה",
@@ -1407,7 +1571,9 @@
       "example": {
         "he": "לישון בלילה",
         "ru": "спать ночью",
-        "en": "to sleep at night"
+        "en": "to sleep at night",
+        "he_niqqud": "לִישׁוֹן בַּלַּיְלָה",
+        "pronunciation_ru": "лишо́н бала́йла"
       },
       "forms": {
         "present_m_niqqud": "יָשֵׁן",
@@ -1426,7 +1592,9 @@
       "example": {
         "he": "לקום בבוקר",
         "ru": "вставать утром",
-        "en": "to get up in the morning"
+        "en": "to get up in the morning",
+        "he_niqqud": "לָקוּם בַּבֹּקֶר",
+        "pronunciation_ru": "лаку́м бабо́кэр"
       },
       "forms": {
         "present_m_niqqud": "קָם",
@@ -1445,7 +1613,9 @@
       "example": {
         "he": "לשבת על כיסא",
         "ru": "сидеть на стуле",
-        "en": "to sit on a chair"
+        "en": "to sit on a chair",
+        "he_niqqud": "לָשֶׁבֶת עַל כִּסֵּא",
+        "pronunciation_ru": "лашэ́вет аль кисэ́"
       },
       "forms": {
         "present_m_niqqud": "יוֹשֵׁב",
@@ -1464,7 +1634,9 @@
       "example": {
         "he": "לעמוד ליד הדלת",
         "ru": "стоять у двери",
-        "en": "to stand by the door"
+        "en": "to stand by the door",
+        "he_niqqud": "לַעֲמֹד לְיַד הַדֶּלֶת",
+        "pronunciation_ru": "лаамо́д лэя́д hадэ́лет"
       },
       "forms": {
         "present_m_niqqud": "עוֹמֵד",
@@ -1483,7 +1655,9 @@
       "example": {
         "he": "לקחת מפתח",
         "ru": "взять ключ",
-        "en": "to take a key"
+        "en": "to take a key",
+        "he_niqqud": "לָקַחַת מַפְתֵּחַ",
+        "pronunciation_ru": "лака́хат мафтэ́ах"
       },
       "forms": {
         "present_m_niqqud": "לוֹקֵחַ",
@@ -1502,7 +1676,9 @@
       "example": {
         "he": "לתת מים",
         "ru": "дать воды",
-        "en": "to give water"
+        "en": "to give water",
+        "he_niqqud": "לָתֵת מַיִם",
+        "pronunciation_ru": "латэ́т ма́йим"
       },
       "forms": {
         "present_m_niqqud": "נוֹתֵן",
@@ -1521,7 +1697,9 @@
       "example": {
         "he": "להביא אוכל",
         "ru": "принести еду",
-        "en": "to bring food"
+        "en": "to bring food",
+        "he_niqqud": "לְהָבִיא אֹכֶל",
+        "pronunciation_ru": "лэhави́ о́хэль"
       },
       "forms": {
         "present_m_niqqud": "מֵבִיא",
@@ -1540,7 +1718,9 @@
       "example": {
         "he": "לשים על השולחן",
         "ru": "положить на стол",
-        "en": "to put on the table"
+        "en": "to put on the table",
+        "he_niqqud": "לָשִׂים עַל הַשֻּׁלְחָן",
+        "pronunciation_ru": "ласи́м аль hашульха́н"
       },
       "forms": {
         "present_m_niqqud": "שָׂם",
@@ -1559,7 +1739,9 @@
       "example": {
         "he": "לפתוח חלון",
         "ru": "открыть окно",
-        "en": "to open a window"
+        "en": "to open a window",
+        "he_niqqud": "לִפְתֹּחַ חַלּוֹן",
+        "pronunciation_ru": "лифто́ах хало́н"
       },
       "forms": {
         "present_m_niqqud": "פּוֹתֵחַ",
@@ -1578,7 +1760,9 @@
       "example": {
         "he": "לסגור דלת",
         "ru": "закрыть дверь",
-        "en": "to close a door"
+        "en": "to close a door",
+        "he_niqqud": "לִסְגֹּר דֶּלֶת",
+        "pronunciation_ru": "лисго́р дэ́лет"
       },
       "forms": {
         "present_m_niqqud": "סוֹגֵר",
@@ -1597,7 +1781,9 @@
       "example": {
         "he": "לעבוד במפעל",
         "ru": "работать на заводе",
-        "en": "to work in a factory"
+        "en": "to work in a factory",
+        "he_niqqud": "לַעֲבֹד בְּמִפְעָל",
+        "pronunciation_ru": "лааво́д бэмифа́ль"
       },
       "forms": {
         "present_m_niqqud": "עוֹבֵד",
@@ -1616,7 +1802,9 @@
       "example": {
         "he": "ללמוד עברית",
         "ru": "учить иврит",
-        "en": "to learn Hebrew"
+        "en": "to learn Hebrew",
+        "he_niqqud": "לִלְמֹד עִבְרִית",
+        "pronunciation_ru": "лильмо́д иври́т"
       },
       "forms": {
         "present_m_niqqud": "לוֹמֵד",
@@ -1635,7 +1823,9 @@
       "example": {
         "he": "לקרוא ספר",
         "ru": "читать книгу",
-        "en": "to read a book"
+        "en": "to read a book",
+        "he_niqqud": "לִקְרֹא סֵפֶר",
+        "pronunciation_ru": "ликро́ сэ́фэр"
       },
       "forms": {
         "present_m_niqqud": "קוֹרֵא",
@@ -1654,7 +1844,9 @@
       "example": {
         "he": "לכתוב מכתב",
         "ru": "писать письмо",
-        "en": "to write a letter"
+        "en": "to write a letter",
+        "he_niqqud": "לִכְתֹּב מִכְתָּב",
+        "pronunciation_ru": "лихто́в михта́в"
       },
       "forms": {
         "present_m_niqqud": "כּוֹתֵב",
@@ -1673,7 +1865,9 @@
       "example": {
         "he": "לקנות לחם",
         "ru": "купить хлеб",
-        "en": "to buy bread"
+        "en": "to buy bread",
+        "he_niqqud": "לִקְנוֹת לֶחֶם",
+        "pronunciation_ru": "ликно́т лэ́хэм"
       },
       "forms": {
         "present_m_niqqud": "קוֹנֶה",
@@ -1692,7 +1886,9 @@
       "example": {
         "he": "למכור מכונית",
         "ru": "продать машину",
-        "en": "to sell a car"
+        "en": "to sell a car",
+        "he_niqqud": "לִמְכֹּר מְכוֹנִית",
+        "pronunciation_ru": "лимко́р мэхони́т"
       },
       "forms": {
         "present_m_niqqud": "מוֹכֵר",
@@ -1711,7 +1907,9 @@
       "example": {
         "he": "לשלם חשבון",
         "ru": "оплатить счёт",
-        "en": "to pay a bill"
+        "en": "to pay a bill",
+        "he_niqqud": "לְשַׁלֵּם חֶשְׁבּוֹן",
+        "pronunciation_ru": "лэшале́м хэшбо́н"
       },
       "forms": {
         "present_m_niqqud": "מְשַׁלֵּם",
@@ -1730,7 +1928,9 @@
       "example": {
         "he": "לקבל כסף",
         "ru": "получить деньги",
-        "en": "to receive money"
+        "en": "to receive money",
+        "he_niqqud": "לְקַבֵּל כֶּסֶף",
+        "pronunciation_ru": "лэкабэ́ль кэ́сэф"
       },
       "forms": {
         "present_m_niqqud": "מְקַבֵּל",
