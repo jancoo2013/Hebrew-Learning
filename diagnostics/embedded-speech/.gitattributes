@@ -1,0 +1,2 @@
+src/main/assets/notices/*.txt -whitespace
+src/main/assets/heb07a-fixtures.tsv whitespace=-blank-at-eol

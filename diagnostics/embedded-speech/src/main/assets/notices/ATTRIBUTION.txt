@@ -1,0 +1,18 @@
+Whisper model: ivrit.ai Whisper Large V3 Turbo, Apache License 2.0.
+https://huggingface.co/ivrit-ai/whisper-large-v3-turbo
+https://huggingface.co/ivrit-ai/whisper-large-v3-turbo-ggml
+The diagnostic quantizes the official ivrit.ai GGML export to Q8_0 or Q5_1.
+Base model: OpenAI Whisper Large V3 Turbo, MIT. Runtime: whisper.cpp, MIT.
+
+Zipformer2 66M streaming Hebrew and its INT8 assets: developed by Yakov
+Kolani and mirrored by ivrit.ai. Licensed under CC BY 4.0. The supplied
+INT8 assets are unmodified and selected from the sherpa-onnx/ export.
+https://huggingface.co/thewh1teagle/zipformer2-66m-streaming-he
+https://huggingface.co/ivrit-ai/zipformer2-66m-streaming-he
+https://creativecommons.org/licenses/by/4.0/
+Base model: k2-fsa icefall streaming Zipformer, Apache License 2.0.
+Trained on ivrit.ai audio. https://www.ivrit.ai/en/the-license/
+
+Runtime: sherpa-onnx, Apache License 2.0, with ONNX Runtime, MIT.
+See the bundled license and notice files, and the model manifest for the
+exact installed configuration.
