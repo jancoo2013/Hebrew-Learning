@@ -50,6 +50,7 @@ public final class RecognitionSession {
         public final Recognition.Result result;
         public final long elapsedMs;
         public final boolean manualEndpoint;
+        public final boolean silenceEndpoint;
         public final long peakPssKb;
         public final long steadyPssKb;
         public final String detail;
@@ -60,6 +61,7 @@ public final class RecognitionSession {
             this.result = result;
             this.elapsedMs = endpointMs;
             this.manualEndpoint = microphone != null && microphone.manualEnd;
+            this.silenceEndpoint = microphone != null && microphone.silenceEnd && !microphone.manualEnd;
             this.steadyPssKb = Debug.getPss();
             this.peakPssKb = Math.max(memory.peak.get(), steadyPssKb);
             this.detail = detail;
@@ -122,12 +124,12 @@ public final class RecognitionSession {
         });
     }
 
-    public void record(int source, Runnable ready, Runnable endpoint, IntConsumer level, Consumer<Trial> callback) {
+    public void record(int source, boolean autoEnd, boolean noiseSuppression, Runnable ready, Runnable endpoint, IntConsumer level, Consumer<Trial> callback) {
         Recognition.Control control = replaceOperation();
         MODEL_WORKER.execute(() -> {
             if (control.cancelled()) return;
             try (Memory memory = new Memory()) {
-                Trial trial = runTrial(control, source, ready, endpoint, level, memory);
+                Trial trial = runTrial(control, source, autoEnd, noiseSuppression, ready, endpoint, level, memory);
                 main.post(() -> {
                     if (active == control && !control.cancelled()) callback.accept(trial);
                     else Arrays.fill(trial.pcm, (short) 0);
@@ -200,7 +202,7 @@ public final class RecognitionSession {
         }
     }
 
-    private Trial runTrial(Recognition.Control control, int source, Runnable ready, Runnable endpoint, IntConsumer level, Memory memory) {
+    private Trial runTrial(Recognition.Control control, int source, boolean autoEnd, boolean noiseSuppression, Runnable ready, Runnable endpoint, IntConsumer level, Memory memory) {
         if (backend == null) return new Trial(
                 Recognition.Result.failure(Recognition.Status.MODEL_MISSING), null, -1, memory, "");
         Recognition.Result result;
@@ -212,7 +214,7 @@ public final class RecognitionSession {
         int capturedCount = 0;
         try (Recognition.Utterance utterance = backend.begin(control)) {
             decoder = new DecoderInput(utterance, control, backend instanceof ZipformerBackend);
-            try (Microphone capture = new Microphone(control, source,
+            try (Microphone capture = new Microphone(control, source, autoEnd, noiseSuppression,
                     () -> deliver(control, ignored -> ready.run(), null),
                     () -> deliver(control, ignored -> endpoint.run(), null),
                     value -> deliver(control, level::accept, value))) {

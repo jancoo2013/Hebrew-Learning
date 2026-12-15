@@ -10,8 +10,8 @@ android {
         applicationId = "com.jancoo.hebrewlearning.embedded"
         minSdk = 26
         targetSdk = 35
-        versionCode = 3
-        versionName = "0.7d"
+        versionCode = 4
+        versionName = "0.7e"
         ndk.abiFilters.add("arm64-v8a")
     }
 

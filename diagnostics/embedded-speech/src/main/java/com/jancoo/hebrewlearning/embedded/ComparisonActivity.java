@@ -22,6 +22,7 @@ import android.view.WindowInsets;
 import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
+import android.widget.CheckBox;
 import android.widget.LinearLayout;
 import android.widget.ProgressBar;
 import android.widget.ScrollView;
@@ -64,6 +65,8 @@ public final class ComparisonActivity extends Activity {
     private Button guide;
     private Button detailsToggle;
     private Spinner sourceSelector;
+    private CheckBox autoEnd;
+    private CheckBox noiseSuppression;
     private Button playback;
     private Button repeat;
     private AudioTrack audioTrack;
@@ -118,6 +121,14 @@ public final class ComparisonActivity extends Activity {
         sourceSelector.setAdapter(sourceAdapter);
         if (saved != null) sourceSelector.setSelection(Math.max(0, Math.min(2, saved.getInt("source", 0))));
         add(sheet, sourceSelector, 2, 48);
+        autoEnd = new CheckBox(this);
+        autoEnd.setText("Автостоп после 3 секунд паузы");
+        autoEnd.setChecked(saved == null || saved.getBoolean("autoEnd", true));
+        add(sheet, autoEnd, 0, -2);
+        noiseSuppression = new CheckBox(this);
+        noiseSuppression.setText("Штатное шумоподавление Android");
+        noiseSuppression.setChecked(saved != null && saved.getBoolean("noiseSuppression", false));
+        add(sheet, noiseSuppression, 0, -2);
 
         status = label(15, "");
         status.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
@@ -184,7 +195,7 @@ public final class ComparisonActivity extends Activity {
                 return;
             }
             ClipboardManager clipboard = getSystemService(ClipboardManager.class);
-            clipboard.setPrimaryClip(ClipData.newPlainText("HEB-07D", report.format(this, availableEngines)));
+            clipboard.setPrimaryClip(ClipData.newPlainText("HEB-07E", report.format(this, availableEngines)));
             if (Build.VERSION.SDK_INT < 33) {
                 Toast.makeText(this, "Отчёт скопирован", Toast.LENGTH_SHORT).show();
             }
@@ -266,6 +277,8 @@ public final class ComparisonActivity extends Activity {
         state.putInt("engine", kind.ordinal());
         state.putBoolean("guided", guided);
         state.putInt("source", sourceSelector.getSelectedItemPosition());
+        state.putBoolean("autoEnd", autoEnd.isChecked());
+        state.putBoolean("noiseSuppression", noiseSuppression.isChecked());
         super.onSaveInstanceState(state);
     }
 
@@ -324,7 +337,7 @@ public final class ComparisonActivity extends Activity {
         transcript.setText("");
         latency.setText("");
         update();
-        session.record(SOURCES[sourceSelector.getSelectedItemPosition()], () -> {
+        session.record(SOURCES[sourceSelector.getSelectedItemPosition()], autoEnd.isChecked(), noiseSuppression.isChecked(), () -> {
             state = State.RECORDING;
             update();
         }, () -> {
@@ -390,6 +403,8 @@ public final class ComparisonActivity extends Activity {
         selfTest.setVisibility(kind == Recognition.Kind.ZIPFORMER ? View.VISIBLE : View.GONE);
         selfTest.setEnabled(state == State.READY);
         sourceSelector.setEnabled(state == State.READY || state == State.FAILED);
+        autoEnd.setEnabled(state == State.READY || state == State.FAILED);
+        noiseSuppression.setEnabled(state == State.READY || state == State.FAILED);
         playback.setEnabled(state == State.READY && lastPcm.length > 0);
         repeat.setEnabled(state == State.READY && lastPcm.length > 0);
         if (engines != null) engines.setEnabled(!isTrial());

@@ -103,7 +103,7 @@ final class GuidedReport {
                 + " | " + trial.result.status + " | top=" + trial.result.text.replace('\n', ' ')
                 + " | stop-to-final ms=" + trial.elapsedMs
                 + " | endpoint=" + (trial.elapsedMs < 0 ? "absent" :
-                    trial.manualEndpoint ? "manual" : "capture-limit")
+                    trial.manualEndpoint ? "manual" : trial.silenceEndpoint ? "silence-3s" : "capture-limit")
                 + " | PSS KiB peak sampled/steady=" + trial.peakPssKb + "/" + trial.steadyPssKb
                 + " | " + trial.detail);
     }
@@ -111,7 +111,7 @@ final class GuidedReport {
     void event(String event) { events.add(event); }
 
     String format(Context context, List<Recognition.Kind> engines) {
-        StringBuilder text = new StringBuilder("HEB-07D | диагностика распознавания\n");
+        StringBuilder text = new StringBuilder("HEB-07E | диагностика распознавания\n");
         text.append(Build.MANUFACTURER).append(' ').append(Build.MODEL).append(" | Android ")
                 .append(Build.VERSION.RELEASE).append(" | SDK ").append(Build.VERSION.SDK_INT)
                 .append(" | ").append(Build.DISPLAY).append(" | ABI ")

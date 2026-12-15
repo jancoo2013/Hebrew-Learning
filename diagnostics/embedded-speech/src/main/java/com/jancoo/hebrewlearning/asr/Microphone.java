@@ -6,6 +6,7 @@ import android.media.AudioFormat;
 import android.media.AudioRecordingConfiguration;
 import android.media.AudioRecord;
 import android.media.MediaRecorder;
+import android.media.audiofx.NoiseSuppressor;
 import android.os.Build;
 import android.os.SystemClock;
 import java.util.Arrays;
@@ -15,7 +16,7 @@ import java.util.function.IntConsumer;
 
 final class Microphone implements AutoCloseable {
     static final int FRAME_SAMPLES = PcmMetrics.FRAME_SAMPLES;
-    static final long CAPTURE_MS = 8000;
+    static final long CAPTURE_MS = 30000;
     static final long FINALIZE_MS = 10000;
     private static final int FRAME_LIMIT = (int) (CAPTURE_MS / 20);
 
@@ -30,6 +31,11 @@ final class Microphone implements AutoCloseable {
     }
 
     private final int source;
+    private final boolean autoEnd;
+    private final boolean noiseSuppression;
+    private final PauseEndpoint pause = new PauseEndpoint();
+    volatile boolean silenceEnd;
+    private String noiseState = "not-initialized";
     private final Recognition.Control control;
     private final ArrayBlockingQueue<Frame> frames = new ArrayBlockingQueue<>(FRAME_LIMIT + 1);
     private final Thread thread;
@@ -48,8 +54,10 @@ final class Microphone implements AutoCloseable {
     private boolean recordingConfigObserved;
     volatile String failure = "";
 
-    Microphone(Recognition.Control control, int source, Runnable onReady, Runnable onEndpoint, IntConsumer onLevel) {
+    Microphone(Recognition.Control control, int source, boolean autoEnd, boolean noiseSuppression, Runnable onReady, Runnable onEndpoint, IntConsumer onLevel) {
         this.source = source;
+        this.autoEnd = autoEnd;
+        this.noiseSuppression = noiseSuppression;
         this.control = control;
         this.onReady = onReady;
         this.onEndpoint = onEndpoint;
@@ -69,6 +77,7 @@ final class Microphone implements AutoCloseable {
     @SuppressLint("MissingPermission") // Permission is requested by the caller before start.
     private void capture() {
         AudioRecord audio = null;
+        NoiseSuppressor ns = null;
         try {
             int minBytes = AudioRecord.getMinBufferSize(Recognition.SAMPLE_RATE,
                     AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT);
@@ -85,6 +94,29 @@ final class Microphone implements AutoCloseable {
                 throw new IllegalStateException("Unexpected microphone PCM format");
             }
             if (control.cancelled()) return;
+            // Do not stack an explicit effect onto the diagnostic raw source.
+            if (source == MediaRecorder.AudioSource.UNPROCESSED) {
+                noiseState = "raw-source-no-explicit-effect";
+            } else {
+                try {
+                    if (!NoiseSuppressor.isAvailable()) {
+                        noiseState = "unavailable";
+                    } else {
+                        ns = NoiseSuppressor.create(audio.getAudioSessionId());
+                        if (ns == null) {
+                            noiseState = "create-returned-null";
+                        } else {
+                            int status = ns.setEnabled(noiseSuppression);
+                            noiseState = "requested:" + noiseSuppression
+                                    + ",actual:" + ns.getEnabled()
+                                    + ",control:" + ns.hasControl()
+                                    + ",status:" + status;
+                        }
+                    }
+                } catch (RuntimeException error) {
+                    noiseState = "effect-error:" + error.getClass().getSimpleName();
+                }
+            }
             audio.startRecording();
             if (audio.getRecordingState() != AudioRecord.RECORDSTATE_RECORDING) {
                 throw new IllegalStateException("Microphone did not start");
@@ -106,10 +138,14 @@ final class Microphone implements AutoCloseable {
                 }
                 filled += count;
                 if (filled == pcm.length) {
-                    emit(audio, pcm, filled);
+                    double rms = emit(audio, pcm, filled);
                     pcm = new short[FRAME_SAMPLES];
                     filled = 0;
                     accepted++;
+                    if (autoEnd && pause.accept(rms)) {
+                        silenceEnd = true;
+                        break;
+                    }
                 }
             }
             manualEnd = control.stopped();
@@ -130,11 +166,14 @@ final class Microphone implements AutoCloseable {
                     audio.release();
                 }
             }
+            if (ns != null) {
+                try { ns.release(); } catch (RuntimeException ignored) {}
+            }
             finished = true;
         }
     }
 
-    private void emit(AudioRecord audio, short[] samples, int count) {
+    private double emit(AudioRecord audio, short[] samples, int count) {
         double rms = metrics.add(samples, count);
         if (!frames.offer(new Frame(samples, count))) throw new IllegalStateException("PCM queue full");
         long now = SystemClock.elapsedRealtime();
@@ -143,6 +182,7 @@ final class Microphone implements AutoCloseable {
             inspectRoute(audio);
             onLevel.accept(PcmMetrics.meter(rms));
         }
+        return rms;
     }
 
     private void inspectRoute(AudioRecord audio) {
@@ -166,7 +206,9 @@ final class Microphone implements AutoCloseable {
                 ? -1 : TimeUnit.NANOSECONDS.toMillis(endNanos - startedNanos);
         return "source=" + sourceName(source) + " | route_type:id=" + route
                 + " | android_client_silenced=" + (recordingConfigObserved ? clientSilenced : "unknown")
-                + " | capture_wall_ms=" + wallMs + " | " + metrics.describe(sampleRate);
+                + " | capture_wall_ms=" + wallMs + " | auto_end=" + autoEnd
+                + " | speech_activity=" + pause.started() + " | quiet_ms=" + pause.quietMs()
+                + " | noise_suppression=" + noiseState + " | " + metrics.describe(sampleRate);
     }
 
     private static String sourceName(int source) {
