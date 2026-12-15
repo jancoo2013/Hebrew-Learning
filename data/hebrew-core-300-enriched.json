@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "status": "linguistic_draft_pending_final_review",
+  "status": "editorial_review_complete_pending_independent_language_validation",
   "source": "data/hebrew-core-300.json",
   "source_blob_sha": "0ab9128723d202f9bd0a1627da4c3942775d7af7",
   "language": "he",
@@ -38,44 +38,56 @@
   },
   "references": [
     {
-      "url": "https://eng.hebrew-academy.org.il/our-work/language-decisions/orthography/",
-      "role": "Orthography principles"
-    },
-    {
       "url": "https://www.pealim.com/articles/writing-with-and-without-vowels/",
-      "role": "Vocalized and unvocalized spelling distinctions"
+      "role": "Pointed vs. full spelling"
     },
     {
-      "url": "https://www.pealim.com/dict/4108-leyad/",
-      "role": "Spot check: ליד"
+      "url": "https://www.pealim.com/articles/pronounciations-of-hebrew/",
+      "role": "Modern pronunciation conventions"
     },
     {
       "url": "https://www.pealim.com/dict/4515-neyar/",
-      "role": "Spot check: נייר"
-    },
-    {
-      "url": "https://www.pealim.com/dict/7126-shmone/",
-      "role": "Spot check: numeral eight"
-    },
-    {
-      "url": "https://www.pealim.com/dict/594-lechakot/",
-      "role": "Spot check: לחכות"
+      "role": "Paper spelling and pronunciation"
     },
     {
       "url": "https://www.pealim.com/dict/6011-panim/",
-      "role": "Spot check: פנים"
+      "role": "Face, grammatical gender"
     },
     {
       "url": "https://www.pealim.com/dict/5939-sakin/",
-      "role": "Spot check: סכין"
+      "role": "Knife, grammatical gender"
+    },
+    {
+      "url": "https://www.pealim.com/dict/numerals/",
+      "role": "Numeral gender forms"
+    },
+    {
+      "url": "https://www.pealim.com/dict/700-lachshov/",
+      "role": "Verb think"
+    },
+    {
+      "url": "https://www.pealim.com/he/dict/918-lehikanes/",
+      "role": "Verb enter"
+    },
+    {
+      "url": "https://www.pealim.com/dict/4729-tzohorayim/",
+      "role": "Noon spelling"
+    },
+    {
+      "url": "https://www.pealim.com/dict/7133-lachen/",
+      "role": "Therefore"
+    },
+    {
+      "url": "https://www.pealim.com/dict/7522-agvaniya/",
+      "role": "Tomato"
     }
   ],
   "review_notes": [
-    "Original examples authored for this project, not copied from references. Only selected orthography/grammar checked against external sources; not independently reviewed by a native speaker.",
-    "All headwords have niqqud; examples use ordinary unvocalized spelling. Example vocalization and stressed pronunciation are pending.",
-    "Russian pronunciation is approximate; h represents /h/. Headword stress and consonant consistency require final review.",
-    "Feminine numeral/adjective forms and selected present-tense verb forms are provisional. No full conjugation or noun plural paradigms yet.",
-    "Not yet approved for final artwork/audio production."
+    "Editorial pass 2026-12-15: all 300 entries and examples reviewed; added vocalized examples and approximate Russian transcription with stress. Selected difficult forms checked against external dictionaries; no independent native-speaker review.",
+    "Headword and example vocalization use standard pointed spelling; full unpointed spelling may have additional matres lectionis. The original headword IDs, category assignments and unpointed headwords remain stable.",
+    "Russian transcription is a learning aid, not IPA; Latin h represents Hebrew ה /h/. Monosyllabic words generally have no stress mark. Some loanword pronunciations vary. Audio validation and final native-speaker review remain pending.",
+    "Feminine numeral and adjective forms and present-tense forms included where appropriate; this is not a complete conjugation or inflection dictionary.",
+    "Suitable for pilot design and integration; final linguistic quality gate remains before mass production of illustrations/audio."
   ],
   "categories": {
     "communication": "Общение, местоимения и вопросы",
@@ -327,7 +339,7 @@
       "grammar": "pron:m",
       "example": {
         "he": "זה הבית",
-        "ru": "это и есть дом",
+        "ru": "это дом",
         "en": "this is the house",
         "he_niqqud": "זֶה הַבַּיִת",
         "pronunciation_ru": "зэ hаба́йит"
@@ -361,7 +373,7 @@
       "grammar": "pron",
       "example": {
         "he": "אלה הספרים",
-        "ru": "это те самые книги",
+        "ru": "это книги",
         "en": "these are the books",
         "he_niqqud": "אֵלֶּה הַסְּפָרִים",
         "pronunciation_ru": "э́лэ hасфари́м"
@@ -1182,7 +1194,7 @@
         "he_niqqud": "לִהְיוֹת בַּבַּיִת",
         "pronunciation_ru": "лиhйо́т баба́йит"
       },
-      "notes_ru": "В обычных именных предложениях в настоящем времени связка опускается: אני בבית. Формы הווה не используются как обычная разговорная связка."
+      "notes_ru": "В обычных именных предложениях в настоящем времени глагол-связка опускается: אני בבית."
     },
     {
       "id": "he-065",
@@ -1794,7 +1806,7 @@
       "id": "he-094",
       "category": "verbs_daily",
       "he": "ללמוד",
-      "pronunciation_ru": "лильмо́д",
+      "pronunciation_ru": "лилмо́д",
       "ru": "учиться; изучать",
       "he_niqqud": "לִלְמֹד",
       "en": "to learn; study",
@@ -1804,7 +1816,7 @@
         "ru": "учить иврит",
         "en": "to learn Hebrew",
         "he_niqqud": "לִלְמֹד עִבְרִית",
-        "pronunciation_ru": "лильмо́д иври́т"
+        "pronunciation_ru": "лилмо́д иври́т"
       },
       "forms": {
         "present_m_niqqud": "לוֹמֵד",
@@ -3147,7 +3159,8 @@
         "en": "phone number",
         "he_niqqud": "מִסְפַּר טֶלֶפוֹן",
         "pronunciation_ru": "миспа́р тэлефо́н"
-      }
+      },
+      "notes_ru": "Заимствование; распространённое произношение тэлефо́н."
     },
     {
       "id": "he-167",
@@ -3740,7 +3753,9 @@
       "example": {
         "he": "שמן זית",
         "ru": "оливковое масло",
-        "en": "olive oil"
+        "en": "olive oil",
+        "he_niqqud": "שֶׁמֶן זַיִת",
+        "pronunciation_ru": "шэ́мэн за́йит"
       }
     },
     {
@@ -3755,7 +3770,9 @@
       "example": {
         "he": "מרק חם",
         "ru": "горячий суп",
-        "en": "hot soup"
+        "en": "hot soup",
+        "he_niqqud": "מָרָק חַם",
+        "pronunciation_ru": "мара́к хам"
       }
     },
     {
@@ -3770,7 +3787,9 @@
       "example": {
         "he": "סלט ירקות",
         "ru": "овощной салат",
-        "en": "vegetable salad"
+        "en": "vegetable salad",
+        "he_niqqud": "סָלָט יְרָקוֹת",
+        "pronunciation_ru": "сала́т ерако́т"
       }
     },
     {
@@ -3785,7 +3804,9 @@
       "example": {
         "he": "כוס מים",
         "ru": "стакан воды",
-        "en": "a glass of water"
+        "en": "a glass of water",
+        "he_niqqud": "כּוֹס מַיִם",
+        "pronunciation_ru": "кос ма́йим"
       }
     },
     {
@@ -3800,7 +3821,9 @@
       "example": {
         "he": "צלחת נקייה",
         "ru": "чистая тарелка",
-        "en": "a clean plate"
+        "en": "a clean plate",
+        "he_niqqud": "צַלַּחַת נְקִיָּה",
+        "pronunciation_ru": "цала́хат нэкия́"
       }
     },
     {
@@ -3815,7 +3838,9 @@
       "example": {
         "he": "כפית סוכר",
         "ru": "чайная ложка сахара",
-        "en": "a teaspoon of sugar"
+        "en": "a teaspoon of sugar",
+        "he_niqqud": "כַּפִּית סֻכָּר",
+        "pronunciation_ru": "капи́т сука́р"
       }
     },
     {
@@ -3830,7 +3855,9 @@
       "example": {
         "he": "סכין חד",
         "ru": "острый нож",
-        "en": "a sharp knife"
+        "en": "a sharp knife",
+        "he_niqqud": "סַכִּין חַד",
+        "pronunciation_ru": "саки́н хад"
       },
       "notes_ru": "В современном употреблении встречается также согласование в женском роде."
     },
@@ -3846,7 +3873,9 @@
       "example": {
         "he": "מזלג וסכין",
         "ru": "вилка и нож",
-        "en": "a fork and knife"
+        "en": "a fork and knife",
+        "he_niqqud": "מַזְלֵג וְסַכִּין",
+        "pronunciation_ru": "мазлэ́г вэсаки́н"
       }
     },
     {
@@ -3861,7 +3890,9 @@
       "example": {
         "he": "בקבוק מים",
         "ru": "бутылка воды",
-        "en": "a bottle of water"
+        "en": "a bottle of water",
+        "he_niqqud": "בַּקְבּוּק מַיִם",
+        "pronunciation_ru": "бакбу́к ма́йим"
       }
     },
     {
@@ -3876,7 +3907,9 @@
       "example": {
         "he": "ארוחת בוקר",
         "ru": "завтрак",
-        "en": "breakfast"
+        "en": "breakfast",
+        "he_niqqud": "אֲרוּחַת בֹּקֶר",
+        "pronunciation_ru": "аруха́т бо́кэр"
       }
     },
     {
@@ -3891,7 +3924,9 @@
       "example": {
         "he": "רחוב שקט",
         "ru": "тихая улица",
-        "en": "a quiet street"
+        "en": "a quiet street",
+        "he_niqqud": "רְחוֹב שָׁקֵט",
+        "pronunciation_ru": "рэхо́в шакэ́т"
       }
     },
     {
@@ -3906,7 +3941,9 @@
       "example": {
         "he": "עיר גדולה",
         "ru": "большой город",
-        "en": "a big city"
+        "en": "a big city",
+        "he_niqqud": "עִיר גְּדוֹלָה",
+        "pronunciation_ru": "ир гдола́"
       }
     },
     {
@@ -3921,7 +3958,9 @@
       "example": {
         "he": "מדינה קטנה",
         "ru": "маленькая страна",
-        "en": "a small country"
+        "en": "a small country",
+        "he_niqqud": "מְדִינָה קְטַנָּה",
+        "pronunciation_ru": "мэдина́ ктана́"
       }
     },
     {
@@ -3936,7 +3975,9 @@
       "example": {
         "he": "דבר חשוב",
         "ru": "важная вещь",
-        "en": "an important thing"
+        "en": "an important thing",
+        "he_niqqud": "דָּבָר חָשׁוּב",
+        "pronunciation_ru": "дава́р хашу́в"
       }
     },
     {
@@ -3951,7 +3992,9 @@
       "example": {
         "he": "מקום טוב",
         "ru": "хорошее место",
-        "en": "a good place"
+        "en": "a good place",
+        "he_niqqud": "מָקוֹם טוֹב",
+        "pronunciation_ru": "мако́м тов"
       }
     },
     {
@@ -3966,7 +4009,9 @@
       "example": {
         "he": "חנות בגדים",
         "ru": "магазин одежды",
-        "en": "a clothing store"
+        "en": "a clothing store",
+        "he_niqqud": "חֲנוּת בְּגָדִים",
+        "pronunciation_ru": "хану́т бгади́м"
       }
     },
     {
@@ -3981,7 +4026,9 @@
       "example": {
         "he": "ללכת לשוק",
         "ru": "идти на рынок",
-        "en": "to go to the market"
+        "en": "to go to the market",
+        "he_niqqud": "לָלֶכֶת לַשּׁוּק",
+        "pronunciation_ru": "лале́хет лашу́к"
       }
     },
     {
@@ -3996,9 +4043,11 @@
       "example": {
         "he": "סופרמרקט קרוב",
         "ru": "ближайший супермаркет",
-        "en": "a nearby supermarket"
+        "en": "a nearby supermarket",
+        "he_niqqud": "סוּפֶּרְמַרְקֶט קָרוֹב",
+        "pronunciation_ru": "су́пэрмаркет каро́в"
       },
-      "notes_ru": "Заимствованное слово; ударение в разговорной речи может варьироваться."
+      "notes_ru": "Заимствованное слово: произношение и ударение могут варьироваться."
     },
     {
       "id": "he-219",
@@ -4012,7 +4061,9 @@
       "example": {
         "he": "עבודה חדשה",
         "ru": "новая работа",
-        "en": "a new job"
+        "en": "a new job",
+        "he_niqqud": "עֲבוֹדָה חֲדָשָׁה",
+        "pronunciation_ru": "авода́ хадаша́"
       }
     },
     {
@@ -4027,7 +4078,9 @@
       "example": {
         "he": "מפעל גדול",
         "ru": "большой завод",
-        "en": "a large factory"
+        "en": "a large factory",
+        "he_niqqud": "מִפְעָל גָּדוֹל",
+        "pronunciation_ru": "мифа́ль гадо́ль"
       }
     },
     {
@@ -4042,7 +4095,9 @@
       "example": {
         "he": "משרד קטן",
         "ru": "маленький офис",
-        "en": "a small office"
+        "en": "a small office",
+        "he_niqqud": "מִשְׂרָד קָטָן",
+        "pronunciation_ru": "мисра́д ката́н"
       }
     },
     {
@@ -4057,7 +4112,9 @@
       "example": {
         "he": "תחנת אוטובוס",
         "ru": "автобусная остановка",
-        "en": "a bus stop"
+        "en": "a bus stop",
+        "he_niqqud": "תַּחֲנַת אוֹטוֹבּוּס",
+        "pronunciation_ru": "тахана́т о́тобус"
       }
     },
     {
@@ -4072,7 +4129,9 @@
       "example": {
         "he": "לנסוע באוטובוס",
         "ru": "ехать на автобусе",
-        "en": "to travel by bus"
+        "en": "to travel by bus",
+        "he_niqqud": "לִנְסֹעַ בָּאוֹטוֹבּוּס",
+        "pronunciation_ru": "линсо́а бао́тобус"
       }
     },
     {
@@ -4087,7 +4146,9 @@
       "example": {
         "he": "רכבת מהירה",
         "ru": "скорый поезд",
-        "en": "a fast train"
+        "en": "a fast train",
+        "he_niqqud": "רַכֶּבֶת מְהִירָה",
+        "pronunciation_ru": "ракэ́вэт мэhира́"
       }
     },
     {
@@ -4102,7 +4163,9 @@
       "example": {
         "he": "מכונית חדשה",
         "ru": "новая машина",
-        "en": "a new car"
+        "en": "a new car",
+        "he_niqqud": "מְכוֹנִית חֲדָשָׁה",
+        "pronunciation_ru": "мэхони́т хадаша́"
       }
     },
     {
@@ -4117,8 +4180,11 @@
       "example": {
         "he": "בדרך הביתה",
         "ru": "по дороге домой",
-        "en": "on the way home"
-      }
+        "en": "on the way home",
+        "he_niqqud": "בַּדֶּרֶךְ הַבַּיְתָה",
+        "pronunciation_ru": "бадэ́рэх hаба́йта"
+      },
+      "notes_ru": "Употребляется в мужском и женском роде; в современном языке обычно в женском."
     },
     {
       "id": "he-227",
@@ -4132,7 +4198,9 @@
       "example": {
         "he": "כביש ראשי",
         "ru": "главная дорога",
-        "en": "a main road"
+        "en": "a main road",
+        "he_niqqud": "כְּבִישׁ רָאשִׁי",
+        "pronunciation_ru": "квиш раши́"
       }
     },
     {
@@ -4147,7 +4215,9 @@
       "example": {
         "he": "אין בעיה",
         "ru": "без проблем",
-        "en": "no problem"
+        "en": "no problem",
+        "he_niqqud": "אֵין בְּעָיָה",
+        "pronunciation_ru": "эйн бэая́"
       }
     },
     {
@@ -4162,7 +4232,9 @@
       "example": {
         "he": "כרטיס לרכבת",
         "ru": "билет на поезд",
-        "en": "a train ticket"
+        "en": "a train ticket",
+        "he_niqqud": "כַּרְטִיס לָרַכֶּבֶת",
+        "pronunciation_ru": "карти́с ларакэ́вэт"
       }
     },
     {
@@ -4177,7 +4249,9 @@
       "example": {
         "he": "מחיר טוב",
         "ru": "хорошая цена",
-        "en": "a good price"
+        "en": "a good price",
+        "he_niqqud": "מְחִיר טוֹב",
+        "pronunciation_ru": "мэхи́р тов"
       }
     },
     {
@@ -4192,7 +4266,9 @@
       "example": {
         "he": "חשבון, בבקשה",
         "ru": "счёт, пожалуйста",
-        "en": "the bill, please"
+        "en": "the bill, please",
+        "he_niqqud": "חֶשְׁבּוֹן, בְּבַקָּשָׁה",
+        "pronunciation_ru": "хэшбо́н, бэвакаша́"
       }
     },
     {
@@ -4207,7 +4283,9 @@
       "example": {
         "he": "חשבון בנק",
         "ru": "банковский счёт",
-        "en": "a bank account"
+        "en": "a bank account",
+        "he_niqqud": "חֶשְׁבּוֹן בַּנְק",
+        "pronunciation_ru": "хэшбо́н банк"
       }
     },
     {
@@ -4222,7 +4300,9 @@
       "example": {
         "he": "סניף דואר",
         "ru": "почтовое отделение",
-        "en": "a post office"
+        "en": "a post office",
+        "he_niqqud": "סְנִיף דֹּאַר",
+        "pronunciation_ru": "сниф до́ар"
       }
     },
     {
@@ -4237,7 +4317,9 @@
       "example": {
         "he": "מרפאה קרובה",
         "ru": "ближайшая поликлиника",
-        "en": "a nearby clinic"
+        "en": "a nearby clinic",
+        "he_niqqud": "מִרְפָּאָה קְרוֹבָה",
+        "pronunciation_ru": "мирпаа́ крова́"
       }
     },
     {
@@ -4252,7 +4334,9 @@
       "example": {
         "he": "מסעדה טובה",
         "ru": "хороший ресторан",
-        "en": "a good restaurant"
+        "en": "a good restaurant",
+        "he_niqqud": "מִסְעָדָה טוֹבָה",
+        "pronunciation_ru": "мисъада́ това́"
       }
     },
     {
@@ -4267,7 +4351,9 @@
       "example": {
         "he": "שפה חדשה",
         "ru": "новый язык",
-        "en": "a new language"
+        "en": "a new language",
+        "he_niqqud": "שָׂפָה חֲדָשָׁה",
+        "pronunciation_ru": "сафа́ хадаша́"
       }
     },
     {
@@ -4282,7 +4368,9 @@
       "example": {
         "he": "ליד הים",
         "ru": "рядом с морем",
-        "en": "near the sea"
+        "en": "near the sea",
+        "he_niqqud": "לְיַד הַיָּם",
+        "pronunciation_ru": "лэя́д hая́м"
       }
     },
     {
@@ -4297,14 +4385,16 @@
       "example": {
         "he": "אני לומד עברית",
         "ru": "я учу иврит",
-        "en": "I am learning Hebrew"
+        "en": "I am learning Hebrew",
+        "he_niqqud": "אֲנִי לוֹמֵד עִבְרִית",
+        "pronunciation_ru": "ани́ ломэ́д иври́т"
       }
     },
     {
       "id": "he-239",
       "category": "city_work_services",
       "he": "כתובת",
-      "pronunciation_ru": "кто́вет",
+      "pronunciation_ru": "кто́вэт",
       "ru": "адрес",
       "he_niqqud": "כְּתֹבֶת",
       "en": "address",
@@ -4312,7 +4402,9 @@
       "example": {
         "he": "מה הכתובת?",
         "ru": "какой адрес?",
-        "en": "what is the address?"
+        "en": "what is the address?",
+        "he_niqqud": "מַה הַכְּתֹבֶת?",
+        "pronunciation_ru": "ма hакто́вэт?"
       }
     },
     {
@@ -4327,7 +4419,9 @@
       "example": {
         "he": "שאלה טובה",
         "ru": "хороший вопрос",
-        "en": "a good question"
+        "en": "a good question",
+        "he_niqqud": "שְׁאֵלָה טוֹבָה",
+        "pronunciation_ru": "шээла́ това́"
       }
     },
     {
@@ -4342,7 +4436,9 @@
       "example": {
         "he": "אפס מעלות",
         "ru": "ноль градусов",
-        "en": "zero degrees"
+        "en": "zero degrees",
+        "he_niqqud": "אֶפֶס מַעֲלוֹת",
+        "pronunciation_ru": "э́фэс маало́т"
       }
     },
     {
@@ -4355,12 +4451,15 @@
       "en": "one (m.)",
       "grammar": "num:m",
       "forms": {
-        "feminine_niqqud": "אַחַת"
+        "feminine_niqqud": "אַחַת",
+        "feminine_pronunciation_ru": "аха́т"
       },
       "example": {
         "he": "יום אחד",
         "ru": "один день",
-        "en": "one day"
+        "en": "one day",
+        "he_niqqud": "יוֹם אֶחָד",
+        "pronunciation_ru": "йом эха́д"
       }
     },
     {
@@ -4373,12 +4472,15 @@
       "en": "two (m.)",
       "grammar": "num:m",
       "forms": {
-        "feminine_niqqud": "שְׁתַּיִם"
+        "feminine_niqqud": "שְׁתַּיִם",
+        "feminine_pronunciation_ru": "шта́йим"
       },
       "example": {
         "he": "שני ימים",
         "ru": "два дня",
-        "en": "two days"
+        "en": "two days",
+        "he_niqqud": "שְׁנֵי יָמִים",
+        "pronunciation_ru": "шнэй ями́м"
       },
       "notes_ru": "Перед существительным: שני (м.), שתי (ж.)."
     },
@@ -4392,12 +4494,15 @@
       "en": "three (m.)",
       "grammar": "num:m",
       "forms": {
-        "feminine_niqqud": "שָׁלֹשׁ"
+        "feminine_niqqud": "שָׁלֹשׁ",
+        "feminine_pronunciation_ru": "шало́ш"
       },
       "example": {
         "he": "שלושה ימים",
         "ru": "три дня",
-        "en": "three days"
+        "en": "three days",
+        "he_niqqud": "שְׁלֹשָׁה יָמִים",
+        "pronunciation_ru": "шлоша́ ями́м"
       }
     },
     {
@@ -4410,12 +4515,15 @@
       "en": "four (m.)",
       "grammar": "num:m",
       "forms": {
-        "feminine_niqqud": "אַרְבַּע"
+        "feminine_niqqud": "אַרְבַּע",
+        "feminine_pronunciation_ru": "а́рба"
       },
       "example": {
         "he": "ארבעה ימים",
         "ru": "четыре дня",
-        "en": "four days"
+        "en": "four days",
+        "he_niqqud": "אַרְבָּעָה יָמִים",
+        "pronunciation_ru": "арбаа́ ями́м"
       }
     },
     {
@@ -4428,12 +4536,15 @@
       "en": "five (m.)",
       "grammar": "num:m",
       "forms": {
-        "feminine_niqqud": "חָמֵשׁ"
+        "feminine_niqqud": "חָמֵשׁ",
+        "feminine_pronunciation_ru": "хамэ́ш"
       },
       "example": {
         "he": "חמישה ימים",
         "ru": "пять дней",
-        "en": "five days"
+        "en": "five days",
+        "he_niqqud": "חֲמִשָּׁה יָמִים",
+        "pronunciation_ru": "хамиша́ ями́м"
       }
     },
     {
@@ -4446,12 +4557,15 @@
       "en": "six (m.)",
       "grammar": "num:m",
       "forms": {
-        "feminine_niqqud": "שֵׁשׁ"
+        "feminine_niqqud": "שֵׁשׁ",
+        "feminine_pronunciation_ru": "шэш"
       },
       "example": {
         "he": "שישה ימים",
         "ru": "шесть дней",
-        "en": "six days"
+        "en": "six days",
+        "he_niqqud": "שִׁשָּׁה יָמִים",
+        "pronunciation_ru": "шиша́ ями́м"
       }
     },
     {
@@ -4464,12 +4578,15 @@
       "en": "seven (m.)",
       "grammar": "num:m",
       "forms": {
-        "feminine_niqqud": "שֶׁבַע"
+        "feminine_niqqud": "שֶׁבַע",
+        "feminine_pronunciation_ru": "шэ́ва"
       },
       "example": {
         "he": "שבעה ימים",
         "ru": "семь дней",
-        "en": "seven days"
+        "en": "seven days",
+        "he_niqqud": "שִׁבְעָה יָמִים",
+        "pronunciation_ru": "шивъа́ ями́м"
       }
     },
     {
@@ -4482,14 +4599,17 @@
       "en": "eight (m.)",
       "grammar": "num:m",
       "forms": {
-        "feminine_niqqud": "שְׁמוֹנֶה"
+        "feminine_niqqud": "שְׁמוֹנֶה",
+        "feminine_pronunciation_ru": "шмо́нэ"
       },
       "example": {
         "he": "שמונה ימים",
         "ru": "восемь дней",
-        "en": "eight days"
+        "en": "eight days",
+        "he_niqqud": "שְׁמוֹנָה יָמִים",
+        "pronunciation_ru": "шмона́ ями́м"
       },
-      "notes_ru": "Мужская форма shmoná; женская shmóne используется также при счёте без существительного."
+      "notes_ru": "Мужская форма шмона́, женская шмо́нэ. При отвлечённом счёте употребляется женская форма."
     },
     {
       "id": "he-250",
@@ -4501,12 +4621,15 @@
       "en": "nine (m.)",
       "grammar": "num:m",
       "forms": {
-        "feminine_niqqud": "תֵּשַׁע"
+        "feminine_niqqud": "תֵּשַׁע",
+        "feminine_pronunciation_ru": "тэ́ша"
       },
       "example": {
         "he": "תשעה ימים",
         "ru": "девять дней",
-        "en": "nine days"
+        "en": "nine days",
+        "he_niqqud": "תִּשְׁעָה יָמִים",
+        "pronunciation_ru": "тишъа́ ями́м"
       }
     },
     {
@@ -4519,12 +4642,15 @@
       "en": "ten (m.)",
       "grammar": "num:m",
       "forms": {
-        "feminine_niqqud": "עֶשֶׂר"
+        "feminine_niqqud": "עֶשֶׂר",
+        "feminine_pronunciation_ru": "э́сэр"
       },
       "example": {
         "he": "עשרה ימים",
         "ru": "десять дней",
-        "en": "ten days"
+        "en": "ten days",
+        "he_niqqud": "עֲשָׂרָה יָמִים",
+        "pronunciation_ru": "асара́ ями́м"
       }
     },
     {
@@ -4539,7 +4665,9 @@
       "example": {
         "he": "יום טוב",
         "ru": "хороший день",
-        "en": "a good day"
+        "en": "a good day",
+        "he_niqqud": "יוֹם טוֹב",
+        "pronunciation_ru": "йом тов"
       }
     },
     {
@@ -4554,7 +4682,9 @@
       "example": {
         "he": "לילה טוב",
         "ru": "спокойной ночи",
-        "en": "good night"
+        "en": "good night",
+        "he_niqqud": "לַיְלָה טוֹב",
+        "pronunciation_ru": "ла́йла тов"
       }
     },
     {
@@ -4569,7 +4699,9 @@
       "example": {
         "he": "בוקר טוב",
         "ru": "доброе утро",
-        "en": "good morning"
+        "en": "good morning",
+        "he_niqqud": "בֹּקֶר טוֹב",
+        "pronunciation_ru": "бо́кэр тов"
       }
     },
     {
@@ -4584,7 +4716,9 @@
       "example": {
         "he": "ערב טוב",
         "ru": "добрый вечер",
-        "en": "good evening"
+        "en": "good evening",
+        "he_niqqud": "עֶרֶב טוֹב",
+        "pronunciation_ru": "э́рэв тов"
       }
     },
     {
@@ -4597,11 +4731,14 @@
       "en": "noon; midday",
       "grammar": "n:mdual",
       "example": {
-        "he": "ארוחת צהריים",
+        "he": "ארוחת צוהריים",
         "ru": "обед",
-        "en": "lunch"
+        "en": "lunch",
+        "he_niqqud": "אֲרוּחַת צָהֳרַיִם",
+        "pronunciation_ru": "аруха́т цоhора́йим"
       },
-      "notes_ru": "Распространённое написание צהריים; Академия рекомендует צוהריים без огласовок."
+      "notes_ru": "Нормативное полное написание без огласовок — צוהריים; распространённый вариант צהריים сохранён как исходный заголовок.",
+      "he_standard": "צוהריים"
     },
     {
       "id": "he-257",
@@ -4615,7 +4752,9 @@
       "example": {
         "he": "שעה אחת",
         "ru": "один час",
-        "en": "one hour"
+        "en": "one hour",
+        "he_niqqud": "שָׁעָה אַחַת",
+        "pronunciation_ru": "шаа́ аха́т"
       }
     },
     {
@@ -4630,7 +4769,9 @@
       "example": {
         "he": "דקה אחת",
         "ru": "одна минута",
-        "en": "one minute"
+        "en": "one minute",
+        "he_niqqud": "דַּקָּה אַחַת",
+        "pronunciation_ru": "дака́ аха́т"
       }
     },
     {
@@ -4643,9 +4784,11 @@
       "en": "week",
       "grammar": "n:m",
       "example": {
-        "he": "שבוע הבא",
+        "he": "השבוע הבא",
         "ru": "следующая неделя",
-        "en": "next week"
+        "en": "next week",
+        "he_niqqud": "הַשָּׁבוּעַ הַבָּא",
+        "pronunciation_ru": "hашаву́а hаба́"
       }
     },
     {
@@ -4660,7 +4803,9 @@
       "example": {
         "he": "חודש אחד",
         "ru": "один месяц",
-        "en": "one month"
+        "en": "one month",
+        "he_niqqud": "חֹדֶשׁ אֶחָד",
+        "pronunciation_ru": "хо́дэш эха́д"
       }
     },
     {
@@ -4675,7 +4820,9 @@
       "example": {
         "he": "שנה חדשה",
         "ru": "новый год",
-        "en": "a new year"
+        "en": "a new year",
+        "he_niqqud": "שָׁנָה חֲדָשָׁה",
+        "pronunciation_ru": "шана́ хадаша́"
       }
     },
     {
@@ -4690,7 +4837,9 @@
       "example": {
         "he": "היום אני עובד",
         "ru": "сегодня я работаю",
-        "en": "I work today"
+        "en": "I work today",
+        "he_niqqud": "הַיּוֹם אֲנִי עוֹבֵד",
+        "pronunciation_ru": "hайо́м ани́ овэ́д"
       }
     },
     {
@@ -4705,7 +4854,9 @@
       "example": {
         "he": "אתמול בערב",
         "ru": "вчера вечером",
-        "en": "yesterday evening"
+        "en": "yesterday evening",
+        "he_niqqud": "אֶתְמוֹל בָּעֶרֶב",
+        "pronunciation_ru": "этмо́ль баэ́рэв"
       }
     },
     {
@@ -4720,7 +4871,9 @@
       "example": {
         "he": "מחר בבוקר",
         "ru": "завтра утром",
-        "en": "tomorrow morning"
+        "en": "tomorrow morning",
+        "he_niqqud": "מָחָר בַּבֹּקֶר",
+        "pronunciation_ru": "маха́р бабо́кэр"
       }
     },
     {
@@ -4735,7 +4888,9 @@
       "example": {
         "he": "אין זמן",
         "ru": "нет времени",
-        "en": "there is no time"
+        "en": "there is no time",
+        "he_niqqud": "אֵין זְמַן",
+        "pronunciation_ru": "эйн зман"
       }
     },
     {
@@ -4750,7 +4905,9 @@
       "example": {
         "he": "רגע אחד",
         "ru": "один момент",
-        "en": "one moment"
+        "en": "one moment",
+        "he_niqqud": "רֶגַע אֶחָד",
+        "pronunciation_ru": "рэ́га эха́д"
       }
     },
     {
@@ -4765,7 +4922,9 @@
       "example": {
         "he": "עוד פעם",
         "ru": "ещё раз",
-        "en": "one more time"
+        "en": "one more time",
+        "he_niqqud": "עוֹד פַּעַם",
+        "pronunciation_ru": "од па́ам"
       }
     },
     {
@@ -4783,7 +4942,9 @@
       "example": {
         "he": "לקום מוקדם",
         "ru": "вставать рано",
-        "en": "to get up early"
+        "en": "to get up early",
+        "he_niqqud": "לָקוּם מֻקְדָּם",
+        "pronunciation_ru": "лаку́м мукда́м"
       }
     },
     {
@@ -4801,7 +4962,9 @@
       "example": {
         "he": "לחזור מאוחר",
         "ru": "возвращаться поздно",
-        "en": "to come back late"
+        "en": "to come back late",
+        "he_niqqud": "לַחֲזֹר מְאֻחָר",
+        "pronunciation_ru": "лахзо́р мэуха́р"
       }
     },
     {
@@ -4816,7 +4979,9 @@
       "example": {
         "he": "יום חופש",
         "ru": "выходной день",
-        "en": "a day off"
+        "en": "a day off",
+        "he_niqqud": "יוֹם חֹפֶשׁ",
+        "pronunciation_ru": "йом хо́фэш"
       }
     },
     {
@@ -4834,7 +4999,9 @@
       "example": {
         "he": "ספר טוב",
         "ru": "хорошая книга",
-        "en": "a good book"
+        "en": "a good book",
+        "he_niqqud": "סֵפֶר טוֹב",
+        "pronunciation_ru": "сэ́фэр тов"
       }
     },
     {
@@ -4852,7 +5019,9 @@
       "example": {
         "he": "רעיון רע",
         "ru": "плохая идея",
-        "en": "a bad idea"
+        "en": "a bad idea",
+        "he_niqqud": "רַעְיוֹן רַע",
+        "pronunciation_ru": "райо́н ра"
       }
     },
     {
@@ -4870,7 +5039,9 @@
       "example": {
         "he": "בית גדול",
         "ru": "большой дом",
-        "en": "a big house"
+        "en": "a big house",
+        "he_niqqud": "בַּיִת גָּדוֹל",
+        "pronunciation_ru": "ба́йит гадо́ль"
       }
     },
     {
@@ -4888,7 +5059,9 @@
       "example": {
         "he": "חדר קטן",
         "ru": "маленькая комната",
-        "en": "a small room"
+        "en": "a small room",
+        "he_niqqud": "חֶדֶר קָטָן",
+        "pronunciation_ru": "хэ́дэр ката́н"
       }
     },
     {
@@ -4906,7 +5079,9 @@
       "example": {
         "he": "טלפון חדש",
         "ru": "новый телефон",
-        "en": "a new phone"
+        "en": "a new phone",
+        "he_niqqud": "טֶלֶפוֹן חָדָשׁ",
+        "pronunciation_ru": "тэлефо́н хада́ш"
       }
     },
     {
@@ -4924,7 +5099,9 @@
       "example": {
         "he": "בית ישן",
         "ru": "старый дом",
-        "en": "an old house"
+        "en": "an old house",
+        "he_niqqud": "בַּיִת יָשָׁן",
+        "pronunciation_ru": "ба́йит яша́н"
       }
     },
     {
@@ -4942,7 +5119,9 @@
       "example": {
         "he": "תה חם",
         "ru": "горячий чай",
-        "en": "hot tea"
+        "en": "hot tea",
+        "he_niqqud": "תֵּה חַם",
+        "pronunciation_ru": "тэ хам"
       }
     },
     {
@@ -4960,7 +5139,9 @@
       "example": {
         "he": "יום קר",
         "ru": "холодный день",
-        "en": "a cold day"
+        "en": "a cold day",
+        "he_niqqud": "יוֹם קַר",
+        "pronunciation_ru": "йом кар"
       }
     },
     {
@@ -4978,7 +5159,9 @@
       "example": {
         "he": "תיק קל",
         "ru": "лёгкая сумка",
-        "en": "a light bag"
+        "en": "a light bag",
+        "he_niqqud": "תִּיק קַל",
+        "pronunciation_ru": "тик каль"
       }
     },
     {
@@ -4996,7 +5179,9 @@
       "example": {
         "he": "יום קשה",
         "ru": "трудный день",
-        "en": "a difficult day"
+        "en": "a difficult day",
+        "he_niqqud": "יוֹם קָשֶׁה",
+        "pronunciation_ru": "йом кашэ́"
       }
     },
     {
@@ -5014,7 +5199,9 @@
       "example": {
         "he": "מחשב מהיר",
         "ru": "быстрый компьютер",
-        "en": "a fast computer"
+        "en": "a fast computer",
+        "he_niqqud": "מַחְשֵׁב מָהִיר",
+        "pronunciation_ru": "махшэ́в маhи́р"
       }
     },
     {
@@ -5032,7 +5219,9 @@
       "example": {
         "he": "אוטובוס איטי",
         "ru": "медленный автобус",
-        "en": "a slow bus"
+        "en": "a slow bus",
+        "he_niqqud": "אוֹטוֹבּוּס אִטִּי",
+        "pronunciation_ru": "о́тобус ити́"
       }
     },
     {
@@ -5050,7 +5239,9 @@
       "example": {
         "he": "מקום יפה",
         "ru": "красивое место",
-        "en": "a beautiful place"
+        "en": "a beautiful place",
+        "he_niqqud": "מָקוֹם יָפֶה",
+        "pronunciation_ru": "мако́м яфэ́"
       }
     },
     {
@@ -5068,7 +5259,9 @@
       "example": {
         "he": "טלפון יקר",
         "ru": "дорогой телефон",
-        "en": "an expensive phone"
+        "en": "an expensive phone",
+        "he_niqqud": "טֶלֶפוֹן יָקָר",
+        "pronunciation_ru": "тэлефо́н яка́р"
       }
     },
     {
@@ -5086,7 +5279,9 @@
       "example": {
         "he": "מוצר זול",
         "ru": "дешёвый товар",
-        "en": "an inexpensive product"
+        "en": "an inexpensive product",
+        "he_niqqud": "מוּצָר זוֹל",
+        "pronunciation_ru": "муца́р золь"
       }
     },
     {
@@ -5104,7 +5299,9 @@
       "example": {
         "he": "חלון פתוח",
         "ru": "открытое окно",
-        "en": "an open window"
+        "en": "an open window",
+        "he_niqqud": "חַלּוֹן פָּתוּחַ",
+        "pronunciation_ru": "хало́н пату́ах"
       }
     },
     {
@@ -5122,7 +5319,9 @@
       "example": {
         "he": "מקום סגור",
         "ru": "закрытое место",
-        "en": "a closed place"
+        "en": "a closed place",
+        "he_niqqud": "מָקוֹם סָגוּר",
+        "pronunciation_ru": "мако́м сагу́р"
       }
     },
     {
@@ -5140,7 +5339,9 @@
       "example": {
         "he": "בקבוק מלא",
         "ru": "полная бутылка",
-        "en": "a full bottle"
+        "en": "a full bottle",
+        "he_niqqud": "בַּקְבּוּק מָלֵא",
+        "pronunciation_ru": "бакбу́к малэ́"
       }
     },
     {
@@ -5158,7 +5359,9 @@
       "example": {
         "he": "חדר ריק",
         "ru": "пустая комната",
-        "en": "an empty room"
+        "en": "an empty room",
+        "he_niqqud": "חֶדֶר רֵיק",
+        "pronunciation_ru": "хэ́дэр рэйк"
       }
     },
     {
@@ -5176,7 +5379,9 @@
       "example": {
         "he": "חדר נקי",
         "ru": "чистая комната",
-        "en": "a clean room"
+        "en": "a clean room",
+        "he_niqqud": "חֶדֶר נָקִי",
+        "pronunciation_ru": "хэ́дэр наки́"
       }
     },
     {
@@ -5194,7 +5399,9 @@
       "example": {
         "he": "שולחן מלוכלך",
         "ru": "грязный стол",
-        "en": "a dirty table"
+        "en": "a dirty table",
+        "he_niqqud": "שֻׁלְחָן מְלֻכְלָךְ",
+        "pronunciation_ru": "шульха́н мэлухла́х"
       }
     },
     {
@@ -5212,7 +5419,9 @@
       "example": {
         "he": "ילד שמח",
         "ru": "радостный ребёнок",
-        "en": "a happy child"
+        "en": "a happy child",
+        "he_niqqud": "יֶלֶד שָׂמֵחַ",
+        "pronunciation_ru": "е́лэд самэ́ах"
       }
     },
     {
@@ -5230,7 +5439,9 @@
       "example": {
         "he": "ילד עצוב",
         "ru": "грустный ребёнок",
-        "en": "a sad child"
+        "en": "a sad child",
+        "he_niqqud": "יֶלֶד עָצוּב",
+        "pronunciation_ru": "е́лэд ацу́в"
       }
     },
     {
@@ -5248,7 +5459,9 @@
       "example": {
         "he": "אני עייף",
         "ru": "я устал",
-        "en": "I am tired"
+        "en": "I am tired",
+        "he_niqqud": "אֲנִי עָיֵף",
+        "pronunciation_ru": "ани́ айэ́ф"
       }
     },
     {
@@ -5266,7 +5479,9 @@
       "example": {
         "he": "אני רעב",
         "ru": "я голоден",
-        "en": "I am hungry"
+        "en": "I am hungry",
+        "he_niqqud": "אֲנִי רָעֵב",
+        "pronunciation_ru": "ани́ раэ́в"
       }
     },
     {
@@ -5284,7 +5499,9 @@
       "example": {
         "he": "אני צמא",
         "ru": "я хочу пить",
-        "en": "I am thirsty"
+        "en": "I am thirsty",
+        "he_niqqud": "אֲנִי צָמֵא",
+        "pronunciation_ru": "ани́ цамэ́"
       }
     },
     {
@@ -5292,7 +5509,7 @@
       "category": "qualities_states",
       "he": "צריך",
       "pronunciation_ru": "цари́х",
-      "ru": "нужно; нуждается",
+      "ru": "нуждаться; быть должным; нужно",
       "he_niqqud": "צָרִיךְ",
       "en": "need; have to",
       "grammar": "modal:m",
@@ -5302,8 +5519,11 @@
       "example": {
         "he": "אני צריך מים",
         "ru": "мне нужна вода",
-        "en": "I need water"
-      }
+        "en": "I need water",
+        "he_niqqud": "אֲנִי צָרִיךְ מַיִם",
+        "pronunciation_ru": "ани́ цари́х ма́йим"
+      },
+      "notes_ru": "Согласуется с подлежащим: אני צריך (м.), אני צריכה (ж.)."
     },
     {
       "id": "he-298",
@@ -5320,7 +5540,9 @@
       "example": {
         "he": "אני יכול לעזור",
         "ru": "я могу помочь",
-        "en": "I can help"
+        "en": "I can help",
+        "he_niqqud": "אֲנִי יָכוֹל לַעֲזֹר",
+        "pronunciation_ru": "ани́ яхо́ль лаазо́р"
       }
     },
     {
@@ -5338,7 +5560,9 @@
       "example": {
         "he": "דבר חשוב",
         "ru": "важная вещь",
-        "en": "an important thing"
+        "en": "an important thing",
+        "he_niqqud": "דָּבָר חָשׁוּב",
+        "pronunciation_ru": "дава́р хашу́в"
       }
     },
     {
@@ -5356,7 +5580,9 @@
       "example": {
         "he": "זה נכון",
         "ru": "это верно",
-        "en": "that is correct"
+        "en": "that is correct",
+        "he_niqqud": "זֶה נָכוֹן",
+        "pronunciation_ru": "зэ нахо́н"
       }
     }
   ]
