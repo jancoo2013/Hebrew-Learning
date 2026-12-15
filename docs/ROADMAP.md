@@ -28,6 +28,7 @@ Updated: 2026-12-15. Planning document only; not authorization to implement futu
 | HEB-11 (proposed) | Complete sentences, contextual grammar and adaptive progression | Future; after phrase exercises and content validation |
 | HEB-12 (proposed) | Optional external AI conversation handoff via clipboard | Future; can precede internal dialogues once meaningful lesson context exists |
 | HEB-13 (proposed) | Short offline interactive dialogues inside application | Future; evaluate scripted/branching dialogue first; no cloud dependency or embedded LLM assumed |
+| HEB-14 (proposed) | Import Hebrew audio, local transcription and interactive listening practice | Future; after core voice integration; validate long-form recognition and translation separately |
 
 ## Adaptive assessment decisions
 - Reuse the same learning cards, hiding answers and explanations according to the exercise.
@@ -45,6 +46,19 @@ At completion of a suitable lesson, offer a single optional action «Скопи�
 - Generate only the learning context necessary for the conversation; exclude names, account/device identifiers, audio recordings and unrelated history. Copy only on explicit action. Do not transmit automatically, launch a specific provider, embed an API key, require an external account or add INTERNET permission. External assistant processing is outside app control; the Android system or selected assistant may display/store clipboard content. Use platform privacy features where appropriate.
 - No dependency on internal dialogues: external practice can be introduced earlier, with phrases or even suitable word lessons, when lesson context is sufficiently meaningful. Core learning and assessment remain fully functional without external AI.
 - No implementation, provider selection, payload schema or release commitment at this stage.
+
+## Future: Hebrew audio import and collaborative listening practice (owner direction)
+
+Use authentic Hebrew audio as optional learning material rather than relying exclusively on prepared lessons. This is a future feature, not authorization to implement it now.
+
+- Import local audio files and supported voice messages through Android's file picker and share target (for example, WhatsApp, Telegram and Signal). Import only on explicit user action; no automatic access to conversations or remote upload.
+- Decode supported audio formats to the recognition engine's required PCM format and transcribe locally with Zipformer2 INT8. Evaluate long recordings, segmentation, timestamps, conversational Hebrew and multiple speakers separately; do not assume the short-microphone-trial results establish long-form accuracy.
+- Offer replay of short audio segments, an opportunity for the learner to understand or transcribe them independently, then reveal the machine transcript for comparison and joint correction. Allow editing uncertain or incorrect transcription without treating ASR mistakes as learner mistakes.
+- Where a suitable translation module is available, offer translation of selected segments; evaluate translation quality and offline feasibility separately. Allow explicitly selected unfamiliar words and phrases to be added to a personal learning dictionary and review queue.
+- Preserve offline-first operation, local privacy and user control of retained audio/transcripts; no mandatory internet, accounts or paid services. Provide deletion of imported material and derived transcripts. Optional external AI assistance must remain user-initiated and outside the app's core workflow.
+- Consider an optional separately installed/downloaded Whisper Turbo model for long or difficult recordings only after device and accuracy testing. Do not include it in the base APK or require it for learning. Any future in-app downloading/network permission requires a separate design decision.
+- During production voice integration, keep the ASR input contract independent of microphone capture so future file decoding can feed the same engine. The 30-second microphone safety limit and automatic pause endpoint must not be applied to imported files. Preserve streaming/chunked processing and bounded memory for low-cost devices.
+- Acceptance criteria and UI are deferred. No commitment to a particular translation engine, model download mechanism, audio format list, speaker diarization, release date or stage order.
 
 ## Coordination and acceptance
 - Keep HEB-07A and design work isolated; review/accept before merging. The design branch design/heb-04-adaptive-assessment contains detailed assessment rules and preliminary image eligibility, not a completed visual test.
