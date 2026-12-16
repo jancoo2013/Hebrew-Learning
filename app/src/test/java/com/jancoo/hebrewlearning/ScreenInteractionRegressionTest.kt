@@ -112,13 +112,13 @@ class ScreenInteractionRegressionTest {
         // before freezing its clock to test the 2-second feedback window.
         compose.waitForIdle()
         compose.onNodeWithText("Начальная проверка").assertExists()
-        compose.onNodeWithText("Слово 1 из 5").assertExists()
+        compose.onNodeWithText("Слово 1 из 5").assertIsDisplayed()
         val bank = RecognitionBank.questions(catalog.entries)
         val chosen = mutableListOf<String>()
         compose.mainClock.autoAdvance = false
         try {
             for (i in 0..4) {
-                compose.onNodeWithText("Слово ${i + 1} из 5").assertExists()
+                compose.onNodeWithText("Слово ${i + 1} из 5").assertIsDisplayed()
                 val options = compose.onAllNodes(isSelectable())
                 options.assertCountEquals(3)
                 // The displayed Hebrew word determines the valid answer, not a fixed question index.

@@ -82,7 +82,11 @@ internal fun PlacementScreen(entries: List<VocabularyEntry>, difficultyBands: Ma
     }
     val entriesById = remember(entries) { entries.associateBy { it.id } }
     BackHandler(enabled = testing) { testing = false; index = 0; answers = IntArray(5) { -1 }; answer = -1 }
-    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+    // The level picker is taller than a question. Do not carry its scrolled
+    // position into the quiz or hide the next question after answer feedback.
+    val placementScroll = rememberScrollState()
+    LaunchedEffect(testing, index) { placementScroll.scrollTo(0) }
+    Column(Modifier.fillMaxSize().verticalScroll(placementScroll).padding(horizontal = 16.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
         if (!testing) {
             DesignPanel {
                 Text("С чего начнём?", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
