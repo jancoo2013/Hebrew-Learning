@@ -1,0 +1,2112 @@
+{
+  "schema_version": 1,
+  "language": "he",
+  "format": {
+    "container": "wav",
+    "encoding": "pcm_s16le",
+    "sample_rate_hz": 24000,
+    "channels": 1
+  },
+  "entries": [
+    {
+      "id": "he-001",
+      "hebrew": "בית",
+      "pronunciation_ru": "ба́йит",
+      "meaning_ru": "дом",
+      "file": "he-001.wav"
+    },
+    {
+      "id": "he-002",
+      "hebrew": "מים",
+      "pronunciation_ru": "ма́йим",
+      "meaning_ru": "вода",
+      "file": "he-002.wav"
+    },
+    {
+      "id": "he-003",
+      "hebrew": "לאכול",
+      "pronunciation_ru": "леэхо́ль",
+      "meaning_ru": "есть; кушать",
+      "file": "he-003.wav"
+    },
+    {
+      "id": "he-004",
+      "hebrew": "אני",
+      "pronunciation_ru": "ани́",
+      "meaning_ru": "я",
+      "file": "he-004.wav"
+    },
+    {
+      "id": "he-005",
+      "hebrew": "אתה",
+      "pronunciation_ru": "ата́",
+      "meaning_ru": "ты (м.)",
+      "file": "he-005.wav"
+    },
+    {
+      "id": "he-006",
+      "hebrew": "את",
+      "pronunciation_ru": "ат",
+      "meaning_ru": "ты (ж.)",
+      "file": "he-006.wav"
+    },
+    {
+      "id": "he-007",
+      "hebrew": "הוא",
+      "pronunciation_ru": "hу",
+      "meaning_ru": "он",
+      "file": "he-007.wav"
+    },
+    {
+      "id": "he-008",
+      "hebrew": "היא",
+      "pronunciation_ru": "hи",
+      "meaning_ru": "она",
+      "file": "he-008.wav"
+    },
+    {
+      "id": "he-009",
+      "hebrew": "אנחנו",
+      "pronunciation_ru": "ана́хну",
+      "meaning_ru": "мы",
+      "file": "he-009.wav"
+    },
+    {
+      "id": "he-010",
+      "hebrew": "אתם",
+      "pronunciation_ru": "атэ́м",
+      "meaning_ru": "вы (м. или смешанная группа)",
+      "file": "he-010.wav"
+    },
+    {
+      "id": "he-011",
+      "hebrew": "אתן",
+      "pronunciation_ru": "атэ́н",
+      "meaning_ru": "вы (ж.)",
+      "file": "he-011.wav"
+    },
+    {
+      "id": "he-012",
+      "hebrew": "הם",
+      "pronunciation_ru": "hэм",
+      "meaning_ru": "они (м. или смешанная группа)",
+      "file": "he-012.wav"
+    },
+    {
+      "id": "he-013",
+      "hebrew": "הן",
+      "pronunciation_ru": "hэн",
+      "meaning_ru": "они (ж.)",
+      "file": "he-013.wav"
+    },
+    {
+      "id": "he-014",
+      "hebrew": "זה",
+      "pronunciation_ru": "зэ",
+      "meaning_ru": "это; этот",
+      "file": "he-014.wav"
+    },
+    {
+      "id": "he-015",
+      "hebrew": "זאת",
+      "pronunciation_ru": "зот",
+      "meaning_ru": "эта",
+      "file": "he-015.wav"
+    },
+    {
+      "id": "he-016",
+      "hebrew": "אלה",
+      "pronunciation_ru": "э́лэ",
+      "meaning_ru": "эти",
+      "file": "he-016.wav"
+    },
+    {
+      "id": "he-017",
+      "hebrew": "מי",
+      "pronunciation_ru": "ми",
+      "meaning_ru": "кто",
+      "file": "he-017.wav"
+    },
+    {
+      "id": "he-018",
+      "hebrew": "מה",
+      "pronunciation_ru": "ма",
+      "meaning_ru": "что",
+      "file": "he-018.wav"
+    },
+    {
+      "id": "he-019",
+      "hebrew": "איפה",
+      "pronunciation_ru": "э́йфо",
+      "meaning_ru": "где",
+      "file": "he-019.wav"
+    },
+    {
+      "id": "he-020",
+      "hebrew": "מתי",
+      "pronunciation_ru": "мата́й",
+      "meaning_ru": "когда",
+      "file": "he-020.wav"
+    },
+    {
+      "id": "he-021",
+      "hebrew": "למה",
+      "pronunciation_ru": "ла́ма",
+      "meaning_ru": "почему; зачем",
+      "file": "he-021.wav"
+    },
+    {
+      "id": "he-022",
+      "hebrew": "איך",
+      "pronunciation_ru": "эйх",
+      "meaning_ru": "как",
+      "file": "he-022.wav"
+    },
+    {
+      "id": "he-023",
+      "hebrew": "כמה",
+      "pronunciation_ru": "ка́ма",
+      "meaning_ru": "сколько",
+      "file": "he-023.wav"
+    },
+    {
+      "id": "he-024",
+      "hebrew": "כן",
+      "pronunciation_ru": "кэн",
+      "meaning_ru": "да",
+      "file": "he-024.wav"
+    },
+    {
+      "id": "he-025",
+      "hebrew": "לא",
+      "pronunciation_ru": "ло",
+      "meaning_ru": "нет; не",
+      "file": "he-025.wav"
+    },
+    {
+      "id": "he-026",
+      "hebrew": "יש",
+      "pronunciation_ru": "еш",
+      "meaning_ru": "есть; имеется",
+      "file": "he-026.wav"
+    },
+    {
+      "id": "he-027",
+      "hebrew": "אין",
+      "pronunciation_ru": "эйн",
+      "meaning_ru": "нет; отсутствует",
+      "file": "he-027.wav"
+    },
+    {
+      "id": "he-028",
+      "hebrew": "שלום",
+      "pronunciation_ru": "шало́м",
+      "meaning_ru": "привет; мир",
+      "file": "he-028.wav"
+    },
+    {
+      "id": "he-029",
+      "hebrew": "תודה",
+      "pronunciation_ru": "тода́",
+      "meaning_ru": "спасибо",
+      "file": "he-029.wav"
+    },
+    {
+      "id": "he-030",
+      "hebrew": "בבקשה",
+      "pronunciation_ru": "бэвакаша́",
+      "meaning_ru": "пожалуйста",
+      "file": "he-030.wav"
+    },
+    {
+      "id": "he-031",
+      "hebrew": "סליחה",
+      "pronunciation_ru": "слиха́",
+      "meaning_ru": "извини; извините",
+      "file": "he-031.wav"
+    },
+    {
+      "id": "he-032",
+      "hebrew": "אולי",
+      "pronunciation_ru": "ула́й",
+      "meaning_ru": "может быть",
+      "file": "he-032.wav"
+    },
+    {
+      "id": "he-033",
+      "hebrew": "באמת",
+      "pronunciation_ru": "бээме́т",
+      "meaning_ru": "действительно",
+      "file": "he-033.wav"
+    },
+    {
+      "id": "he-034",
+      "hebrew": "של",
+      "pronunciation_ru": "шэль",
+      "meaning_ru": "принадлежность; чей-то",
+      "file": "he-034.wav"
+    },
+    {
+      "id": "he-035",
+      "hebrew": "עם",
+      "pronunciation_ru": "им",
+      "meaning_ru": "с; вместе с",
+      "file": "he-035.wav"
+    },
+    {
+      "id": "he-036",
+      "hebrew": "בלי",
+      "pronunciation_ru": "бли",
+      "meaning_ru": "без",
+      "file": "he-036.wav"
+    },
+    {
+      "id": "he-037",
+      "hebrew": "על",
+      "pronunciation_ru": "аль",
+      "meaning_ru": "на; о",
+      "file": "he-037.wav"
+    },
+    {
+      "id": "he-038",
+      "hebrew": "אל",
+      "pronunciation_ru": "эль",
+      "meaning_ru": "к",
+      "file": "he-038.wav"
+    },
+    {
+      "id": "he-039",
+      "hebrew": "עד",
+      "pronunciation_ru": "ад",
+      "meaning_ru": "до",
+      "file": "he-039.wav"
+    },
+    {
+      "id": "he-040",
+      "hebrew": "בין",
+      "pronunciation_ru": "бэйн",
+      "meaning_ru": "между",
+      "file": "he-040.wav"
+    },
+    {
+      "id": "he-041",
+      "hebrew": "אצל",
+      "pronunciation_ru": "э́цель",
+      "meaning_ru": "у кого-то",
+      "file": "he-041.wav"
+    },
+    {
+      "id": "he-042",
+      "hebrew": "ליד",
+      "pronunciation_ru": "льяд",
+      "meaning_ru": "рядом с",
+      "file": "he-042.wav"
+    },
+    {
+      "id": "he-043",
+      "hebrew": "מול",
+      "pronunciation_ru": "муль",
+      "meaning_ru": "напротив",
+      "file": "he-043.wav"
+    },
+    {
+      "id": "he-044",
+      "hebrew": "לפני",
+      "pronunciation_ru": "лифнэ́й",
+      "meaning_ru": "перед; до",
+      "file": "he-044.wav"
+    },
+    {
+      "id": "he-045",
+      "hebrew": "אחרי",
+      "pronunciation_ru": "ахарэ́й",
+      "meaning_ru": "после; за",
+      "file": "he-045.wav"
+    },
+    {
+      "id": "he-046",
+      "hebrew": "בתוך",
+      "pronunciation_ru": "бэто́х",
+      "meaning_ru": "внутри",
+      "file": "he-046.wav"
+    },
+    {
+      "id": "he-047",
+      "hebrew": "מעל",
+      "pronunciation_ru": "мэа́ль",
+      "meaning_ru": "над",
+      "file": "he-047.wav"
+    },
+    {
+      "id": "he-048",
+      "hebrew": "מתחת",
+      "pronunciation_ru": "мита́хат",
+      "meaning_ru": "под",
+      "file": "he-048.wav"
+    },
+    {
+      "id": "he-049",
+      "hebrew": "פה",
+      "pronunciation_ru": "по",
+      "meaning_ru": "здесь",
+      "file": "he-049.wav"
+    },
+    {
+      "id": "he-050",
+      "hebrew": "שם",
+      "pronunciation_ru": "шам",
+      "meaning_ru": "там",
+      "file": "he-050.wav"
+    },
+    {
+      "id": "he-051",
+      "hebrew": "גם",
+      "pronunciation_ru": "гам",
+      "meaning_ru": "тоже",
+      "file": "he-051.wav"
+    },
+    {
+      "id": "he-052",
+      "hebrew": "רק",
+      "pronunciation_ru": "рак",
+      "meaning_ru": "только",
+      "file": "he-052.wav"
+    },
+    {
+      "id": "he-053",
+      "hebrew": "עוד",
+      "pronunciation_ru": "од",
+      "meaning_ru": "ещё",
+      "file": "he-053.wav"
+    },
+    {
+      "id": "he-054",
+      "hebrew": "כבר",
+      "pronunciation_ru": "квар",
+      "meaning_ru": "уже",
+      "file": "he-054.wav"
+    },
+    {
+      "id": "he-055",
+      "hebrew": "תמיד",
+      "pronunciation_ru": "тами́д",
+      "meaning_ru": "всегда",
+      "file": "he-055.wav"
+    },
+    {
+      "id": "he-056",
+      "hebrew": "לפעמים",
+      "pronunciation_ru": "лифъами́м",
+      "meaning_ru": "иногда",
+      "file": "he-056.wav"
+    },
+    {
+      "id": "he-057",
+      "hebrew": "עכשיו",
+      "pronunciation_ru": "ахша́в",
+      "meaning_ru": "сейчас",
+      "file": "he-057.wav"
+    },
+    {
+      "id": "he-058",
+      "hebrew": "אז",
+      "pronunciation_ru": "аз",
+      "meaning_ru": "тогда",
+      "file": "he-058.wav"
+    },
+    {
+      "id": "he-059",
+      "hebrew": "אבל",
+      "pronunciation_ru": "ава́ль",
+      "meaning_ru": "но",
+      "file": "he-059.wav"
+    },
+    {
+      "id": "he-060",
+      "hebrew": "כי",
+      "pronunciation_ru": "ки",
+      "meaning_ru": "потому что",
+      "file": "he-060.wav"
+    },
+    {
+      "id": "he-061",
+      "hebrew": "אם",
+      "pronunciation_ru": "им",
+      "meaning_ru": "если",
+      "file": "he-061.wav"
+    },
+    {
+      "id": "he-062",
+      "hebrew": "או",
+      "pronunciation_ru": "о",
+      "meaning_ru": "или",
+      "file": "he-062.wav"
+    },
+    {
+      "id": "he-063",
+      "hebrew": "לכן",
+      "pronunciation_ru": "лахэ́н",
+      "meaning_ru": "поэтому",
+      "file": "he-063.wav"
+    },
+    {
+      "id": "he-064",
+      "hebrew": "להיות",
+      "pronunciation_ru": "лиhьо́т",
+      "meaning_ru": "быть",
+      "file": "he-064.wav"
+    },
+    {
+      "id": "he-065",
+      "hebrew": "לעשות",
+      "pronunciation_ru": "лаасо́т",
+      "meaning_ru": "делать",
+      "file": "he-065.wav"
+    },
+    {
+      "id": "he-066",
+      "hebrew": "ללכת",
+      "pronunciation_ru": "лале́хет",
+      "meaning_ru": "идти",
+      "file": "he-066.wav"
+    },
+    {
+      "id": "he-067",
+      "hebrew": "לבוא",
+      "pronunciation_ru": "лаво́",
+      "meaning_ru": "приходить",
+      "file": "he-067.wav"
+    },
+    {
+      "id": "he-068",
+      "hebrew": "לחזור",
+      "pronunciation_ru": "лахзо́р",
+      "meaning_ru": "возвращаться",
+      "file": "he-068.wav"
+    },
+    {
+      "id": "he-069",
+      "hebrew": "לצאת",
+      "pronunciation_ru": "лацэ́т",
+      "meaning_ru": "выходить",
+      "file": "he-069.wav"
+    },
+    {
+      "id": "he-070",
+      "hebrew": "להיכנס",
+      "pronunciation_ru": "лэhиканэ́с",
+      "meaning_ru": "входить",
+      "file": "he-070.wav"
+    },
+    {
+      "id": "he-071",
+      "hebrew": "לראות",
+      "pronunciation_ru": "лиръо́т",
+      "meaning_ru": "видеть",
+      "file": "he-071.wav"
+    },
+    {
+      "id": "he-072",
+      "hebrew": "לשמוע",
+      "pronunciation_ru": "лишмо́а",
+      "meaning_ru": "слышать",
+      "file": "he-072.wav"
+    },
+    {
+      "id": "he-073",
+      "hebrew": "לדבר",
+      "pronunciation_ru": "лэдабэ́р",
+      "meaning_ru": "говорить",
+      "file": "he-073.wav"
+    },
+    {
+      "id": "he-074",
+      "hebrew": "להגיד",
+      "pronunciation_ru": "лэhаги́д",
+      "meaning_ru": "сказать",
+      "file": "he-074.wav"
+    },
+    {
+      "id": "he-075",
+      "hebrew": "לשאול",
+      "pronunciation_ru": "лишъо́ль",
+      "meaning_ru": "спрашивать",
+      "file": "he-075.wav"
+    },
+    {
+      "id": "he-076",
+      "hebrew": "לענות",
+      "pronunciation_ru": "лаано́т",
+      "meaning_ru": "отвечать",
+      "file": "he-076.wav"
+    },
+    {
+      "id": "he-077",
+      "hebrew": "לדעת",
+      "pronunciation_ru": "лада́ат",
+      "meaning_ru": "знать",
+      "file": "he-077.wav"
+    },
+    {
+      "id": "he-078",
+      "hebrew": "להבין",
+      "pronunciation_ru": "лэhави́н",
+      "meaning_ru": "понимать",
+      "file": "he-078.wav"
+    },
+    {
+      "id": "he-079",
+      "hebrew": "לחשוב",
+      "pronunciation_ru": "лахшо́в",
+      "meaning_ru": "думать",
+      "file": "he-079.wav"
+    },
+    {
+      "id": "he-080",
+      "hebrew": "לרצות",
+      "pronunciation_ru": "лирцо́т",
+      "meaning_ru": "хотеть",
+      "file": "he-080.wav"
+    },
+    {
+      "id": "he-081",
+      "hebrew": "לאהוב",
+      "pronunciation_ru": "леэхо́в",
+      "meaning_ru": "любить",
+      "file": "he-081.wav"
+    },
+    {
+      "id": "he-082",
+      "hebrew": "לשתות",
+      "pronunciation_ru": "лишто́т",
+      "meaning_ru": "пить",
+      "file": "he-082.wav"
+    },
+    {
+      "id": "he-083",
+      "hebrew": "לישון",
+      "pronunciation_ru": "лишо́н",
+      "meaning_ru": "спать",
+      "file": "he-083.wav"
+    },
+    {
+      "id": "he-084",
+      "hebrew": "לקום",
+      "pronunciation_ru": "лаку́м",
+      "meaning_ru": "вставать",
+      "file": "he-084.wav"
+    },
+    {
+      "id": "he-085",
+      "hebrew": "לשבת",
+      "pronunciation_ru": "лаше́вет",
+      "meaning_ru": "сидеть",
+      "file": "he-085.wav"
+    },
+    {
+      "id": "he-086",
+      "hebrew": "לעמוד",
+      "pronunciation_ru": "лаамо́д",
+      "meaning_ru": "стоять",
+      "file": "he-086.wav"
+    },
+    {
+      "id": "he-087",
+      "hebrew": "לקחת",
+      "pronunciation_ru": "лака́хат",
+      "meaning_ru": "брать",
+      "file": "he-087.wav"
+    },
+    {
+      "id": "he-088",
+      "hebrew": "לתת",
+      "pronunciation_ru": "латэ́т",
+      "meaning_ru": "давать",
+      "file": "he-088.wav"
+    },
+    {
+      "id": "he-089",
+      "hebrew": "להביא",
+      "pronunciation_ru": "лэhави́",
+      "meaning_ru": "приносить",
+      "file": "he-089.wav"
+    },
+    {
+      "id": "he-090",
+      "hebrew": "לשים",
+      "pronunciation_ru": "ласи́м",
+      "meaning_ru": "класть; ставить",
+      "file": "he-090.wav"
+    },
+    {
+      "id": "he-091",
+      "hebrew": "לפתוח",
+      "pronunciation_ru": "лифто́ах",
+      "meaning_ru": "открывать",
+      "file": "he-091.wav"
+    },
+    {
+      "id": "he-092",
+      "hebrew": "לסגור",
+      "pronunciation_ru": "лисго́р",
+      "meaning_ru": "закрывать",
+      "file": "he-092.wav"
+    },
+    {
+      "id": "he-093",
+      "hebrew": "לעבוד",
+      "pronunciation_ru": "лааво́д",
+      "meaning_ru": "работать",
+      "file": "he-093.wav"
+    },
+    {
+      "id": "he-094",
+      "hebrew": "ללמוד",
+      "pronunciation_ru": "лильмо́д",
+      "meaning_ru": "учиться; изучать",
+      "file": "he-094.wav"
+    },
+    {
+      "id": "he-095",
+      "hebrew": "לקרוא",
+      "pronunciation_ru": "ликро́",
+      "meaning_ru": "читать; звать",
+      "file": "he-095.wav"
+    },
+    {
+      "id": "he-096",
+      "hebrew": "לכתוב",
+      "pronunciation_ru": "лихто́в",
+      "meaning_ru": "писать",
+      "file": "he-096.wav"
+    },
+    {
+      "id": "he-097",
+      "hebrew": "לקנות",
+      "pronunciation_ru": "ликно́т",
+      "meaning_ru": "покупать",
+      "file": "he-097.wav"
+    },
+    {
+      "id": "he-098",
+      "hebrew": "למכור",
+      "pronunciation_ru": "лимко́р",
+      "meaning_ru": "продавать",
+      "file": "he-098.wav"
+    },
+    {
+      "id": "he-099",
+      "hebrew": "לשלם",
+      "pronunciation_ru": "лэшале́м",
+      "meaning_ru": "платить",
+      "file": "he-099.wav"
+    },
+    {
+      "id": "he-100",
+      "hebrew": "לקבל",
+      "pronunciation_ru": "лэкабэ́ль",
+      "meaning_ru": "получать",
+      "file": "he-100.wav"
+    },
+    {
+      "id": "he-101",
+      "hebrew": "לחכות",
+      "pronunciation_ru": "лэхако́т",
+      "meaning_ru": "ждать",
+      "file": "he-101.wav"
+    },
+    {
+      "id": "he-102",
+      "hebrew": "לחפש",
+      "pronunciation_ru": "лэхапэ́с",
+      "meaning_ru": "искать",
+      "file": "he-102.wav"
+    },
+    {
+      "id": "he-103",
+      "hebrew": "למצוא",
+      "pronunciation_ru": "лимцо́",
+      "meaning_ru": "находить",
+      "file": "he-103.wav"
+    },
+    {
+      "id": "he-104",
+      "hebrew": "להתחיל",
+      "pronunciation_ru": "лэhатхи́ль",
+      "meaning_ru": "начинать",
+      "file": "he-104.wav"
+    },
+    {
+      "id": "he-105",
+      "hebrew": "לסיים",
+      "pronunciation_ru": "лэсайэ́м",
+      "meaning_ru": "заканчивать",
+      "file": "he-105.wav"
+    },
+    {
+      "id": "he-106",
+      "hebrew": "לעזור",
+      "pronunciation_ru": "лаазо́р",
+      "meaning_ru": "помогать",
+      "file": "he-106.wav"
+    },
+    {
+      "id": "he-107",
+      "hebrew": "להשתמש",
+      "pronunciation_ru": "лэhиштамэ́ш",
+      "meaning_ru": "использовать",
+      "file": "he-107.wav"
+    },
+    {
+      "id": "he-108",
+      "hebrew": "לנסוע",
+      "pronunciation_ru": "линсо́а",
+      "meaning_ru": "ехать",
+      "file": "he-108.wav"
+    },
+    {
+      "id": "he-109",
+      "hebrew": "לנהוג",
+      "pronunciation_ru": "линхо́г",
+      "meaning_ru": "водить машину",
+      "file": "he-109.wav"
+    },
+    {
+      "id": "he-110",
+      "hebrew": "להגיע",
+      "pronunciation_ru": "лэhаги́а",
+      "meaning_ru": "прибывать; добираться",
+      "file": "he-110.wav"
+    },
+    {
+      "id": "he-111",
+      "hebrew": "לעבור",
+      "pronunciation_ru": "лааво́р",
+      "meaning_ru": "проходить; переходить",
+      "file": "he-111.wav"
+    },
+    {
+      "id": "he-112",
+      "hebrew": "להישאר",
+      "pronunciation_ru": "лэhишаэ́р",
+      "meaning_ru": "оставаться",
+      "file": "he-112.wav"
+    },
+    {
+      "id": "he-113",
+      "hebrew": "לגור",
+      "pronunciation_ru": "лагу́р",
+      "meaning_ru": "жить; проживать",
+      "file": "he-113.wav"
+    },
+    {
+      "id": "he-114",
+      "hebrew": "לחיות",
+      "pronunciation_ru": "лихьо́т",
+      "meaning_ru": "жить; быть живым",
+      "file": "he-114.wav"
+    },
+    {
+      "id": "he-115",
+      "hebrew": "לזכור",
+      "pronunciation_ru": "лизко́р",
+      "meaning_ru": "помнить",
+      "file": "he-115.wav"
+    },
+    {
+      "id": "he-116",
+      "hebrew": "לשכוח",
+      "pronunciation_ru": "лишко́ах",
+      "meaning_ru": "забывать",
+      "file": "he-116.wav"
+    },
+    {
+      "id": "he-117",
+      "hebrew": "להרגיש",
+      "pronunciation_ru": "лэhарги́ш",
+      "meaning_ru": "чувствовать",
+      "file": "he-117.wav"
+    },
+    {
+      "id": "he-118",
+      "hebrew": "להכיר",
+      "pronunciation_ru": "лэhаки́р",
+      "meaning_ru": "знать; быть знакомым",
+      "file": "he-118.wav"
+    },
+    {
+      "id": "he-119",
+      "hebrew": "להראות",
+      "pronunciation_ru": "лэhаръо́т",
+      "meaning_ru": "показывать",
+      "file": "he-119.wav"
+    },
+    {
+      "id": "he-120",
+      "hebrew": "לבחור",
+      "pronunciation_ru": "ливхо́р",
+      "meaning_ru": "выбирать",
+      "file": "he-120.wav"
+    },
+    {
+      "id": "he-121",
+      "hebrew": "לשחק",
+      "pronunciation_ru": "лэсахэ́к",
+      "meaning_ru": "играть",
+      "file": "he-121.wav"
+    },
+    {
+      "id": "he-122",
+      "hebrew": "להתקשר",
+      "pronunciation_ru": "лэhиткашэ́р",
+      "meaning_ru": "звонить; связываться",
+      "file": "he-122.wav"
+    },
+    {
+      "id": "he-123",
+      "hebrew": "אדם",
+      "pronunciation_ru": "ада́м",
+      "meaning_ru": "человек",
+      "file": "he-123.wav"
+    },
+    {
+      "id": "he-124",
+      "hebrew": "איש",
+      "pronunciation_ru": "иш",
+      "meaning_ru": "мужчина; человек",
+      "file": "he-124.wav"
+    },
+    {
+      "id": "he-125",
+      "hebrew": "אישה",
+      "pronunciation_ru": "иша́",
+      "meaning_ru": "женщина; жена",
+      "file": "he-125.wav"
+    },
+    {
+      "id": "he-126",
+      "hebrew": "ילד",
+      "pronunciation_ru": "е́лед",
+      "meaning_ru": "мальчик; ребёнок",
+      "file": "he-126.wav"
+    },
+    {
+      "id": "he-127",
+      "hebrew": "ילדה",
+      "pronunciation_ru": "ялда́",
+      "meaning_ru": "девочка",
+      "file": "he-127.wav"
+    },
+    {
+      "id": "he-128",
+      "hebrew": "משפחה",
+      "pronunciation_ru": "мишпаха́",
+      "meaning_ru": "семья",
+      "file": "he-128.wav"
+    },
+    {
+      "id": "he-129",
+      "hebrew": "אמא",
+      "pronunciation_ru": "и́ма",
+      "meaning_ru": "мама",
+      "file": "he-129.wav"
+    },
+    {
+      "id": "he-130",
+      "hebrew": "אבא",
+      "pronunciation_ru": "а́ба",
+      "meaning_ru": "папа",
+      "file": "he-130.wav"
+    },
+    {
+      "id": "he-131",
+      "hebrew": "אח",
+      "pronunciation_ru": "ах",
+      "meaning_ru": "брат",
+      "file": "he-131.wav"
+    },
+    {
+      "id": "he-132",
+      "hebrew": "אחות",
+      "pronunciation_ru": "ахо́т",
+      "meaning_ru": "сестра; медсестра",
+      "file": "he-132.wav"
+    },
+    {
+      "id": "he-133",
+      "hebrew": "בן",
+      "pronunciation_ru": "бэн",
+      "meaning_ru": "сын",
+      "file": "he-133.wav"
+    },
+    {
+      "id": "he-134",
+      "hebrew": "בת",
+      "pronunciation_ru": "бат",
+      "meaning_ru": "дочь",
+      "file": "he-134.wav"
+    },
+    {
+      "id": "he-135",
+      "hebrew": "חבר",
+      "pronunciation_ru": "хавэ́р",
+      "meaning_ru": "друг",
+      "file": "he-135.wav"
+    },
+    {
+      "id": "he-136",
+      "hebrew": "חברה",
+      "pronunciation_ru": "хавэра́",
+      "meaning_ru": "подруга",
+      "file": "he-136.wav"
+    },
+    {
+      "id": "he-137",
+      "hebrew": "גוף",
+      "pronunciation_ru": "гуф",
+      "meaning_ru": "тело",
+      "file": "he-137.wav"
+    },
+    {
+      "id": "he-138",
+      "hebrew": "ראש",
+      "pronunciation_ru": "рош",
+      "meaning_ru": "голова",
+      "file": "he-138.wav"
+    },
+    {
+      "id": "he-139",
+      "hebrew": "פנים",
+      "pronunciation_ru": "пани́м",
+      "meaning_ru": "лицо",
+      "file": "he-139.wav"
+    },
+    {
+      "id": "he-140",
+      "hebrew": "עין",
+      "pronunciation_ru": "а́йин",
+      "meaning_ru": "глаз",
+      "file": "he-140.wav"
+    },
+    {
+      "id": "he-141",
+      "hebrew": "אוזן",
+      "pronunciation_ru": "о́зэн",
+      "meaning_ru": "ухо",
+      "file": "he-141.wav"
+    },
+    {
+      "id": "he-142",
+      "hebrew": "אף",
+      "pronunciation_ru": "аф",
+      "meaning_ru": "нос",
+      "file": "he-142.wav"
+    },
+    {
+      "id": "he-143",
+      "hebrew": "יד",
+      "pronunciation_ru": "яд",
+      "meaning_ru": "рука",
+      "file": "he-143.wav"
+    },
+    {
+      "id": "he-144",
+      "hebrew": "רגל",
+      "pronunciation_ru": "рэ́гэль",
+      "meaning_ru": "нога",
+      "file": "he-144.wav"
+    },
+    {
+      "id": "he-145",
+      "hebrew": "לב",
+      "pronunciation_ru": "лэв",
+      "meaning_ru": "сердце",
+      "file": "he-145.wav"
+    },
+    {
+      "id": "he-146",
+      "hebrew": "בטן",
+      "pronunciation_ru": "бэ́тэн",
+      "meaning_ru": "живот",
+      "file": "he-146.wav"
+    },
+    {
+      "id": "he-147",
+      "hebrew": "גב",
+      "pronunciation_ru": "гав",
+      "meaning_ru": "спина",
+      "file": "he-147.wav"
+    },
+    {
+      "id": "he-148",
+      "hebrew": "שן",
+      "pronunciation_ru": "шэн",
+      "meaning_ru": "зуб",
+      "file": "he-148.wav"
+    },
+    {
+      "id": "he-149",
+      "hebrew": "רופא",
+      "pronunciation_ru": "рофэ́",
+      "meaning_ru": "врач",
+      "file": "he-149.wav"
+    },
+    {
+      "id": "he-150",
+      "hebrew": "כאב",
+      "pronunciation_ru": "кээ́в",
+      "meaning_ru": "боль",
+      "file": "he-150.wav"
+    },
+    {
+      "id": "he-151",
+      "hebrew": "בריאות",
+      "pronunciation_ru": "бриу́т",
+      "meaning_ru": "здоровье",
+      "file": "he-151.wav"
+    },
+    {
+      "id": "he-152",
+      "hebrew": "תרופה",
+      "pronunciation_ru": "труфа́",
+      "meaning_ru": "лекарство",
+      "file": "he-152.wav"
+    },
+    {
+      "id": "he-153",
+      "hebrew": "דירה",
+      "pronunciation_ru": "дира́",
+      "meaning_ru": "квартира",
+      "file": "he-153.wav"
+    },
+    {
+      "id": "he-154",
+      "hebrew": "חדר",
+      "pronunciation_ru": "хэ́дэр",
+      "meaning_ru": "комната",
+      "file": "he-154.wav"
+    },
+    {
+      "id": "he-155",
+      "hebrew": "דלת",
+      "pronunciation_ru": "дэ́лет",
+      "meaning_ru": "дверь",
+      "file": "he-155.wav"
+    },
+    {
+      "id": "he-156",
+      "hebrew": "חלון",
+      "pronunciation_ru": "хало́н",
+      "meaning_ru": "окно",
+      "file": "he-156.wav"
+    },
+    {
+      "id": "he-157",
+      "hebrew": "שולחן",
+      "pronunciation_ru": "шульха́н",
+      "meaning_ru": "стол",
+      "file": "he-157.wav"
+    },
+    {
+      "id": "he-158",
+      "hebrew": "כיסא",
+      "pronunciation_ru": "кисэ́",
+      "meaning_ru": "стул",
+      "file": "he-158.wav"
+    },
+    {
+      "id": "he-159",
+      "hebrew": "מיטה",
+      "pronunciation_ru": "мита́",
+      "meaning_ru": "кровать",
+      "file": "he-159.wav"
+    },
+    {
+      "id": "he-160",
+      "hebrew": "מטבח",
+      "pronunciation_ru": "митба́х",
+      "meaning_ru": "кухня",
+      "file": "he-160.wav"
+    },
+    {
+      "id": "he-161",
+      "hebrew": "שירותים",
+      "pronunciation_ru": "шэрути́м",
+      "meaning_ru": "туалет",
+      "file": "he-161.wav"
+    },
+    {
+      "id": "he-162",
+      "hebrew": "מקלחת",
+      "pronunciation_ru": "микла́хат",
+      "meaning_ru": "душ",
+      "file": "he-162.wav"
+    },
+    {
+      "id": "he-163",
+      "hebrew": "מפתח",
+      "pronunciation_ru": "мафтэ́ах",
+      "meaning_ru": "ключ",
+      "file": "he-163.wav"
+    },
+    {
+      "id": "he-164",
+      "hebrew": "אור",
+      "pronunciation_ru": "ор",
+      "meaning_ru": "свет",
+      "file": "he-164.wav"
+    },
+    {
+      "id": "he-165",
+      "hebrew": "חשמל",
+      "pronunciation_ru": "хашма́ль",
+      "meaning_ru": "электричество",
+      "file": "he-165.wav"
+    },
+    {
+      "id": "he-166",
+      "hebrew": "טלפון",
+      "pronunciation_ru": "тэлефо́н",
+      "meaning_ru": "телефон",
+      "file": "he-166.wav"
+    },
+    {
+      "id": "he-167",
+      "hebrew": "מחשב",
+      "pronunciation_ru": "махшэ́в",
+      "meaning_ru": "компьютер",
+      "file": "he-167.wav"
+    },
+    {
+      "id": "he-168",
+      "hebrew": "ספר",
+      "pronunciation_ru": "сэ́фэр",
+      "meaning_ru": "книга",
+      "file": "he-168.wav"
+    },
+    {
+      "id": "he-169",
+      "hebrew": "תיק",
+      "pronunciation_ru": "тик",
+      "meaning_ru": "сумка; портфель",
+      "file": "he-169.wav"
+    },
+    {
+      "id": "he-170",
+      "hebrew": "כסף",
+      "pronunciation_ru": "кэ́сэф",
+      "meaning_ru": "деньги",
+      "file": "he-170.wav"
+    },
+    {
+      "id": "he-171",
+      "hebrew": "בגדים",
+      "pronunciation_ru": "бгади́м",
+      "meaning_ru": "одежда",
+      "file": "he-171.wav"
+    },
+    {
+      "id": "he-172",
+      "hebrew": "חולצה",
+      "pronunciation_ru": "хульца́",
+      "meaning_ru": "рубашка; футболка",
+      "file": "he-172.wav"
+    },
+    {
+      "id": "he-173",
+      "hebrew": "מכנסיים",
+      "pronunciation_ru": "михнаса́йим",
+      "meaning_ru": "брюки",
+      "file": "he-173.wav"
+    },
+    {
+      "id": "he-174",
+      "hebrew": "נעליים",
+      "pronunciation_ru": "наала́йим",
+      "meaning_ru": "обувь; туфли",
+      "file": "he-174.wav"
+    },
+    {
+      "id": "he-175",
+      "hebrew": "כביסה",
+      "pronunciation_ru": "квиса́",
+      "meaning_ru": "стирка; бельё",
+      "file": "he-175.wav"
+    },
+    {
+      "id": "he-176",
+      "hebrew": "סבון",
+      "pronunciation_ru": "сабо́н",
+      "meaning_ru": "мыло",
+      "file": "he-176.wav"
+    },
+    {
+      "id": "he-177",
+      "hebrew": "מגבת",
+      "pronunciation_ru": "магэ́вет",
+      "meaning_ru": "полотенце",
+      "file": "he-177.wav"
+    },
+    {
+      "id": "he-178",
+      "hebrew": "נייר",
+      "pronunciation_ru": "ния́р",
+      "meaning_ru": "бумага",
+      "file": "he-178.wav"
+    },
+    {
+      "id": "he-179",
+      "hebrew": "עט",
+      "pronunciation_ru": "эт",
+      "meaning_ru": "ручка",
+      "file": "he-179.wav"
+    },
+    {
+      "id": "he-180",
+      "hebrew": "שעון",
+      "pronunciation_ru": "шао́н",
+      "meaning_ru": "часы",
+      "file": "he-180.wav"
+    },
+    {
+      "id": "he-181",
+      "hebrew": "משקפיים",
+      "pronunciation_ru": "мишкафа́йим",
+      "meaning_ru": "очки",
+      "file": "he-181.wav"
+    },
+    {
+      "id": "he-182",
+      "hebrew": "אוכל",
+      "pronunciation_ru": "о́хэль",
+      "meaning_ru": "еда",
+      "file": "he-182.wav"
+    },
+    {
+      "id": "he-183",
+      "hebrew": "לחם",
+      "pronunciation_ru": "лэ́хэм",
+      "meaning_ru": "хлеб",
+      "file": "he-183.wav"
+    },
+    {
+      "id": "he-184",
+      "hebrew": "חלב",
+      "pronunciation_ru": "хала́в",
+      "meaning_ru": "молоко",
+      "file": "he-184.wav"
+    },
+    {
+      "id": "he-185",
+      "hebrew": "קפה",
+      "pronunciation_ru": "кафэ́",
+      "meaning_ru": "кофе",
+      "file": "he-185.wav"
+    },
+    {
+      "id": "he-186",
+      "hebrew": "תה",
+      "pronunciation_ru": "тэ",
+      "meaning_ru": "чай",
+      "file": "he-186.wav"
+    },
+    {
+      "id": "he-187",
+      "hebrew": "סוכר",
+      "pronunciation_ru": "сука́р",
+      "meaning_ru": "сахар",
+      "file": "he-187.wav"
+    },
+    {
+      "id": "he-188",
+      "hebrew": "מלח",
+      "pronunciation_ru": "мэ́лах",
+      "meaning_ru": "соль",
+      "file": "he-188.wav"
+    },
+    {
+      "id": "he-189",
+      "hebrew": "ביצה",
+      "pronunciation_ru": "бэйца́",
+      "meaning_ru": "яйцо",
+      "file": "he-189.wav"
+    },
+    {
+      "id": "he-190",
+      "hebrew": "בשר",
+      "pronunciation_ru": "баса́р",
+      "meaning_ru": "мясо",
+      "file": "he-190.wav"
+    },
+    {
+      "id": "he-191",
+      "hebrew": "עוף",
+      "pronunciation_ru": "оф",
+      "meaning_ru": "птица; курица",
+      "file": "he-191.wav"
+    },
+    {
+      "id": "he-192",
+      "hebrew": "דג",
+      "pronunciation_ru": "даг",
+      "meaning_ru": "рыба",
+      "file": "he-192.wav"
+    },
+    {
+      "id": "he-193",
+      "hebrew": "אורז",
+      "pronunciation_ru": "о́рэз",
+      "meaning_ru": "рис",
+      "file": "he-193.wav"
+    },
+    {
+      "id": "he-194",
+      "hebrew": "ירק",
+      "pronunciation_ru": "е́рэк",
+      "meaning_ru": "овощ",
+      "file": "he-194.wav"
+    },
+    {
+      "id": "he-195",
+      "hebrew": "פרי",
+      "pronunciation_ru": "при",
+      "meaning_ru": "фрукт; плод",
+      "file": "he-195.wav"
+    },
+    {
+      "id": "he-196",
+      "hebrew": "תפוח",
+      "pronunciation_ru": "тапу́ах",
+      "meaning_ru": "яблоко",
+      "file": "he-196.wav"
+    },
+    {
+      "id": "he-197",
+      "hebrew": "בננה",
+      "pronunciation_ru": "бана́на",
+      "meaning_ru": "банан",
+      "file": "he-197.wav"
+    },
+    {
+      "id": "he-198",
+      "hebrew": "עגבנייה",
+      "pronunciation_ru": "агвания́",
+      "meaning_ru": "помидор",
+      "file": "he-198.wav"
+    },
+    {
+      "id": "he-199",
+      "hebrew": "מלפפון",
+      "pronunciation_ru": "мэлафэфо́н",
+      "meaning_ru": "огурец",
+      "file": "he-199.wav"
+    },
+    {
+      "id": "he-200",
+      "hebrew": "גבינה",
+      "pronunciation_ru": "гвина́",
+      "meaning_ru": "сыр",
+      "file": "he-200.wav"
+    },
+    {
+      "id": "he-201",
+      "hebrew": "שמן",
+      "pronunciation_ru": "шэ́мэн",
+      "meaning_ru": "масло",
+      "file": "he-201.wav"
+    },
+    {
+      "id": "he-202",
+      "hebrew": "מרק",
+      "pronunciation_ru": "мара́к",
+      "meaning_ru": "суп",
+      "file": "he-202.wav"
+    },
+    {
+      "id": "he-203",
+      "hebrew": "סלט",
+      "pronunciation_ru": "сала́т",
+      "meaning_ru": "салат",
+      "file": "he-203.wav"
+    },
+    {
+      "id": "he-204",
+      "hebrew": "כוס",
+      "pronunciation_ru": "кос",
+      "meaning_ru": "стакан; чашка",
+      "file": "he-204.wav"
+    },
+    {
+      "id": "he-205",
+      "hebrew": "צלחת",
+      "pronunciation_ru": "цала́хат",
+      "meaning_ru": "тарелка",
+      "file": "he-205.wav"
+    },
+    {
+      "id": "he-206",
+      "hebrew": "כפית",
+      "pronunciation_ru": "капи́т",
+      "meaning_ru": "чайная ложка",
+      "file": "he-206.wav"
+    },
+    {
+      "id": "he-207",
+      "hebrew": "סכין",
+      "pronunciation_ru": "саки́н",
+      "meaning_ru": "нож",
+      "file": "he-207.wav"
+    },
+    {
+      "id": "he-208",
+      "hebrew": "מזלג",
+      "pronunciation_ru": "мазлэ́г",
+      "meaning_ru": "вилка",
+      "file": "he-208.wav"
+    },
+    {
+      "id": "he-209",
+      "hebrew": "בקבוק",
+      "pronunciation_ru": "бакбу́к",
+      "meaning_ru": "бутылка",
+      "file": "he-209.wav"
+    },
+    {
+      "id": "he-210",
+      "hebrew": "ארוחה",
+      "pronunciation_ru": "аруха́",
+      "meaning_ru": "приём пищи",
+      "file": "he-210.wav"
+    },
+    {
+      "id": "he-211",
+      "hebrew": "רחוב",
+      "pronunciation_ru": "рэхо́в",
+      "meaning_ru": "улица",
+      "file": "he-211.wav"
+    },
+    {
+      "id": "he-212",
+      "hebrew": "עיר",
+      "pronunciation_ru": "ир",
+      "meaning_ru": "город",
+      "file": "he-212.wav"
+    },
+    {
+      "id": "he-213",
+      "hebrew": "מדינה",
+      "pronunciation_ru": "мэдина́",
+      "meaning_ru": "страна; государство",
+      "file": "he-213.wav"
+    },
+    {
+      "id": "he-214",
+      "hebrew": "דבר",
+      "pronunciation_ru": "дава́р",
+      "meaning_ru": "вещь; дело",
+      "file": "he-214.wav"
+    },
+    {
+      "id": "he-215",
+      "hebrew": "מקום",
+      "pronunciation_ru": "мако́м",
+      "meaning_ru": "место",
+      "file": "he-215.wav"
+    },
+    {
+      "id": "he-216",
+      "hebrew": "חנות",
+      "pronunciation_ru": "хану́т",
+      "meaning_ru": "магазин",
+      "file": "he-216.wav"
+    },
+    {
+      "id": "he-217",
+      "hebrew": "שוק",
+      "pronunciation_ru": "шук",
+      "meaning_ru": "рынок",
+      "file": "he-217.wav"
+    },
+    {
+      "id": "he-218",
+      "hebrew": "סופרמרקט",
+      "pronunciation_ru": "су́пэрмаркет",
+      "meaning_ru": "супермаркет",
+      "file": "he-218.wav"
+    },
+    {
+      "id": "he-219",
+      "hebrew": "עבודה",
+      "pronunciation_ru": "авода́",
+      "meaning_ru": "работа",
+      "file": "he-219.wav"
+    },
+    {
+      "id": "he-220",
+      "hebrew": "מפעל",
+      "pronunciation_ru": "мифа́ль",
+      "meaning_ru": "завод; предприятие",
+      "file": "he-220.wav"
+    },
+    {
+      "id": "he-221",
+      "hebrew": "משרד",
+      "pronunciation_ru": "мисра́д",
+      "meaning_ru": "офис; ведомство",
+      "file": "he-221.wav"
+    },
+    {
+      "id": "he-222",
+      "hebrew": "תחנה",
+      "pronunciation_ru": "тахана́",
+      "meaning_ru": "станция; остановка",
+      "file": "he-222.wav"
+    },
+    {
+      "id": "he-223",
+      "hebrew": "אוטובוס",
+      "pronunciation_ru": "о́тобус",
+      "meaning_ru": "автобус",
+      "file": "he-223.wav"
+    },
+    {
+      "id": "he-224",
+      "hebrew": "רכבת",
+      "pronunciation_ru": "ракэ́вэт",
+      "meaning_ru": "поезд",
+      "file": "he-224.wav"
+    },
+    {
+      "id": "he-225",
+      "hebrew": "מכונית",
+      "pronunciation_ru": "мэхони́т",
+      "meaning_ru": "автомобиль",
+      "file": "he-225.wav"
+    },
+    {
+      "id": "he-226",
+      "hebrew": "דרך",
+      "pronunciation_ru": "дэ́рэх",
+      "meaning_ru": "путь; дорога; способ",
+      "file": "he-226.wav"
+    },
+    {
+      "id": "he-227",
+      "hebrew": "כביש",
+      "pronunciation_ru": "квиш",
+      "meaning_ru": "шоссе; проезжая дорога",
+      "file": "he-227.wav"
+    },
+    {
+      "id": "he-228",
+      "hebrew": "בעיה",
+      "pronunciation_ru": "бэая́",
+      "meaning_ru": "проблема",
+      "file": "he-228.wav"
+    },
+    {
+      "id": "he-229",
+      "hebrew": "כרטיס",
+      "pronunciation_ru": "карти́с",
+      "meaning_ru": "билет; карточка",
+      "file": "he-229.wav"
+    },
+    {
+      "id": "he-230",
+      "hebrew": "מחיר",
+      "pronunciation_ru": "мэхи́р",
+      "meaning_ru": "цена",
+      "file": "he-230.wav"
+    },
+    {
+      "id": "he-231",
+      "hebrew": "חשבון",
+      "pronunciation_ru": "хэшбо́н",
+      "meaning_ru": "счёт",
+      "file": "he-231.wav"
+    },
+    {
+      "id": "he-232",
+      "hebrew": "בנק",
+      "pronunciation_ru": "банк",
+      "meaning_ru": "банк",
+      "file": "he-232.wav"
+    },
+    {
+      "id": "he-233",
+      "hebrew": "דואר",
+      "pronunciation_ru": "до́ар",
+      "meaning_ru": "почта",
+      "file": "he-233.wav"
+    },
+    {
+      "id": "he-234",
+      "hebrew": "מרפאה",
+      "pronunciation_ru": "мирпаа́",
+      "meaning_ru": "поликлиника",
+      "file": "he-234.wav"
+    },
+    {
+      "id": "he-235",
+      "hebrew": "מסעדה",
+      "pronunciation_ru": "мисъада́",
+      "meaning_ru": "ресторан",
+      "file": "he-235.wav"
+    },
+    {
+      "id": "he-236",
+      "hebrew": "שפה",
+      "pronunciation_ru": "сафа́",
+      "meaning_ru": "язык",
+      "file": "he-236.wav"
+    },
+    {
+      "id": "he-237",
+      "hebrew": "ים",
+      "pronunciation_ru": "ям",
+      "meaning_ru": "море",
+      "file": "he-237.wav"
+    },
+    {
+      "id": "he-238",
+      "hebrew": "עברית",
+      "pronunciation_ru": "иври́т",
+      "meaning_ru": "иврит",
+      "file": "he-238.wav"
+    },
+    {
+      "id": "he-239",
+      "hebrew": "כתובת",
+      "pronunciation_ru": "кто́вет",
+      "meaning_ru": "адрес",
+      "file": "he-239.wav"
+    },
+    {
+      "id": "he-240",
+      "hebrew": "שאלה",
+      "pronunciation_ru": "шээла́",
+      "meaning_ru": "вопрос",
+      "file": "he-240.wav"
+    },
+    {
+      "id": "he-241",
+      "hebrew": "אפס",
+      "pronunciation_ru": "э́фэс",
+      "meaning_ru": "ноль",
+      "file": "he-241.wav"
+    },
+    {
+      "id": "he-242",
+      "hebrew": "אחד",
+      "pronunciation_ru": "эха́д",
+      "meaning_ru": "один (м.)",
+      "file": "he-242.wav"
+    },
+    {
+      "id": "he-243",
+      "hebrew": "שניים",
+      "pronunciation_ru": "шна́йим",
+      "meaning_ru": "два (м.)",
+      "file": "he-243.wav"
+    },
+    {
+      "id": "he-244",
+      "hebrew": "שלושה",
+      "pronunciation_ru": "шлоша́",
+      "meaning_ru": "три (м.)",
+      "file": "he-244.wav"
+    },
+    {
+      "id": "he-245",
+      "hebrew": "ארבעה",
+      "pronunciation_ru": "арбаа́",
+      "meaning_ru": "четыре (м.)",
+      "file": "he-245.wav"
+    },
+    {
+      "id": "he-246",
+      "hebrew": "חמישה",
+      "pronunciation_ru": "хамиша́",
+      "meaning_ru": "пять (м.)",
+      "file": "he-246.wav"
+    },
+    {
+      "id": "he-247",
+      "hebrew": "שישה",
+      "pronunciation_ru": "шиша́",
+      "meaning_ru": "шесть (м.)",
+      "file": "he-247.wav"
+    },
+    {
+      "id": "he-248",
+      "hebrew": "שבעה",
+      "pronunciation_ru": "шивъа́",
+      "meaning_ru": "семь (м.)",
+      "file": "he-248.wav"
+    },
+    {
+      "id": "he-249",
+      "hebrew": "שמונה",
+      "pronunciation_ru": "шмона́",
+      "meaning_ru": "восемь (м.)",
+      "file": "he-249.wav"
+    },
+    {
+      "id": "he-250",
+      "hebrew": "תשעה",
+      "pronunciation_ru": "тишъа́",
+      "meaning_ru": "девять (м.)",
+      "file": "he-250.wav"
+    },
+    {
+      "id": "he-251",
+      "hebrew": "עשרה",
+      "pronunciation_ru": "асара́",
+      "meaning_ru": "десять (м.)",
+      "file": "he-251.wav"
+    },
+    {
+      "id": "he-252",
+      "hebrew": "יום",
+      "pronunciation_ru": "йом",
+      "meaning_ru": "день",
+      "file": "he-252.wav"
+    },
+    {
+      "id": "he-253",
+      "hebrew": "לילה",
+      "pronunciation_ru": "ла́йла",
+      "meaning_ru": "ночь",
+      "file": "he-253.wav"
+    },
+    {
+      "id": "he-254",
+      "hebrew": "בוקר",
+      "pronunciation_ru": "бо́кэр",
+      "meaning_ru": "утро",
+      "file": "he-254.wav"
+    },
+    {
+      "id": "he-255",
+      "hebrew": "ערב",
+      "pronunciation_ru": "э́рэв",
+      "meaning_ru": "вечер",
+      "file": "he-255.wav"
+    },
+    {
+      "id": "he-256",
+      "hebrew": "צהריים",
+      "pronunciation_ru": "цоhора́йим",
+      "meaning_ru": "полдень",
+      "file": "he-256.wav"
+    },
+    {
+      "id": "he-257",
+      "hebrew": "שעה",
+      "pronunciation_ru": "шаа́",
+      "meaning_ru": "час",
+      "file": "he-257.wav"
+    },
+    {
+      "id": "he-258",
+      "hebrew": "דקה",
+      "pronunciation_ru": "дака́",
+      "meaning_ru": "минута",
+      "file": "he-258.wav"
+    },
+    {
+      "id": "he-259",
+      "hebrew": "שבוע",
+      "pronunciation_ru": "шаву́а",
+      "meaning_ru": "неделя",
+      "file": "he-259.wav"
+    },
+    {
+      "id": "he-260",
+      "hebrew": "חודש",
+      "pronunciation_ru": "хо́дэш",
+      "meaning_ru": "месяц",
+      "file": "he-260.wav"
+    },
+    {
+      "id": "he-261",
+      "hebrew": "שנה",
+      "pronunciation_ru": "шана́",
+      "meaning_ru": "год",
+      "file": "he-261.wav"
+    },
+    {
+      "id": "he-262",
+      "hebrew": "היום",
+      "pronunciation_ru": "hайо́м",
+      "meaning_ru": "сегодня",
+      "file": "he-262.wav"
+    },
+    {
+      "id": "he-263",
+      "hebrew": "אתמול",
+      "pronunciation_ru": "этмо́ль",
+      "meaning_ru": "вчера",
+      "file": "he-263.wav"
+    },
+    {
+      "id": "he-264",
+      "hebrew": "מחר",
+      "pronunciation_ru": "маха́р",
+      "meaning_ru": "завтра",
+      "file": "he-264.wav"
+    },
+    {
+      "id": "he-265",
+      "hebrew": "זמן",
+      "pronunciation_ru": "зман",
+      "meaning_ru": "время",
+      "file": "he-265.wav"
+    },
+    {
+      "id": "he-266",
+      "hebrew": "רגע",
+      "pronunciation_ru": "рэ́га",
+      "meaning_ru": "момент; мгновение",
+      "file": "he-266.wav"
+    },
+    {
+      "id": "he-267",
+      "hebrew": "פעם",
+      "pronunciation_ru": "па́ам",
+      "meaning_ru": "раз; однажды",
+      "file": "he-267.wav"
+    },
+    {
+      "id": "he-268",
+      "hebrew": "מוקדם",
+      "pronunciation_ru": "мукда́м",
+      "meaning_ru": "рано; ранний",
+      "file": "he-268.wav"
+    },
+    {
+      "id": "he-269",
+      "hebrew": "מאוחר",
+      "pronunciation_ru": "мэуха́р",
+      "meaning_ru": "поздно; поздний",
+      "file": "he-269.wav"
+    },
+    {
+      "id": "he-270",
+      "hebrew": "חופש",
+      "pronunciation_ru": "хо́фэш",
+      "meaning_ru": "свобода; отпуск",
+      "file": "he-270.wav"
+    },
+    {
+      "id": "he-271",
+      "hebrew": "טוב",
+      "pronunciation_ru": "тов",
+      "meaning_ru": "хороший; хорошо",
+      "file": "he-271.wav"
+    },
+    {
+      "id": "he-272",
+      "hebrew": "רע",
+      "pronunciation_ru": "ра",
+      "meaning_ru": "плохой",
+      "file": "he-272.wav"
+    },
+    {
+      "id": "he-273",
+      "hebrew": "גדול",
+      "pronunciation_ru": "гадо́ль",
+      "meaning_ru": "большой",
+      "file": "he-273.wav"
+    },
+    {
+      "id": "he-274",
+      "hebrew": "קטן",
+      "pronunciation_ru": "ката́н",
+      "meaning_ru": "маленький",
+      "file": "he-274.wav"
+    },
+    {
+      "id": "he-275",
+      "hebrew": "חדש",
+      "pronunciation_ru": "хада́ш",
+      "meaning_ru": "новый",
+      "file": "he-275.wav"
+    },
+    {
+      "id": "he-276",
+      "hebrew": "ישן",
+      "pronunciation_ru": "яша́н",
+      "meaning_ru": "старый",
+      "file": "he-276.wav"
+    },
+    {
+      "id": "he-277",
+      "hebrew": "חם",
+      "pronunciation_ru": "хам",
+      "meaning_ru": "горячий; тёплый",
+      "file": "he-277.wav"
+    },
+    {
+      "id": "he-278",
+      "hebrew": "קר",
+      "pronunciation_ru": "кар",
+      "meaning_ru": "холодный",
+      "file": "he-278.wav"
+    },
+    {
+      "id": "he-279",
+      "hebrew": "קל",
+      "pronunciation_ru": "каль",
+      "meaning_ru": "лёгкий",
+      "file": "he-279.wav"
+    },
+    {
+      "id": "he-280",
+      "hebrew": "קשה",
+      "pronunciation_ru": "кашэ́",
+      "meaning_ru": "трудный; твёрдый",
+      "file": "he-280.wav"
+    },
+    {
+      "id": "he-281",
+      "hebrew": "מהיר",
+      "pronunciation_ru": "махи́р",
+      "meaning_ru": "быстрый",
+      "file": "he-281.wav"
+    },
+    {
+      "id": "he-282",
+      "hebrew": "איטי",
+      "pronunciation_ru": "ити́",
+      "meaning_ru": "медленный",
+      "file": "he-282.wav"
+    },
+    {
+      "id": "he-283",
+      "hebrew": "יפה",
+      "pronunciation_ru": "яфэ́",
+      "meaning_ru": "красивый",
+      "file": "he-283.wav"
+    },
+    {
+      "id": "he-284",
+      "hebrew": "יקר",
+      "pronunciation_ru": "яка́р",
+      "meaning_ru": "дорогой",
+      "file": "he-284.wav"
+    },
+    {
+      "id": "he-285",
+      "hebrew": "זול",
+      "pronunciation_ru": "золь",
+      "meaning_ru": "дешёвый",
+      "file": "he-285.wav"
+    },
+    {
+      "id": "he-286",
+      "hebrew": "פתוח",
+      "pronunciation_ru": "пату́ах",
+      "meaning_ru": "открытый",
+      "file": "he-286.wav"
+    },
+    {
+      "id": "he-287",
+      "hebrew": "סגור",
+      "pronunciation_ru": "сагу́р",
+      "meaning_ru": "закрытый",
+      "file": "he-287.wav"
+    },
+    {
+      "id": "he-288",
+      "hebrew": "מלא",
+      "pronunciation_ru": "малэ́",
+      "meaning_ru": "полный",
+      "file": "he-288.wav"
+    },
+    {
+      "id": "he-289",
+      "hebrew": "ריק",
+      "pronunciation_ru": "рэйк",
+      "meaning_ru": "пустой",
+      "file": "he-289.wav"
+    },
+    {
+      "id": "he-290",
+      "hebrew": "נקי",
+      "pronunciation_ru": "наки́",
+      "meaning_ru": "чистый",
+      "file": "he-290.wav"
+    },
+    {
+      "id": "he-291",
+      "hebrew": "מלוכלך",
+      "pronunciation_ru": "мэлухла́х",
+      "meaning_ru": "грязный",
+      "file": "he-291.wav"
+    },
+    {
+      "id": "he-292",
+      "hebrew": "שמח",
+      "pronunciation_ru": "самэ́ах",
+      "meaning_ru": "радостный",
+      "file": "he-292.wav"
+    },
+    {
+      "id": "he-293",
+      "hebrew": "עצוב",
+      "pronunciation_ru": "ацу́в",
+      "meaning_ru": "грустный",
+      "file": "he-293.wav"
+    },
+    {
+      "id": "he-294",
+      "hebrew": "עייף",
+      "pronunciation_ru": "айэ́ф",
+      "meaning_ru": "уставший",
+      "file": "he-294.wav"
+    },
+    {
+      "id": "he-295",
+      "hebrew": "רעב",
+      "pronunciation_ru": "раэ́в",
+      "meaning_ru": "голодный",
+      "file": "he-295.wav"
+    },
+    {
+      "id": "he-296",
+      "hebrew": "צמא",
+      "pronunciation_ru": "цамэ́",
+      "meaning_ru": "испытывающий жажду",
+      "file": "he-296.wav"
+    },
+    {
+      "id": "he-297",
+      "hebrew": "צריך",
+      "pronunciation_ru": "цари́х",
+      "meaning_ru": "нужно; нуждается",
+      "file": "he-297.wav"
+    },
+    {
+      "id": "he-298",
+      "hebrew": "יכול",
+      "pronunciation_ru": "яхо́ль",
+      "meaning_ru": "может; способен",
+      "file": "he-298.wav"
+    },
+    {
+      "id": "he-299",
+      "hebrew": "חשוב",
+      "pronunciation_ru": "хашу́в",
+      "meaning_ru": "важный",
+      "file": "he-299.wav"
+    },
+    {
+      "id": "he-300",
+      "hebrew": "נכון",
+      "pronunciation_ru": "нахо́н",
+      "meaning_ru": "правильный; верно",
+      "file": "he-300.wav"
+    }
+  ]
+}
