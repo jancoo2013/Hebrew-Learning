@@ -5,6 +5,8 @@ import android.content.pm.PackageManager
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.ui.semantics.Role
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -122,13 +124,20 @@ private fun RecognitionQuestion(entry: VocabularyEntry, question: PlacementQuest
         HebrewText(entry.hebrew, Modifier.fillMaxWidth().padding(14.dp), 38)
     }
     options.forEach { option ->
-        OutlinedButton(onClick = { selected = option }, enabled = selected == null,
-            modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) { Text(option) }
+        val feedback = answerFeedback(option == correct, option == selected, selected != null)
+        Surface(shape = RoundedCornerShape(12.dp), color = feedback.first, contentColor = feedback.second,
+            modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)
+                .selectable(selected = option == selected, enabled = selected == null,
+                    role = Role.RadioButton, onClick = { if (selected == null) selected = option })) {
+            Text(option, Modifier.padding(14.dp))
+        }
     }
     if (selected != null) {
         Text(if (selected == correct) "Правильно" else "Правильный ответ: " + correct)
-        Button(onClick = { finish(if (selected == correct) Outcome.CORRECT else Outcome.INCORRECT) },
-            modifier = Modifier.fillMaxWidth()) { Text("Следующее задание") }
+        LaunchedEffect(selected) {
+            kotlinx.coroutines.delay(2000L)
+            finish(if (selected == correct) Outcome.CORRECT else Outcome.INCORRECT)
+        }
     } else OutlinedButton(onClick = { finish(Outcome.SKIPPED) }) { Text("Пропустить") }
 }
 

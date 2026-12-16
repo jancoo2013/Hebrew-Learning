@@ -31,6 +31,15 @@ import com.jancoo.hebrewlearning.asr.SpeechAttempt
 import com.jancoo.hebrewlearning.data.VocabularyCategory
 import com.jancoo.hebrewlearning.data.VocabularyEntry
 
+/** Feedback remains legible in both themes and is accompanied by text. */
+@Composable
+internal fun answerFeedback(correct: Boolean, selected: Boolean, answered: Boolean): Pair<Color, Color> =
+    when {
+        answered && correct -> Color(0xFFB9EDC5) to Color(0xFF143D2E)
+        answered && selected -> Color(0xFFF8CDD0) to Color(0xFF751B24)
+        else -> MaterialTheme.colorScheme.surfaceVariant to MaterialTheme.colorScheme.onSurfaceVariant
+    }
+
 @Composable
 internal fun HebrewText(text: String, modifier: Modifier = Modifier, size: Int = 24, color: Color = MaterialTheme.colorScheme.onSurface) {
     Text(text, modifier, color = color, fontSize = size.sp, textAlign = TextAlign.Center,
@@ -58,7 +67,7 @@ internal fun PlacementScreen(entries: List<VocabularyEntry>, onComplete: (Placem
                     modifier = Modifier.fillMaxWidth().selectable(selected = n == level, role = Role.RadioButton, onClick = { level = n }).then(if (n == level) Modifier.border(1.dp, MaterialTheme.colorScheme.primary, RoundedCornerShape(12.dp)) else Modifier)) {
                     Row(Modifier.heightIn(min = 48.dp).padding(8.dp), verticalAlignment = Alignment.CenterVertically) {
                         RadioButton(n == level, onClick = null, modifier = Modifier.padding(end = 8.dp))
-                        Column(Modifier.weight(1f)) { Text(label); HebrewText("(${Placement.examplePools[n][exampleIndices[n]]})", Modifier.fillMaxWidth(), 17) }
+                        Column(Modifier.weight(1f)) { Text(label); if (n != 0) HebrewText("(${Placement.examplePools[n][exampleIndices[n]]})", Modifier.fillMaxWidth(), 17) }
                     }
                 }
             }
@@ -76,15 +85,25 @@ internal fun PlacementScreen(entries: List<VocabularyEntry>, onComplete: (Placem
                 Text("Выбери перевод")
                 Surface(Modifier.fillMaxWidth(), shape = RoundedCornerShape(12.dp)) { HebrewText(entry.hebrew, Modifier.fillMaxWidth().padding(18.dp), 38) }
                 question.options.forEachIndexed { n, label ->
-                    Surface(shape = RoundedCornerShape(12.dp), tonalElevation = if (answer == n) 4.dp else 0.dp,
-                        modifier = Modifier.fillMaxWidth().selectable(selected = answer == n, role = Role.RadioButton, onClick = { answer = n }).then(if (answer == n) Modifier.border(1.dp, MaterialTheme.colorScheme.primary, RoundedCornerShape(12.dp)) else Modifier)) {
-                        Row(Modifier.heightIn(min = 48.dp).padding(10.dp), verticalAlignment = Alignment.CenterVertically) { RadioButton(answer == n, onClick = null, modifier = Modifier.padding(end = 8.dp)); Text(label) }
+                    val feedback = answerFeedback(n == question.correct, n == answer, answer >= 0)
+                    Surface(shape = RoundedCornerShape(12.dp), color = feedback.first, contentColor = feedback.second,
+                        modifier = Modifier.fillMaxWidth().selectable(selected = answer == n, enabled = answer < 0,
+                            role = Role.RadioButton, onClick = { if (answer < 0) answer = n })) {
+                        Row(Modifier.heightIn(min = 48.dp).padding(10.dp), verticalAlignment = Alignment.CenterVertically) {
+                            RadioButton(answer == n, onClick = null, enabled = answer < 0, modifier = Modifier.padding(end = 8.dp))
+                            Text(label)
+                        }
                     }
                 }
-                Button(enabled = answer >= 0, onClick = {
-                    val nextScore = score + if (answer == question.correct) 1 else 0
-                    if (index == 4) onComplete(Placement.result(level, nextScore)) else { score = nextScore; index++; answer = -1 }
-                }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) { Text(if (index == 4) "Начать обучение" else "Продолжить") }
+                if (answer >= 0) {
+                    Text(if (answer == question.correct) "Правильно" else "Правильный ответ: " + question.options[question.correct])
+                    LaunchedEffect(level, index, answer) {
+                        kotlinx.coroutines.delay(2000L)
+                        val nextScore = score + if (answer == question.correct) 1 else 0
+                        if (index == 4) onComplete(Placement.result(level, nextScore))
+                        else { score = nextScore; index++; answer = -1 }
+                    }
+                }
             }
         }
     }
