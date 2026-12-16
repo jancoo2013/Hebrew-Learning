@@ -6,6 +6,13 @@ import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.selection.selectable
@@ -77,15 +84,19 @@ internal fun PlacementScreen(entries: List<VocabularyEntry>, difficultyBands: Ma
     BackHandler(enabled = testing) { testing = false; index = 0; answers = IntArray(5) { -1 }; answer = -1 }
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
         if (!testing) {
-            Text("С чего начнём?", style = MaterialTheme.typography.headlineSmall)
-            Text("Выбери самый сложный пример, который можешь прочитать и понять.")
+            DesignPanel {
+                Text("С чего начнём?", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
+                Text("Выбери самый сложный пример, который можешь прочитать и понять.", color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
             OutlinedButton(onClick = { exampleIndices = Placement.newExampleIndices(exampleIndices) }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) { Text("Перезагрузить тест") }
             Placement.labels.forEachIndexed { n, label ->
-                Surface(shape = RoundedCornerShape(12.dp), tonalElevation = if (n == level) 4.dp else 0.dp,
+                Surface(shape = RoundedCornerShape(17.dp),
+                    color = if (n == level) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surface,
+                    shadowElevation = if (n == level) 5.dp else 2.dp,
                     modifier = Modifier.fillMaxWidth().selectable(selected = n == level, role = Role.RadioButton, onClick = { level = n }).then(if (n == level) Modifier.border(1.dp, MaterialTheme.colorScheme.primary, RoundedCornerShape(12.dp)) else Modifier)) {
                     Row(Modifier.heightIn(min = 48.dp).padding(8.dp), verticalAlignment = Alignment.CenterVertically) {
                         RadioButton(n == level, onClick = null, modifier = Modifier.padding(end = 8.dp))
-                        Column(Modifier.weight(1f)) { Text(label); if (n != 0) HebrewText("(${Placement.examplePools[n][exampleIndices[n]]})", Modifier.fillMaxWidth(), 17) }
+                        Column(Modifier.weight(1f)) { Text(label, fontWeight = if (n == level) FontWeight.Bold else FontWeight.Medium); if (n != 0) HebrewText("(${Placement.examplePools[n][exampleIndices[n]]})", Modifier.fillMaxWidth(), 17) }
                     }
                 }
             }
@@ -95,22 +106,16 @@ internal fun PlacementScreen(entries: List<VocabularyEntry>, difficultyBands: Ma
             val entry = question?.let { entriesById[it.id] }
             TextButton(onClick = { testing = false; index = 0; answers = IntArray(5) { -1 }; answer = -1 }) { Text("Выбор уровня") }
             Text("Начальная проверка", style = MaterialTheme.typography.headlineSmall)
-            Text("Слово ${index + 1} из 5")
+            LessonProgress(index, 5)
             if (questions.size != 5 || question == null || entry == null) {
                 Text("Данные проверки недоступны. Начни с базового обучения.")
                 Button(onClick = { onComplete(0, intArrayOf(), intArrayOf()) }) { Text("Начать обучение") }
             } else {
                 Text("Выбери перевод")
-                Surface(Modifier.fillMaxWidth(), shape = RoundedCornerShape(12.dp)) { HebrewText(entry.hebrew, Modifier.fillMaxWidth().padding(18.dp), 38) }
+                DesignPanel { HebrewText(entry.hebrew, Modifier.fillMaxWidth().padding(vertical = 18.dp), 38) }
                 question.options.forEachIndexed { n, label ->
-                    val feedback = answerFeedback(n == question.correct, n == answer, answer >= 0)
-                    Surface(shape = RoundedCornerShape(12.dp), color = feedback.first, contentColor = feedback.second,
-                        modifier = Modifier.fillMaxWidth().selectable(selected = answer == n, enabled = answer < 0,
-                            role = Role.RadioButton, onClick = { if (answer < 0) answer = n })) {
-                        Row(Modifier.heightIn(min = 48.dp).padding(10.dp), verticalAlignment = Alignment.CenterVertically) {
-                            RadioButton(answer == n, onClick = null, enabled = answer < 0, modifier = Modifier.padding(end = 8.dp))
-                            Text(label)
-                        }
+                    DesignAnswer(label, answer == n, n == question.correct, answer >= 0) {
+                        if (answer < 0) answer = n
                     }
                 }
                 if (answer >= 0) {
@@ -137,23 +142,35 @@ internal fun WordCard(entry: VocabularyEntry, category: VocabularyCategory, reve
     val ref = cardReferences[entry.id]
     val ink = Color(0xFF101820)
     val bg = Color(category.backgroundColor)
-    val pale = androidx.compose.ui.graphics.lerp(bg, Color.White, 0.65f)
-    Surface(shape = RoundedCornerShape(16.dp), color = bg, contentColor = ink,
-        modifier = Modifier.fillMaxWidth().border(1.dp, Color(category.borderColor), RoundedCornerShape(16.dp))) {
-        Column(Modifier.padding(10.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            HebrewText(ref?.niqqud ?: entry.hebrewWithNiqqud ?: entry.hebrew, Modifier.fillMaxWidth(), 38, ink)
-            Text(entry.pronunciation, color = ink, textAlign = TextAlign.Center)
-            if (ref != null) Image(painterResource(ref.image), contentDescription = null,
-                modifier = Modifier.fillMaxWidth().heightIn(max = 148.dp).aspectRatio(540f / 255f), contentScale = ContentScale.Fit)
-            if (revealed) {
-                Text(entry.translation, color = ink, style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center)
-                if (ref != null) Surface(Modifier.fillMaxWidth(), shape = RoundedCornerShape(10.dp), color = pale, contentColor = ink) {
-                    Column(Modifier.padding(8.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                        HebrewText(ref.example, Modifier.fillMaxWidth(), 20, ink)
-                        Text(ref.pronunciation, color = ink, textAlign = TextAlign.Center, fontSize = 13.sp)
-                        Text(ref.russian, color = ink, textAlign = TextAlign.Center)
-                    }
-                }
+    val edge = Color(category.borderColor)
+    val pale = lerp(bg, Color.White, 0.78f)
+    val shape = RoundedCornerShape(24.dp)
+    val dark = MaterialTheme.colorScheme.background.luminance() < 0.2f
+    Column(Modifier.fillMaxWidth()
+        .shadow(if (dark) 10.dp else 7.dp, shape, clip = false,
+            ambientColor = edge.copy(alpha = 0.34f), spotColor = edge.copy(alpha = 0.48f))
+        .clip(shape)
+        .background(Brush.verticalGradient(listOf(lerp(bg, Color.White, 0.24f), bg)))
+        .border(1.2.dp, edge.copy(alpha = 0.70f), shape)
+        .padding(16.dp),
+        horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(9.dp)) {
+        Text(category.title, color = ink, style = MaterialTheme.typography.labelMedium,
+            textAlign = TextAlign.Center, fontWeight = FontWeight.SemiBold,
+            modifier = Modifier.clip(RoundedCornerShape(9.dp)).background(pale).padding(horizontal = 10.dp, vertical = 5.dp))
+        HebrewText(ref?.niqqud ?: entry.hebrewWithNiqqud ?: entry.hebrew, Modifier.fillMaxWidth(), 40, ink)
+        Text(entry.pronunciation, color = ink, textAlign = TextAlign.Center, style = MaterialTheme.typography.titleMedium)
+        if (ref != null) Image(painterResource(ref.image), contentDescription = null,
+            modifier = Modifier.fillMaxWidth().heightIn(max = 168.dp).aspectRatio(540f / 255f)
+                .clip(RoundedCornerShape(15.dp)), contentScale = ContentScale.Fit)
+        if (revealed) {
+            Text(entry.translation, color = ink, style = MaterialTheme.typography.headlineSmall,
+                fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
+            if (ref != null) Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp))
+                .background(pale).padding(12.dp),
+                horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                HebrewText(ref.example, Modifier.fillMaxWidth(), 20, ink)
+                Text(ref.pronunciation, color = ink, textAlign = TextAlign.Center, fontSize = 13.sp)
+                Text(ref.russian, color = ink, textAlign = TextAlign.Center)
             }
         }
     }
@@ -163,7 +180,7 @@ internal fun WordCard(entry: VocabularyEntry, category: VocabularyCategory, reve
 internal fun DictionaryDetail(entry: VocabularyEntry, category: VocabularyCategory) {
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         WordCard(entry, category, true)
-        Text("Озвучивание образца будет доступно после интеграции локальных аудиоматериалов.", style = MaterialTheme.typography.bodySmall)
+        DesignPanel { Text("Озвучивание образца будет доступно после интеграции локальных аудиоматериалов.", style = MaterialTheme.typography.bodySmall) }
     }
 }
 
@@ -236,8 +253,11 @@ internal fun StudySession(
         }
         if (ids.isEmpty()) { CircularProgressIndicator(); return@Column }
         if (index >= ids.size) {
-            Text("Занятие завершено", style = MaterialTheme.typography.headlineSmall)
-            Text("Просмотрено " + ids.size + " слов.")
+            DesignPanel {
+                Text("Занятие завершено", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
+                LessonProgress(ids.size - 1, ids.size)
+                Text("Просмотрено " + ids.size + " слов.")
+            }
             Button(onClick = {
                 if (prefs.edit().remove(sessionKey).remove(positionKey).remove(revealKey).commit()) onDone()
                 else error = true
@@ -245,9 +265,9 @@ internal fun StudySession(
             return@Column
         }
         val entry = byId[ids[index]] ?: return@Column
-        Text("Слово " + (index + 1) + " из " + ids.size, style = MaterialTheme.typography.bodySmall)
+        LessonProgress(index, ids.size)
         WordCard(entry, category, revealed)
-        key(entry.id) { StudySpeech(speech, canRecord) }
+        key(entry.id) { DesignPanel { StudySpeech(speech, canRecord) } }
         Button(onClick = {
             if (!revealed) {
                 if (prefs.edit().putBoolean(revealKey, true).commit()) revealed = true else error = true
@@ -292,5 +312,5 @@ private fun StudySpeech(speech: SpeechAttempt, canRecord: () -> Boolean) {
         SpeechAttempt.Phase.FINISHED -> { state?.result?.text?.takeIf { it.isNotBlank() }?.let { HebrewText(it, Modifier.fillMaxWidth(), 20) }; if (state?.result?.text.isNullOrBlank()) Text("Речь не распознана") }
         SpeechAttempt.Phase.IDLE -> if (denied) Text("Разреши доступ к микрофону") else Unit
     }
-    RecordingPlayback(speech, state)
+    RecordingPlayback(speech, state, alwaysVisible = true)
 }
