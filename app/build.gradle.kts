@@ -34,6 +34,8 @@ android {
         compose = true
     }
 
+    testOptions { unitTests.isIncludeAndroidResources = true }
+
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
@@ -183,6 +185,7 @@ androidComponents {
             val speechFixtures = diagnosticSpeech.dir("src/main/assets/self-test")
             test.inputs.dir(catalogDirectory)
             test.inputs.dir(speechFixtures)
+            test.systemProperty("robolectric.dependency.repo.url", "https://maven-central.storage-download.googleapis.com/maven2/")
             test.systemProperty("speechFixturesDir", speechFixtures.asFile.absolutePath)
             test.systemProperty("catalogAssetsDir", catalogDirectory.get().asFile.absolutePath)
         }
@@ -196,4 +199,7 @@ dependencies {
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.10.2")
     implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.8.1")
     testImplementation("junit:junit:4.13.2")
+    testImplementation("org.robolectric:robolectric:4.14.1")
+    testImplementation("androidx.compose.ui:ui-test-junit4")
+    debugImplementation("androidx.compose.ui:ui-test-manifest")
 }
