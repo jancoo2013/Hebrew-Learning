@@ -106,8 +106,13 @@ class ScreenInteractionRegressionTest {
                 }
             }
         }
-        compose.onNodeWithText(Placement.labels[2]).performClick()
-        compose.onNodeWithText("К пяти вопросам").performClick()
+        compose.onNodeWithText(Placement.labels[2]).performScrollTo().performClick()
+        compose.onNodeWithText("К пяти вопросам").performScrollTo().performClick()
+        // Let the transition from level selection to the quiz compose and settle
+        // before freezing its clock to test the 2-second feedback window.
+        compose.waitForIdle()
+        compose.onNodeWithText("Начальная проверка").assertExists()
+        compose.onNodeWithText("Слово 1 из 5").assertExists()
         val bank = RecognitionBank.questions(catalog.entries)
         val chosen = mutableListOf<String>()
         compose.mainClock.autoAdvance = false
@@ -122,15 +127,21 @@ class ScreenInteractionRegressionTest {
                         node.config.getOrNull(androidx.compose.ui.semantics.SemanticsProperties.Text).orEmpty()
                             .map { it.text }
                     }.toSet()
-                val word = catalog.entries.firstOrNull { it.hebrew in visibleTexts }
-                assertNotNull("No actual Hebrew question found", word)
-                val question = bank.getValue(word!!.id)
+                val words = catalog.entries.filter { it.hebrew in visibleTexts &&
+                    bank.getValue(it.id).options.all { option -> option in visibleTexts } }
+                assertEquals("Expected one word matching the displayed Hebrew and three options", 1, words.size)
+                val word = words.single()
+                val question = bank.getValue(word.id)
                 chosen.add(word.id)
-                compose.onNodeWithText(question.options[question.correct]).performClick()
+                val correct = question.options[question.correct]
+                compose.onNodeWithText(correct).performScrollTo().performClick()
                 compose.mainClock.advanceTimeBy(100)
                 compose.onNodeWithText("Правильно").assertExists()
-                compose.onNodeWithText(question.options[question.correct]).assertIsNotEnabled()
-                compose.mainClock.advanceTimeBy(2200)
+                compose.onNodeWithText(correct).assertIsNotEnabled()
+                compose.mainClock.advanceTimeBy(1000)
+                compose.onNodeWithText("Слово ${i + 1} из 5").assertExists()
+                compose.mainClock.advanceTimeBy(1200)
+                compose.mainClock.advanceTimeByFrame()
                 compose.waitForIdle()
             }
         } finally {

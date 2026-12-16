@@ -59,8 +59,8 @@ class IntegratedLearningRegressionTest {
                 difficulty = difficulty, recallIds = recall)
             assertEquals(10, plan.size)
             assertEquals(10, plan.map { it.wordId }.distinct().size)
-            assertTrue("No oral tasks at $level", plan.any { it.skill == Skill.RECALL })
-            assertTrue("No translation tasks at $level", plan.any { it.skill == Skill.RECOGNITION })
+            assertTrue("Fewer than three oral tasks at $level", plan.count { it.skill == Skill.RECALL } >= 3)
+            assertTrue("Fewer than three translation tasks at $level", plan.count { it.skill == Skill.RECOGNITION } >= 3)
             assertTrue(plan.all { if (it.skill == Skill.RECALL) it.wordId in recall else it.wordId in bank })
         }
     }

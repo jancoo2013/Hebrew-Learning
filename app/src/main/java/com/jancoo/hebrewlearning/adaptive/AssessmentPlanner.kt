@@ -71,9 +71,23 @@ internal object AssessmentPlanner {
                 val sameWord = replaceable.filter { next ->
                     if (skill == Skill.RECALL) selected[next].wordId in recallIds else selected[next].wordId in choiceIds
                 }
-                val alternative = ranked.firstOrNull {
-                    it.skill == skill && selected.none { s -> s.wordId == it.wordId }
+                // A candidate's initial skill is a preference, not its only valid mode.
+                // When the chosen band contains mostly recognition-only words, the
+                // next eligible fresh word may still be ranked as recognition.
+                // Prefer existing tasks of the requested mode, then explicitly
+                // convert an unused eligible word. Never convert an ambiguous prompt.
+                val unused = ranked.filter { candidate ->
+                    selected.none { it.wordId == candidate.wordId }
                 }
+                val alternative = unused.firstOrNull { it.skill == skill }
+                    ?: unused.firstOrNull { candidate ->
+                        candidate !in due && if (skill == Skill.RECALL)
+                            candidate.wordId in recallIds else candidate.wordId in choiceIds
+                    }?.copy(skill = skill)
+                    ?: unused.firstOrNull { candidate ->
+                        if (skill == Skill.RECALL) candidate.wordId in recallIds
+                        else candidate.wordId in choiceIds
+                    }?.copy(skill = skill)
                 val convert = sameWord.firstOrNull { selected[it] !in due }
                 val swap = replaceable.firstOrNull { selected[it] !in due }
                 when {

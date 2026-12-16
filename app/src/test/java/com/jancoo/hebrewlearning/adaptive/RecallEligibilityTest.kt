@@ -15,6 +15,26 @@ class RecallEligibilityTest {
         assertEquals(tasks.size, tasks.map { it.wordId }.distinct().size)
     }
 
+    @Test fun sparseEligibleWordsOutsideInitialSelectionPreserveDueFirstAndFillBothModes() {
+        val recall = ids.takeLast(3).toSet()
+        val due = Evidence(ids.first(), Skill.RECOGNITION, Prompt.TEXT_CHOICE, 1, Outcome.INCORRECT)
+        val plan = AssessmentPlanner.plan(ids, ids.toSet(), listOf(due), emptySet(),
+            600_001L, recallIds = recall)
+        assertEquals(ReviewTask(ids.first(), Skill.RECOGNITION), plan.first())
+        assertEquals(3, plan.count { it.skill == Skill.RECALL })
+        assertEquals(recall, plan.filter { it.skill == Skill.RECALL }.map { it.wordId }.toSet())
+        assertEquals(10, plan.map { it.wordId }.distinct().size)
+        assertTrue(plan.take(3).any { it.skill == Skill.RECALL })
+    }
+
+    @Test fun fewerEligibleWordsDoNotCauseDuplicateOrInvalidRecall() {
+        val recall = setOf(ids.last())
+        val plan = AssessmentPlanner.plan(ids, ids.toSet(), emptyList(), emptySet(), 100, recallIds = recall)
+        assertEquals(10, plan.size)
+        assertEquals(listOf(ids.last()), plan.filter { it.skill == Skill.RECALL }.map { it.wordId })
+        assertEquals(10, plan.map { it.wordId }.distinct().size)
+    }
+
     @Test fun allAmbiguousWordsRemainRecognitionOnly() {
         val tasks = AssessmentPlanner.plan(ids, ids.toSet(), emptyList(), emptySet(), 100, recallIds = emptySet())
         assertEquals(10, tasks.size)
