@@ -23,6 +23,12 @@ import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
@@ -162,7 +168,12 @@ private fun HebrewLearningApp(repository: CatalogRepository, speech: SpeechAttem
     val learningHome = destination == Destination.Study && categoryId == null && !diagnosticsOpen
     Scaffold(containerColor = MaterialTheme.colorScheme.background,
         topBar = {
-            if (!learningHome) TopAppBar(title = { Text(stringResource(destination.label)) }, navigationIcon = {
+            if (!learningHome) TopAppBar(title = {
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Icon(painterResource(destination.icon), null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(26.dp))
+                    Text(stringResource(destination.label), fontWeight = FontWeight.Bold)
+                }
+            }, navigationIcon = {
                 if (categoryId != null || dictionaryId != null || diagnosticsOpen) TextButton(onClick = { back() }) { Text("Назад") }
             }, colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.background))
         },
@@ -257,10 +268,19 @@ private fun DictionaryList(catalog: Catalog, onOpen: (String) -> Unit) {
         catalog.entries.filter { (selected.isEmpty() || it.categoryId == selected) && (it.hebrew.contains(query.trim(), true) || it.hebrewWithNiqqud.orEmpty().contains(query.trim(), true) || it.translation.contains(query.trim(), true)) }
     }
     Column(Modifier.fillMaxSize().padding(horizontal = 16.dp, vertical = 6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-        OutlinedTextField(query, { query = it }, Modifier.fillMaxWidth(), singleLine = true, label = { Text("Слово на иврите или русском") })
+        DesignPanel {
+            Text("Словарь иврита", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+            Text("${catalog.entries.size} слов · ${catalog.categories.size} категорий", color = MaterialTheme.colorScheme.onSurfaceVariant)
+            OutlinedTextField(query, { query = it }, Modifier.fillMaxWidth(), singleLine = true,
+                shape = RoundedCornerShape(15.dp), label = { Text("Поиск слова") },
+                placeholder = { Text("Иврит или русский") })
+        }
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             Box(Modifier.weight(1f)) {
-                OutlinedButton(onClick = { expanded = true }) { Text(catalog.categories.firstOrNull { it.id == selected }?.title ?: "Все категории") }
+                OutlinedButton(onClick = { expanded = true }, shape = RoundedCornerShape(14.dp)) {
+                    Text(catalog.categories.firstOrNull { it.id == selected }?.title ?: "Все категории")
+                    Text("  ▾")
+                }
                 DropdownMenu(expanded, { expanded = false }) {
                     DropdownMenuItem(text = { Text("Все категории") }, onClick = { selected = ""; expanded = false })
                     catalog.categories.forEach { c -> DropdownMenuItem(text = { Text(c.title) }, onClick = { selected = c.id; expanded = false }) }
@@ -268,15 +288,51 @@ private fun DictionaryList(catalog: Catalog, onOpen: (String) -> Unit) {
             }
             Text("${filtered.size} слов", style = MaterialTheme.typography.bodySmall)
         }
-        if (filtered.isEmpty()) { Text("Слова не найдены"); TextButton(onClick = { query = ""; selected = "" }) { Text("Очистить поиск") } }
-        LazyColumn(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        if (filtered.isEmpty()) DesignPanel {
+            Text("Слова не найдены", fontWeight = FontWeight.SemiBold)
+            Text("Измени запрос или сбрось фильтр.")
+            TextButton(onClick = { query = ""; selected = "" }) { Text("Очистить поиск") }
+        }
+        LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp), contentPadding = PaddingValues(top = 4.dp, bottom = 12.dp)) {
             items(filtered, key = VocabularyEntry::id) { entry ->
                 val category = catalog.categories.firstOrNull { it.id == entry.categoryId }
-                Surface(shape = RoundedCornerShape(10.dp), color = MaterialTheme.colorScheme.surface, modifier = Modifier.fillMaxWidth().clickable { onOpen(entry.id) }) {
-                    Row(Modifier.fillMaxWidth().heightIn(min = 52.dp).padding(horizontal = 10.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
-                        if (category != null) { CategoryDot(category); Spacer(Modifier.width(8.dp)) }
-                        Column(Modifier.weight(1f)) { Text(entry.translation); if (category != null) Text(category.title, style = MaterialTheme.typography.bodySmall) }
-                        HebrewText(entry.hebrew, Modifier.widthIn(max = 130.dp), 22)
+                val shape = RoundedCornerShape(17.dp)
+                val accent = category?.let { Color(it.borderColor) } ?: MaterialTheme.colorScheme.primary
+                val dark = MaterialTheme.colorScheme.background.luminance() < 0.2f
+                Row(Modifier.fillMaxWidth().heightIn(min = 68.dp)
+                    .shadow(4.dp, shape, clip = false, spotColor = accent.copy(alpha = 0.34f), ambientColor = accent.copy(alpha = 0.22f))
+                    .clip(shape)
+                    .background(Brush.verticalGradient(listOf(lerp(MaterialTheme.colorScheme.surface, accent, if (dark) 0.09f else 0.03f), MaterialTheme.colorScheme.surface)))
+                    .border(1.dp, accent.copy(alpha = if (dark) 0.35f else 0.20f), shape)
+                    .clickable(role = Role.Button) { onOpen(entry.id) }
+                    .padding(horizontal = 12.dp, vertical = 10.dp),
+                    verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    if (category != null) {
+                        Box(Modifier.size(38.dp).clip(RoundedCornerShape(11.dp)).background(Color(category.backgroundColor)),
+                            contentAlignment = Alignment.Center) {
+                            val iconId = when (category.id) {
+                                "communication" -> R.drawable.heb_cat_communication
+                                "relations" -> R.drawable.heb_cat_relations
+                                "verbs_basic" -> R.drawable.heb_cat_verbs_basic
+                                "verbs_daily" -> R.drawable.heb_cat_verbs_daily
+                                "people_health" -> R.drawable.heb_cat_people_health
+                                "home_objects" -> R.drawable.heb_cat_home_objects
+                                "food_drink" -> R.drawable.heb_cat_food_drink
+                                "city_work_services" -> R.drawable.heb_cat_city_work_services
+                                "time_numbers" -> R.drawable.heb_cat_time_numbers
+                                "qualities_states" -> R.drawable.heb_cat_qualities_states
+                                else -> R.drawable.ic_dictionary
+                            }
+                            Icon(painterResource(iconId), null, tint = Color(0xFF101820), modifier = Modifier.size(24.dp))
+                        }
+                    }
+                    Column(Modifier.weight(1f)) {
+                        Text(entry.translation, fontWeight = FontWeight.SemiBold)
+                        if (category != null) Text(category.title, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                    Column(Modifier.widthIn(max = 112.dp), horizontalAlignment = Alignment.End) {
+                        HebrewText(entry.hebrew, Modifier, 23)
+                        Text(entry.pronunciation, style = MaterialTheme.typography.bodySmall, textAlign = TextAlign.End)
                     }
                 }
             }
@@ -287,19 +343,36 @@ private fun DictionaryList(catalog: Catalog, onOpen: (String) -> Unit) {
 @Composable
 private fun SettingsContent(theme: Int, setTheme: (Int) -> Unit, openDiagnostics: () -> Unit) {
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Text("Оформление", style = MaterialTheme.typography.titleLarge)
-        Surface(shape = RoundedCornerShape(12.dp)) {
-            Column(Modifier.padding(8.dp)) {
-                listOf("Системная", "Светлая", "Тёмная").forEachIndexed { index, label ->
-                    Row(Modifier.fillMaxWidth().heightIn(min = 48.dp).clickable { setTheme(index) }, verticalAlignment = Alignment.CenterVertically) {
-                        RadioButton(selected = theme == index, onClick = null, modifier = Modifier.padding(horizontal = 12.dp)); Text(label)
-                    }
+        DesignPanel {
+            Text("Оформление", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+            Text("Выбери удобную тему", color = MaterialTheme.colorScheme.onSurfaceVariant)
+            listOf("Системная", "Светлая", "Тёмная").forEachIndexed { index, label ->
+                val selected = theme == index
+                val shape = RoundedCornerShape(13.dp)
+                Row(Modifier.fillMaxWidth().heightIn(min = 52.dp).clip(shape)
+                    .background(if (selected) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surfaceVariant)
+                    .clickable(role = Role.RadioButton) { setTheme(index) }.padding(horizontal = 8.dp),
+                    verticalAlignment = Alignment.CenterVertically) {
+                    RadioButton(selected = selected, onClick = null, modifier = Modifier.padding(horizontal = 8.dp))
+                    Text(label, fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal)
                 }
             }
         }
-        Text("Речь", style = MaterialTheme.typography.titleLarge)
-        Surface(shape = RoundedCornerShape(12.dp), modifier = Modifier.fillMaxWidth().clickable(onClick = openDiagnostics)) {
-            Column(Modifier.padding(12.dp)) { Text("Свободное распознавание речи"); Text("Запись, текст и диагностика", style = MaterialTheme.typography.bodySmall) }
+        DesignPanel {
+            Text("Речь", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+            Row(Modifier.fillMaxWidth().heightIn(min = 56.dp).clip(RoundedCornerShape(13.dp))
+                .clickable(role = Role.Button, onClick = openDiagnostics).padding(vertical = 8.dp),
+                verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                Box(Modifier.size(44.dp).background(MaterialTheme.colorScheme.primaryContainer, RoundedCornerShape(13.dp)),
+                    contentAlignment = Alignment.Center) {
+                    Icon(painterResource(R.drawable.ic_assessment), null, tint = MaterialTheme.colorScheme.primary)
+                }
+                Column(Modifier.weight(1f)) {
+                    Text("Свободное распознавание речи", fontWeight = FontWeight.SemiBold)
+                    Text("Запись, текст и диагностика", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+                Text("›", color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.titleLarge)
+            }
         }
     }
 }
