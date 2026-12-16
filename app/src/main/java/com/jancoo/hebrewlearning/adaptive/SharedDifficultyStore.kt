@@ -24,24 +24,29 @@ internal class SharedDifficultyStore(context: Context) {
         return state
     }
 
-    fun load(bands: Map<String, Int>, history: List<Evidence> = progress.read()): DifficultyState {
-        read()?.let { return it }
+    fun load(bands: Map<String, Int>, history: List<Evidence>? = null): DifficultyState = synchronized(lock) {
+        read()?.let { return@synchronized it }
+        val events = history ?: progress.read()
         val initial = prefs.getInt("placement_band", 0)
         val target = if (bands.isEmpty()) initial.coerceIn(1, 6)
-            else NewWordDifficulty(bands, initial).targetBand(ReviewPolicy.states(history), history)
-        return save(DifficultyState(target, history.size))
+            else NewWordDifficulty(bands, initial).targetBand(ReviewPolicy.states(events), events)
+        save(DifficultyState(target, events.size))
     }
 
-    fun manual(bands: Map<String, Int>, requested: Int): DifficultyState {
+    fun manual(bands: Map<String, Int>, requested: Int): DifficultyState = synchronized(lock) {
         val history = progress.read()
         val current = load(bands, history)
         val next = SharedDifficultyPolicy.manual(current, requested, history.size)
-        return if (next == current) current else save(next)
+        if (next == current) current else save(next)
     }
 
-    fun afterAssessment(bands: Map<String, Int>, history: List<Evidence>): DifficultyState {
+    fun afterAssessment(bands: Map<String, Int>, history: List<Evidence>): DifficultyState = synchronized(lock) {
         val current = load(bands, history)
+        // A late result from an older screen must not move a newer evidence cursor backwards.
+        if (history.size < current.since) return@synchronized current
         val next = SharedDifficultyPolicy.evaluate(current, bands, history)
-        return if (next == current) current else save(next)
+        if (next == current) current else save(next)
     }
+
+    private companion object { val lock = Any() }
 }

@@ -41,6 +41,17 @@ class SharedDifficultyPolicyTest {
         assertEquals(current, SharedDifficultyPolicy.evaluate(current, bands, history))
     }
 
+    @Test fun fixedTargetRanksNewWordsWithoutHistoricalReversal() {
+        val all = ids + listOf("he-020", "he-021")
+        val map = bands + mapOf("he-020" to 2, "he-021" to 4)
+        val history = ids.take(6).map { event(it, 1, Outcome.INCORRECT) }
+        val states = ReviewPolicy.states(history)
+        val ranked = NewWordDifficulty(map, 3, fixedTarget = 3).rank(all, states, 1, history)
+        assertEquals(3, map[ranked.first()])
+        val shifted = NewWordDifficulty(map, 3, fixedTarget = 4).rank(all, states, 1, history)
+        assertEquals("he-021", shifted.first())
+    }
+
     @Test fun smallBandAndHistoryReplacement() {
         val tiny = ids.take(4).associateWith { 3 }
         val history = ids.take(4).map { event(it, 1, Outcome.INCORRECT) }

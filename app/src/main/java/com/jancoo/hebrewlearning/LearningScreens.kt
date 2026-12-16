@@ -202,9 +202,7 @@ internal fun StudySession(
     }
     var currentBand by remember { mutableIntStateOf(0) }
     // Existing saved queues remain resumable; only new queues use the new level.
-    val preferred = remember(currentBand) { Placement.preferredIds(currentBand) }
     val byId = remember(entries) { entries.associateBy { it.id } }
-    val originalOrder = remember(entries, preferred) { entries.sortedBy { when { it.id in preferred -> 0; it.id in cardReferences -> 1; else -> 2 } }.map { it.id } }
     val sessionKey = "study_queue_" + category.id
     val positionKey = "study_pos_" + category.id
     val revealKey = "study_reveal_" + category.id
@@ -230,6 +228,11 @@ internal fun StudySession(
                 revealed = prefs.getBoolean(revealKey, false)
                 ids = ArrayList(saved)
             } else {
+                val bandForQueue = level.getOrThrow()
+                val preferred = Placement.preferredIds(bandForQueue)
+                val originalOrder = entries.sortedBy {
+                    when { it.id in preferred -> 0; it.id in cardReferences -> 1; else -> 2 }
+                }.map { it.id }
                 val planned = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
                     runCatching {
                         val viewed = originalOrder.mapNotNull { id ->
@@ -238,10 +241,10 @@ internal fun StudySession(
                         val legacy = prefs.getInt("study_" + category.id, 0).coerceIn(0, originalOrder.lastIndex)
                         val rotated = originalOrder.drop(legacy) + originalOrder.take(legacy)
                         com.jancoo.hebrewlearning.adaptive.StudyPlanner.plan(
-                            rotated, store.read(), viewed, Placement.preferredIds(currentBand), System.currentTimeMillis(),
+                            rotated, store.read(), viewed, preferred, System.currentTimeMillis(),
                             prefs.getString("study_last_" + category.id, null),
                             difficultyBands.takeIf { it.isNotEmpty() }?.let {
-                                NewWordDifficulty(it, currentBand, fixedTarget = currentBand)
+                                NewWordDifficulty(it, bandForQueue, fixedTarget = bandForQueue)
                             }
                         )
                     }
