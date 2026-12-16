@@ -4,6 +4,8 @@ import android.content.ContentValues
 import android.content.Context
 import android.database.sqlite.SQLiteDatabase
 import android.database.sqlite.SQLiteOpenHelper
+import com.jancoo.hebrewlearning.PlacementResult
+import com.jancoo.hebrewlearning.PlacementSubmission
 
 /** Local transactional history. Each receipt can be committed only once.
  * The earlier SharedPreferences prototype was never released to a device. */
@@ -38,15 +40,7 @@ internal class ProgressStore(context: Context) {
         val db = helper.writableDatabase
         db.beginTransaction()
         try {
-            val already = db.query("evidence", arrayOf("_id"), "receipt = ?", arrayOf(receipt),
-                null, null, null).use { it.moveToFirst() }
-            if (!already) {
-                val values = ContentValues().apply {
-                    put("receipt", receipt)
-                    put("event", EvidenceCodec.encode(event))
-                }
-                db.insertOrThrow("evidence", null, values)
-            }
+            insertOnce(db, receipt, event)
             db.setTransactionSuccessful()
         } finally {
             db.endTransaction()
@@ -54,12 +48,67 @@ internal class ProgressStore(context: Context) {
         return true
     }
 
-    private class Database(context: Context) : SQLiteOpenHelper(context, "heb_progress.db", null, 1) {
+    private fun insertOnce(db: SQLiteDatabase, receipt: String, event: Evidence) {
+        val already = db.query("evidence", arrayOf("_id"), "receipt = ?", arrayOf(receipt),
+            null, null, null).use { it.moveToFirst() }
+        if (!already) {
+            val values = ContentValues().apply {
+                put("receipt", receipt)
+                put("event", EvidenceCodec.encode(event))
+            }
+            db.insertOrThrow("evidence", null, values)
+        }
+    }
+
+    /** Canonical completion record; preferences are only the UI cache. */
+    fun readPlacementResult(): PlacementResult? = readPlacementResult(helper.readableDatabase)
+
+    private fun readPlacementResult(db: SQLiteDatabase): PlacementResult? =
+        db.query("placement_completion", arrayOf("level", "score", "band"), "id = 1",
+            null, null, null, null).use { cursor ->
+            if (cursor.moveToFirst()) PlacementResult(cursor.getInt(0), cursor.getInt(1), cursor.getInt(2)) else null
+        }
+
+    /** Entire quiz and completion marker are committed in one transaction.
+     * Retrying after a crash cannot duplicate evidence or replace the first result. */
+    fun completePlacement(submission: PlacementSubmission): PlacementResult {
+        val db = helper.writableDatabase
+        db.beginTransaction()
+        try {
+            val previous = readPlacementResult(db)
+            if (previous != null) {
+                db.setTransactionSuccessful()
+                return previous
+            }
+            submission.evidence.forEachIndexed { index, event ->
+                insertOnce(db, "placement-v1-" + index, event)
+            }
+            val result = submission.result
+            val values = ContentValues().apply {
+                put("id", 1)
+                put("level", result.selectedLevel)
+                put("score", result.correct)
+                put("band", result.suggestedBand)
+            }
+            db.insertOrThrow("placement_completion", null, values)
+            db.setTransactionSuccessful()
+            return result
+        } finally {
+            db.endTransaction()
+        }
+    }
+
+    private class Database(context: Context) : SQLiteOpenHelper(context, "heb_progress.db", null, 2) {
+        private fun createPlacementTable(db: SQLiteDatabase) {
+            db.execSQL("CREATE TABLE placement_completion (id INTEGER PRIMARY KEY CHECK(id = 1), level INTEGER NOT NULL CHECK(level BETWEEN 0 AND 6), score INTEGER NOT NULL CHECK(score BETWEEN 0 AND 5), band INTEGER NOT NULL CHECK(band BETWEEN 0 AND 6))")
+        }
         override fun onCreate(db: SQLiteDatabase) {
             db.execSQL("CREATE TABLE evidence (_id INTEGER PRIMARY KEY, receipt TEXT NOT NULL UNIQUE, event TEXT NOT NULL)")
+            createPlacementTable(db)
         }
         override fun onUpgrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) {
-            error("No progress migration from " + oldVersion + " to " + newVersion)
+            if (oldVersion == 1 && newVersion == 2) createPlacementTable(db)
+            else error("No progress migration from " + oldVersion + " to " + newVersion)
         }
     }
 
