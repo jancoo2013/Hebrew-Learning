@@ -4,162 +4,207 @@ import android.Manifest
 import android.content.pm.PackageManager
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Button
-import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.Surface
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.DisposableEffect
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.dp
+import com.jancoo.hebrewlearning.adaptive.*
 import com.jancoo.hebrewlearning.asr.AnswerAssessment
 import com.jancoo.hebrewlearning.asr.AnswerAssessment.SpokenOutcome
-import com.jancoo.hebrewlearning.asr.Recognition
 import com.jancoo.hebrewlearning.asr.SpeechAttempt
 import com.jancoo.hebrewlearning.data.VocabularyEntry
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+import java.util.UUID
+import kotlin.random.Random
 
 @Composable
-internal fun AssessmentScreen(
-    entries: List<VocabularyEntry>,
-    speech: SpeechAttempt,
-    canRecord: () -> Boolean,
-) {
-    var index by rememberSaveable { mutableIntStateOf(0) }
-    var completedAttempts by rememberSaveable { mutableIntStateOf(0) }
-    var state by remember { mutableStateOf<SpeechAttempt.State?>(null) }
-    var permissionPending by remember { mutableStateOf(false) }
-    var permissionDenied by remember { mutableStateOf(false) }
+internal fun AssessmentScreen(entries: List<VocabularyEntry>, speech: SpeechAttempt, canRecord: () -> Boolean) {
+    if (entries.isEmpty()) { Text("Нет слов для проверки"); return }
     val context = LocalContext.current
-    val entry = entries[index % entries.size]
-    val approved = remember(entry) {
-        setOfNotNull(entry.hebrew, entry.hebrewWithNiqqud) + entry.validatedSpokenAnswers
+    val store = remember(context.applicationContext) { ProgressStore(context.applicationContext) }
+    val byId = remember(entries) { entries.associateBy { it.id } }
+    // Reuse the existing curated translation choices, not random unvalidated synonyms.
+    val bank = remember { (1..6).flatMap(Placement::questions).associateBy { it.id } }
+    val preferred = remember { Placement.preferredIds(context.getSharedPreferences("heb_ui", android.content.Context.MODE_PRIVATE).getInt("placement_band", 0)) }
+    var keys by rememberSaveable { mutableStateOf(arrayListOf<String>()) }
+    var index by rememberSaveable { mutableIntStateOf(0) }
+    var session by rememberSaveable { mutableStateOf(UUID.randomUUID().toString()) }
+    var lastWord by rememberSaveable { mutableStateOf<String?>(null) }
+    var pending by rememberSaveable { mutableStateOf<String?>(null) }
+    var pendingAt by rememberSaveable { mutableLongStateOf(0L) }
+    var retry by rememberSaveable { mutableIntStateOf(0) }
+    var error by remember { mutableStateOf(false) }
+
+    LaunchedEffect(session, retry) {
+        if (keys.isEmpty()) {
+            val planned = withContext(Dispatchers.IO) {
+                runCatching { AssessmentPlanner.plan(entries.map { it.id }, bank.keys, store.read(), preferred, System.currentTimeMillis(), lastWord) }
+            }
+            if (planned.isSuccess) keys = ArrayList(planned.getOrThrow().map { it.key })
+            else error = true
+        }
     }
+    val task = keys.getOrNull(index)?.let(ReviewTask::fromKey)
+    val entry = task?.let { byId[it.wordId] }
+    LaunchedEffect(session, index, pending, retry) {
+        val value = pending ?: return@LaunchedEffect
+        val current = task ?: return@LaunchedEffect
+        val outcome = Outcome.valueOf(value)
+        val event = Evidence(current.wordId, current.skill,
+            if (current.skill == Skill.RECOGNITION) Prompt.TEXT_CHOICE else Prompt.RUSSIAN_TO_HEBREW,
+            pendingAt, outcome, if (outcome == Outcome.REVEALED) 2 else 0)
+        val receipt = session + "-" + index
+        val saved = withContext(Dispatchers.IO) { runCatching { store.appendOnce(receipt, event) }.getOrDefault(false) }
+        if (saved) {
+            lastWord = current.wordId
+            pending = null
+            index++
+        } else error = true
+    }
+
+    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 8.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        if (error) {
+            Text("Не удалось прочитать или сохранить учебный прогресс. Данные не сброшены.")
+            Button(onClick = { error = false; retry++ }) { Text("Повторить") }
+            return@Column
+        }
+        if (keys.isEmpty() || pending != null) {
+            CircularProgressIndicator()
+            Text(if (pending == null) "Подбираем задания…" else "Сохраняем результат…")
+            return@Column
+        }
+        if (index >= keys.size) {
+            Text("Проверка завершена", style = MaterialTheme.typography.headlineSmall)
+            Text("Выполнено заданий: " + keys.size)
+            Button(onClick = { keys = arrayListOf(); index = 0; session = UUID.randomUUID().toString() },
+                modifier = Modifier.fillMaxWidth()) { Text("Новая проверка") }
+            return@Column
+        }
+        if (entry == null || task == null) { Text("Слово недоступно"); return@Column }
+        Text("Слово " + (index + 1) + " из " + keys.size, style = MaterialTheme.typography.bodySmall)
+        val finish: (Outcome) -> Unit = { outcome ->
+            if (pending == null) {
+                speech.cancel()
+                pendingAt = System.currentTimeMillis()
+                pending = outcome.name
+            }
+        }
+        key(session, index) {
+            val question = bank[entry.id]
+            if (task.skill == Skill.RECOGNITION && question != null) {
+                RecognitionQuestion(entry, question, session.hashCode() + index, finish)
+            } else if (task.skill == Skill.RECALL) {
+                RecallQuestion(entry, speech, canRecord, finish)
+            } else Text("Тип задания недоступен")
+        }
+    }
+}
+
+@Composable
+private fun RecognitionQuestion(entry: VocabularyEntry, question: PlacementQuestion, seed: Int, finish: (Outcome) -> Unit) {
+    val correct = question.options[question.correct]
+    val options = remember(question, seed) { question.options.shuffled(Random(seed)) }
+    var selected by rememberSaveable { mutableStateOf<String?>(null) }
+    Text("Выбери перевод")
+    Surface(Modifier.fillMaxWidth(), shape = RoundedCornerShape(12.dp)) {
+        HebrewText(entry.hebrew, Modifier.fillMaxWidth().padding(14.dp), 38)
+    }
+    options.forEach { option ->
+        OutlinedButton(onClick = { selected = option }, enabled = selected == null,
+            modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) { Text(option) }
+    }
+    if (selected != null) {
+        Text(if (selected == correct) "Правильно" else "Правильный ответ: " + correct)
+        Button(onClick = { finish(if (selected == correct) Outcome.CORRECT else Outcome.INCORRECT) },
+            modifier = Modifier.fillMaxWidth()) { Text("Следующее задание") }
+    } else OutlinedButton(onClick = { finish(Outcome.SKIPPED) }) { Text("Пропустить") }
+}
+
+@Composable
+private fun RecallQuestion(entry: VocabularyEntry, speech: SpeechAttempt, canRecord: () -> Boolean, finish: (Outcome) -> Unit) {
+    var state by remember { mutableStateOf<SpeechAttempt.State?>(null) }
+    var attempts by rememberSaveable { mutableIntStateOf(0) }
+    var matched by rememberSaveable { mutableStateOf(false) }
+    var uncertain by rememberSaveable { mutableStateOf(false) }
+    var revealed by rememberSaveable { mutableStateOf(false) }
+    var pendingPermission by remember { mutableStateOf(false) }
+    var denied by rememberSaveable { mutableStateOf(false) }
+    val context = LocalContext.current
+    val approved = remember(entry) { setOfNotNull(entry.hebrew, entry.hebrewWithNiqqud) + entry.validatedSpokenAnswers }
     val permission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
-        permissionPending = false
-        permissionDenied = !granted
-        if (granted && canRecord()) speech.start()
+        pendingPermission = false; denied = !granted
+        if (!granted) uncertain = true
+        if (granted && canRecord() && !revealed && !matched) speech.start()
     }
-    DisposableEffect(speech) {
+    DisposableEffect(speech, entry.id) {
         speech.observe { updated ->
             if (updated.phase == SpeechAttempt.Phase.FINISHED && state?.phase != SpeechAttempt.Phase.FINISHED) {
-                completedAttempts++
+                attempts++
+                matched = updated.result?.let { AnswerAssessment.spokenOutcome(it, approved) } == SpokenOutcome.MATCH
+                if (!matched) uncertain = true
             }
             state = updated
         }
         onDispose { speech.detach() }
     }
-
     val phase = state?.phase ?: SpeechAttempt.Phase.IDLE
-    val result = state?.result
-    val outcome = result?.let { AnswerAssessment.spokenOutcome(it, approved) }
-    val canAttempt = AnswerAssessment.canAttemptSpoken(completedAttempts, outcome)
-
-    Column(
-        modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 8.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp),
-    ) {
-        Text("Слово ${index + 1} из ${entries.size}", style = MaterialTheme.typography.bodySmall)
-        Text(stringResource(R.string.assessment_prompt))
-        Surface(Modifier.fillMaxWidth(), shape = RoundedCornerShape(12.dp), color = MaterialTheme.colorScheme.surface) {
-            Text(entry.translation, modifier = Modifier.padding(14.dp), style = MaterialTheme.typography.headlineMedium)
+    val busy = phase == SpeechAttempt.Phase.LOADING || phase == SpeechAttempt.Phase.RECORDING || phase == SpeechAttempt.Phase.RECOGNIZING
+    Text(stringResource(R.string.assessment_prompt))
+    Surface(Modifier.fillMaxWidth(), shape = RoundedCornerShape(12.dp)) {
+        Text(entry.translation, Modifier.padding(14.dp), style = MaterialTheme.typography.headlineMedium)
+    }
+    val message = when (phase) {
+        SpeechAttempt.Phase.LOADING -> "Подготовка микрофона"
+        SpeechAttempt.Phase.RECORDING -> "Идёт запись"
+        SpeechAttempt.Phase.RECOGNIZING -> "Распознаём речь"
+        else -> when {
+            matched -> "Распознанный ответ совпал. Это не оценка произношения."
+            denied -> "Микрофон недоступен. Можно открыть ответ."
+            uncertain -> "Ответ не подтверждён. Ошибка знания не засчитывается."
+            else -> null
         }
-        val status = when (phase) {
-            SpeechAttempt.Phase.LOADING -> R.string.assessment_loading
-            SpeechAttempt.Phase.RECORDING -> R.string.assessment_recording
-            SpeechAttempt.Phase.RECOGNIZING -> R.string.assessment_recognizing
-            SpeechAttempt.Phase.FINISHED -> when (outcome) {
-                SpokenOutcome.MATCH -> R.string.assessment_match
-                SpokenOutcome.NO_SPEECH -> if (canAttempt) R.string.assessment_no_speech_retry else R.string.assessment_no_speech
-                SpokenOutcome.TECHNICAL_FAILURE -> if (result?.status == Recognition.Status.MICROPHONE) {
-                    R.string.assessment_mic_error
-                } else {
-                    R.string.assessment_engine_error
-                }
-                else -> if (canAttempt) R.string.assessment_retry else R.string.assessment_uncertain
+    }
+    if (message != null) Text(message, Modifier.semantics { liveRegion = LiveRegionMode.Polite })
+    state?.result?.text?.takeIf { it.isNotBlank() }?.let { HebrewText(it, Modifier.fillMaxWidth(), 20) }
+    when {
+        phase == SpeechAttempt.Phase.RECORDING -> Button(onClick = speech::stop) { Text("Остановить запись") }
+        busy -> CircularProgressIndicator()
+        !matched && !revealed && attempts < AnswerAssessment.MAX_SPOKEN_ATTEMPTS ->
+            Button(enabled = !pendingPermission && state?.playing != true, onClick = {
+                denied = false
+                if (context.checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) {
+                    if (canRecord()) speech.start()
+                } else { pendingPermission = true; permission.launch(Manifest.permission.RECORD_AUDIO) }
+            }) { Text(if (attempts == 0) "Записать ответ" else "Повторить запись") }
+    }
+    RecordingPlayback(speech, state)
+    if (busy) OutlinedButton(onClick = speech::cancel) { Text("Отменить") }
+    else if (!pendingPermission) {
+        when {
+            matched -> Button(onClick = { finish(Outcome.ASR_MATCH) }, modifier = Modifier.fillMaxWidth()) { Text("Следующее задание") }
+            revealed -> {
+                HebrewText(entry.hebrewWithNiqqud ?: entry.hebrew, Modifier.fillMaxWidth(), 30)
+                Text(entry.pronunciation)
+                Button(onClick = { finish(if (uncertain) Outcome.TECHNICAL_RETRY else Outcome.REVEALED) },
+                    modifier = Modifier.fillMaxWidth()) { Text("Следующее задание") }
             }
-            SpeechAttempt.Phase.IDLE -> when {
-                permissionDenied -> R.string.assessment_permission
-                !canAttempt -> R.string.assessment_attempts_used
-                else -> null
+            else -> {
+                Text("Аудиоподсказка пока недоступна", style = MaterialTheme.typography.bodySmall)
+                OutlinedButton(onClick = { speech.stopPlayback(); revealed = true }) { Text("Показать ответ") }
+                OutlinedButton(onClick = { finish(if (uncertain) Outcome.TECHNICAL_RETRY else Outcome.SKIPPED) }) { Text("Пропустить") }
             }
-        }
-        if (status != null) {
-            Text(stringResource(status), modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite })
-        }
-        if (result?.status == Recognition.Status.TRANSCRIPT && result.text.isNotBlank()) {
-            Text(
-                text = result.text,
-                modifier = Modifier.fillMaxWidth(),
-                textAlign = TextAlign.Right,
-                style = MaterialTheme.typography.titleLarge.copy(textDirection = TextDirection.Rtl),
-            )
-        }
-        when (phase) {
-            SpeechAttempt.Phase.LOADING, SpeechAttempt.Phase.RECOGNIZING -> CircularProgressIndicator()
-            SpeechAttempt.Phase.RECORDING -> Button(onClick = speech::stop) {
-                Text(stringResource(R.string.assessment_stop))
-            }
-            SpeechAttempt.Phase.IDLE, SpeechAttempt.Phase.FINISHED -> {
-                if (canAttempt) {
-                    Button(
-                        enabled = !permissionPending,
-                        onClick = {
-                            permissionDenied = false
-                            if (context.checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) {
-                                if (canRecord()) speech.start()
-                            } else {
-                                permissionPending = true
-                                permission.launch(Manifest.permission.RECORD_AUDIO)
-                            }
-                        },
-                    ) {
-                        Text(stringResource(if (completedAttempts == 0) R.string.assessment_start else R.string.retry))
-                    }
-                }
-                OutlinedButton(
-                    enabled = !permissionPending,
-                    onClick = {
-                        speech.cancel()
-                        completedAttempts = 0
-                        index = (index + 1) % entries.size
-                    },
-                ) {
-                    Text(stringResource(R.string.assessment_next))
-                }
-            }
-        }
-        RecordingPlayback(speech, state)
-        if (phase in activePhases) {
-            OutlinedButton(onClick = speech::cancel) { Text(stringResource(R.string.assessment_cancel)) }
         }
     }
 }
-
-private val activePhases = setOf(
-    SpeechAttempt.Phase.LOADING,
-    SpeechAttempt.Phase.RECORDING,
-    SpeechAttempt.Phase.RECOGNIZING,
-)
