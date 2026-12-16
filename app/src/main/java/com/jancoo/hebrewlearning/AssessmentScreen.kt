@@ -14,6 +14,9 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
@@ -123,7 +126,7 @@ internal fun AssessmentScreen(
             return@Column
         }
         if (index >= keys.size) {
-            Text("Проверка завершена", style = MaterialTheme.typography.headlineSmall)
+            Text("Проверка завершена", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
             val data = summary
             if (data == null) {
                 CircularProgressIndicator()
@@ -137,33 +140,47 @@ internal fun AssessmentScreen(
             val revealed = current.count { it.outcome == Outcome.REVEALED }
             val skipped = current.count { it.outcome == Outcome.SKIPPED }
             val technical = current.count { it.outcome == Outcome.TECHNICAL_RETRY }
-            Text("Сохранено результатов: " + current.size + " из " + keys.size)
-            Text("Перевод: правильно " + correct + ", с ошибкой " + incorrect)
-            Text("Устные ответы: совпадений " + matched)
-            Text("Ответ открыт: " + revealed + " · Пропущено: " + skipped)
-            Text("Распознавание не подтвердило ответ: " + technical)
+            DesignPanel {
+                Text("Сохранено результатов: " + current.size + " из " + keys.size, fontWeight = FontWeight.SemiBold)
+                LessonProgress(keys.size - 1, keys.size)
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    Column(Modifier.weight(1f)) {
+                        Text(correct.toString(), color = Color(0xFF269E58), style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
+                        Text("Верных переводов", style = MaterialTheme.typography.bodySmall)
+                    }
+                    Column(Modifier.weight(1f)) {
+                        Text(incorrect.toString(), color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
+                        Text("Ошибок перевода", style = MaterialTheme.typography.bodySmall)
+                    }
+                }
+                HorizontalDivider()
+                Text("Устные ответы: совпадений " + matched)
+                Text("Ответ открыт: " + revealed + " · Пропущено: " + skipped)
+                Text("Распознавание не подтвердило ответ: " + technical)
+            }
             val weak = current.filter { it.outcome == Outcome.INCORRECT || it.outcome == Outcome.REVEALED }
                 .mapNotNull { byId[it.wordId] }.distinctBy { it.id }
             if (weak.isNotEmpty()) {
-                Text("Слова для повторения", style = MaterialTheme.typography.titleMedium)
-                weak.forEach { item ->
-                    Text(item.hebrew + " — " + item.translation)
+                DesignPanel(accent = MaterialTheme.colorScheme.error) {
+                    Text("Слова для повторения", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+                    weak.forEach { item -> Text(item.hebrew + " — " + item.translation) }
                 }
             }
-            HorizontalDivider()
-            Text("Общий прогресс", style = MaterialTheme.typography.titleMedium)
-            Text("Сохранено ответов за всё время: " + history.size)
-            Text("Слов с оценкой знания: " + history.filter {
-                it.outcome == Outcome.CORRECT || it.outcome == Outcome.INCORRECT || it.outcome == Outcome.REVEALED
-            }.map { it.wordId }.distinct().size + " из " + entries.size)
-            Text("Распознанные устные ответы учитываются отдельно и не подтверждают качество произношения.",
-                style = MaterialTheme.typography.bodySmall)
+            DesignPanel {
+                Text("Общий прогресс", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+                Text("Сохранено ответов за всё время: " + history.size)
+                Text("Слов с оценкой знания: " + history.filter {
+                    it.outcome == Outcome.CORRECT || it.outcome == Outcome.INCORRECT || it.outcome == Outcome.REVEALED
+                }.map { it.wordId }.distinct().size + " из " + entries.size)
+                Text("Распознанные устные ответы учитываются отдельно и не подтверждают качество произношения.",
+                    style = MaterialTheme.typography.bodySmall)
+            }
             Button(onClick = { keys = arrayListOf(); index = 0; session = UUID.randomUUID().toString() },
                 modifier = Modifier.fillMaxWidth()) { Text("Новая проверка") }
             return@Column
         }
         if (entry == null || task == null) { Text("Слово недоступно"); return@Column }
-        Text("Слово " + (index + 1) + " из " + keys.size, style = MaterialTheme.typography.bodySmall)
+        LessonProgress(index, keys.size)
         val finish: (Outcome) -> Unit = { outcome ->
             if (pending == null) {
                 speech.cancel()
@@ -187,17 +204,14 @@ private fun RecognitionQuestion(entry: VocabularyEntry, question: PlacementQuest
     val correct = question.options[question.correct]
     val options = remember(question, seed) { question.options.shuffled(Random(seed)) }
     var selected by rememberSaveable { mutableStateOf<String?>(null) }
-    Text("Выбери перевод")
-    Surface(Modifier.fillMaxWidth(), shape = RoundedCornerShape(12.dp)) {
-        HebrewText(entry.hebrew, Modifier.fillMaxWidth().padding(14.dp), 38)
+    Text("Выбери перевод", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+    // No illustration, transliteration or other answer clue before selection.
+    DesignPanel {
+        HebrewText(entry.hebrew, Modifier.fillMaxWidth().padding(vertical = 18.dp), 40)
     }
     options.forEach { option ->
-        val feedback = answerFeedback(option == correct, option == selected, selected != null)
-        Surface(shape = RoundedCornerShape(12.dp), color = feedback.first, contentColor = feedback.second,
-            modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)
-                .selectable(selected = option == selected, enabled = selected == null,
-                    role = Role.RadioButton, onClick = { if (selected == null) selected = option })) {
-            Text(option, Modifier.padding(14.dp))
+        DesignAnswer(option, option == selected, option == correct, selected != null) {
+            if (selected == null) selected = option
         }
     }
     if (selected != null) {
@@ -241,9 +255,10 @@ private fun RecallQuestion(entry: VocabularyEntry, speech: SpeechAttempt, canRec
     }
     val phase = state?.phase ?: SpeechAttempt.Phase.IDLE
     val busy = phase == SpeechAttempt.Phase.LOADING || phase == SpeechAttempt.Phase.RECORDING || phase == SpeechAttempt.Phase.RECOGNIZING
-    Text(stringResource(R.string.assessment_prompt))
-    Surface(Modifier.fillMaxWidth(), shape = RoundedCornerShape(12.dp)) {
-        Text(entry.translation, Modifier.padding(14.dp), style = MaterialTheme.typography.headlineMedium)
+    Text(stringResource(R.string.assessment_prompt), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+    DesignPanel {
+        Text(entry.translation, Modifier.fillMaxWidth().padding(vertical = 15.dp),
+            style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
     }
     val message = when (phase) {
         SpeechAttempt.Phase.LOADING -> "Подготовка микрофона"
@@ -265,7 +280,9 @@ private fun RecallQuestion(entry: VocabularyEntry, speech: SpeechAttempt, canRec
             else -> null
         }
     }
-    if (message != null) Text(message, Modifier.semantics { liveRegion = LiveRegionMode.Polite })
+    if (message != null) DesignPanel(accent = if (matched) Color(0xFF269E58) else MaterialTheme.colorScheme.primary) {
+        Text(message, Modifier.semantics { liveRegion = LiveRegionMode.Polite })
+    }
     state?.result?.text?.takeIf { it.isNotBlank() }?.let { HebrewText(it, Modifier.fillMaxWidth(), 20) }
     if (!busy && !matched && !revealed) {
         Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
@@ -274,10 +291,11 @@ private fun RecallQuestion(entry: VocabularyEntry, speech: SpeechAttempt, canRec
         }
     }
     when {
-        phase == SpeechAttempt.Phase.RECORDING -> Button(onClick = speech::stop) { Text("Остановить запись") }
+        phase == SpeechAttempt.Phase.RECORDING -> Button(onClick = speech::stop, modifier = Modifier.fillMaxWidth().heightIn(min = 54.dp)) { Text("Остановить запись") }
         busy -> CircularProgressIndicator()
         !matched && !revealed && attempts < AnswerAssessment.MAX_SPOKEN_ATTEMPTS ->
-            Button(enabled = !pendingPermission && state?.playing != true, onClick = {
+            Button(modifier = Modifier.fillMaxWidth().heightIn(min = 54.dp),
+                enabled = !pendingPermission && state?.playing != true, onClick = {
                 denied = false
                 if (context.checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) {
                     if (canRecord()) speech.startAssessment(!manualStop)
@@ -300,8 +318,10 @@ private fun RecallQuestion(entry: VocabularyEntry, speech: SpeechAttempt, canRec
         when {
             matched -> Button(onClick = { finish(Outcome.ASR_MATCH) }, modifier = Modifier.fillMaxWidth()) { Text("Следующее задание") }
             revealed -> {
-                HebrewText(entry.hebrewWithNiqqud ?: entry.hebrew, Modifier.fillMaxWidth(), 30)
-                Text(entry.pronunciation)
+                DesignPanel {
+                    HebrewText(entry.hebrewWithNiqqud ?: entry.hebrew, Modifier.fillMaxWidth(), 30)
+                    Text(entry.pronunciation, Modifier.fillMaxWidth(), textAlign = TextAlign.Center)
+                }
                 Button(onClick = { finish(if (uncertain) Outcome.TECHNICAL_RETRY else Outcome.REVEALED) },
                     modifier = Modifier.fillMaxWidth()) { Text("Следующее задание") }
             }
