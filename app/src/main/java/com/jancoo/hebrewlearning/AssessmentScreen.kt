@@ -24,6 +24,7 @@ import com.jancoo.hebrewlearning.adaptive.*
 import com.jancoo.hebrewlearning.asr.AnswerAssessment
 import com.jancoo.hebrewlearning.asr.AnswerAssessment.SpokenOutcome
 import com.jancoo.hebrewlearning.asr.SpeechAttempt
+import com.jancoo.hebrewlearning.asr.Recognition
 import com.jancoo.hebrewlearning.data.VocabularyEntry
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -217,18 +218,21 @@ private fun RecallQuestion(entry: VocabularyEntry, speech: SpeechAttempt, canRec
     var revealed by rememberSaveable { mutableStateOf(false) }
     var pendingPermission by remember { mutableStateOf(false) }
     var denied by rememberSaveable { mutableStateOf(false) }
+    var manualStop by rememberSaveable { mutableStateOf(false) }
+    var showMeasurements by rememberSaveable { mutableStateOf(false) }
     val context = LocalContext.current
     val approved = remember(entry) { setOfNotNull(entry.hebrew, entry.hebrewWithNiqqud) + entry.validatedSpokenAnswers }
     val permission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
         pendingPermission = false; denied = !granted
         if (!granted) uncertain = true
-        if (granted && canRecord() && !revealed && !matched) speech.start()
+        if (granted && canRecord() && !revealed && !matched) speech.startAssessment(!manualStop)
     }
     DisposableEffect(speech, entry.id) {
         speech.observe { updated ->
             if (updated.phase == SpeechAttempt.Phase.FINISHED && state?.phase != SpeechAttempt.Phase.FINISHED) {
-                attempts++
                 matched = updated.result?.let { AnswerAssessment.spokenOutcome(it, approved) } == SpokenOutcome.MATCH
+                // A silent/failed decoder result does not consume a knowledge attempt.
+                if (updated.result?.status == Recognition.Status.TRANSCRIPT && !updated.result.text.isNullOrBlank()) attempts++
                 if (!matched) uncertain = true
             }
             state = updated
@@ -248,12 +252,27 @@ private fun RecallQuestion(entry: VocabularyEntry, speech: SpeechAttempt, canRec
         else -> when {
             matched -> "Распознанный ответ совпал. Это не оценка произношения."
             denied -> "Микрофон недоступен. Можно открыть ответ."
-            uncertain -> "Ответ не подтверждён. Ошибка знания не засчитывается."
+            uncertain -> when (state?.result?.status) {
+                Recognition.Status.NO_SPEECH, Recognition.Status.MICROPHONE_SILENCE,
+                Recognition.Status.INSUFFICIENT_SIGNAL -> "Речь не обнаружена или сигнал слишком слабый. Можно повторить запись."
+                Recognition.Status.EMPTY_DECODER_OUTPUT -> "Запись не распознана: декодер не вернул текст. Можно повторить."
+                Recognition.Status.MICROPHONE -> "Не удалось получить звук с микрофона. Можно повторить."
+                Recognition.Status.TIMEOUT -> "Время распознавания истекло. Можно повторить."
+                Recognition.Status.ENGINE_ERROR, Recognition.Status.MODEL_MISSING,
+                Recognition.Status.MODEL_CORRUPT -> "Ошибка распознавания. Можно повторить."
+                else -> "Ответ не подтверждён. Ошибка знания не засчитывается."
+            }
             else -> null
         }
     }
     if (message != null) Text(message, Modifier.semantics { liveRegion = LiveRegionMode.Polite })
     state?.result?.text?.takeIf { it.isNotBlank() }?.let { HebrewText(it, Modifier.fillMaxWidth(), 20) }
+    if (!busy && !matched && !revealed) {
+        Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
+            Checkbox(checked = manualStop, onCheckedChange = { manualStop = it }, enabled = !pendingPermission)
+            Text("Останавливать запись вручную")
+        }
+    }
     when {
         phase == SpeechAttempt.Phase.RECORDING -> Button(onClick = speech::stop) { Text("Остановить запись") }
         busy -> CircularProgressIndicator()
@@ -261,11 +280,21 @@ private fun RecallQuestion(entry: VocabularyEntry, speech: SpeechAttempt, canRec
             Button(enabled = !pendingPermission && state?.playing != true, onClick = {
                 denied = false
                 if (context.checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) {
-                    if (canRecord()) speech.start()
+                    if (canRecord()) speech.startAssessment(!manualStop)
                 } else { pendingPermission = true; permission.launch(Manifest.permission.RECORD_AUDIO) }
             }) { Text(if (attempts == 0) "Записать ответ" else "Повторить запись") }
     }
-    RecordingPlayback(speech, state)
+    RecordingPlayback(speech, state, alwaysVisible = true)
+    if (phase == SpeechAttempt.Phase.FINISHED && state?.hasRecording != true) {
+        Text("Аудиозапись не получена. Прослушивать нечего.", style = MaterialTheme.typography.bodySmall)
+    }
+    val measurements = state?.measurements.orEmpty()
+    if (measurements.isNotEmpty()) {
+        TextButton(onClick = { showMeasurements = !showMeasurements }) {
+            Text(if (showMeasurements) "Скрыть диагностику" else "Диагностика записи")
+        }
+        if (showMeasurements) Text(measurements.replace(" | ", "\n"), style = MaterialTheme.typography.bodySmall)
+    }
     if (busy) OutlinedButton(onClick = speech::cancel) { Text("Отменить") }
     else if (!pendingPermission) {
         when {

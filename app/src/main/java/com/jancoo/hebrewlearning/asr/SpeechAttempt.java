@@ -16,7 +16,7 @@ import java.util.function.Consumer;
 public final class SpeechAttempt {
     public enum Phase { IDLE, LOADING, RECORDING, RECOGNIZING, FINISHED }
 
-    enum Mode { ASSESSMENT, FREE_AUTO, FREE_MANUAL }
+    enum Mode { ASSESSMENT, ASSESSMENT_MANUAL, FREE_AUTO, FREE_MANUAL }
 
     public static final class State {
         public final Phase phase;
@@ -63,7 +63,7 @@ public final class SpeechAttempt {
         }
 
         Recognition.Result finish(DecoderInput decoder, Recognition.Status signal) throws IOException {
-            return mode == Mode.ASSESSMENT ? decoder.finishProduction(signal) : decoder.finishFree();
+            return (mode == Mode.ASSESSMENT || mode == Mode.ASSESSMENT_MANUAL) ? decoder.finishProduction(signal) : decoder.finishFree();
         }
     }
 
@@ -156,6 +156,8 @@ public final class SpeechAttempt {
 
     public void start() { start(Mode.ASSESSMENT); }
 
+    public void startAssessment(boolean autoEnd) { start(autoEnd ? Mode.ASSESSMENT : Mode.ASSESSMENT_MANUAL); }
+
     public void startFree(boolean autoEnd) { start(autoEnd ? Mode.FREE_AUTO : Mode.FREE_MANUAL); }
 
     private void start(Mode mode) {
@@ -167,7 +169,7 @@ public final class SpeechAttempt {
         worker.execute(() -> {
             if (trial.control.cancelled()) return;
             Recognition.Result result = recognize(trial);
-            if (trial.mode != Mode.ASSESSMENT) {
+            if (!trial.measurements.isEmpty()) {
                 trial.measurements = "model_init_count=" + model.initializations() + " | " + trial.measurements;
             }
             publish(trial, Phase.FINISHED, result);
@@ -256,7 +258,7 @@ public final class SpeechAttempt {
                                                        SpeechDiagnostics diagnostics)
             throws IOException, InterruptedException {
         Recognition.Control control = trial.control;
-        Microphone microphone = new Microphone(control, trial.mode != Mode.FREE_MANUAL, ready, endpoint);
+        Microphone microphone = new Microphone(control, trial.mode != Mode.FREE_MANUAL && trial.mode != Mode.ASSESSMENT_MANUAL, ready, endpoint);
         Recognition.Status status = Recognition.Status.ENGINE_ERROR;
         long finalNanos = 0;
         try (microphone) {
@@ -288,7 +290,7 @@ public final class SpeechAttempt {
             finalNanos = System.nanoTime();
             return result;
         } finally {
-            if (!control.cancelled() && (diagnostics.enabled() || trial.mode != Mode.ASSESSMENT)) {
+            if (!control.cancelled()) {
                 long end = microphone.endNanos;
                 long latency = finalNanos != 0 && end != 0
                         ? TimeUnit.NANOSECONDS.toMillis(finalNanos - end) : -1;
@@ -320,7 +322,7 @@ public final class SpeechAttempt {
 
     private void update(Phase phase, Recognition.Result result, boolean playbackFailed) {
         boolean hasRecording = latest != null && latest.recording.size() > 0;
-        String measurements = latest != null && latest.mode != Mode.ASSESSMENT ? latest.measurements : "";
+        String measurements = latest != null ? latest.measurements : "";
         state = new State(phase, result, hasRecording, playback != null, playbackFailed, measurements);
         if (listener != null) listener.accept(state);
     }

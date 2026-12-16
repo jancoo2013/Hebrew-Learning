@@ -137,12 +137,14 @@ internal fun SpeechDiagnosticScreen(speech: SpeechAttempt, canRecord: () -> Bool
 }
 
 @Composable
-internal fun RecordingPlayback(speech: SpeechAttempt, state: SpeechAttempt.State?) {
-    if (state?.hasRecording != true) return
-    TextButton(onClick = if (state.playing) speech::stopPlayback else speech::play) {
-        Text(stringResource(if (state.playing) R.string.speech_playback_stop else R.string.speech_playback_start))
+internal fun RecordingPlayback(speech: SpeechAttempt, state: SpeechAttempt.State?, alwaysVisible: Boolean = false) {
+    val available = state?.hasRecording == true
+    val playing = state?.playing == true
+    if (!available && !alwaysVisible) return
+    TextButton(enabled = available, onClick = if (playing) speech::stopPlayback else speech::play) {
+        Text(stringResource(if (playing) R.string.speech_playback_stop else R.string.speech_playback_start))
     }
-    if (state.playbackFailed) {
+    if (state?.playbackFailed == true) {
         Text(stringResource(R.string.speech_playback_error))
     }
 }
