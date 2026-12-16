@@ -14,11 +14,14 @@ internal class ProgressStore(context: Context) {
         }.toList()
     }
 
-    fun append(event: Evidence): Boolean = synchronized(lock) {
+    fun appendOnce(receipt: String, event: Evidence): Boolean = synchronized(lock) {
+        require(receipt.matches(Regex("[a-zA-Z0-9_-]{1,80}")))
+        val key = "receipt_" + receipt
+        if (prefs.getBoolean(key, false)) return@synchronized true
         read() // Validate existing records before modifying them.
         val raw = prefs.getString("events", "").orEmpty()
         val next = if (raw.isEmpty()) EvidenceCodec.encode(event) else raw + "\n" + EvidenceCodec.encode(event)
-        prefs.edit().putString("events", next).commit()
+        prefs.edit().putString("events", next).putBoolean(key, true).commit()
     }
 
     private companion object { val lock = Any() }

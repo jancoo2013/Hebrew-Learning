@@ -15,6 +15,10 @@ class ReviewPolicyTest {
         assertEquals(2, second.streak)
         assertEquals(ReviewPolicy.DAY, second.dueMs - first.dueMs)
     }
+    @Test fun earlyRepeatedSuccessDoesNotInflateMastery() {
+        val first = ReviewPolicy.apply(SkillState(), e(Outcome.CORRECT))
+        assertEquals(first, ReviewPolicy.apply(first, e(Outcome.CORRECT, first.lastMs + 1)))
+    }
     @Test fun hintAndErrorDoNotAdvanceMastery() {
         val old = SkillState(4, 10000000L, 500L, true)
         for (event in listOf(e(Outcome.INCORRECT), e(Outcome.HINTED, hint = 1), e(Outcome.REVEALED, hint = 2))) {

@@ -32,6 +32,8 @@ internal object ReviewPolicy {
         if (event.outcome == Outcome.TECHNICAL_RETRY) return previous
         if (previous.observed && event.atMs < previous.lastMs) return previous
         val independent = event.outcome == Outcome.CORRECT && event.hint == 0
+        // Early practice is useful, but cannot accelerate spaced mastery.
+        if (independent && previous.observed && previous.streak > 0 && event.atMs < previous.dueMs) return previous
         val streak = when {
             independent -> (previous.streak + 1).coerceAtMost(intervals.size)
             event.outcome in setOf(Outcome.INCORRECT, Outcome.HINTED, Outcome.REVEALED) -> 0
