@@ -146,13 +146,12 @@ internal fun WordCard(entry: VocabularyEntry, category: VocabularyCategory, reve
             if (ref != null) Image(painterResource(ref.image), contentDescription = null,
                 modifier = Modifier.fillMaxWidth().heightIn(max = 148.dp).aspectRatio(540f / 255f), contentScale = ContentScale.Fit)
             if (revealed) {
-                Text(listOfNotNull(entry.translation, ref?.english).joinToString(" · "), color = ink, style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center)
+                Text(entry.translation, color = ink, style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center)
                 if (ref != null) Surface(Modifier.fillMaxWidth(), shape = RoundedCornerShape(10.dp), color = pale, contentColor = ink) {
                     Column(Modifier.padding(8.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(2.dp)) {
                         HebrewText(ref.example, Modifier.fillMaxWidth(), 20, ink)
                         Text(ref.pronunciation, color = ink, textAlign = TextAlign.Center, fontSize = 13.sp)
                         Text(ref.russian, color = ink, textAlign = TextAlign.Center)
-                        Text(ref.englishExample, color = ink, textAlign = TextAlign.Center, fontSize = 12.sp)
                     }
                 }
             }
