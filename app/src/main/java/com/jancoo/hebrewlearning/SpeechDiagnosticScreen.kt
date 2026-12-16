@@ -76,8 +76,8 @@ internal fun SpeechDiagnosticScreen(speech: SpeechAttempt, canRecord: () -> Bool
         }
     }
     Column(
-        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(24.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
+        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 8.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         TextButton(onClick = onBack) { Text(stringResource(R.string.speech_diagnostics_back)) }
         Row(
@@ -86,7 +86,7 @@ internal fun SpeechDiagnosticScreen(speech: SpeechAttempt, canRecord: () -> Bool
                 enabled = ready && !permissionPending,
                 role = Role.Checkbox,
                 onValueChange = { autoEnd = it },
-            ).padding(vertical = 8.dp),
+            ).padding(vertical = 2.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {

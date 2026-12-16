@@ -1,0 +1,191 @@
+package com.jancoo.hebrewlearning
+
+import android.Manifest
+import android.content.pm.PackageManager
+import androidx.activity.compose.BackHandler
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.ui.semantics.Role
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextDirection
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.jancoo.hebrewlearning.asr.SpeechAttempt
+import com.jancoo.hebrewlearning.data.VocabularyCategory
+import com.jancoo.hebrewlearning.data.VocabularyEntry
+
+@Composable
+internal fun HebrewText(text: String, modifier: Modifier = Modifier, size: Int = 24, color: Color = MaterialTheme.colorScheme.onSurface) {
+    Text(text, modifier, color = color, fontSize = size.sp, textAlign = TextAlign.Center,
+        style = MaterialTheme.typography.titleLarge.copy(textDirection = TextDirection.Rtl), lineHeight = (size + 8).sp)
+}
+
+@Composable
+internal fun PlacementScreen(entries: List<VocabularyEntry>, onComplete: (PlacementResult) -> Unit) {
+    var level by rememberSaveable { mutableIntStateOf(0) }
+    var testing by rememberSaveable { mutableStateOf(false) }
+    var index by rememberSaveable { mutableIntStateOf(0) }
+    var score by rememberSaveable { mutableIntStateOf(0) }
+    var answer by rememberSaveable { mutableIntStateOf(-1) }
+    val questions = remember(level, testing) { if (testing && level > 0) Placement.questions(level) else emptyList() }
+    val entriesById = remember(entries) { entries.associateBy { it.id } }
+    BackHandler(enabled = testing) { testing = false; index = 0; score = 0; answer = -1 }
+    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        if (!testing) {
+            Text("С чего начнём?", style = MaterialTheme.typography.headlineSmall)
+            Text("Выбери самый сложный пример, который можешь прочитать и понять.")
+            Placement.labels.forEachIndexed { n, label ->
+                Surface(shape = RoundedCornerShape(12.dp), tonalElevation = if (n == level) 4.dp else 0.dp,
+                    modifier = Modifier.fillMaxWidth().selectable(selected = n == level, role = Role.RadioButton, onClick = { level = n }).then(if (n == level) Modifier.border(1.dp, MaterialTheme.colorScheme.primary, RoundedCornerShape(12.dp)) else Modifier)) {
+                    Row(Modifier.heightIn(min = 48.dp).padding(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                        RadioButton(n == level, onClick = null, modifier = Modifier.padding(end = 8.dp))
+                        Column(Modifier.weight(1f)) { Text(label); HebrewText(Placement.examples[n], Modifier.fillMaxWidth(), 17) }
+                    }
+                }
+            }
+            Button(onClick = { if (level == 0) onComplete(Placement.result(0, 0)) else { testing = true; index = 0; score = 0; answer = -1 } }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) { Text(if (level == 0) "Начать обучение" else "К пяти вопросам") }
+        } else {
+            val question = questions.getOrNull(index)
+            val entry = question?.let { entriesById[it.id] }
+            TextButton(onClick = { testing = false; index = 0; score = 0; answer = -1 }) { Text("Выбор уровня") }
+            Text("Начальная проверка", style = MaterialTheme.typography.headlineSmall)
+            Text("Слово ${index + 1} из 5")
+            if (question == null || entry == null) {
+                Text("Данные проверки недоступны. Начни с базового обучения.")
+                Button(onClick = { onComplete(Placement.result(0, 0)) }) { Text("Начать обучение") }
+            } else {
+                Text("Выбери перевод")
+                Surface(Modifier.fillMaxWidth(), shape = RoundedCornerShape(12.dp)) { HebrewText(entry.hebrew, Modifier.fillMaxWidth().padding(18.dp), 38) }
+                question.options.forEachIndexed { n, label ->
+                    Surface(shape = RoundedCornerShape(12.dp), tonalElevation = if (answer == n) 4.dp else 0.dp,
+                        modifier = Modifier.fillMaxWidth().selectable(selected = answer == n, role = Role.RadioButton, onClick = { answer = n }).then(if (answer == n) Modifier.border(1.dp, MaterialTheme.colorScheme.primary, RoundedCornerShape(12.dp)) else Modifier)) {
+                        Row(Modifier.heightIn(min = 48.dp).padding(10.dp), verticalAlignment = Alignment.CenterVertically) { RadioButton(answer == n, onClick = null, modifier = Modifier.padding(end = 8.dp)); Text(label) }
+                    }
+                }
+                Button(enabled = answer >= 0, onClick = {
+                    val nextScore = score + if (answer == question.correct) 1 else 0
+                    if (index == 4) onComplete(Placement.result(level, nextScore)) else { score = nextScore; index++; answer = -1 }
+                }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) { Text(if (index == 4) "Начать обучение" else "Продолжить") }
+            }
+        }
+    }
+}
+
+@Composable
+internal fun WordCard(entry: VocabularyEntry, category: VocabularyCategory, revealed: Boolean) {
+    val ref = cardReferences[entry.id]
+    val ink = Color(0xFF101820)
+    val bg = Color(category.backgroundColor)
+    val pale = androidx.compose.ui.graphics.lerp(bg, Color.White, 0.65f)
+    Surface(shape = RoundedCornerShape(16.dp), color = bg, contentColor = ink,
+        modifier = Modifier.fillMaxWidth().border(1.dp, Color(category.borderColor), RoundedCornerShape(16.dp))) {
+        Column(Modifier.padding(10.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            HebrewText(ref?.niqqud ?: entry.hebrewWithNiqqud ?: entry.hebrew, Modifier.fillMaxWidth(), 38, ink)
+            Text(entry.pronunciation, color = ink, textAlign = TextAlign.Center)
+            if (ref != null) Image(painterResource(ref.image), contentDescription = null,
+                modifier = Modifier.fillMaxWidth().heightIn(max = 148.dp).aspectRatio(540f / 255f), contentScale = ContentScale.Fit)
+            if (revealed) {
+                Text(listOfNotNull(entry.translation, ref?.english).joinToString(" · "), color = ink, style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center)
+                if (ref != null) Surface(Modifier.fillMaxWidth(), shape = RoundedCornerShape(10.dp), color = pale, contentColor = ink) {
+                    Column(Modifier.padding(8.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                        HebrewText(ref.example, Modifier.fillMaxWidth(), 20, ink)
+                        Text(ref.pronunciation, color = ink, textAlign = TextAlign.Center, fontSize = 13.sp)
+                        Text(ref.russian, color = ink, textAlign = TextAlign.Center)
+                        Text(ref.englishExample, color = ink, textAlign = TextAlign.Center, fontSize = 12.sp)
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+internal fun DictionaryDetail(entry: VocabularyEntry, category: VocabularyCategory) {
+    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        WordCard(entry, category, true)
+        Text("Озвучивание образца будет доступно после интеграции локальных аудиоматериалов.", style = MaterialTheme.typography.bodySmall)
+    }
+}
+
+@Composable
+internal fun StudySession(category: VocabularyCategory, entries: List<VocabularyEntry>, speech: SpeechAttempt, canRecord: () -> Boolean, onDone: () -> Unit) {
+    if (entries.isEmpty()) { Text("Нет слов в категории"); return }
+    val context = LocalContext.current
+    val prefs = remember { context.getSharedPreferences("heb_ui", android.content.Context.MODE_PRIVATE) }
+    // Resume the category at a saved word; no mastery inferred from viewing cards.
+    val band = prefs.getInt("placement_band", 0)
+    val preferred = remember(band) { Placement.preferredIds(band) }
+    val ordered = remember(entries, preferred) { entries.sortedBy { when { it.id in preferred -> 0; it.id in cardReferences -> 1; else -> 2 } } }
+    var index by rememberSaveable { mutableIntStateOf(prefs.getInt("study_${category.id}", 0).coerceIn(0, ordered.lastIndex)) }
+    var count by rememberSaveable { mutableIntStateOf(0) }
+    var revealed by rememberSaveable { mutableStateOf(false) }
+    val limit = minOf(10, ordered.size)
+    if (count >= limit) {
+        Column(Modifier.fillMaxSize().padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text("Занятие завершено", style = MaterialTheme.typography.headlineSmall); Text("Просмотрено $limit слов.")
+            Button(onClick = onDone, modifier = Modifier.fillMaxWidth()) { Text("Вернуться к обучению") }
+        }
+        return
+    }
+    val entry = ordered[index]
+    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        Text("Слово ${count + 1} из $limit", style = MaterialTheme.typography.bodySmall)
+        WordCard(entry, category, revealed)
+        key(entry.id) { StudySpeech(speech, canRecord) }
+        Button(onClick = {
+            if (!revealed) revealed = true else {
+                speech.cancel(); index = (index + 1) % ordered.size; count++; revealed = false
+                prefs.edit().putInt("study_${category.id}", index).apply()
+            }
+        }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) { Text(if (revealed) "Следующее слово" else "Показать перевод") }
+    }
+}
+
+@Composable
+private fun StudySpeech(speech: SpeechAttempt, canRecord: () -> Boolean) {
+    var state by remember { mutableStateOf<SpeechAttempt.State?>(null) }
+    var pending by remember { mutableStateOf(false) }
+    var denied by remember { mutableStateOf(false) }
+    val context = LocalContext.current
+    val permission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+        pending = false; denied = !granted; if (granted && canRecord()) speech.start()
+    }
+    DisposableEffect(speech) { speech.observe { state = it }; onDispose { speech.detach() } }
+    val phase = state?.phase ?: SpeechAttempt.Phase.IDLE
+    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        Text("Аудиообразец ещё не добавлен", modifier = Modifier.weight(1f).padding(vertical = 8.dp), style = MaterialTheme.typography.bodySmall)
+        Button(onClick = {
+            if (phase == SpeechAttempt.Phase.RECORDING) speech.stop() else {
+                denied = false
+                if (context.checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) { if (canRecord()) speech.start() }
+                else { pending = true; permission.launch(Manifest.permission.RECORD_AUDIO) }
+            }
+        }, enabled = !pending && phase != SpeechAttempt.Phase.LOADING && phase != SpeechAttempt.Phase.RECOGNIZING && state?.playing != true,
+            modifier = Modifier.weight(1f).heightIn(min = 48.dp)) { Text(if (phase == SpeechAttempt.Phase.RECORDING) "Стоп" else "Записать") }
+    }
+    when (phase) {
+        SpeechAttempt.Phase.LOADING -> Text("Подготовка микрофона")
+        SpeechAttempt.Phase.RECORDING -> Text("Идёт запись")
+        SpeechAttempt.Phase.RECOGNIZING -> Text("Обработка")
+        SpeechAttempt.Phase.FINISHED -> { state?.result?.text?.takeIf { it.isNotBlank() }?.let { HebrewText(it, Modifier.fillMaxWidth(), 20) }; if (state?.result?.text.isNullOrBlank()) Text("Речь не распознана") }
+        SpeechAttempt.Phase.IDLE -> if (denied) Text("Разреши доступ к микрофону") else Unit
+    }
+    RecordingPlayback(speech, state)
+}

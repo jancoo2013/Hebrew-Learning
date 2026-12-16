@@ -15,6 +15,8 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.Surface
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -76,11 +78,14 @@ internal fun AssessmentScreen(
     val canAttempt = AnswerAssessment.canAttemptSpoken(completedAttempts, outcome)
 
     Column(
-        modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(24.dp),
-        verticalArrangement = Arrangement.spacedBy(16.dp),
+        modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 8.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
+        Text("Слово ${index + 1} из ${entries.size}", style = MaterialTheme.typography.bodySmall)
         Text(stringResource(R.string.assessment_prompt))
-        Text(entry.translation, style = MaterialTheme.typography.headlineMedium)
+        Surface(Modifier.fillMaxWidth(), shape = RoundedCornerShape(12.dp), color = MaterialTheme.colorScheme.surface) {
+            Text(entry.translation, modifier = Modifier.padding(14.dp), style = MaterialTheme.typography.headlineMedium)
+        }
         val status = when (phase) {
             SpeechAttempt.Phase.LOADING -> R.string.assessment_loading
             SpeechAttempt.Phase.RECORDING -> R.string.assessment_recording

@@ -5,86 +5,51 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.isSystemInDarkTheme
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material3.Button
-import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.Icon
-import androidx.compose.material3.ListItem
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.NavigationBar
-import androidx.compose.material3.NavigationBarItem
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
-import androidx.compose.material3.darkColorScheme
-import androidx.compose.material3.lightColorScheme
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.produceState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.saveable.rememberSaveableStateHolder
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.LiveRegionMode
-import androidx.compose.ui.semantics.liveRegion
-import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import com.jancoo.hebrewlearning.asr.SpeechAttempt
-import com.jancoo.hebrewlearning.data.CatalogRepository
-import com.jancoo.hebrewlearning.data.CatalogState
-import com.jancoo.hebrewlearning.data.VocabularyCategory
-import com.jancoo.hebrewlearning.data.VocabularyEntry
+import com.jancoo.hebrewlearning.data.*
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
 class MainActivity : ComponentActivity() {
     private val speech by lazy { SpeechAttempt(applicationContext) }
-
-    override fun onStart() {
-        super.onStart()
-        speech.setForeground(true)
-    }
-
-    override fun onStop() {
-        speech.setForeground(false)
-        super.onStop()
-    }
-
+    override fun onStart() { super.onStart(); speech.setForeground(true) }
+    override fun onStop() { speech.setForeground(false); super.onStop() }
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
-
         val repository = CatalogRepository(applicationContext.assets::open)
         setContent {
-            val colors = if (isSystemInDarkTheme()) darkColorScheme() else lightColorScheme()
+            val preferences = remember { getSharedPreferences("heb_ui", MODE_PRIVATE) }
+            var theme by rememberSaveable { mutableIntStateOf(preferences.getInt("theme", 0).coerceIn(0, 2)) }
+            val dark = when (theme) { 1 -> false; 2 -> true; else -> isSystemInDarkTheme() }
+            val colors = if (dark) darkColorScheme(primary = Color(0xFFB9EDC5), onPrimary = Color(0xFF143D2E), background = Color(0xFF141C19), surface = Color(0xFF202B25), surfaceVariant = Color(0xFF303D35))
+            else lightColorScheme(primary = Color(0xFF175D49), onPrimary = Color.White, background = Color(0xFFF5F5EF), surface = Color.White, surfaceVariant = Color(0xFFE7ECE5))
             MaterialTheme(colorScheme = colors) {
-                HebrewLearningApp(repository, speech) {
-                    lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)
+                HebrewLearningApp(repository, speech, { lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED) }, theme) {
+                    theme = it; preferences.edit().putInt("theme", it).apply()
                 }
             }
         }
@@ -92,85 +57,85 @@ class MainActivity : ComponentActivity() {
 }
 
 private enum class Destination(val label: Int, val icon: Int) {
-    Study(R.string.tab_study, R.drawable.ic_study),
-    Assessment(R.string.tab_assessment, R.drawable.ic_assessment),
-    Dictionary(R.string.tab_dictionary, R.drawable.ic_dictionary),
-    Settings(R.string.tab_settings, R.drawable.ic_settings),
+    Study(R.string.tab_study, R.drawable.ic_study), Assessment(R.string.tab_assessment, R.drawable.ic_assessment),
+    Dictionary(R.string.tab_dictionary, R.drawable.ic_dictionary), Settings(R.string.tab_settings, R.drawable.ic_settings),
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun HebrewLearningApp(
-    repository: CatalogRepository,
-    speech: SpeechAttempt,
-    canRecord: () -> Boolean,
-) {
+private fun HebrewLearningApp(repository: CatalogRepository, speech: SpeechAttempt, canRecord: () -> Boolean,
+                              theme: Int, setTheme: (Int) -> Unit) {
+    val context = LocalContext.current
+    val prefs = remember { context.getSharedPreferences("heb_ui", android.content.Context.MODE_PRIVATE) }
+    var placed by rememberSaveable { mutableStateOf(prefs.getBoolean("placement_complete", false)) }
     var destination by rememberSaveable { mutableStateOf(Destination.Study) }
     var diagnosticsOpen by rememberSaveable { mutableStateOf(false) }
+    var categoryId by rememberSaveable { mutableStateOf<String?>(null) }
+    var dictionaryId by rememberSaveable { mutableStateOf<String?>(null) }
     var loadAttempt by rememberSaveable { mutableIntStateOf(0) }
     val destinationState = rememberSaveableStateHolder()
     val state by produceState<CatalogState>(CatalogState.Loading, repository, loadAttempt) {
-        value = CatalogState.Loading
         value = withContext(Dispatchers.IO) { repository.load() }
     }
-
-    BackHandler(enabled = destination != Destination.Study) {
+    fun back() {
         speech.cancel()
-        if (diagnosticsOpen) diagnosticsOpen = false else destination = Destination.Study
+        when { diagnosticsOpen -> diagnosticsOpen = false; dictionaryId != null -> dictionaryId = null
+            categoryId != null -> categoryId = null; else -> destination = Destination.Study }
     }
-    Scaffold(
-        topBar = {
-            val title = if (diagnosticsOpen) R.string.speech_diagnostics_title else destination.label
-            TopAppBar(title = { Text(stringResource(title)) })
-        },
-        bottomBar = {
-            NavigationBar {
-                Destination.entries.forEach { tab ->
-                    NavigationBarItem(
-                        selected = destination == tab,
-                        onClick = {
-                            if (destination != tab || diagnosticsOpen) {
-                                speech.cancel()
-                                diagnosticsOpen = false
-                                destination = tab
-                            }
-                        },
-                        icon = { Icon(painterResource(tab.icon), contentDescription = null) },
-                        label = { Text(stringResource(tab.label)) },
-                    )
+    BackHandler(enabled = placed && (diagnosticsOpen || dictionaryId != null || categoryId != null || destination != Destination.Study)) { back() }
+    if (!placed) {
+        Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
+            Box(Modifier.fillMaxSize().safeDrawingPadding()) {
+                when (val current = state) {
+                    is CatalogState.Ready -> PlacementScreen(current.catalog.entries) { result ->
+                        prefs.edit().putInt("placement_level", result.selectedLevel).putInt("placement_score", result.correct)
+                            .putInt("placement_band", result.suggestedBand).putBoolean("placement_complete", true).apply()
+                        placed = true
+                    }
+                    CatalogState.Loading -> CatalogStatus(R.string.catalog_loading)
+                    CatalogState.Unavailable -> CatalogStatus(R.string.catalog_unavailable) { loadAttempt++ }
+                    CatalogState.Invalid -> CatalogStatus(R.string.catalog_invalid) { loadAttempt++ }
                 }
             }
-        },
+        }
+        return
+    }
+    Scaffold(containerColor = MaterialTheme.colorScheme.background,
+        topBar = { TopAppBar(title = { Text(stringResource(destination.label)) }, navigationIcon = {
+            if (categoryId != null || dictionaryId != null || diagnosticsOpen) TextButton(onClick = { back() }) { Text("Назад") }
+        }, colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.background)) },
+        bottomBar = { NavigationBar(containerColor = MaterialTheme.colorScheme.surface) {
+            Destination.entries.forEach { tab -> NavigationBarItem(selected = destination == tab,
+                onClick = { if (destination != tab || diagnosticsOpen) { speech.cancel(); diagnosticsOpen = false; dictionaryId = null; categoryId = null; destination = tab } },
+                icon = { Icon(painterResource(tab.icon), contentDescription = null) }, label = { Text(stringResource(tab.label), maxLines = 1) }) }
+        } }
     ) { padding ->
         Box(Modifier.fillMaxSize().padding(padding)) {
             destinationState.SaveableStateProvider(destination.name) {
-                if (diagnosticsOpen) {
-                    SpeechDiagnosticScreen(speech, canRecord) { diagnosticsOpen = false }
-                } else if (destination == Destination.Settings) {
-                    Column {
-                        ListItem(
-                            headlineContent = { Text(stringResource(R.string.theme_setting)) },
-                            supportingContent = { Text(stringResource(R.string.theme_system)) },
-                        )
-                        ListItem(
-                            headlineContent = { Text(stringResource(R.string.speech_diagnostics_title)) },
-                            modifier = Modifier.clickable { diagnosticsOpen = true },
-                        )
-                    }
-                } else {
-                    when (val current = state) {
+                when {
+                    diagnosticsOpen -> SpeechDiagnosticScreen(speech, canRecord) { back() }
+                    destination == Destination.Settings -> SettingsContent(theme, setTheme) { diagnosticsOpen = true }
+                    else -> when (val current = state) {
                         CatalogState.Loading -> CatalogStatus(R.string.catalog_loading)
-                        CatalogState.Unavailable -> CatalogStatus(R.string.catalog_unavailable) {
-                            loadAttempt++
-                        }
-                        CatalogState.Invalid -> CatalogStatus(R.string.catalog_invalid) {
-                            loadAttempt++
-                        }
-                        is CatalogState.Ready -> when (destination) {
-                            Destination.Study -> CategoryList(current.catalog.categories)
-                            Destination.Assessment -> AssessmentScreen(current.catalog.entries, speech, canRecord)
-                            Destination.Dictionary -> DictionaryList(current.catalog.entries)
-                            Destination.Settings -> Unit
+                        CatalogState.Unavailable -> CatalogStatus(R.string.catalog_unavailable) { loadAttempt++ }
+                        CatalogState.Invalid -> CatalogStatus(R.string.catalog_invalid) { loadAttempt++ }
+                        is CatalogState.Ready -> {
+                            val catalog = current.catalog
+                            when (destination) {
+                                Destination.Study -> {
+                                    val category = catalog.categories.firstOrNull { it.id == categoryId }
+                                    if (category == null) CategoryList(catalog.categories) { categoryId = it }
+                                    else key(category.id) { StudySession(category, catalog.entries.filter { it.categoryId == category.id }, speech, canRecord) { categoryId = null } }
+                                }
+                                Destination.Assessment -> AssessmentScreen(catalog.entries, speech, canRecord)
+                                Destination.Dictionary -> {
+                                    val entry = catalog.entries.firstOrNull { it.id == dictionaryId }
+                                    val category = catalog.categories.firstOrNull { it.id == entry?.categoryId }
+                                    if (entry != null && category != null) DictionaryDetail(entry, category)
+                                    else DictionaryList(catalog) { dictionaryId = it }
+                                }
+                                Destination.Settings -> Unit
+                            }
                         }
                     }
                 }
@@ -181,64 +146,84 @@ private fun HebrewLearningApp(
 
 @Composable
 private fun CatalogStatus(message: Int, onRetry: (() -> Unit)? = null) {
-    Column(
-        modifier = Modifier.fillMaxSize().padding(24.dp).semantics {
-            liveRegion = LiveRegionMode.Polite
-        },
-        verticalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterVertically),
-        horizontalAlignment = Alignment.CenterHorizontally,
-    ) {
+    Column(Modifier.fillMaxSize().padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp), horizontalAlignment = Alignment.CenterHorizontally) {
         if (onRetry == null) CircularProgressIndicator()
-        Text(stringResource(message), textAlign = TextAlign.Center)
-        if (onRetry != null) {
-            Button(onClick = onRetry) { Text(stringResource(R.string.retry)) }
-        }
+        Text(stringResource(message))
+        if (onRetry != null) Button(onClick = onRetry) { Text(stringResource(R.string.retry)) }
     }
 }
 
 @Composable
-private fun CategoryList(categories: List<VocabularyCategory>) {
-    LazyColumn(Modifier.fillMaxSize()) {
+private fun CategoryList(categories: List<VocabularyCategory>, onOpen: (String) -> Unit) {
+    LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        item { Text("Категории", style = MaterialTheme.typography.titleLarge) }
         items(categories, key = VocabularyCategory::id) { category ->
-            ListItem(
-                headlineContent = { Text(category.title) },
-                supportingContent = {
-                    Text(pluralStringResource(R.plurals.word_count, category.wordCount, category.wordCount))
-                },
-                leadingContent = {
-                    Box(
-                        Modifier.size(24.dp)
-                            .background(Color(category.backgroundColor), CircleShape)
-                            .border(1.dp, Color(category.borderColor), CircleShape),
-                    )
-                },
-            )
-            HorizontalDivider()
+            Surface(shape = RoundedCornerShape(12.dp), color = MaterialTheme.colorScheme.surface, modifier = Modifier.fillMaxWidth().clickable { onOpen(category.id) }) {
+                Row(Modifier.fillMaxWidth().heightIn(min = 52.dp).padding(horizontal = 12.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+                    CategoryDot(category); Spacer(Modifier.width(10.dp)); Text(category.title, Modifier.weight(1f)); Text(category.wordCount.toString(), style = MaterialTheme.typography.bodySmall)
+                }
+            }
         }
     }
 }
 
 @Composable
-private fun DictionaryList(entries: List<VocabularyEntry>) {
-    LazyColumn(Modifier.fillMaxSize()) {
-        items(entries, key = VocabularyEntry::id) { entry ->
-            ListItem(
-                headlineContent = {
-                    Text(
-                        text = entry.hebrewWithNiqqud ?: entry.hebrew,
-                        modifier = Modifier.fillMaxWidth(),
-                        textAlign = TextAlign.Right,
-                        style = MaterialTheme.typography.titleLarge.copy(textDirection = TextDirection.Rtl),
-                    )
-                },
-                supportingContent = {
-                    Column {
-                        Text(entry.pronunciation)
-                        Text(entry.translation)
+private fun CategoryDot(category: VocabularyCategory) {
+    Box(Modifier.size(20.dp).background(Color(category.backgroundColor), CircleShape).border(1.dp, Color(category.borderColor), CircleShape))
+}
+
+@Composable
+private fun DictionaryList(catalog: Catalog, onOpen: (String) -> Unit) {
+    var query by rememberSaveable { mutableStateOf("") }
+    var selected by rememberSaveable { mutableStateOf("") }
+    var expanded by remember { mutableStateOf(false) }
+    val filtered = remember(query, selected, catalog) {
+        catalog.entries.filter { (selected.isEmpty() || it.categoryId == selected) && (it.hebrew.contains(query.trim(), true) || it.hebrewWithNiqqud.orEmpty().contains(query.trim(), true) || it.translation.contains(query.trim(), true)) }
+    }
+    Column(Modifier.fillMaxSize().padding(horizontal = 16.dp, vertical = 6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        OutlinedTextField(query, { query = it }, Modifier.fillMaxWidth(), singleLine = true, label = { Text("Слово на иврите или русском") })
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            Box(Modifier.weight(1f)) {
+                OutlinedButton(onClick = { expanded = true }) { Text(catalog.categories.firstOrNull { it.id == selected }?.title ?: "Все категории") }
+                DropdownMenu(expanded, { expanded = false }) {
+                    DropdownMenuItem(text = { Text("Все категории") }, onClick = { selected = ""; expanded = false })
+                    catalog.categories.forEach { c -> DropdownMenuItem(text = { Text(c.title) }, onClick = { selected = c.id; expanded = false }) }
+                }
+            }
+            Text("${filtered.size} слов", style = MaterialTheme.typography.bodySmall)
+        }
+        if (filtered.isEmpty()) { Text("Слова не найдены"); TextButton(onClick = { query = ""; selected = "" }) { Text("Очистить поиск") } }
+        LazyColumn(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            items(filtered, key = VocabularyEntry::id) { entry ->
+                val category = catalog.categories.firstOrNull { it.id == entry.categoryId }
+                Surface(shape = RoundedCornerShape(10.dp), color = MaterialTheme.colorScheme.surface, modifier = Modifier.fillMaxWidth().clickable { onOpen(entry.id) }) {
+                    Row(Modifier.fillMaxWidth().heightIn(min = 52.dp).padding(horizontal = 10.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+                        if (category != null) { CategoryDot(category); Spacer(Modifier.width(8.dp)) }
+                        Column(Modifier.weight(1f)) { Text(entry.translation); if (category != null) Text(category.title, style = MaterialTheme.typography.bodySmall) }
+                        HebrewText(entry.hebrew, Modifier.widthIn(max = 130.dp), 22)
                     }
-                },
-            )
-            HorizontalDivider()
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun SettingsContent(theme: Int, setTheme: (Int) -> Unit, openDiagnostics: () -> Unit) {
+    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Text("Оформление", style = MaterialTheme.typography.titleLarge)
+        Surface(shape = RoundedCornerShape(12.dp)) {
+            Column(Modifier.padding(8.dp)) {
+                listOf("Системная", "Светлая", "Тёмная").forEachIndexed { index, label ->
+                    Row(Modifier.fillMaxWidth().heightIn(min = 48.dp).clickable { setTheme(index) }, verticalAlignment = Alignment.CenterVertically) {
+                        RadioButton(selected = theme == index, onClick = null, modifier = Modifier.padding(horizontal = 12.dp)); Text(label)
+                    }
+                }
+            }
+        }
+        Text("Речь", style = MaterialTheme.typography.titleLarge)
+        Surface(shape = RoundedCornerShape(12.dp), modifier = Modifier.fillMaxWidth().clickable(onClick = openDiagnostics)) {
+            Column(Modifier.padding(12.dp)) { Text("Свободное распознавание речи"); Text("Запись, текст и диагностика", style = MaterialTheme.typography.bodySmall) }
         }
     }
 }
