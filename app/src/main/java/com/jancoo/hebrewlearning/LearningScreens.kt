@@ -40,6 +40,7 @@ internal fun HebrewText(text: String, modifier: Modifier = Modifier, size: Int =
 @Composable
 internal fun PlacementScreen(entries: List<VocabularyEntry>, onComplete: (PlacementResult) -> Unit) {
     var level by rememberSaveable { mutableIntStateOf(0) }
+    var exampleIndices by rememberSaveable { mutableStateOf(Placement.newExampleIndices()) }
     var testing by rememberSaveable { mutableStateOf(false) }
     var index by rememberSaveable { mutableIntStateOf(0) }
     var score by rememberSaveable { mutableIntStateOf(0) }
@@ -51,12 +52,13 @@ internal fun PlacementScreen(entries: List<VocabularyEntry>, onComplete: (Placem
         if (!testing) {
             Text("С чего начнём?", style = MaterialTheme.typography.headlineSmall)
             Text("Выбери самый сложный пример, который можешь прочитать и понять.")
+            OutlinedButton(onClick = { exampleIndices = Placement.newExampleIndices(exampleIndices) }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) { Text("Перезагрузить тест") }
             Placement.labels.forEachIndexed { n, label ->
                 Surface(shape = RoundedCornerShape(12.dp), tonalElevation = if (n == level) 4.dp else 0.dp,
                     modifier = Modifier.fillMaxWidth().selectable(selected = n == level, role = Role.RadioButton, onClick = { level = n }).then(if (n == level) Modifier.border(1.dp, MaterialTheme.colorScheme.primary, RoundedCornerShape(12.dp)) else Modifier)) {
                     Row(Modifier.heightIn(min = 48.dp).padding(8.dp), verticalAlignment = Alignment.CenterVertically) {
                         RadioButton(n == level, onClick = null, modifier = Modifier.padding(end = 8.dp))
-                        Column(Modifier.weight(1f)) { Text(label); HebrewText(Placement.examples[n], Modifier.fillMaxWidth(), 17) }
+                        Column(Modifier.weight(1f)) { Text(label); HebrewText("(${Placement.examplePools[n][exampleIndices[n]]})", Modifier.fillMaxWidth(), 17) }
                     }
                 }
             }
