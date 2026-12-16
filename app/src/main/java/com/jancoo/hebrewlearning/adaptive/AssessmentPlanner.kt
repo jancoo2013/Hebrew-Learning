@@ -55,7 +55,9 @@ internal object AssessmentPlanner {
                 known.drop(knownSlots)
         }
         val primary = due.take(10 - minOf(newCount, fresh.size))
-        val ranked = primary + fresh.take(newCount) + due.drop(primary.size) + later + fresh.drop(newCount)
+        // When due reviews and the reserved new slots do not fill the session,
+        // discover untested knowledge before repeating already-confirmed skills early.
+        val ranked = primary + fresh.take(newCount) + due.drop(primary.size) + fresh.drop(newCount) + later
         val selected = ranked.take(10).toMutableList()
         // Mix modes using the chosen words where possible. Preserve the first
         // task and use non-due slots before changing lower-priority due slots.

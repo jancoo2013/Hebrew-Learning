@@ -12,17 +12,33 @@ internal object StudyPlanner {
         fun skills(id: String) = listOfNotNull(states[id to Skill.RECOGNITION], states[id to Skill.RECALL])
         fun weakest(id: String) = skills(id).minOfOrNull { it.streak } ?: 0
         fun due(id: String) = skills(id).minOfOrNull { it.dueMs } ?: Long.MAX_VALUE
-        val review = candidates.filter { due(it) <= now }
+        // Explicit errors/reveals identify material worth studying immediately,
+        // without changing the spaced schedule or treating ASR uncertainty as an error.
+        val weakness = history.asSequence().filter {
+            it.skill in setOf(Skill.RECOGNITION, Skill.RECALL) &&
+                it.outcome in setOf(Outcome.CORRECT, Outcome.INCORRECT, Outcome.HINTED, Outcome.REVEALED)
+        }.sortedBy { it.atMs }.associateBy { it.wordId to it.skill }
+        fun needsStudy(id: String) = listOf(Skill.RECOGNITION, Skill.RECALL).any { skill ->
+            weakness[id to skill]?.outcome in setOf(Outcome.INCORRECT, Outcome.HINTED, Outcome.REVEALED)
+        }
+        val review = candidates.filter { due(it) <= now || needsStudy(it) }
             .sortedWith(compareBy<String> { weakest(it) }.thenBy { due(it) }.thenBy { viewedAt[it] ?: 0 })
         val unseen = candidates.filter { it !in viewedAt && skills(it).isEmpty() }
         val remaining = candidates.filterNot { it in review || it in unseen }
             .sortedWith(compareBy<String> { viewedAt[it] ?: 0 }.thenBy { weakest(it) }.thenBy { due(it) })
-        val newCount = if (review.isEmpty() && remaining.isEmpty()) 10 else 3
+        // Confirmed receptive familiarity is sufficient to defer a passive card,
+        // never to mark unaided spoken recall or pronunciation as mastered.
+        val (deferred, ordinary) = remaining.partition { id ->
+            val recognition = states[id to Skill.RECOGNITION]
+            recognition != null && recognition.streak >= 2 && recognition.dueMs > now
+        }
+        val newCount = if (review.isEmpty() && ordinary.isEmpty()) 10 else 3
         val fresh = difficulty?.rank(unseen, states, newCount, history)
             ?: unseen.sortedBy { if (it in preferred) 0 else 1 }
         val first = review.take(10 - minOf(newCount, fresh.size))
         // Fill available slots with other unseen words rather than repeat recently
         // viewed words merely to enforce a quota in a small category.
-        return (first + fresh.take(newCount) + review.drop(first.size) + remaining + fresh.drop(newCount)).take(10)
+        return (first + fresh.take(newCount) + review.drop(first.size) + ordinary +
+            fresh.drop(newCount) + deferred).take(10)
     }
 }
