@@ -1,0 +1,69 @@
+name: Publish accepted HEB-05C source
+on:
+  push:
+    branches: [ci/heb-05c-build]
+    paths:
+      - '.github/workflows/publish-heb-05c.yml'
+permissions:
+  contents: write
+concurrency:
+  group: publish-heb-05c-source
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    if: github.repository == 'jancoo2013/Hebrew-Learning' && github.ref == 'refs/heads/ci/heb-05c-build'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          path: inputs
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 7d5961b3fb20c13ff14f7dc49af1139cab6c9cd5
+          persist-credentials: false
+          path: source
+      - name: Reconstruct and verify accepted source
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C source rev-parse HEAD)" = 7d5961b3fb20c13ff14f7dc49af1139cab6c9cd5
+          test "$(git -C source rev-parse 'HEAD^{tree}')" = 0ada4672f02d51c35efb488b14ef6c6756035663
+          echo 'e675cb8c3855f27dee9428c40a91f2b9b8d785de55c46970c198080efbd2ef96  inputs/HEB-05C-source-overlay.zip' | sha256sum -c -
+          unzip -q inputs/HEB-05C-source-overlay.zip -d "$RUNNER_TEMP/heb-overlay"
+          patch="$RUNNER_TEMP/heb-overlay/base/HEB-07F-plus-HEB-07G-plus-HEB-07H.patch"
+          echo "f4bcbe35c86b2810410c04110bf94d3c8f7af0ef6684f22b8d164c322c4672ed  $patch" | sha256sum -c -
+          git -C source apply --check --index "$patch"
+          git -C source apply --index "$patch"
+          test "$(git -C source write-tree)" = 3b6fea9d99e2754d35ad395aec878e29c219b153
+          git -C source config user.name 'github-actions[bot]'
+          git -C source config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git -C source commit -m 'Restore verified HEB-07F through HEB-07H source [skip ci]'
+          python3 "$RUNNER_TEMP/heb-overlay/apply-overlay.py" "$GITHUB_WORKSPACE/source"
+          git -C source diff --cached --check
+          test "$(git -C source write-tree)" = 0dc97e376949ed956e71e4e3bca754ddc016fff9
+          git -C source commit -m 'HEB-05C: accepted integrated learning UI [skip ci]'
+          test "$(git -C source rev-parse 'HEAD^{tree}')" = 0dc97e376949ed956e71e4e3bca754ddc016fff9
+          test -z "$(git -C source status --porcelain)"
+          git -C source log -2 --format='%H %T %s'
+      - name: Publish only the new verified feature branch
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd source
+          target=refs/heads/feat/heb-05c-integrated
+          test "$(git rev-parse 'HEAD^{tree}')" = 0dc97e376949ed956e71e4e3bca754ddc016fff9
+          existing="$(git ls-remote --heads origin "$target")"
+          if [[ -n "$existing" ]]; then
+            echo "Target already exists; refusing to overwrite."
+            exit 1
+          fi
+          auth="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          echo "::add-mask::$auth"
+          git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $auth" push origin "HEAD:$target"
+          unset auth GH_TOKEN
+          test "$(git ls-remote --heads origin "$target" | cut -f1)" = "$(git rev-parse HEAD)"
+          printf 'Published commit: %s\n\nVerified tree: %s\n' "$(git rev-parse HEAD)" "$(git rev-parse 'HEAD^{tree}')" >> "$GITHUB_STEP_SUMMARY"
