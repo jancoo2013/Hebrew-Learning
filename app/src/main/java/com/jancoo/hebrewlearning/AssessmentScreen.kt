@@ -14,6 +14,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -48,12 +49,12 @@ internal fun AssessmentScreen(
     // Full recognition bank is independent of the five-question placement test.
     val bank = remember(entries) { RecognitionBank.questions(entries) }
     val recallIds = remember(entries) { SpokenPromptEligibility.ids(entries) }
-    val band = remember {
-        context.getSharedPreferences("heb_ui", android.content.Context.MODE_PRIVATE).getInt("placement_band", 0)
-    }
-    val preferred = remember(band) { Placement.preferredIds(band) }
-    val difficulty = remember(difficultyBands, band) {
-        difficultyBands.takeIf { it.isNotEmpty() }?.let { NewWordDifficulty(it, band) }
+    val difficultyStore = remember(context.applicationContext) { SharedDifficultyStore(context.applicationContext) }
+    var shared by remember { mutableStateOf<DifficultyState?>(null) }
+    var manualRequest by rememberSaveable { mutableStateOf<Int?>(null) }
+    var plannedBand by rememberSaveable { mutableIntStateOf(0) }
+    fun difficultyFor(band: Int) = difficultyBands.takeIf { it.isNotEmpty() }?.let {
+        NewWordDifficulty(it, band, fixedTarget = band)
     }
     var keys by rememberSaveable { mutableStateOf(arrayListOf<String>()) }
     var index by rememberSaveable { mutableIntStateOf(0) }
@@ -64,29 +65,57 @@ internal fun AssessmentScreen(
     var retry by rememberSaveable { mutableIntStateOf(0) }
     var error by remember { mutableStateOf(false) }
     var summary by remember(session) { mutableStateOf<Pair<List<Evidence>, List<Evidence>>?>(null) }
-    LaunchedEffect(session, index, keys.size, retry) {
+    LaunchedEffect(retry, manualRequest) {
+        val requested = manualRequest
+        val loaded = withContext(Dispatchers.IO) {
+            runCatching {
+                if (requested == null) difficultyStore.load(difficultyBands)
+                else difficultyStore.manual(difficultyBands, requested)
+            }
+        }
+        if (loaded.isSuccess) {
+            shared = loaded.getOrThrow()
+            manualRequest = null
+        } else error = true
+    }
+    LaunchedEffect(session, index, keys.size, retry, shared?.band, manualRequest) {
+        if (shared == null || manualRequest != null) return@LaunchedEffect
         if (keys.isNotEmpty() && index >= keys.size) {
             val data = withContext(Dispatchers.IO) {
-                runCatching { store.readSession(session) to store.read() }
+                runCatching {
+                    val history = store.read()
+                    val current = store.readSession(session)
+                    val next = difficultyStore.afterAssessment(difficultyBands, history)
+                    Triple(current, history, next)
+                }
             }
-            if (data.isSuccess) summary = data.getOrThrow()
-            else error = true
+            if (data.isSuccess) {
+                val (current, history, next) = data.getOrThrow()
+                shared = next
+                summary = current to history
+            } else error = true
         }
     }
-
-
-    LaunchedEffect(session, retry) {
+    LaunchedEffect(session, retry, shared?.band, manualRequest) {
+        val level = shared?.band ?: return@LaunchedEffect
+        if (manualRequest != null) return@LaunchedEffect
         if (keys.isEmpty()) {
             val planned = withContext(Dispatchers.IO) {
                 runCatching {
                     AssessmentPlanner.plan(
-                        entries.map { it.id }, bank.keys, store.read(), preferred,
-                        System.currentTimeMillis(), lastWord, difficulty, recallIds,
+                        entries.map { it.id }, bank.keys, store.read(), Placement.preferredIds(level),
+                        System.currentTimeMillis(), lastWord, difficultyFor(level), recallIds,
                     )
                 }
             }
-            if (planned.isSuccess) keys = ArrayList(planned.getOrThrow().map { it.key })
-            else error = true
+            if (planned.isSuccess) {
+                val tasks = planned.getOrThrow()
+                if (tasks.isEmpty()) error = true
+                else {
+                    plannedBand = level
+                    keys = ArrayList(tasks.map { it.key })
+                }
+            } else error = true
         }
     }
     val task = keys.getOrNull(index)?.let { ReviewTask.fromKey(it) }?.let { saved ->
@@ -97,7 +126,9 @@ internal fun AssessmentScreen(
         } else saved
     }
     val entry = task?.let { byId[it.wordId] }
-    LaunchedEffect(session, index, pending, retry) {
+    LaunchedEffect(session, index, pending, retry, shared?.band, manualRequest) {
+        val level = shared?.band ?: return@LaunchedEffect
+        if (manualRequest != null) return@LaunchedEffect
         val value = pending ?: return@LaunchedEffect
         val current = task ?: return@LaunchedEffect
         val outcome = Outcome.valueOf(value)
@@ -105,8 +136,27 @@ internal fun AssessmentScreen(
             if (current.skill == Skill.RECOGNITION) Prompt.TEXT_CHOICE else Prompt.RUSSIAN_TO_HEBREW,
             pendingAt, outcome, if (outcome == Outcome.REVEALED) 2 else 0)
         val receipt = session + "-" + index
-        val saved = withContext(Dispatchers.IO) { runCatching { store.appendOnce(receipt, event) }.getOrDefault(false) }
-        if (saved) {
+        val prefix = keys.take(index + 1)
+        val remaining = keys.size - prefix.size
+        val shouldReplan = plannedBand != level && remaining > 0
+        val saved = withContext(Dispatchers.IO) {
+            runCatching {
+                check(store.appendOnce(receipt, event))
+                if (shouldReplan) {
+                    val used = prefix.map { ReviewTask.fromKey(it).wordId }.toSet()
+                    val available = entries.map { it.id }.filterNot { it in used }
+                    val next = AssessmentPlanner.plan(
+                        available, bank.keys, store.read(), Placement.preferredIds(level),
+                        System.currentTimeMillis(), current.wordId, difficultyFor(level), recallIds,
+                    ).take(remaining)
+                    check(next.size == remaining) { "Not enough eligible tasks to preserve session length" }
+                    ArrayList(prefix + next.map { it.key })
+                } else null
+            }
+        }
+        if (saved.isSuccess) {
+            saved.getOrThrow()?.let { keys = it }
+            plannedBand = level
             lastWord = current.wordId
             pending = null
             index++
@@ -120,7 +170,7 @@ internal fun AssessmentScreen(
             Button(onClick = { error = false; retry++ }) { Text("Повторить") }
             return@Column
         }
-        if (keys.isEmpty() || pending != null) {
+        if (shared == null || keys.isEmpty() || pending != null) {
             CircularProgressIndicator()
             Text(if (pending == null) "Подбираем задания…" else "Сохраняем результат…")
             return@Column
@@ -134,6 +184,11 @@ internal fun AssessmentScreen(
                 return@Column
             }
             val (current, history) = data
+            DesignPanel {
+                Text("Текущая сложность: " + shared!!.band + " из 6",
+                    style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+                Text("Уровень сохранён для обучения и следующей проверки.", style = MaterialTheme.typography.bodySmall)
+            }
             val correct = current.count { it.outcome == Outcome.CORRECT }
             val incorrect = current.count { it.outcome == Outcome.INCORRECT }
             val matched = current.count { it.outcome == Outcome.ASR_MATCH }
@@ -180,13 +235,24 @@ internal fun AssessmentScreen(
             return@Column
         }
         if (entry == null || task == null) { Text("Слово недоступно"); return@Column }
-        LessonProgress(index, keys.size)
         val finish: (Outcome) -> Unit = { outcome ->
             if (pending == null) {
                 speech.cancel()
                 pendingAt = System.currentTimeMillis()
                 pending = outcome.name
             }
+        }
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp),
+            verticalAlignment = Alignment.Top) {
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                LessonProgress(index, keys.size)
+                Text("Автоматическая адаптация включена", style = MaterialTheme.typography.bodySmall)
+                if (manualRequest != null) Text("Сохраняем уровень…", style = MaterialTheme.typography.bodySmall)
+                else if (plannedBand != shared!!.band) Text("Новый уровень применяется со следующего задания.", style = MaterialTheme.typography.bodySmall)
+                else Text("Измени сложность колёсиком при необходимости.", style = MaterialTheme.typography.bodySmall)
+            }
+            DifficultyWheel(shared!!.band, manualRequest == null && difficultyBands.isNotEmpty(),
+                onChange = { requested -> if (manualRequest == null) manualRequest = requested })
         }
         key(session, index) {
             val question = bank[entry.id]

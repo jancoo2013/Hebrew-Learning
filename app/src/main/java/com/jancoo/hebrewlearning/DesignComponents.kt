@@ -108,8 +108,7 @@ internal fun DesignAnswer(
     }
 }
 
-/** HEB-06I will supply the real shared level and callbacks.
- * Do not mount this control before persistence/adaptation are wired. */
+/** Compact tactile one-band difficulty control. */
 @Composable
 internal fun DifficultyWheel(level: Int, enabled: Boolean, onChange: (Int) -> Unit, modifier: Modifier = Modifier) {
     val colors = MaterialTheme.colorScheme
