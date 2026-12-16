@@ -271,8 +271,31 @@ public class SpeechAttemptTest {
         dispatchAttempt();
         assertEquals(List.of(SpeechAttempt.Mode.FREE_MANUAL, SpeechAttempt.Mode.FREE_AUTO,
                 SpeechAttempt.Mode.ASSESSMENT), modes);
-        assertTrue(lastState().measurements.isEmpty());
+        assertTrue(lastState().measurements.contains("captured=0"));
         assertEquals(Recognition.Status.NO_SPEECH, lastState().result.status);
+        assertEquals(1, loads);
+    }
+
+    @Test public void manualAssessmentUsesProductionGateAndKeepsFailedRecording() {
+        List<SpeechAttempt.Mode> modes = new ArrayList<>();
+        SpeechAttempt session = session((trial, decoder, ready, endpoint) -> {
+            modes.add(trial.mode);
+            trial.accept(decoder, new short[]{10, 20, -10}, 3);
+            trial.measurements = "captured=3";
+            return trial.finish(decoder, Recognition.Status.NO_SPEECH);
+        });
+        session.startAssessment(false);
+        dispatchAttempt();
+        assertEquals(Recognition.Status.NO_SPEECH, lastState().result.status);
+        assertTrue(lastState().hasRecording);
+        assertTrue(lastState().measurements.contains("captured=3"));
+        session.play();
+        assertArrayEquals(new short[]{10, 20, -10}, played);
+        session.cancel();
+        assertFalse(lastState().hasRecording);
+        session.startAssessment(true);
+        dispatchAttempt();
+        assertEquals(List.of(SpeechAttempt.Mode.ASSESSMENT_MANUAL, SpeechAttempt.Mode.ASSESSMENT), modes);
         assertEquals(1, loads);
     }
 
