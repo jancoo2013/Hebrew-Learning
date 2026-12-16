@@ -6,6 +6,7 @@ import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.*
 import androidx.compose.ui.test.*
+import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.junit4.createComposeRule
 import com.jancoo.hebrewlearning.data.*
 import java.io.File
@@ -94,5 +95,53 @@ class ScreenInteractionRegressionTest {
         compose.runOnIdle { dark = true }
         compose.onNodeWithText(entry.translation).assertExists()
         compose.onNodeWithText(reference.englishExample).assertDoesNotExist()
+    }
+
+    @Test fun realPlacementAutomaticallyAdvancesAndCommitsActualDisplayedAnswers() {
+        var result: Triple<Int, IntArray, IntArray>? = null
+        compose.setContent {
+            MaterialTheme {
+                PlacementScreen(catalog.entries, catalog.difficultyBands) { level, words, answers ->
+                    result = Triple(level, words, answers)
+                }
+            }
+        }
+        compose.onNodeWithText(Placement.labels[2]).performClick()
+        compose.onNodeWithText("К пяти вопросам").performClick()
+        val bank = RecognitionBank.questions(catalog.entries)
+        val chosen = mutableListOf<String>()
+        compose.mainClock.autoAdvance = false
+        try {
+            for (i in 0..4) {
+                compose.onNodeWithText("Слово ${i + 1} из 5").assertExists()
+                val options = compose.onAllNodes(isSelectable())
+                options.assertCountEquals(3)
+                // The displayed Hebrew word determines the valid answer, not a fixed question index.
+                val visibleTexts = compose.onAllNodes(hasText("", substring = true), useUnmergedTree = true)
+                    .fetchSemanticsNodes().flatMap { node ->
+                        node.config.getOrNull(androidx.compose.ui.semantics.SemanticsProperties.Text).orEmpty()
+                            .map { it.text }
+                    }.toSet()
+                val word = catalog.entries.firstOrNull { it.hebrew in visibleTexts }
+                assertNotNull("No actual Hebrew question found", word)
+                val question = bank.getValue(word!!.id)
+                chosen.add(word.id)
+                compose.onNodeWithText(question.options[question.correct]).performClick()
+                compose.mainClock.advanceTimeBy(100)
+                compose.onNodeWithText("Правильно").assertExists()
+                compose.onNodeWithText(question.options[question.correct]).assertIsNotEnabled()
+                compose.mainClock.advanceTimeBy(2200)
+                compose.waitForIdle()
+            }
+        } finally {
+            compose.mainClock.autoAdvance = true
+        }
+        compose.runOnIdle {
+            val submitted = requireNotNull(result)
+            assertEquals(2, submitted.first)
+            assertEquals(chosen, submitted.second.map { "he-" + it.toString().padStart(3, '0') })
+            assertEquals(5, submitted.second.toSet().size)
+            assertArrayEquals(IntArray(5) { 1 }, submitted.third)
+        }
     }
 }
