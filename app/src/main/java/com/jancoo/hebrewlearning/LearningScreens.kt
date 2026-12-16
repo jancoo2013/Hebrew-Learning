@@ -131,30 +131,80 @@ internal fun StudySession(category: VocabularyCategory, entries: List<Vocabulary
     if (entries.isEmpty()) { Text("Нет слов в категории"); return }
     val context = LocalContext.current
     val prefs = remember { context.getSharedPreferences("heb_ui", android.content.Context.MODE_PRIVATE) }
-    // Resume the category at a saved word; no mastery inferred from viewing cards.
+    val store = remember(context.applicationContext) { com.jancoo.hebrewlearning.adaptive.ProgressStore(context.applicationContext) }
     val band = prefs.getInt("placement_band", 0)
     val preferred = remember(band) { Placement.preferredIds(band) }
-    val ordered = remember(entries, preferred) { entries.sortedBy { when { it.id in preferred -> 0; it.id in cardReferences -> 1; else -> 2 } } }
-    var index by rememberSaveable { mutableIntStateOf(prefs.getInt("study_${category.id}", 0).coerceIn(0, ordered.lastIndex)) }
-    var count by rememberSaveable { mutableIntStateOf(0) }
+    val byId = remember(entries) { entries.associateBy { it.id } }
+    val originalOrder = remember(entries, preferred) { entries.sortedBy { when { it.id in preferred -> 0; it.id in cardReferences -> 1; else -> 2 } }.map { it.id } }
+    val sessionKey = "study_queue_" + category.id
+    val positionKey = "study_pos_" + category.id
+    val revealKey = "study_reveal_" + category.id
+    var ids by rememberSaveable { mutableStateOf(arrayListOf<String>()) }
+    var index by rememberSaveable { mutableIntStateOf(0) }
     var revealed by rememberSaveable { mutableStateOf(false) }
-    val limit = minOf(10, ordered.size)
-    if (count >= limit) {
-        Column(Modifier.fillMaxSize().padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text("Занятие завершено", style = MaterialTheme.typography.headlineSmall); Text("Просмотрено $limit слов.")
-            Button(onClick = onDone, modifier = Modifier.fillMaxWidth()) { Text("Вернуться к обучению") }
+    var error by remember { mutableStateOf(false) }
+    var retry by rememberSaveable { mutableIntStateOf(0) }
+
+    LaunchedEffect(retry) {
+        if (ids.isEmpty()) {
+            val saved = prefs.getString(sessionKey, null)?.split(',')?.filter { it in byId }.orEmpty()
+            if (saved.isNotEmpty()) {
+                index = prefs.getInt(positionKey, 0).coerceIn(0, saved.size)
+                revealed = prefs.getBoolean(revealKey, false)
+                ids = ArrayList(saved)
+            } else {
+                val planned = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+                    runCatching {
+                        val viewed = originalOrder.mapNotNull { id ->
+                            prefs.getLong("viewed_" + id, -1L).takeIf { it >= 0 }?.let { id to it }
+                        }.toMap()
+                        val legacy = prefs.getInt("study_" + category.id, 0).coerceIn(0, originalOrder.lastIndex)
+                        val rotated = originalOrder.drop(legacy) + originalOrder.take(legacy)
+                        com.jancoo.hebrewlearning.adaptive.StudyPlanner.plan(
+                            rotated, store.read(), viewed, preferred, System.currentTimeMillis(),
+                            prefs.getString("study_last_" + category.id, null)
+                        )
+                    }
+                }
+                if (planned.isSuccess && planned.getOrThrow().isNotEmpty()) {
+                    val next = planned.getOrThrow()
+                    if (prefs.edit().putString(sessionKey, next.joinToString(",")).putInt(positionKey, 0).putBoolean(revealKey, false).commit()) {
+                        index = 0; revealed = false; ids = ArrayList(next)
+                    } else error = true
+                } else error = true
+            }
         }
-        return
     }
-    val entry = ordered[index]
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-        Text("Слово ${count + 1} из $limit", style = MaterialTheme.typography.bodySmall)
+        if (error) {
+            Text("Не удалось загрузить или сохранить учебное занятие.")
+            Button(onClick = { error = false; retry++ }) { Text("Повторить") }
+            return@Column
+        }
+        if (ids.isEmpty()) { CircularProgressIndicator(); return@Column }
+        if (index >= ids.size) {
+            Text("Занятие завершено", style = MaterialTheme.typography.headlineSmall)
+            Text("Просмотрено " + ids.size + " слов.")
+            Button(onClick = {
+                if (prefs.edit().remove(sessionKey).remove(positionKey).remove(revealKey).commit()) onDone()
+                else error = true
+            }, modifier = Modifier.fillMaxWidth()) { Text("Вернуться к обучению") }
+            return@Column
+        }
+        val entry = byId[ids[index]] ?: return@Column
+        Text("Слово " + (index + 1) + " из " + ids.size, style = MaterialTheme.typography.bodySmall)
         WordCard(entry, category, revealed)
         key(entry.id) { StudySpeech(speech, canRecord) }
         Button(onClick = {
-            if (!revealed) revealed = true else {
-                speech.cancel(); index = (index + 1) % ordered.size; count++; revealed = false
-                prefs.edit().putInt("study_${category.id}", index).apply()
+            if (!revealed) {
+                if (prefs.edit().putBoolean(revealKey, true).commit()) revealed = true else error = true
+            } else {
+                speech.cancel()
+                if (prefs.edit().putLong("viewed_" + entry.id, System.currentTimeMillis())
+                    .putString("study_last_" + category.id, entry.id)
+                    .putInt(positionKey, index + 1).putBoolean(revealKey, false).commit()) {
+                    index++; revealed = false
+                } else error = true
             }
         }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) { Text(if (revealed) "Следующее слово" else "Показать перевод") }
     }
