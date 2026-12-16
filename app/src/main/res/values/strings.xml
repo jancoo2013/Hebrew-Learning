@@ -31,6 +31,7 @@
     <string name="speech_diagnostics_show">Показать измерения</string>
     <string name="speech_diagnostics_hide">Скрыть измерения</string>
     <string name="tab_dictionary">Словарь</string>
+    <string name="tab_progress">Прогресс</string>
     <string name="tab_settings">Настройки</string>
     <string name="theme_setting">Оформление</string>
     <string name="theme_system">Как в системе</string>

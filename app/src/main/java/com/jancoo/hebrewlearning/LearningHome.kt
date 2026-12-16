@@ -37,7 +37,7 @@ private data class ResumeLesson(val category: VocabularyCategory, val completed:
 private data class HomeProgress(val tested: Set<String>, val recognized: Set<String>, val resume: ResumeLesson?)
 
 @Composable
-internal fun LearningHome(catalog: Catalog, onOpen: (String) -> Unit, onAssessment: () -> Unit, onSettings: () -> Unit) {
+internal fun LearningHome(catalog: Catalog, onOpen: (String) -> Unit, onProgress: () -> Unit, onSettings: () -> Unit) {
     val context = LocalContext.current
     var retry by remember { mutableIntStateOf(0) }
     val progress by produceState<Result<HomeProgress>?>(null, catalog, retry) {
@@ -73,7 +73,7 @@ internal fun LearningHome(catalog: Catalog, onOpen: (String) -> Unit, onAssessme
         verticalArrangement = Arrangement.spacedBy(12.dp)) {
         JerusalemHeader(dark, onSettings)
         Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            ProgressPanel(catalog.entries.size, current, progress?.isFailure == true, dark, onAssessment) { retry++ }
+            ProgressPanel(catalog.entries.size, current, progress?.isFailure == true, dark, onProgress) { retry++ }
             current?.resume?.let { lesson ->
                 Surface(
                     onClick = { onOpen(lesson.category.id) },
@@ -145,7 +145,7 @@ private fun JerusalemHeader(dark: Boolean, onSettings: () -> Unit) {
 
 @Composable
 private fun ProgressPanel(total: Int, current: HomeProgress?, failed: Boolean, dark: Boolean,
-                          onAssessment: () -> Unit, onRetry: () -> Unit) {
+                          onProgress: () -> Unit, onRetry: () -> Unit) {
     val shape = RoundedCornerShape(22.dp)
     val primary = MaterialTheme.colorScheme.primary
     val tested = current?.tested?.size
@@ -181,7 +181,7 @@ private fun ProgressPanel(total: Int, current: HomeProgress?, failed: Boolean, d
             }
         }
         if (failed) TextButton(onClick = onRetry) { Text("Повторить") }
-        else TextButton(onClick = onAssessment, modifier = Modifier.align(Alignment.End)) { Text("К проверке  ›") }
+        else TextButton(onClick = onProgress, modifier = Modifier.align(Alignment.End)) { Text("Подробнее  ›") }
     }
 }
 

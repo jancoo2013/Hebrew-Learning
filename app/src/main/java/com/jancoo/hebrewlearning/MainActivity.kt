@@ -6,6 +6,9 @@ import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.background
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.ui.draw.alpha
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.isSystemInDarkTheme
@@ -35,6 +38,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.lifecycle.Lifecycle
 import com.jancoo.hebrewlearning.asr.SpeechAttempt
 import com.jancoo.hebrewlearning.adaptive.ProgressStore
@@ -77,9 +81,12 @@ class MainActivity : ComponentActivity() {
     }
 }
 
-private enum class Destination(val label: Int, val icon: Int) {
-    Study(R.string.tab_study, R.drawable.ic_study), Assessment(R.string.tab_assessment, R.drawable.ic_assessment),
-    Dictionary(R.string.tab_dictionary, R.drawable.ic_dictionary), Settings(R.string.tab_settings, R.drawable.ic_settings),
+private enum class Destination(val label: Int, val icon: Int, val accent: Long) {
+    Study(R.string.tab_study, R.drawable.heb_nav_study, 0xFF249BDD),
+    Assessment(R.string.tab_assessment, R.drawable.heb_nav_assessment, 0xFFFFE02B),
+    // Retain the serialized enum name for compatibility with saved navigation state.
+    Dictionary(R.string.tab_progress, R.drawable.heb_nav_progress, 0xFF70C63D),
+    Settings(R.string.tab_settings, R.drawable.heb_nav_settings, 0xFFB5C4D2),
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -126,6 +133,7 @@ private fun HebrewLearningApp(repository: CatalogRepository, speech: SpeechAttem
     var diagnosticsOpen by rememberSaveable { mutableStateOf(false) }
     var categoryId by rememberSaveable { mutableStateOf<String?>(null) }
     var dictionaryId by rememberSaveable { mutableStateOf<String?>(null) }
+    var dictionaryOpen by rememberSaveable { mutableStateOf(false) }
     var loadAttempt by rememberSaveable { mutableIntStateOf(0) }
     val destinationState = rememberSaveableStateHolder()
     val state by produceState<CatalogState>(CatalogState.Loading, repository, loadAttempt) {
@@ -133,10 +141,15 @@ private fun HebrewLearningApp(repository: CatalogRepository, speech: SpeechAttem
     }
     fun back() {
         speech.cancel()
-        when { diagnosticsOpen -> diagnosticsOpen = false; dictionaryId != null -> dictionaryId = null
-            categoryId != null -> categoryId = null; else -> destination = Destination.Study }
+        when {
+            diagnosticsOpen -> diagnosticsOpen = false
+            destination == Destination.Dictionary && dictionaryId != null -> dictionaryId = null
+            destination == Destination.Dictionary && dictionaryOpen -> dictionaryOpen = false
+            categoryId != null -> categoryId = null
+            else -> destination = Destination.Study
+        }
     }
-    BackHandler(enabled = placed && (diagnosticsOpen || dictionaryId != null || categoryId != null || destination != Destination.Study)) { back() }
+    BackHandler(enabled = placed && (diagnosticsOpen || dictionaryOpen || dictionaryId != null || categoryId != null || destination != Destination.Study)) { back() }
     if (!placed) {
         Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
             Box(Modifier.fillMaxSize().safeDrawingPadding()) {
@@ -170,33 +183,22 @@ private fun HebrewLearningApp(repository: CatalogRepository, speech: SpeechAttem
         topBar = {
             if (!learningHome) TopAppBar(title = {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                    Icon(painterResource(destination.icon), null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(26.dp))
-                    Text(stringResource(destination.label), fontWeight = FontWeight.Bold)
+                    Icon(painterResource(destination.icon), null, tint = Color.Unspecified, modifier = Modifier.size(30.dp))
+                    Text(if (destination == Destination.Dictionary && dictionaryOpen) "Словарь" else stringResource(destination.label), fontWeight = FontWeight.Bold)
                 }
             }, navigationIcon = {
-                if (categoryId != null || dictionaryId != null || diagnosticsOpen) TextButton(onClick = { back() }) { Text("Назад") }
+                if (categoryId != null || dictionaryOpen || dictionaryId != null || diagnosticsOpen) TextButton(onClick = { back() }) { Text("Назад") }
             }, colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.background))
         },
         bottomBar = {
-            NavigationBar(
-                modifier = Modifier.shadow(10.dp, RoundedCornerShape(topStart = 20.dp, topEnd = 20.dp), clip = false),
-                containerColor = MaterialTheme.colorScheme.surface,
-                tonalElevation = 0.dp,
-            ) {
-                Destination.entries.forEach { tab ->
-                    val selected = destination == tab
-                    NavigationBarItem(selected = selected,
-                        onClick = { if (destination != tab || diagnosticsOpen) { speech.cancel(); diagnosticsOpen = false; dictionaryId = null; categoryId = null; destination = tab } },
-                        icon = { Icon(painterResource(tab.icon), contentDescription = null, modifier = Modifier.size(25.dp)) },
-                        label = { Text(stringResource(tab.label), fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal, maxLines = 1) },
-                        colors = NavigationBarItemDefaults.colors(
-                            selectedIconColor = MaterialTheme.colorScheme.primary,
-                            selectedTextColor = MaterialTheme.colorScheme.primary,
-                            indicatorColor = MaterialTheme.colorScheme.primaryContainer,
-                            unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant,
-                            unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                    )
+            SquareNavigation(destination) { tab ->
+                if (destination != tab || diagnosticsOpen || (tab == Destination.Dictionary && dictionaryOpen)) {
+                    speech.cancel()
+                    diagnosticsOpen = false
+                    dictionaryId = null
+                    dictionaryOpen = false
+                    categoryId = null
+                    destination = tab
                 }
             }
         }
@@ -218,7 +220,12 @@ private fun HebrewLearningApp(repository: CatalogRepository, speech: SpeechAttem
                                     if (category == null) LearningHome(
                                         catalog = catalog,
                                         onOpen = { categoryId = it },
-                                        onAssessment = { speech.cancel(); destination = Destination.Assessment },
+                                        onProgress = {
+                                            speech.cancel()
+                                            dictionaryOpen = false
+                                            dictionaryId = null
+                                            destination = Destination.Dictionary
+                                        },
                                         onSettings = { speech.cancel(); destination = Destination.Settings },
                                     )
                                     else key(category.id) {
@@ -229,16 +236,52 @@ private fun HebrewLearningApp(repository: CatalogRepository, speech: SpeechAttem
                                     }
                                 }
                                 Destination.Assessment -> AssessmentScreen(catalog.entries, speech, canRecord, catalog.difficultyBands)
-                                Destination.Dictionary -> {
-                                    val entry = catalog.entries.firstOrNull { it.id == dictionaryId }
-                                    val category = catalog.categories.firstOrNull { it.id == entry?.categoryId }
-                                    if (entry != null && category != null) DictionaryDetail(entry, category)
-                                    else DictionaryList(catalog) { dictionaryId = it }
-                                }
+                                Destination.Dictionary -> ProgressSection(
+                                    catalog, dictionaryOpen || dictionaryId != null, dictionaryId,
+                                    onDictionary = { dictionaryOpen = true },
+                                    onWord = { dictionaryOpen = true; dictionaryId = it },
+                                )
                                 Destination.Settings -> Unit
                             }
                         }
                     }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun SquareNavigation(destination: Destination, onSelect: (Destination) -> Unit) {
+    val colors = MaterialTheme.colorScheme
+    val dark = colors.background.luminance() < 0.2f
+    val shape = RoundedCornerShape(topStart = 22.dp, topEnd = 22.dp)
+    Surface(
+        modifier = Modifier.fillMaxWidth().shadow(9.dp, shape, clip = false),
+        shape = shape, color = colors.surface, tonalElevation = 0.dp,
+    ) {
+        Row(Modifier.fillMaxWidth().navigationBarsPadding().selectableGroup()
+            .padding(horizontal = 6.dp, vertical = 6.dp),
+            horizontalArrangement = Arrangement.spacedBy(3.dp)) {
+            Destination.entries.forEach { tab ->
+                val selected = destination == tab
+                val accent = Color(tab.accent)
+                Column(Modifier.weight(1f).heightIn(min = 70.dp)
+                    .clip(RoundedCornerShape(15.dp))
+                    .background(if (selected) lerp(colors.surface, accent, if (dark) 0.15f else 0.10f) else Color.Transparent)
+                    .selectable(selected = selected, role = Role.Tab, onClick = { onSelect(tab) })
+                    .padding(horizontal = 1.dp, vertical = 4.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Icon(painterResource(tab.icon), null, tint = Color.Unspecified,
+                        modifier = Modifier.size(41.dp)
+                            .shadow(if (selected) 6.dp else 2.dp, RoundedCornerShape(11.dp), clip = false,
+                                ambientColor = accent.copy(alpha = if (dark && selected) 0.60f else 0.20f),
+                                spotColor = accent.copy(alpha = if (dark && selected) 0.65f else 0.28f))
+                            .alpha(if (selected) 1f else 0.85f))
+                    Text(stringResource(tab.label), color = if (selected) colors.onSurface else colors.onSurfaceVariant,
+                        fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
+                        fontSize = 11.sp, textAlign = TextAlign.Center)
                 }
             }
         }
@@ -260,17 +303,27 @@ private fun CategoryDot(category: VocabularyCategory) {
 }
 
 @Composable
-private fun DictionaryList(catalog: Catalog, onOpen: (String) -> Unit) {
+internal fun DictionaryList(catalog: Catalog, learnedIds: Set<String>, onOpen: (String) -> Unit) {
+    var allWords by rememberSaveable { mutableStateOf(false) }
     var query by rememberSaveable { mutableStateOf("") }
     var selected by rememberSaveable { mutableStateOf("") }
     var expanded by remember { mutableStateOf(false) }
-    val filtered = remember(query, selected, catalog) {
-        catalog.entries.filter { (selected.isEmpty() || it.categoryId == selected) && (it.hebrew.contains(query.trim(), true) || it.hebrewWithNiqqud.orEmpty().contains(query.trim(), true) || it.translation.contains(query.trim(), true)) }
+    val filtered = remember(query, selected, catalog, allWords, learnedIds) {
+        catalog.entries.filter { (allWords || it.id in learnedIds) &&
+            (selected.isEmpty() || it.categoryId == selected) &&
+            (it.hebrew.contains(query.trim(), true) || it.hebrewWithNiqqud.orEmpty().contains(query.trim(), true) || it.translation.contains(query.trim(), true)) }
     }
     Column(Modifier.fillMaxSize().padding(horizontal = 16.dp, vertical = 6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
         DesignPanel {
             Text("Словарь иврита", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
-            Text("${catalog.entries.size} слов · ${catalog.categories.size} категорий", color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                FilterChip(selected = !allWords, onClick = { allWords = false },
+                    label = { Text("Изученные (${learnedIds.size})") }, modifier = Modifier.weight(1f))
+                FilterChip(selected = allWords, onClick = { allWords = true },
+                    label = { Text("Все (${catalog.entries.size})") }, modifier = Modifier.weight(1f))
+            }
+            Text(if (allWords) "Полный словарь" else "Просмотренные и подтверждённо знакомые слова",
+                color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodySmall)
             OutlinedTextField(query, { query = it }, Modifier.fillMaxWidth(), singleLine = true,
                 shape = RoundedCornerShape(15.dp), label = { Text("Поиск слова") },
                 placeholder = { Text("Иврит или русский") })
@@ -289,9 +342,10 @@ private fun DictionaryList(catalog: Catalog, onOpen: (String) -> Unit) {
             Text("${filtered.size} слов", style = MaterialTheme.typography.bodySmall)
         }
         if (filtered.isEmpty()) DesignPanel {
-            Text("Слова не найдены", fontWeight = FontWeight.SemiBold)
-            Text("Измени запрос или сбрось фильтр.")
-            TextButton(onClick = { query = ""; selected = "" }) { Text("Очистить поиск") }
+            Text(if (!allWords && learnedIds.isEmpty()) "Пока нет изученных слов" else "Слова не найдены", fontWeight = FontWeight.SemiBold)
+            Text(if (!allWords && learnedIds.isEmpty()) "Слова появятся здесь по мере обучения." else "Измени запрос или сбрось фильтр.")
+            if (!allWords) TextButton(onClick = { allWords = true; query = ""; selected = "" }) { Text("Открыть все слова") }
+            else TextButton(onClick = { query = ""; selected = "" }) { Text("Очистить поиск") }
         }
         LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp), contentPadding = PaddingValues(top = 4.dp, bottom = 12.dp)) {
             items(filtered, key = VocabularyEntry::id) { entry ->
