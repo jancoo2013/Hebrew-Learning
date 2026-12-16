@@ -84,7 +84,9 @@ private fun HebrewLearningApp(repository: CatalogRepository, speech: SpeechAttem
             runCatching {
                 val result = if (pending == null) progressStore.readPlacementResult()
                 else progressStore.completePlacement(
-                    PlacementSubmission.fromAnswers(pending[0], pending.copyOfRange(1, pending.size), placementAt)
+                    PlacementSubmission.fromResults(pending[0],
+                        pending.copyOfRange(1, 1 + (pending.size - 1) / 2),
+                        pending.copyOfRange(1 + (pending.size - 1) / 2, pending.size), placementAt)
                 )
                 if (result != null) {
                     check(prefs.edit().putInt("placement_level", result.selectedLevel)
@@ -128,10 +130,10 @@ private fun HebrewLearningApp(repository: CatalogRepository, speech: SpeechAttem
                         Text(if (placementPending != null) "Сохраняем результаты…" else "Проверяем сохранённые данные…")
                     }
                     else -> when (val current = state) {
-                        is CatalogState.Ready -> PlacementScreen(current.catalog.entries) { level, answers ->
+                        is CatalogState.Ready -> PlacementScreen(current.catalog.entries, current.catalog.difficultyBands) { level, wordNumbers, results ->
                             if (placementPending == null) {
                                 placementAt = System.currentTimeMillis()
-                                placementPending = intArrayOf(level) + answers
+                                placementPending = intArrayOf(level) + wordNumbers + results
                             }
                         }
                         CatalogState.Loading -> CatalogStatus(R.string.catalog_loading)

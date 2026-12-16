@@ -1,0 +1,7 @@
+# HEB-06J — Device feedback fixes
+
+- Placement selects five distinct words at the selected internal difficulty using the complete recognition bank, then nearest available bands when fewer than five exist. Options and word order vary. Persist the last set per level and avoid an identical set when alternatives exist. Keep IDs and option seed in saved UI state; record the actual displayed IDs/outcomes. Missing metadata falls back to the previous curated level set in randomized order.
+- Context-free Russian-to-Hebrew recall is restricted to an editorial allow-list of relatively clear prompts. Ambiguous prepositions, conjunctions, pronouns and polysemous entries remain eligible for recognition; later contextual prompts require review. Do not interpret ASR as pronunciation grading.
+- Assessment always shows the recording playback control; enabled only when PCM exists. Display the specific failure status, preserve captured PCM for playback even if decoding fails, and do not spend limited knowledge attempts on a technical failure. Manual stop is available for short words without changing model or decoder.
+- Diagnostics available after assessment recording; no audio or transcript persisted in learning history. Existing lifecycle recording disposal remains intact.
+- No APK/CI run authorized; unit tests added but not yet executed. Device confirmation of recording quality and actual reason for previous failures remains required.

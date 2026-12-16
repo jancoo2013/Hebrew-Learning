@@ -12,6 +12,20 @@ internal data class PlacementSubmission private constructor(
     val evidence: List<Evidence>,
 ) {
     companion object {
+        /** Actual displayed word IDs and correctness, not a regenerated fixed question set. */
+        fun fromResults(level: Int, wordNumbers: IntArray, results: IntArray, atMs: Long): PlacementSubmission {
+            require(level in 0..6 && atMs >= 0)
+            val count = if (level == 0) 0 else 5
+            require(wordNumbers.size == count && results.size == count)
+            require(wordNumbers.toSet().size == count && wordNumbers.all { it in 1..300 })
+            require(results.all { it == 0 || it == 1 })
+            val events = wordNumbers.mapIndexed { i, number ->
+                Evidence("he-" + number.toString().padStart(3, '0'), Skill.RECOGNITION,
+                    Prompt.TEXT_CHOICE, atMs, if (results[i] == 1) Outcome.CORRECT else Outcome.INCORRECT)
+            }
+            return PlacementSubmission(Placement.result(level, results.sum()), events)
+        }
+
         fun fromAnswers(level: Int, answers: IntArray, atMs: Long): PlacementSubmission {
             require(level in 0..6 && atMs >= 0)
             if (level == 0) {

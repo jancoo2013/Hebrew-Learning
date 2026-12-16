@@ -48,14 +48,31 @@ internal fun HebrewText(text: String, modifier: Modifier = Modifier, size: Int =
 }
 
 @Composable
-internal fun PlacementScreen(entries: List<VocabularyEntry>, onComplete: (Int, IntArray) -> Unit) {
+internal fun PlacementScreen(entries: List<VocabularyEntry>, difficultyBands: Map<String, Int>,
+                             onComplete: (Int, IntArray, IntArray) -> Unit) {
     var level by rememberSaveable { mutableIntStateOf(0) }
     var exampleIndices by rememberSaveable { mutableStateOf(Placement.newExampleIndices()) }
     var testing by rememberSaveable { mutableStateOf(false) }
     var index by rememberSaveable { mutableIntStateOf(0) }
     var answers by rememberSaveable { mutableStateOf(IntArray(5) { -1 }) }
     var answer by rememberSaveable { mutableIntStateOf(-1) }
-    val questions = remember(level, testing) { if (testing && level > 0) Placement.questions(level) else emptyList() }
+    val context = LocalContext.current
+    val prefs = remember { context.getSharedPreferences("heb_ui", android.content.Context.MODE_PRIVATE) }
+    val bank = remember(entries) { RecognitionBank.questions(entries) }
+    var quizIds by rememberSaveable { mutableStateOf(arrayListOf<String>()) }
+    var quizSeed by rememberSaveable { mutableLongStateOf(0L) }
+    val questions = remember(quizIds, quizSeed, bank) { PlacementQuiz.restore(quizIds, bank, quizSeed) }
+    fun startQuiz() {
+        val key = "placement_last_quiz_" + level
+        val previous = prefs.getString(key, null)?.split(',')?.toSet().orEmpty()
+        quizIds = ArrayList(PlacementQuiz.pick(level, bank, difficultyBands, previous))
+        quizSeed = kotlin.random.Random.nextLong()
+        prefs.edit().putString(key, quizIds.joinToString(",")).apply()
+        testing = true
+        index = 0
+        answers = IntArray(5) { -1 }
+        answer = -1
+    }
     val entriesById = remember(entries) { entries.associateBy { it.id } }
     BackHandler(enabled = testing) { testing = false; index = 0; answers = IntArray(5) { -1 }; answer = -1 }
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -72,16 +89,16 @@ internal fun PlacementScreen(entries: List<VocabularyEntry>, onComplete: (Int, I
                     }
                 }
             }
-            Button(onClick = { if (level == 0) onComplete(0, intArrayOf()) else { testing = true; index = 0; answers = IntArray(5) { -1 }; answer = -1 } }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) { Text(if (level == 0) "Начать обучение" else "К пяти вопросам") }
+            Button(onClick = { if (level == 0) onComplete(0, intArrayOf(), intArrayOf()) else startQuiz() }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) { Text(if (level == 0) "Начать обучение" else "К пяти вопросам") }
         } else {
             val question = questions.getOrNull(index)
             val entry = question?.let { entriesById[it.id] }
             TextButton(onClick = { testing = false; index = 0; answers = IntArray(5) { -1 }; answer = -1 }) { Text("Выбор уровня") }
             Text("Начальная проверка", style = MaterialTheme.typography.headlineSmall)
             Text("Слово ${index + 1} из 5")
-            if (question == null || entry == null) {
+            if (questions.size != 5 || question == null || entry == null) {
                 Text("Данные проверки недоступны. Начни с базового обучения.")
-                Button(onClick = { onComplete(0, intArrayOf()) }) { Text("Начать обучение") }
+                Button(onClick = { onComplete(0, intArrayOf(), intArrayOf()) }) { Text("Начать обучение") }
             } else {
                 Text("Выбери перевод")
                 Surface(Modifier.fillMaxWidth(), shape = RoundedCornerShape(12.dp)) { HebrewText(entry.hebrew, Modifier.fillMaxWidth().padding(18.dp), 38) }
@@ -102,7 +119,11 @@ internal fun PlacementScreen(entries: List<VocabularyEntry>, onComplete: (Int, I
                         kotlinx.coroutines.delay(2000L)
                         val next = answers.copyOf().apply { this[index] = answer }
                         answers = next
-                        if (index == questions.lastIndex) onComplete(level, next)
+                        if (index == questions.lastIndex) {
+                            val wordNumbers = questions.map { it.id.removePrefix("he-").toInt() }.toIntArray()
+                            val results = questions.mapIndexed { n, q -> if (next[n] == q.correct) 1 else 0 }.toIntArray()
+                            onComplete(level, wordNumbers, results)
+                        }
                         else { index++; answer = -1 }
                     }
                 }
