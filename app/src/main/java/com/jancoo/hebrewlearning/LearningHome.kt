@@ -92,7 +92,10 @@ internal fun LearningHome(catalog: Catalog, onOpen: (String) -> Unit, onAssessme
                     }
                 }
             }
-            Text("Категории слов", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+            Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                Text("Категории слов", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+                Text("Проверено переводом / всего слов", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
             BoxWithConstraints(Modifier.fillMaxWidth()) {
                 val columns = if (maxWidth >= 300.dp && fontScale <= 1.25f) 2 else 1
                 Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -198,7 +201,7 @@ private fun CategoryTile(category: VocabularyCategory, tested: Int?, dark: Boole
     val foreground = if (useWhite) Color.White else if (darkContrast >= 4.5f) darkText else Color.White
     val needsScrim = !useWhite && darkContrast < 4.5f
     val stops = if (needsScrim) listOf(lerp(top, Color.Black, 0.5f), lerp(bottom, Color.Black, 0.5f)) else listOf(top, bottom)
-    Column(modifier.heightIn(min = 112.dp)
+    Column(modifier.heightIn(min = 90.dp)
         .shadow(if (dark) 9.dp else 6.dp, shape, clip = false,
             ambientColor = if (dark) source.copy(alpha = 0.42f) else Color(0xFF6788AA).copy(alpha = 0.25f),
             spotColor = if (dark) source.copy(alpha = 0.55f) else Color(0xFF6788AA).copy(alpha = 0.30f))
