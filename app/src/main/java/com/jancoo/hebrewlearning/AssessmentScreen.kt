@@ -55,7 +55,7 @@ internal fun AssessmentScreen(entries: List<VocabularyEntry>, speech: SpeechAtte
             else error = true
         }
     }
-    val task = keys.getOrNull(index)?.let(ReviewTask::fromKey)
+    val task = keys.getOrNull(index)?.let { ReviewTask.fromKey(it) }
     val entry = task?.let { byId[it.wordId] }
     LaunchedEffect(session, index, pending, retry) {
         val value = pending ?: return@LaunchedEffect

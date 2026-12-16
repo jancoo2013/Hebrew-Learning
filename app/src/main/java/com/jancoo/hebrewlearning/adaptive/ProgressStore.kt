@@ -1,28 +1,58 @@
 package com.jancoo.hebrewlearning.adaptive
 
+import android.content.ContentValues
 import android.content.Context
+import android.database.sqlite.SQLiteDatabase
+import android.database.sqlite.SQLiteOpenHelper
 
-/** Single local history; never writes recordings, transcripts or network data.
- * A corrupt history is not silently replaced with an empty one. */
+/** Local transactional history. Each receipt can be committed only once.
+ * The earlier SharedPreferences prototype was never released to a device. */
 internal class ProgressStore(context: Context) {
-    private val prefs = context.applicationContext.getSharedPreferences("heb_progress_v1", Context.MODE_PRIVATE)
+    private val helper = database(context.applicationContext)
 
-    fun read(): List<Evidence> = synchronized(lock) {
-        val raw = prefs.getString("events", "").orEmpty()
-        if (raw.isEmpty()) emptyList() else raw.lineSequence().map {
-            requireNotNull(EvidenceCodec.decode(it)) { "Invalid learning history" }
-        }.toList()
+    fun read(): List<Evidence> = helper.readableDatabase.query(
+        "evidence", arrayOf("event"), null, null, null, null, "_id ASC"
+    ).use { cursor ->
+        buildList {
+            while (cursor.moveToNext()) add(requireNotNull(EvidenceCodec.decode(cursor.getString(0))) {
+                "Invalid learning history"
+            })
+        }
     }
 
-    fun appendOnce(receipt: String, event: Evidence): Boolean = synchronized(lock) {
+    fun appendOnce(receipt: String, event: Evidence): Boolean {
         require(receipt.matches(Regex("[a-zA-Z0-9_-]{1,80}")))
-        val key = "receipt_" + receipt
-        if (prefs.getBoolean(key, false)) return@synchronized true
-        read() // Validate existing records before modifying them.
-        val raw = prefs.getString("events", "").orEmpty()
-        val next = if (raw.isEmpty()) EvidenceCodec.encode(event) else raw + "\n" + EvidenceCodec.encode(event)
-        prefs.edit().putString("events", next).putBoolean(key, true).commit()
+        val db = helper.writableDatabase
+        db.beginTransaction()
+        try {
+            val already = db.query("evidence", arrayOf("_id"), "receipt = ?", arrayOf(receipt),
+                null, null, null).use { it.moveToFirst() }
+            if (!already) {
+                val values = ContentValues().apply {
+                    put("receipt", receipt)
+                    put("event", EvidenceCodec.encode(event))
+                }
+                db.insertOrThrow("evidence", null, values)
+            }
+            db.setTransactionSuccessful()
+        } finally {
+            db.endTransaction()
+        }
+        return true
     }
 
-    private companion object { val lock = Any() }
+    private class Database(context: Context) : SQLiteOpenHelper(context, "heb_progress.db", null, 1) {
+        override fun onCreate(db: SQLiteDatabase) {
+            db.execSQL("CREATE TABLE evidence (_id INTEGER PRIMARY KEY, receipt TEXT NOT NULL UNIQUE, event TEXT NOT NULL)")
+        }
+        override fun onUpgrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) {
+            error("No progress migration from " + oldVersion + " to " + newVersion)
+        }
+    }
+
+    private companion object {
+        private var instance: Database? = null
+        @Synchronized fun database(context: Context): Database =
+            instance ?: Database(context).also { instance = it }
+    }
 }
