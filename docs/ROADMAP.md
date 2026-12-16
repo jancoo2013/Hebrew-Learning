@@ -1,13 +1,29 @@
 # Hebrew Learning — Development roadmap
 
-Updated: 2026-12-15. Planning document only; not authorization to implement future stages. Preserve accepted task identifiers and existing vocabulary IDs. Sequence below is proposed and may be refined after device testing.
+Updated: 2026-12-16. Planning document only; not authorization to implement future stages. Preserve accepted task identifiers and existing vocabulary IDs. Sequence below is proposed and may be refined after device testing.
 
 ## Product principles
-- Fully autonomous Android learning application: no required internet, accounts, advertisements, analytics, remote servers or paid APIs. Optional external AI practice is initiated and performed by the user outside the application.
+- Fully autonomous Android learning application: no required internet, accounts, advertisements, analytics, remote servers or paid APIs. For version 1.0, optional external AI practice is initiated and performed by the user outside the application. Optional in-app online AI practice is a separate post-1.0 proposal, subject to explicit approval.
 - Primary device: Samsung Galaxy A55. Russian interface, Hebrew RTL support, light/dark themes, approved ten category colors, clean illustrations, depth and restrained shadows.
 - Simple navigation: Learning, Assessment, Dictionary, Settings. One adaptive assessment entry point, not a menu of exercise modes.
 - Progression: individual words → word combinations → complete sentences → short interactive dialogues. Increase difficulty based on demonstrated unaided mastery and contextual comprehension, not simply lesson count. Continue reviewing weaker earlier skills.
 - No mandatory Hebrew keyboard input. Voice-first answers where offline recognition is verified; non-keyboard fallback if unavailable. Distinguish speech-recognition uncertainty from learning errors.
+
+## Version 1.0 — fixed release boundary (owner agreement, 2026-12-16)
+
+The first release is a finished, usable, fully offline application for learning the existing 300-word Hebrew core. Do not expand this release to accommodate new ideas.
+
+Required for HEB-09 / version 1.0 acceptance:
+- All 300 core words have validated learning cards, appropriate illustrations and Hebrew audio playback; preserve stable vocabulary IDs and the approved visual direction.
+- First-launch placement: self-assessment options “No Hebrew”, Alef (א), Bet (ב), Gimel (ג), Dalet (ד), He (ה), Vav (ו). Each named level includes progressively more difficult Hebrew examples so learners can judge their comprehension without knowing the level labels (e.g. בית and מים at the elementary end, simple sentences at the next level). Examples are indicative, not certified level descriptors.
+- Learners selecting “No Hebrew” begin at the start without a mandatory placement quiz. Otherwise present an initial batch of five level-appropriate Hebrew words, each with three translation choices, one correct answer, no illustration, no revealed translation or transliteration, and no mandatory voice input. Use results to choose a provisional starting difficulty; revise it during learning. Five recognition questions do not establish a formal language proficiency level. Expand validated placement material only as necessary; do not turn version 1.0 into a full six-level curriculum.
+- Local adaptive learning: assign difficulty to words independently of topic; distinguish recognition, comprehension, independent recall and pronunciation where reliably measurable. Track mistakes and progress, schedule spaced review and adapt subsequent exercises. Recognition uncertainty must not reduce mastery; do not equate ASR transcription with pronunciation assessment.
+- Offline voice exercises using the existing Zipformer2 INT8 engine and playback of the learner's last recording. Keep model reuse and microphone cleanup improvements. Complete HEB-07H diagnostics/playback and device acceptance, then pause speculative ASR optimization unless a defect blocks the core learning flow.
+- Complete, coherent learning, assessment, dictionary and settings screens; integrate and verify local progress persistence, accessibility, stability and offline operation on Galaxy A55. No INTERNET permission, account, analytics, advertising or paid API dependency in version 1.0.
+
+Delivery order: finish/accept HEB-07H; return to HEB-04 design (including placement) and HEB-05C UI/cards; integrate HEB-06 adaptive learning and HEB-08 illustrations; complete HEB-09 release acceptance. Preserve existing task IDs and accepted work. Keep language-dependent data separate where practical, but defer the shared-platform refactor and Spanish pilot until after version 1.0.
+
+Scope freeze: any new nonessential feature goes into the future backlog. Only defects, integration gaps and acceptance blockers within the agreed scope may expand current implementation work. Do not start a future feature merely because it is documented. Release 1.0 does not require perfect ASR accuracy or completion of the future backlog.
 
 ## Development sequence
 
@@ -47,6 +63,20 @@ At completion of a suitable lesson, offer a single optional action «Скопи�
 - No dependency on internal dialogues: external practice can be introduced earlier, with phrases or even suitable word lessons, when lesson context is sufficiently meaningful. Core learning and assessment remain fully functional without external AI.
 - No implementation, provider selection, payload schema or release commitment at this stage.
 
+## Future: thematic live AI conversation and learner-owned memory (owner direction, 2026-12-16)
+
+Deferred until after version 1.0. An optional in-app AI conversation mode (Gemini API is a candidate, not a final provider decision) is distinct from the already documented external clipboard handoff. Core learning must continue to work offline independently. In-app online processing, network permission, credentials/backend design, costs and privacy require a separate approved design; no changes to the version 1.0 offline contract.
+
+- Make the conversation mode and its available/locked themes visible from the start. Explain the practical benefit (e.g. speaking with a courier, at the post office, at a shop or clinic), show a short prewritten offline example, and indicate progress toward unlocking.
+- Unlock individual thematic live dialogues once the learner demonstrates mastery of the relevant vocabulary, expressions and simple sentence construction. Points or streaks may visualize progress, but repetition of already mastered easy tasks must not substitute for demonstrated knowledge. Allow advanced learners to demonstrate readiness through appropriate assessment without starting from zero.
+- Keep unlocked themes available for repeat conversations; vary scenarios rather than replaying memorized scripts. Other themes remain locked until their own prerequisites are met. Eventually allow unrestricted conversation when the learner is ready.
+- Adapt dialogue complexity to the learner's demonstrated skills; offer appropriate correction, and return a compact structured learning summary to help the local adaptive system identify gaps. Treat AI judgments as fallible evidence, not automatic mastery decisions.
+- Maintain a provider-independent local learning profile (mastered vocabulary and grammar, recurring errors, topics and progress). Optionally retain a separate conversation-memory summary of user-approved interests and relevant prior discussions. Provide visibility, controls and deletion; minimize data sent to the selected API, avoid unnecessary personal data and do not transmit full history by default. Carry forward only relevant context at each conversation; no model fine-tuning is required.
+- As language ability increases, allow naturally richer discussions on subjects the learner chooses. A sense of continuity with a familiar AI conversation partner may emerge naturally; do not design emotional dependency or artificial relationship incentives.
+- Future optional rewards (e.g. correct-answer streaks and modest positive feedback) should reinforce learning, not merely engagement. Topic access is a meaningful learning milestone. Subscription pricing, free-month rewards and usage limits are deferred, as are monetization, other language apps and advanced conversation features.
+
+Exact unlock thresholds, dialogue budgets, provider choice, memory schema and any paid service model remain undecided. This is a backlog item, not implementation authorization.
+
 ## Future: Hebrew audio import and collaborative listening practice (owner direction)
 
 Use authentic Hebrew audio as optional learning material rather than relying exclusively on prepared lessons. This is a future feature, not authorization to implement it now.
@@ -62,7 +92,7 @@ Use authentic Hebrew audio as optional learning material rather than relying exc
 
 ## Future: shared Android foundation for separate language apps
 
-- Finish and review HEB-07F before starting this follow-up. Keep Hebrew Learning as the first standalone app. Each future language gets a separate Android app and APK with its own application ID and only the assets needed for that language.
+- Defer this follow-up until after version 1.0 acceptance; finish and review HEB-07F and subsequent voice work first. Keep Hebrew Learning as the first standalone app. Each future language gets a separate Android app and APK with its own application ID and only the assets needed for that language.
 - Reuse the app infrastructure for navigation, learning cards, exercises, local progress and review scheduling, and microphone capture. Supply the target language through build configuration. Keep the vocabulary, lessons, grammar examples, accepted answers, writing direction, answer normalization, and offline speech assets and model configuration specific to each language.
 - Validate the design with a separate Spanish pilot APK containing one short lesson. Acceptance: the same shared code displays the cards, runs an exercise, and saves and restores its result. Verify that the Spanish APK contains only its own course assets and that Hebrew behavior and existing vocabulary IDs are preserved.
 - Validate Spanish offline speech recognition on the target device separately from the first pilot. The pilot is a planning milestone and does not commit to a full Spanish course or a release.
