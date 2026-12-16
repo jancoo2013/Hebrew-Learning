@@ -47,6 +47,17 @@ internal fun AssessmentScreen(entries: List<VocabularyEntry>, speech: SpeechAtte
     var pendingAt by rememberSaveable { mutableLongStateOf(0L) }
     var retry by rememberSaveable { mutableIntStateOf(0) }
     var error by remember { mutableStateOf(false) }
+    var summary by remember(session) { mutableStateOf<Pair<List<Evidence>, List<Evidence>>?>(null) }
+    LaunchedEffect(session, index, keys.size, retry) {
+        if (keys.isNotEmpty() && index >= keys.size) {
+            val data = withContext(Dispatchers.IO) {
+                runCatching { store.readSession(session) to store.read() }
+            }
+            if (data.isSuccess) summary = data.getOrThrow()
+            else error = true
+        }
+    }
+
 
     LaunchedEffect(session, retry) {
         if (keys.isEmpty()) {
@@ -89,7 +100,40 @@ internal fun AssessmentScreen(entries: List<VocabularyEntry>, speech: SpeechAtte
         }
         if (index >= keys.size) {
             Text("Проверка завершена", style = MaterialTheme.typography.headlineSmall)
-            Text("Выполнено заданий: " + keys.size)
+            val data = summary
+            if (data == null) {
+                CircularProgressIndicator()
+                Text("Загружаем сохранённые результаты…")
+                return@Column
+            }
+            val (current, history) = data
+            val correct = current.count { it.outcome == Outcome.CORRECT }
+            val incorrect = current.count { it.outcome == Outcome.INCORRECT }
+            val matched = current.count { it.outcome == Outcome.ASR_MATCH }
+            val revealed = current.count { it.outcome == Outcome.REVEALED }
+            val skipped = current.count { it.outcome == Outcome.SKIPPED }
+            val technical = current.count { it.outcome == Outcome.TECHNICAL_RETRY }
+            Text("Сохранено результатов: " + current.size + " из " + keys.size)
+            Text("Перевод: правильно " + correct + ", с ошибкой " + incorrect)
+            Text("Устные ответы: совпадений " + matched)
+            Text("Ответ открыт: " + revealed + " · Пропущено: " + skipped)
+            Text("Распознавание не подтвердило ответ: " + technical)
+            val weak = current.filter { it.outcome == Outcome.INCORRECT || it.outcome == Outcome.REVEALED }
+                .mapNotNull { byId[it.wordId] }.distinctBy { it.id }
+            if (weak.isNotEmpty()) {
+                Text("Слова для повторения", style = MaterialTheme.typography.titleMedium)
+                weak.forEach { item ->
+                    Text(item.hebrew + " — " + item.translation)
+                }
+            }
+            HorizontalDivider()
+            Text("Общий прогресс", style = MaterialTheme.typography.titleMedium)
+            Text("Сохранено ответов за всё время: " + history.size)
+            Text("Слов с оценкой знания: " + history.filter {
+                it.outcome == Outcome.CORRECT || it.outcome == Outcome.INCORRECT || it.outcome == Outcome.REVEALED
+            }.map { it.wordId }.distinct().size + " из " + entries.size)
+            Text("Распознанные устные ответы учитываются отдельно и не подтверждают качество произношения.",
+                style = MaterialTheme.typography.bodySmall)
             Button(onClick = { keys = arrayListOf(); index = 0; session = UUID.randomUUID().toString() },
                 modifier = Modifier.fillMaxWidth()) { Text("Новая проверка") }
             return@Column

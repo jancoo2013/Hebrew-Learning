@@ -20,6 +20,19 @@ internal class ProgressStore(context: Context) {
         }
     }
 
+    /** The summary counts committed receipts, not transient UI selections. */
+    fun readSession(session: String): List<Evidence> {
+        require(session.matches(Regex("[a-fA-F0-9-]{36}")))
+        return helper.readableDatabase.query("evidence", arrayOf("event"), "receipt LIKE ?",
+            arrayOf(session + "-%"), null, null, "_id ASC").use { cursor ->
+            buildList {
+                while (cursor.moveToNext()) add(requireNotNull(EvidenceCodec.decode(cursor.getString(0))) {
+                    "Invalid learning history"
+                })
+            }
+        }
+    }
+
     fun appendOnce(receipt: String, event: Evidence): Boolean {
         require(receipt.matches(Regex("[a-zA-Z0-9_-]{1,80}")))
         val db = helper.writableDatabase
