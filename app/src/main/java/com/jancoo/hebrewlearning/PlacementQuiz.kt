@@ -8,7 +8,7 @@ internal object PlacementQuiz {
     fun pick(level: Int, bank: Map<String, PlacementQuestion>, bands: Map<String, Int>,
              previous: Set<String> = emptySet(), random: Random = Random.Default): List<String> {
         require(level in 1..6)
-        val ranked = bank.keys.filter { bands[it] in 1..6 }
+        val ranked = bank.keys.filter { (bands[it] ?: 0) in 1..6 }
             .shuffled(random).sortedBy { abs(bands.getValue(it) - level) }
         if (ranked.size < 5) return Placement.questions(level).map { it.id }.filter { it in bank }.shuffled(random)
         val selected = ranked.take(5).toMutableList()

@@ -232,7 +232,7 @@ private fun RecallQuestion(entry: VocabularyEntry, speech: SpeechAttempt, canRec
             if (updated.phase == SpeechAttempt.Phase.FINISHED && state?.phase != SpeechAttempt.Phase.FINISHED) {
                 matched = updated.result?.let { AnswerAssessment.spokenOutcome(it, approved) } == SpokenOutcome.MATCH
                 // A silent/failed decoder result does not consume a knowledge attempt.
-                if (updated.result?.status == Recognition.Status.TRANSCRIPT && !updated.result.text.isNullOrBlank()) attempts++
+                if (updated.result?.status == Recognition.Status.TRANSCRIPT && !updated.result?.text.isNullOrBlank()) attempts++
                 if (!matched) uncertain = true
             }
             state = updated
