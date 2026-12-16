@@ -22,6 +22,8 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
@@ -46,8 +48,20 @@ class MainActivity : ComponentActivity() {
             val preferences = remember { getSharedPreferences("heb_ui", MODE_PRIVATE) }
             var theme by rememberSaveable { mutableIntStateOf(preferences.getInt("theme", 0).coerceIn(0, 2)) }
             val dark = when (theme) { 1 -> false; 2 -> true; else -> isSystemInDarkTheme() }
-            val colors = if (dark) darkColorScheme(primary = Color(0xFFB9EDC5), onPrimary = Color(0xFF143D2E), background = Color(0xFF141C19), surface = Color(0xFF202B25), surfaceVariant = Color(0xFF303D35))
-            else lightColorScheme(primary = Color(0xFF175D49), onPrimary = Color.White, background = Color(0xFFF5F5EF), surface = Color.White, surfaceVariant = Color(0xFFE7ECE5))
+            val colors = if (dark) darkColorScheme(
+                primary = Color(0xFF9EC8FF), onPrimary = Color(0xFF092B54),
+                primaryContainer = Color(0xFF1D416E), onPrimaryContainer = Color(0xFFD7E8FF),
+                background = Color(0xFF101A2A), onBackground = Color(0xFFE8EFF9),
+                surface = Color(0xFF182638), onSurface = Color(0xFFE8EFF9),
+                surfaceVariant = Color(0xFF26384D), onSurfaceVariant = Color(0xFFC6D5E9),
+                secondary = Color(0xFFA5C7E9), outline = Color(0xFF7589A1))
+            else lightColorScheme(
+                primary = Color(0xFF2165D4), onPrimary = Color.White,
+                primaryContainer = Color(0xFFE4F0FF), onPrimaryContainer = Color(0xFF12458B),
+                background = Color(0xFFF3F7FD), onBackground = Color(0xFF152642),
+                surface = Color.White, onSurface = Color(0xFF152642),
+                surfaceVariant = Color(0xFFE7EFF9), onSurfaceVariant = Color(0xFF425670),
+                secondary = Color(0xFF486888), outline = Color(0xFF7B8DA5))
             MaterialTheme(colorScheme = colors) {
                 HebrewLearningApp(repository, speech, { lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED) }, theme) {
                     theme = it; preferences.edit().putInt("theme", it).apply()
@@ -145,15 +159,36 @@ private fun HebrewLearningApp(repository: CatalogRepository, speech: SpeechAttem
         }
         return
     }
+    val learningHome = destination == Destination.Study && categoryId == null && !diagnosticsOpen
     Scaffold(containerColor = MaterialTheme.colorScheme.background,
-        topBar = { TopAppBar(title = { Text(stringResource(destination.label)) }, navigationIcon = {
-            if (categoryId != null || dictionaryId != null || diagnosticsOpen) TextButton(onClick = { back() }) { Text("Назад") }
-        }, colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.background)) },
-        bottomBar = { NavigationBar(containerColor = MaterialTheme.colorScheme.surface) {
-            Destination.entries.forEach { tab -> NavigationBarItem(selected = destination == tab,
-                onClick = { if (destination != tab || diagnosticsOpen) { speech.cancel(); diagnosticsOpen = false; dictionaryId = null; categoryId = null; destination = tab } },
-                icon = { Icon(painterResource(tab.icon), contentDescription = null) }, label = { Text(stringResource(tab.label), maxLines = 1) }) }
-        } }
+        topBar = {
+            if (!learningHome) TopAppBar(title = { Text(stringResource(destination.label)) }, navigationIcon = {
+                if (categoryId != null || dictionaryId != null || diagnosticsOpen) TextButton(onClick = { back() }) { Text("Назад") }
+            }, colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.background))
+        },
+        bottomBar = {
+            NavigationBar(
+                modifier = Modifier.shadow(10.dp, RoundedCornerShape(topStart = 20.dp, topEnd = 20.dp), clip = false),
+                containerColor = MaterialTheme.colorScheme.surface,
+                tonalElevation = 0.dp,
+            ) {
+                Destination.entries.forEach { tab ->
+                    val selected = destination == tab
+                    NavigationBarItem(selected = selected,
+                        onClick = { if (destination != tab || diagnosticsOpen) { speech.cancel(); diagnosticsOpen = false; dictionaryId = null; categoryId = null; destination = tab } },
+                        icon = { Icon(painterResource(tab.icon), contentDescription = null, modifier = Modifier.size(25.dp)) },
+                        label = { Text(stringResource(tab.label), fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal, maxLines = 1) },
+                        colors = NavigationBarItemDefaults.colors(
+                            selectedIconColor = MaterialTheme.colorScheme.primary,
+                            selectedTextColor = MaterialTheme.colorScheme.primary,
+                            indicatorColor = MaterialTheme.colorScheme.primaryContainer,
+                            unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                            unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    )
+                }
+            }
+        }
     ) { padding ->
         Box(Modifier.fillMaxSize().padding(padding)) {
             destinationState.SaveableStateProvider(destination.name) {
@@ -169,7 +204,12 @@ private fun HebrewLearningApp(repository: CatalogRepository, speech: SpeechAttem
                             when (destination) {
                                 Destination.Study -> {
                                     val category = catalog.categories.firstOrNull { it.id == categoryId }
-                                    if (category == null) CategoryList(catalog.categories) { categoryId = it }
+                                    if (category == null) LearningHome(
+                                        catalog = catalog,
+                                        onOpen = { categoryId = it },
+                                        onAssessment = { speech.cancel(); destination = Destination.Assessment },
+                                        onSettings = { speech.cancel(); destination = Destination.Settings },
+                                    )
                                     else key(category.id) {
                                         StudySession(
                                             category, catalog.entries.filter { it.categoryId == category.id },
@@ -200,20 +240,6 @@ private fun CatalogStatus(message: Int, onRetry: (() -> Unit)? = null) {
         if (onRetry == null) CircularProgressIndicator()
         Text(stringResource(message))
         if (onRetry != null) Button(onClick = onRetry) { Text(stringResource(R.string.retry)) }
-    }
-}
-
-@Composable
-private fun CategoryList(categories: List<VocabularyCategory>, onOpen: (String) -> Unit) {
-    LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-        item { Text("Категории", style = MaterialTheme.typography.titleLarge) }
-        items(categories, key = VocabularyCategory::id) { category ->
-            Surface(shape = RoundedCornerShape(12.dp), color = MaterialTheme.colorScheme.surface, modifier = Modifier.fillMaxWidth().clickable { onOpen(category.id) }) {
-                Row(Modifier.fillMaxWidth().heightIn(min = 52.dp).padding(horizontal = 12.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-                    CategoryDot(category); Spacer(Modifier.width(10.dp)); Text(category.title, Modifier.weight(1f)); Text(category.wordCount.toString(), style = MaterialTheme.typography.bodySmall)
-                }
-            }
-        }
     }
 }
 
