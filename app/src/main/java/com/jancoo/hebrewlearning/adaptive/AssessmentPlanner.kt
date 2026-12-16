@@ -16,12 +16,13 @@ internal data class ReviewTask(val wordId: String, val skill: Skill) {
 internal object AssessmentPlanner {
     fun plan(ids: List<String>, choiceIds: Set<String>, history: List<Evidence>,
              preferred: Set<String>, now: Long, lastWord: String? = null,
-             difficulty: NewWordDifficulty? = null): List<ReviewTask> {
+             difficulty: NewWordDifficulty? = null, recallIds: Set<String> = ids.toSet()): List<ReviewTask> {
         val states = ReviewPolicy.states(history)
-        val candidates = ids.distinct().map { id ->
+        val candidates = ids.distinct().filter { it in choiceIds || it in recallIds }.map { id ->
             val recognition = states[id to Skill.RECOGNITION]
             val recall = states[id to Skill.RECALL]
             val skill = when {
+                id !in recallIds -> Skill.RECOGNITION
                 id !in choiceIds -> Skill.RECALL
                 recall != null && recall.dueMs <= now && (recognition == null ||
                     recognition.dueMs > now || recall.streak < recognition.streak ||
@@ -62,13 +63,13 @@ internal object AssessmentPlanner {
         // Mix modes using the chosen words where possible. Preserve the first
         // task and use non-due slots before changing lower-priority due slots.
         for (skill in listOf(Skill.RECALL, Skill.RECOGNITION)) {
-            val eligibleCount = if (skill == Skill.RECALL) selected.size
+            val eligibleCount = if (skill == Skill.RECALL) ranked.count { it.wordId in recallIds }
                 else ranked.count { it.wordId in choiceIds }
             val minimum = minOf(3, eligibleCount, selected.size / 2)
             while (selected.count { it.skill == skill } < minimum) {
                 val replaceable = (selected.lastIndex downTo 1).filter { selected[it].skill != skill }
                 val sameWord = replaceable.filter { next ->
-                    skill == Skill.RECALL || selected[next].wordId in choiceIds
+                    if (skill == Skill.RECALL) selected[next].wordId in recallIds else selected[next].wordId in choiceIds
                 }
                 val alternative = ranked.firstOrNull {
                     it.skill == skill && selected.none { s -> s.wordId == it.wordId }

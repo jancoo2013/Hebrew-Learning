@@ -43,6 +43,7 @@ internal fun AssessmentScreen(
     val byId = remember(entries) { entries.associateBy { it.id } }
     // Full recognition bank is independent of the five-question placement test.
     val bank = remember(entries) { RecognitionBank.questions(entries) }
+    val recallIds = remember(entries) { SpokenPromptEligibility.ids(entries) }
     val band = remember {
         context.getSharedPreferences("heb_ui", android.content.Context.MODE_PRIVATE).getInt("placement_band", 0)
     }
@@ -76,7 +77,7 @@ internal fun AssessmentScreen(
                 runCatching {
                     AssessmentPlanner.plan(
                         entries.map { it.id }, bank.keys, store.read(), preferred,
-                        System.currentTimeMillis(), lastWord, difficulty,
+                        System.currentTimeMillis(), lastWord, difficulty, recallIds,
                     )
                 }
             }
@@ -84,7 +85,13 @@ internal fun AssessmentScreen(
             else error = true
         }
     }
-    val task = keys.getOrNull(index)?.let { ReviewTask.fromKey(it) }
+    val task = keys.getOrNull(index)?.let { ReviewTask.fromKey(it) }?.let { saved ->
+        // Older saved queues may contain context-free prompts that are no longer eligible.
+        if (saved.skill == Skill.RECALL && saved.wordId !in recallIds && saved.wordId in bank &&
+            (pending == null || pending == Outcome.CORRECT.name || pending == Outcome.INCORRECT.name)) {
+            saved.copy(skill = Skill.RECOGNITION)
+        } else saved
+    }
     val entry = task?.let { byId[it.wordId] }
     LaunchedEffect(session, index, pending, retry) {
         val value = pending ?: return@LaunchedEffect
