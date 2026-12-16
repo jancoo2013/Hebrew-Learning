@@ -1,0 +1,136 @@
+name: HEB-05C integrated Android build
+on:
+  push:
+    branches: [ci/heb-05c-build]
+    paths:
+      - '.github/workflows/heb-05c-build.yml'
+      - 'HEB-05C-source-overlay.zip'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: heb-05c-build
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          path: inputs
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 7d5961b3fb20c13ff14f7dc49af1139cab6c9cd5
+          persist-credentials: false
+          path: source
+      - name: Verify exact base and optional source package
+        id: source
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C source rev-parse HEAD)" = 7d5961b3fb20c13ff14f7dc49af1139cab6c9cd5
+          test "$(git -C source rev-parse 'HEAD^{tree}')" = 0ada4672f02d51c35efb488b14ef6c6756035663
+          if [[ ! -f inputs/HEB-05C-source-overlay.zip ]]; then
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "SDK setup check only; upload HEB-05C-source-overlay.zip to this branch for the integrated build." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          echo 'e675cb8c3855f27dee9428c40a91f2b9b8d785de55c46970c198080efbd2ef96  inputs/HEB-05C-source-overlay.zip' | sha256sum -c -
+          unzip -q inputs/HEB-05C-source-overlay.zip -d "$RUNNER_TEMP/heb-overlay"
+          python3 "$RUNNER_TEMP/heb-overlay/apply-overlay.py" "$GITHUB_WORKSPACE/source"
+          git -C source diff --cached --check
+          mkdir -p "$RUNNER_TEMP/heb-output"
+          git -C source diff --cached --binary > "$RUNNER_TEMP/heb-output/HEB-05C-combined.patch"
+          git -C source write-tree > "$RUNNER_TEMP/heb-output/SOURCE-TREE.txt"
+          echo "ready=true" >> "$GITHUB_OUTPUT"
+      - name: Prepare Java 21 and Android SDK
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -x "$JAVA_HOME_21_X64/bin/java"
+          echo "JAVA_HOME=$JAVA_HOME_21_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_21_X64/bin" >> "$GITHUB_PATH"
+          sdk="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-$RUNNER_TEMP/android-sdk}}"
+          mkdir -p "$sdk"
+          manager="$(command -v sdkmanager || true)"
+          if [[ -z "$manager" ]]; then
+            manager="$(find "$sdk/cmdline-tools" -path '*/bin/sdkmanager' -type f -print -quit 2>/dev/null || true)"
+          fi
+          test -n "$manager"
+          echo "ANDROID_HOME=$sdk" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$sdk" >> "$GITHUB_ENV"
+          set +o pipefail
+          yes | "$manager" --sdk_root="$sdk" --licenses
+          set -o pipefail
+          "$manager" --sdk_root="$sdk" --install "platforms;android-35" "build-tools;35.0.0" "ndk;28.2.13676358" "cmake;3.22.1"
+          test -f "$sdk/platforms/android-35/android.jar"
+          test -x "$sdk/build-tools/35.0.0/apksigner"
+          python3 --version
+      - name: Check Gradle wrapper
+        working-directory: source
+        run: bash ./gradlew --version
+      - name: Prepare checksum-verified Zipformer2 bundle
+        if: steps.source.outputs.ready == 'true'
+        working-directory: source
+        run: python3 diagnostics/embedded-speech/tools/prepare.py zipformer --work "$RUNNER_TEMP/heb-build"
+      - name: Build integrated app and run app checks
+        if: steps.source.outputs.ready == 'true'
+        working-directory: source
+        shell: bash
+        run: |
+          set -euo pipefail
+          # Separate diagnostic package, to avoid replacing existing installs.
+          cat > "$RUNNER_TEMP/heb-debug.init.gradle" <<'EOF'
+          gradle.beforeProject { p ->
+              p.pluginManager.withPlugin('com.android.application') {
+                  p.android.buildTypes.getByName('debug').applicationIdSuffix = '.heb05c'
+              }
+          }
+          EOF
+          bash ./gradlew --no-daemon --stacktrace -I "$RUNNER_TEMP/heb-debug.init.gradle" -PhebModelBundle="$RUNNER_TEMP/heb-build/zipformer" :app:assembleDebug :app:testDebugUnitTest :app:lintDebug
+      - name: Verify and package APK
+        if: steps.source.outputs.ready == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          apk="$RUNNER_TEMP/heb-output/HEB-05C-debug.apk"
+          cp source/app/build/outputs/apk/debug/app-debug.apk "$apk"
+          tools="$ANDROID_HOME/build-tools/35.0.0"
+          "$tools/apksigner" verify --verbose "$apk"
+          "$tools/aapt2" dump badging "$apk" | tee "$RUNNER_TEMP/heb-output/APK-BADGING.txt"
+          grep -q "package: name='com.jancoo.hebrewlearning.heb05c'" "$RUNNER_TEMP/heb-output/APK-BADGING.txt"
+          perms="$("$tools/aapt2" dump permissions "$apk")"
+          printf '%s\n' "$perms"
+          if grep -q 'android.permission.INTERNET' <<<"$perms"; then exit 1; fi
+          python3 - "$apk" <<'PY'
+          import sys, zipfile
+          with zipfile.ZipFile(sys.argv[1]) as z:
+              assert z.testzip() is None
+              names = z.namelist()
+              assert 'assets/models/zipformer/encoder.int8.onnx' in names
+              assert 'lib/arm64-v8a/libheb_zipformer.so' in names
+              assert not any(n.startswith('assets/models/whisper/') or n.endswith('libheb_whisper.so') for n in names)
+          PY
+          cd "$RUNNER_TEMP/heb-output"
+          sha256sum HEB-05C-debug.apk > SHA256SUMS.txt
+      - name: Upload verified APK and source patch
+        if: steps.source.outputs.ready == 'true'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: HEB-05C-integrated
+          path: ${{ runner.temp }}/heb-output/
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 0
+      - name: Upload test and lint reports
+        if: always() && steps.source.outputs.ready == 'true'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: HEB-05C-check-reports
+          path: |
+            source/app/build/test-results/
+            source/app/build/reports/
+          if-no-files-found: ignore
+          retention-days: 7
