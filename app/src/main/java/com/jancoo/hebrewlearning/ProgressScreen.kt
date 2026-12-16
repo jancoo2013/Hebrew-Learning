@@ -17,6 +17,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import com.jancoo.hebrewlearning.adaptive.ProgressOverview
 import com.jancoo.hebrewlearning.adaptive.ProgressStore
+import com.jancoo.hebrewlearning.adaptive.SharedDifficultyStore
 import com.jancoo.hebrewlearning.data.Catalog
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -27,18 +28,20 @@ internal fun ProgressSection(catalog: Catalog, dictionaryOpen: Boolean, dictiona
     val context = LocalContext.current
     var retry by remember { mutableIntStateOf(0) }
     val saved = rememberSaveableStateHolder()
-    val result by produceState<Result<ProgressOverview>?>(null, catalog, retry) {
+    val result by produceState<Result<Pair<ProgressOverview, Int>>?>(null, catalog, retry) {
         value = withContext(Dispatchers.IO) {
             runCatching {
                 val prefs = context.getSharedPreferences("heb_ui", android.content.Context.MODE_PRIVATE)
                 val ids = catalog.entries.map { it.id }.toSet()
                 val viewed = ids.filter { prefs.getLong("viewed_" + it, -1L) >= 0L }.toSet()
-                ProgressOverview.from(ids, viewed, ProgressStore(context.applicationContext).read())
+                val history = ProgressStore(context.applicationContext).read()
+                ProgressOverview.from(ids, viewed, history) to
+                    SharedDifficultyStore(context.applicationContext).load(catalog.difficultyBands, history).band
             }
         }
     }
-    val overview = result?.getOrNull()
-    if (overview == null) {
+    val snapshot = result?.getOrNull()
+    if (snapshot == null) {
         Column(Modifier.fillMaxSize().padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             if (result?.isFailure == true) DesignPanel {
                 Text("Не удалось прочитать историю. Данные не сброшены.")
@@ -50,6 +53,7 @@ internal fun ProgressSection(catalog: Catalog, dictionaryOpen: Boolean, dictiona
         }
         return
     }
+    val (overview, band) = snapshot
     if (dictionaryOpen) {
         val entry = catalog.entries.firstOrNull { it.id == dictionaryId }
         val category = catalog.categories.firstOrNull { it.id == entry?.categoryId }
@@ -65,6 +69,8 @@ internal fun ProgressSection(catalog: Catalog, dictionaryOpen: Boolean, dictiona
         verticalArrangement = Arrangement.spacedBy(12.dp)) {
         DesignPanel {
             Text("Мой прогресс", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
+            Text("Текущая сложность: " + band + " из 6", color = MaterialTheme.colorScheme.primary,
+                fontWeight = FontWeight.SemiBold)
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
                 Box(Modifier.size(86.dp), contentAlignment = Alignment.Center) {
                     CircularProgressIndicator(progress = { ratio.coerceIn(0f, 1f) }, modifier = Modifier.fillMaxSize(),

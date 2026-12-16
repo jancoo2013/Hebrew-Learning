@@ -197,13 +197,12 @@ internal fun StudySession(
     val context = LocalContext.current
     val prefs = remember { context.getSharedPreferences("heb_ui", android.content.Context.MODE_PRIVATE) }
     val store = remember(context.applicationContext) { com.jancoo.hebrewlearning.adaptive.ProgressStore(context.applicationContext) }
-    val band = prefs.getInt("placement_band", 0)
-    val difficulty = remember(difficultyBands, band) {
-        difficultyBands.takeIf { it.isNotEmpty() }?.let {
-            NewWordDifficulty(it, band)
-        }
+    val difficultyStore = remember(context.applicationContext) {
+        com.jancoo.hebrewlearning.adaptive.SharedDifficultyStore(context.applicationContext)
     }
-    val preferred = remember(band) { Placement.preferredIds(band) }
+    var currentBand by remember { mutableIntStateOf(0) }
+    // Existing saved queues remain resumable; only new queues use the new level.
+    val preferred = remember(currentBand) { Placement.preferredIds(currentBand) }
     val byId = remember(entries) { entries.associateBy { it.id } }
     val originalOrder = remember(entries, preferred) { entries.sortedBy { when { it.id in preferred -> 0; it.id in cardReferences -> 1; else -> 2 } }.map { it.id } }
     val sessionKey = "study_queue_" + category.id
@@ -216,6 +215,14 @@ internal fun StudySession(
     var retry by rememberSaveable { mutableIntStateOf(0) }
 
     LaunchedEffect(retry) {
+        val level = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+            runCatching { difficultyStore.load(difficultyBands).band }
+        }
+        if (level.isFailure) {
+            error = true
+            return@LaunchedEffect
+        }
+        currentBand = level.getOrThrow()
         if (ids.isEmpty()) {
             val saved = prefs.getString(sessionKey, null)?.split(',')?.filter { it in byId }.orEmpty()
             if (saved.isNotEmpty()) {
@@ -231,8 +238,11 @@ internal fun StudySession(
                         val legacy = prefs.getInt("study_" + category.id, 0).coerceIn(0, originalOrder.lastIndex)
                         val rotated = originalOrder.drop(legacy) + originalOrder.take(legacy)
                         com.jancoo.hebrewlearning.adaptive.StudyPlanner.plan(
-                            rotated, store.read(), viewed, preferred, System.currentTimeMillis(),
-                            prefs.getString("study_last_" + category.id, null), difficulty
+                            rotated, store.read(), viewed, Placement.preferredIds(currentBand), System.currentTimeMillis(),
+                            prefs.getString("study_last_" + category.id, null),
+                            difficultyBands.takeIf { it.isNotEmpty() }?.let {
+                                NewWordDifficulty(it, currentBand, fixedTarget = currentBand)
+                            }
                         )
                     }
                 }
@@ -251,7 +261,7 @@ internal fun StudySession(
             Button(onClick = { error = false; retry++ }) { Text("Повторить") }
             return@Column
         }
-        if (ids.isEmpty()) { CircularProgressIndicator(); return@Column }
+        if (currentBand == 0 || ids.isEmpty()) { CircularProgressIndicator(); return@Column }
         if (index >= ids.size) {
             DesignPanel {
                 Text("Занятие завершено", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
@@ -266,6 +276,8 @@ internal fun StudySession(
         }
         val entry = byId[ids[index]] ?: return@Column
         LessonProgress(index, ids.size)
+        Text("Текущая сложность: " + currentBand + " из 6", style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant)
         WordCard(entry, category, revealed)
         key(entry.id) { DesignPanel { StudySpeech(speech, canRecord) } }
         Button(onClick = {

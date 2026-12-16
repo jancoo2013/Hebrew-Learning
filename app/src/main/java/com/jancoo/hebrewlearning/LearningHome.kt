@@ -34,7 +34,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
 private data class ResumeLesson(val category: VocabularyCategory, val completed: Int, val total: Int, val lastViewed: Long)
-private data class HomeProgress(val tested: Set<String>, val recognized: Set<String>, val resume: ResumeLesson?)
+private data class HomeProgress(val tested: Set<String>, val recognized: Set<String>, val resume: ResumeLesson?, val band: Int)
 
 @Composable
 internal fun LearningHome(catalog: Catalog, onOpen: (String) -> Unit, onProgress: () -> Unit, onSettings: () -> Unit) {
@@ -62,7 +62,8 @@ internal fun LearningHome(catalog: Catalog, onOpen: (String) -> Unit, onProgress
                     else ResumeLesson(category, position, queue.size,
                         queue.maxOf { prefs.getLong("viewed_" + it, 0L) })
                 }.maxByOrNull { it.lastViewed }
-                HomeProgress(tested, recognized, resume)
+                val band = SharedDifficultyStore(context.applicationContext).load(catalog.difficultyBands, history).band
+                HomeProgress(tested, recognized, resume, band)
             }
         }
     }
@@ -74,6 +75,10 @@ internal fun LearningHome(catalog: Catalog, onOpen: (String) -> Unit, onProgress
         JerusalemHeader(dark, onSettings)
         Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             ProgressPanel(catalog.entries.size, current, progress?.isFailure == true, dark, onProgress) { retry++ }
+            current?.let { snapshot ->
+                Text("Текущая сложность: " + snapshot.band + " из 6", color = MaterialTheme.colorScheme.primary,
+                    style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
+            }
             current?.resume?.let { lesson ->
                 Surface(
                     onClick = { onOpen(lesson.category.id) },
