@@ -38,6 +38,25 @@ internal object AssessmentPlanner {
         // Reserve room for new tasks so weak words cannot monopolize all sessions.
         val newCount = if (due.isEmpty() && later.isEmpty()) 10 else 3
         val primary = due.take(10 - minOf(newCount, fresh.size))
-        return (primary + fresh.take(newCount) + due.drop(primary.size) + later).take(10)
+        val ranked = primary + fresh.take(newCount) + due.drop(primary.size) + later + fresh.drop(newCount)
+        val selected = ranked.take(10).toMutableList()
+        // Guarantee exposure to both supported modes if available, without duplicating words.
+        for (skill in listOf(Skill.RECALL, Skill.RECOGNITION)) {
+            val minimum = minOf(3, ranked.count { it.skill == skill }, selected.size / 2)
+            while (selected.count { it.skill == skill } < minimum) {
+                val alternative = ranked.firstOrNull { it.skill == skill && it !in selected } ?: break
+                val replace = selected.indexOfLast { it.skill != skill }
+                if (replace < 0) break
+                selected[replace] = alternative
+            }
+        }
+        // Keep the highest priority first; distribute the other mode throughout the session.
+        if (selected.isEmpty()) return emptyList()
+        val mixed = mutableListOf(selected.removeAt(0))
+        while (selected.isNotEmpty()) {
+            val other = selected.indexOfFirst { it.skill != mixed.last().skill }
+            mixed.add(selected.removeAt(if (other >= 0) other else 0))
+        }
+        return mixed
     }
 }
