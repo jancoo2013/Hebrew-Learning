@@ -6,6 +6,7 @@ import java.io.InputStreamReader
 import java.nio.charset.CharacterCodingException
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
+import kotlinx.serialization.json.JsonNull
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.intOrNull
@@ -17,6 +18,7 @@ data class VocabularyEntry(
     val pronunciation: String,
     val translation: String,
     val hebrewWithNiqqud: String?,
+    val validatedSpokenAnswers: Set<String> = emptySet(),
 )
 
 data class VocabularyCategory(
@@ -81,6 +83,7 @@ class CatalogRepository(private val openAsset: (String) -> InputStream) {
                 pronunciation = entry.requiredText("pronunciation_ru"),
                 translation = entry.requiredText("ru"),
                 hebrewWithNiqqud = entry.optionalText("he_niqqud"),
+                validatedSpokenAnswers = entry.optionalTextSet("validated_spoken_answers"),
             )
         }
         val counts = entries.groupingBy(VocabularyEntry::categoryId).eachCount()
@@ -105,6 +108,16 @@ private fun JsonObject.requiredObject(key: String): JsonObject =
 
 private fun JsonObject.optionalText(key: String): String? =
     (this[key] as? JsonPrimitive)?.takeIf { it.isString }?.content?.takeIf { it.isNotBlank() }
+
+private fun JsonObject.optionalTextSet(key: String): Set<String> {
+    val value = this[key]
+    if (value == null || value == JsonNull) return emptySet()
+    return requireNotNull(value as? JsonArray).mapTo(mutableSetOf()) { element ->
+        val text = requireNotNull(element as? JsonPrimitive)
+        require(text.isString && text.content.isNotBlank())
+        text.content
+    }
+}
 
 private fun JsonObject.requiredText(key: String): String = requireNotNull(optionalText(key))
 

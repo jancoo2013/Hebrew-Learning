@@ -35,8 +35,12 @@ final class EmbeddedModels {
     private final Properties manifest = new Properties();
 
     EmbeddedModels(Context context) throws IOException {
+        this(context, context.getCodeCacheDir());
+    }
+
+    EmbeddedModels(Context context, File privateDirectory) throws IOException {
         assets = context.getAssets();
-        modelCache = new File(context.getCodeCacheDir(), "hebrew-models").toPath();
+        modelCache = new File(privateDirectory, "hebrew-models").toPath();
         try (InputStream input = assets.open("models/manifest.properties")) {
             manifest.load(input);
         } catch (FileNotFoundException missing) {
@@ -63,6 +67,8 @@ final class EmbeddedModels {
         for (String name : ZIPFORMER_FILES) {
             String asset = "zipformer/" + name;
             Path destination = directory.resolve(name);
+            Path temporary = directory.resolve(name + ".tmp");
+            Files.deleteIfExists(temporary);
             if (Files.isRegularFile(destination)) {
                 try (InputStream input = Files.newInputStream(destination)) {
                     verify(asset, input, null, control);
@@ -71,7 +77,6 @@ final class EmbeddedModels {
                     if (invalid.status != Recognition.Status.MODEL_CORRUPT) throw invalid;
                 }
             }
-            Path temporary = Files.createTempFile(directory, name, ".tmp");
             try {
                 try (InputStream input = open(asset);
                      OutputStream output = Files.newOutputStream(temporary)) {

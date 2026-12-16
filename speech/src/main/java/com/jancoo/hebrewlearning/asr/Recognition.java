@@ -51,7 +51,10 @@ public final class Recognition {
         @Override void close();
     }
 
-    /** Accepts little-endian signed PCM16 samples as Java shorts. */
+    /**
+     * Streams mono 16 kHz signed PCM16 as Java shorts, up to 320 samples per call.
+     * The source determines when to finish; this interface imposes no recording limit.
+     */
     public interface Utterance extends Closeable {
         void accept(short[] pcm, int count) throws IOException;
         Result finish() throws IOException;

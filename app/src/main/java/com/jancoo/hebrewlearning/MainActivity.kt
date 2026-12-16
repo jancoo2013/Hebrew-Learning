@@ -5,6 +5,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.isSystemInDarkTheme
@@ -52,6 +53,8 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.Lifecycle
+import com.jancoo.hebrewlearning.asr.SpeechAttempt
 import com.jancoo.hebrewlearning.data.CatalogRepository
 import com.jancoo.hebrewlearning.data.CatalogState
 import com.jancoo.hebrewlearning.data.VocabularyCategory
@@ -60,6 +63,18 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
 class MainActivity : ComponentActivity() {
+    private val speech by lazy { SpeechAttempt(applicationContext) }
+
+    override fun onStart() {
+        super.onStart()
+        speech.setForeground(true)
+    }
+
+    override fun onStop() {
+        speech.setForeground(false)
+        super.onStop()
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -68,7 +83,9 @@ class MainActivity : ComponentActivity() {
         setContent {
             val colors = if (isSystemInDarkTheme()) darkColorScheme() else lightColorScheme()
             MaterialTheme(colorScheme = colors) {
-                HebrewLearningApp(repository)
+                HebrewLearningApp(repository, speech) {
+                    lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)
+                }
             }
         }
     }
@@ -76,14 +93,20 @@ class MainActivity : ComponentActivity() {
 
 private enum class Destination(val label: Int, val icon: Int) {
     Study(R.string.tab_study, R.drawable.ic_study),
+    Assessment(R.string.tab_assessment, R.drawable.ic_assessment),
     Dictionary(R.string.tab_dictionary, R.drawable.ic_dictionary),
     Settings(R.string.tab_settings, R.drawable.ic_settings),
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun HebrewLearningApp(repository: CatalogRepository) {
+private fun HebrewLearningApp(
+    repository: CatalogRepository,
+    speech: SpeechAttempt,
+    canRecord: () -> Boolean,
+) {
     var destination by rememberSaveable { mutableStateOf(Destination.Study) }
+    var diagnosticsOpen by rememberSaveable { mutableStateOf(false) }
     var loadAttempt by rememberSaveable { mutableIntStateOf(0) }
     val destinationState = rememberSaveableStateHolder()
     val state by produceState<CatalogState>(CatalogState.Loading, repository, loadAttempt) {
@@ -92,16 +115,26 @@ private fun HebrewLearningApp(repository: CatalogRepository) {
     }
 
     BackHandler(enabled = destination != Destination.Study) {
-        destination = Destination.Study
+        speech.cancel()
+        if (diagnosticsOpen) diagnosticsOpen = false else destination = Destination.Study
     }
     Scaffold(
-        topBar = { TopAppBar(title = { Text(stringResource(destination.label)) }) },
+        topBar = {
+            val title = if (diagnosticsOpen) R.string.speech_diagnostics_title else destination.label
+            TopAppBar(title = { Text(stringResource(title)) })
+        },
         bottomBar = {
             NavigationBar {
                 Destination.entries.forEach { tab ->
                     NavigationBarItem(
                         selected = destination == tab,
-                        onClick = { destination = tab },
+                        onClick = {
+                            if (destination != tab || diagnosticsOpen) {
+                                speech.cancel()
+                                diagnosticsOpen = false
+                                destination = tab
+                            }
+                        },
                         icon = { Icon(painterResource(tab.icon), contentDescription = null) },
                         label = { Text(stringResource(tab.label)) },
                     )
@@ -111,11 +144,19 @@ private fun HebrewLearningApp(repository: CatalogRepository) {
     ) { padding ->
         Box(Modifier.fillMaxSize().padding(padding)) {
             destinationState.SaveableStateProvider(destination.name) {
-                if (destination == Destination.Settings) {
-                    ListItem(
-                        headlineContent = { Text(stringResource(R.string.theme_setting)) },
-                        supportingContent = { Text(stringResource(R.string.theme_system)) },
-                    )
+                if (diagnosticsOpen) {
+                    SpeechDiagnosticScreen(speech, canRecord) { diagnosticsOpen = false }
+                } else if (destination == Destination.Settings) {
+                    Column {
+                        ListItem(
+                            headlineContent = { Text(stringResource(R.string.theme_setting)) },
+                            supportingContent = { Text(stringResource(R.string.theme_system)) },
+                        )
+                        ListItem(
+                            headlineContent = { Text(stringResource(R.string.speech_diagnostics_title)) },
+                            modifier = Modifier.clickable { diagnosticsOpen = true },
+                        )
+                    }
                 } else {
                     when (val current = state) {
                         CatalogState.Loading -> CatalogStatus(R.string.catalog_loading)
@@ -125,10 +166,11 @@ private fun HebrewLearningApp(repository: CatalogRepository) {
                         CatalogState.Invalid -> CatalogStatus(R.string.catalog_invalid) {
                             loadAttempt++
                         }
-                        is CatalogState.Ready -> if (destination == Destination.Study) {
-                            CategoryList(current.catalog.categories)
-                        } else {
-                            DictionaryList(current.catalog.entries)
+                        is CatalogState.Ready -> when (destination) {
+                            Destination.Study -> CategoryList(current.catalog.categories)
+                            Destination.Assessment -> AssessmentScreen(current.catalog.entries, speech, canRecord)
+                            Destination.Dictionary -> DictionaryList(current.catalog.entries)
+                            Destination.Settings -> Unit
                         }
                     }
                 }

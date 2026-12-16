@@ -1,3 +1,6 @@
+import groovy.json.JsonSlurper
+import java.security.MessageDigest
+import java.util.HexFormat
 import javax.inject.Inject
 import com.android.build.api.variant.HostTestBuilder
 import org.gradle.api.file.FileSystemOperations
@@ -12,6 +15,7 @@ plugins {
 android {
     namespace = "com.jancoo.hebrewlearning"
     compileSdk = 35
+    ndkVersion = "28.2.13676358"
 
     defaultConfig {
         applicationId = "com.jancoo.hebrewlearning"
@@ -19,7 +23,12 @@ android {
         targetSdk = 35
         versionCode = 1
         versionName = "0.1.0"
+        ndk.abiFilters.add("arm64-v8a")
     }
+
+    sourceSets.named("main") { java.srcDir("../speech/src/main/java") }
+
+    androidResources.noCompress.add("onnx")
 
     buildFeatures {
         compose = true
@@ -60,6 +69,86 @@ abstract class PackageCatalog @Inject constructor(
     }
 }
 
+abstract class PackageSpeech @Inject constructor(
+    private val files: FileSystemOperations,
+) : DefaultTask() {
+    @get:InputDirectory
+    @get:PathSensitive(PathSensitivity.RELATIVE)
+    abstract val bundle: DirectoryProperty
+
+    @get:InputFile
+    @get:PathSensitive(PathSensitivity.NONE)
+    abstract val dependencyLock: RegularFileProperty
+
+    @get:InputDirectory
+    @get:PathSensitive(PathSensitivity.RELATIVE)
+    abstract val notices: DirectoryProperty
+
+    @get:OutputDirectory
+    abstract val assets: DirectoryProperty
+
+    @get:OutputDirectory
+    abstract val libraries: DirectoryProperty
+
+    @TaskAction
+    fun packageSpeech() {
+        val input = bundle.get()
+        val lock = JsonSlurper().parse(dependencyLock.get().asFile) as Map<*, *>
+        val zipformer = lock["zipformer"] as Map<*, *>
+        val pinned = zipformer["files"] as Map<*, *>
+        val weights = pinned.entries.associate { (filename, details) ->
+            val metadata = details as Map<*, *>
+            val path = "zipformer/$filename"
+            val model = input.file("assets/models/$path").asFile
+            val size = (metadata["size"] as Number).toLong()
+            val hash = metadata["sha256"] as String
+            val checksum = MessageDigest.getInstance("SHA-256")
+            model.inputStream().buffered().use { stream ->
+                val buffer = ByteArray(256 * 1024)
+                var read = stream.read(buffer)
+                while (read != -1) {
+                    checksum.update(buffer, 0, read)
+                    read = stream.read(buffer)
+                }
+            }
+            check(model.length() == size && HexFormat.of().formatHex(checksum.digest()) == hash) {
+                "Zipformer bundle file differs from the dependency lock: $path"
+            }
+            path to "$size,$hash"
+        }
+        val requiredLibraries = listOf("libheb_zipformer.so", "libsherpa-onnx-c-api.so", "libonnxruntime.so")
+            .map { "arm64-v8a/$it" }
+        requiredLibraries.forEach { name ->
+            check(input.file("jni/$name").asFile.length() > 0) { "Missing native library: $name" }
+        }
+        files.sync {
+            from(input.dir("jni")) { include(requiredLibraries) }
+            into(libraries)
+        }
+        files.sync {
+            from(input.dir("assets")) { include(weights.keys.map { "models/$it" }) }
+            from(notices) {
+                include("apache-2.0.txt", "cc-by-4.0.txt", "onnxruntime-license.txt",
+                    "onnxruntime-notices.txt", "sherpa-onnx-Apache-2.0.txt")
+                into("notices")
+            }
+            into(assets)
+        }
+        val output = assets.get()
+        output.file("models/manifest.properties").asFile.writeText(buildString {
+            appendLine("zipformer.configuration=ivrit.ai Zipformer2 66M INT8")
+            appendLine("zipformer.bytes=${weights.values.sumOf { it.substringBefore(',').toLong() }}")
+            weights.forEach { (name, spec) -> appendLine("$name=$spec") }
+        })
+        val attribution = notices.file("ATTRIBUTION.txt").get().asFile.readText()
+        output.file("notices/ATTRIBUTION.txt").asFile.writeText(attribution.substring(attribution.indexOf("Zipformer2 66M")))
+    }
+}
+
+val diagnosticSpeech = rootProject.layout.projectDirectory.dir("diagnostics/embedded-speech")
+val speechBundle = layout.dir(providers.gradleProperty("hebModelBundle").map { rootProject.file(it) })
+    .orElse(rootProject.layout.buildDirectory.dir("heb-speech/zipformer"))
+
 androidComponents {
     onVariants { variant ->
         val assets = tasks.register<PackageCatalog>(
@@ -72,9 +161,24 @@ androidComponents {
 
         variant.sources.assets?.addGeneratedSourceDirectory(assets, PackageCatalog::outputDirectory)
 
+        val speech = tasks.register<PackageSpeech>(
+            "package${variant.name.replaceFirstChar(Char::uppercaseChar)}Speech",
+        ) {
+            bundle.set(speechBundle)
+            dependencyLock.set(diagnosticSpeech.file("tools/dependencies.json"))
+            notices.set(diagnosticSpeech.dir("src/main/assets/notices"))
+            this.assets.set(layout.buildDirectory.dir("generated/speech/${variant.name}/assets"))
+            libraries.set(layout.buildDirectory.dir("generated/speech/${variant.name}/jni"))
+        }
+        variant.sources.assets?.addGeneratedSourceDirectory(speech, PackageSpeech::assets)
+        variant.sources.jniLibs?.addGeneratedSourceDirectory(speech, PackageSpeech::libraries)
+
         variant.hostTests[HostTestBuilder.UNIT_TEST_TYPE]?.configureTestTask { test ->
             val catalogDirectory = assets.flatMap(PackageCatalog::outputDirectory)
+            val speechFixtures = diagnosticSpeech.dir("src/main/assets/self-test")
             test.inputs.dir(catalogDirectory)
+            test.inputs.dir(speechFixtures)
+            test.systemProperty("speechFixturesDir", speechFixtures.asFile.absolutePath)
             test.systemProperty("catalogAssetsDir", catalogDirectory.get().asFile.absolutePath)
         }
     }

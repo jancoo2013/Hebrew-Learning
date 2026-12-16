@@ -117,6 +117,17 @@ class CatalogRepositoryTest {
     }
 
     @Test
+    fun readsOnlyExplicitlyValidatedSpokenAnswers() {
+        val extended = firstEntryChanged(
+            "validated_spoken_answers" to JsonArray(listOf(JsonPrimitive("מִשְׁכָּן"))),
+        )
+        assertEquals(emptySet<String>(), loadCatalog().entries.first().validatedSpokenAnswers)
+        assertEquals(setOf("מִשְׁכָּן"), loadCatalog(extended).entries.first().validatedSpokenAnswers)
+        val malformed = firstEntryChanged("validated_spoken_answers" to JsonPrimitive("משכן"))
+        assertEquals(CatalogState.Invalid, repository(malformed).load())
+    }
+
+    @Test
     fun missingVocabularyOrPaletteIsUnavailable() {
         for (missing in listOf("hebrew-core-300.json", "card-style.json")) {
             val result = CatalogRepository { name ->

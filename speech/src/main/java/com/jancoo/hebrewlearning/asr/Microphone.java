@@ -32,8 +32,9 @@ final class Microphone implements AutoCloseable {
 
     private final int source;
     private final boolean autoEnd;
-    private final boolean noiseSuppression;
-    private final PauseEndpoint pause = new PauseEndpoint();
+    private final Boolean noiseSuppression;
+    private final PauseEndpoint pause;
+    private final SpeechActivity activity;
     volatile boolean silenceEnd;
     private String noiseState = "not-initialized";
     private final Recognition.Control control;
@@ -42,11 +43,13 @@ final class Microphone implements AutoCloseable {
     private final Runnable onReady;
     private final Runnable onEndpoint;
     volatile boolean finished;
+    private boolean closed;
     volatile long endNanos;
     volatile boolean manualEnd;
     final PcmMetrics metrics = new PcmMetrics();
     private final IntConsumer onLevel;
     private long nextLevelMs;
+    private final long requestedNanos = System.nanoTime();
     volatile int sampleRate;
     volatile long startedNanos;
     volatile String route = "unavailable";
@@ -54,8 +57,20 @@ final class Microphone implements AutoCloseable {
     private boolean recordingConfigObserved;
     volatile String failure = "";
 
-    Microphone(Recognition.Control control, int source, boolean autoEnd, boolean noiseSuppression, Runnable onReady, Runnable onEndpoint, IntConsumer onLevel) {
+    Microphone(Recognition.Control control, boolean autoEnd, Runnable onReady, Runnable onEndpoint) {
+        this(control, MediaRecorder.AudioSource.MIC, autoEnd, null, onReady, onEndpoint, ignored -> {}, true);
+    }
+
+    Microphone(Recognition.Control control, int source, boolean autoEnd, Boolean noiseSuppression,
+               Runnable onReady, Runnable onEndpoint, IntConsumer onLevel) {
+        this(control, source, autoEnd, noiseSuppression, onReady, onEndpoint, onLevel, false);
+    }
+
+    private Microphone(Recognition.Control control, int source, boolean autoEnd, Boolean noiseSuppression,
+                       Runnable onReady, Runnable onEndpoint, IntConsumer onLevel, boolean adaptive) {
         this.source = source;
+        pause = adaptive ? null : new PauseEndpoint();
+        activity = adaptive ? new SpeechActivity() : null;
         this.autoEnd = autoEnd;
         this.noiseSuppression = noiseSuppression;
         this.control = control;
@@ -78,6 +93,7 @@ final class Microphone implements AutoCloseable {
     private void capture() {
         AudioRecord audio = null;
         NoiseSuppressor ns = null;
+        short[] pcm = new short[FRAME_SAMPLES];
         try {
             int minBytes = AudioRecord.getMinBufferSize(Recognition.SAMPLE_RATE,
                     AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT);
@@ -95,7 +111,9 @@ final class Microphone implements AutoCloseable {
             }
             if (control.cancelled()) return;
             // Do not stack an explicit effect onto the diagnostic raw source.
-            if (source == MediaRecorder.AudioSource.UNPROCESSED) {
+            if (noiseSuppression == null) {
+                noiseState = "no-explicit-effect";
+            } else if (source == MediaRecorder.AudioSource.UNPROCESSED) {
                 noiseState = "raw-source-no-explicit-effect";
             } else {
                 try {
@@ -117,17 +135,17 @@ final class Microphone implements AutoCloseable {
                     noiseState = "effect-error:" + error.getClass().getSimpleName();
                 }
             }
+            if (control.cancelled()) return;
             audio.startRecording();
             if (audio.getRecordingState() != AudioRecord.RECORDSTATE_RECORDING) {
                 throw new IllegalStateException("Microphone did not start");
             }
             startedNanos = System.nanoTime();
+            long until = SystemClock.elapsedRealtime() + CAPTURE_MS;
             inspectRoute(audio);
             onReady.run();
-            long until = SystemClock.elapsedRealtime() + CAPTURE_MS;
             int accepted = 0;
             int filled = 0;
-            short[] pcm = new short[FRAME_SAMPLES];
             while (!control.cancelled() && !control.stopped() && accepted < FRAME_LIMIT
                     && SystemClock.elapsedRealtime() < until) {
                 int count = audio.read(pcm, filled, pcm.length - filled, AudioRecord.READ_NON_BLOCKING);
@@ -142,7 +160,8 @@ final class Microphone implements AutoCloseable {
                     pcm = new short[FRAME_SAMPLES];
                     filled = 0;
                     accepted++;
-                    if (autoEnd && pause.accept(rms)) {
+                    boolean pauseDetected = activity == null ? autoEnd && pause.accept(rms) : activity.accept(rms);
+                    if (autoEnd && pauseDetected) {
                         silenceEnd = true;
                         break;
                     }
@@ -150,12 +169,24 @@ final class Microphone implements AutoCloseable {
             }
             manualEnd = control.stopped();
             endNanos = System.nanoTime();
+            if (activity != null && manualEnd && !control.cancelled()
+                    && accepted < FRAME_LIMIT && SystemClock.elapsedRealtime() < until) {
+                // Keep samples already waiting in AudioRecord at the tap, up to one
+                // frame, without waiting for more audio or exceeding the safety limit.
+                int tail = audio.read(pcm, filled, pcm.length - filled, AudioRecord.READ_NON_BLOCKING);
+                if (tail > 0) filled += tail;
+            }
             control.deadline(endNanos + TimeUnit.MILLISECONDS.toNanos(FINALIZE_MS));
-            onEndpoint.run();
-            if (filled > 0 && !control.cancelled()) emit(audio, pcm, filled);
+            if (!control.cancelled()) onEndpoint.run();
+            if (filled > 0 && !control.cancelled()) {
+                double rms = emit(audio, pcm, filled);
+                if (activity != null && filled == FRAME_SAMPLES) activity.accept(rms);
+                pcm = null; // The consumer now owns this frame.
+            }
         } catch (RuntimeException error) {
             failure = error.toString();
         } finally {
+            if (pcm != null) Arrays.fill(pcm, (short) 0);
             if (startedNanos != 0 && endNanos == 0) endNanos = System.nanoTime();
             if (audio != null) {
                 try {
@@ -163,7 +194,7 @@ final class Microphone implements AutoCloseable {
                 } catch (IllegalStateException error) {
                     failure = error.toString();
                 } finally {
-                    audio.release();
+                    try { audio.release(); } catch (RuntimeException error) { failure = error.toString(); }
                 }
             }
             if (ns != null) {
@@ -174,8 +205,14 @@ final class Microphone implements AutoCloseable {
     }
 
     private double emit(AudioRecord audio, short[] samples, int count) {
-        double rms = metrics.add(samples, count);
-        if (!frames.offer(new Frame(samples, count))) throw new IllegalStateException("PCM queue full");
+        double rms = metrics.add(samples, count, activity != null);
+        synchronized (frames) {
+            if (closed) {
+                Arrays.fill(samples, (short) 0);
+                return rms;
+            }
+            if (!frames.offer(new Frame(samples, count))) throw new IllegalStateException("PCM queue full");
+        }
         long now = SystemClock.elapsedRealtime();
         if (now >= nextLevelMs) {
             nextLevelMs = now + 80;
@@ -201,13 +238,26 @@ final class Microphone implements AutoCloseable {
         }
     }
 
+    Recognition.Status signalStatus() {
+        Recognition.Status recorded = metrics.signalStatus();
+        if (activity == null || recorded == Recognition.Status.MICROPHONE_SILENCE) return recorded;
+        return activity.started() ? null : Recognition.Status.NO_SPEECH;
+    }
+
     String describe() {
         long wallMs = startedNanos == 0 || endNanos == 0
                 ? -1 : TimeUnit.NANOSECONDS.toMillis(endNanos - startedNanos);
         return "source=" + sourceName(source) + " | route_type:id=" + route
                 + " | android_client_silenced=" + (recordingConfigObserved ? clientSilenced : "unknown")
+                + " | mic_setup_ms=" + (startedNanos == 0 ? -1
+                        : TimeUnit.NANOSECONDS.toMillis(startedNanos - requestedNanos))
                 + " | capture_wall_ms=" + wallMs + " | auto_end=" + autoEnd
-                + " | speech_activity=" + pause.started() + " | quiet_ms=" + pause.quietMs()
+                + " | end=" + (control.cancelled() ? "cancelled"
+                        : !failure.isEmpty() ? "microphone_failure"
+                        : manualEnd ? "manual" : silenceEnd ? "pause" : "limit")
+                + " | " + (activity == null
+                        ? "speech_activity=" + pause.started() + " | quiet_ms=" + pause.quietMs()
+                        : activity.describe())
                 + " | noise_suppression=" + noiseState + " | " + metrics.describe(sampleRate);
     }
 
@@ -222,12 +272,21 @@ final class Microphone implements AutoCloseable {
 
     @Override public void close() {
         if (!finished) control.stop();
-        try {
-            thread.join(500);
-        } catch (InterruptedException interrupted) {
-            Thread.currentThread().interrupt();
+        // Only the capture thread owns AudioRecord. Wait for release before the
+        // serialized worker can start another microphone, including after cancellation.
+        boolean interrupted = false;
+        while (thread.isAlive()) {
+            try {
+                thread.join();
+            } catch (InterruptedException ignored) {
+                interrupted = true;
+            }
         }
-        Frame frame;
-        while ((frame = frames.poll()) != null) Arrays.fill(frame.samples, (short) 0);
+        if (interrupted) Thread.currentThread().interrupt();
+        synchronized (frames) {
+            closed = true;
+            Frame frame;
+            while ((frame = frames.poll()) != null) Arrays.fill(frame.samples, (short) 0);
+        }
     }
 }

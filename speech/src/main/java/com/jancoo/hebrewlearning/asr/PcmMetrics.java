@@ -14,19 +14,26 @@ final class PcmMetrics {
 
     // RMS 160 PCM units over a full 20 ms frame is an assessment heuristic.
     synchronized double add(short[] pcm, int count) {
+        return add(pcm, count, false);
+    }
+
+    synchronized double add(short[] pcm, int count, boolean centered) {
         long framePower = 0;
+        long frameSum = 0;
         for (int i = 0; i < count; i++) {
             int value = pcm[i];
             if (value == 0) zeros++;
             if (value == Short.MIN_VALUE || value == Short.MAX_VALUE) clipped++;
-            sum += value;
+            frameSum += value;
             peak = Math.max(peak, Math.abs(value));
             framePower += (long) value * value;
         }
         samples += count;
+        sum += frameSum;
         power += framePower;
         if (count == FRAME_SAMPLES && framePower >= 160L * 160 * count) voicedFrames++;
-        return Math.sqrt((double) framePower / count);
+        return centered ? SpeechActivity.centeredRms(frameSum, framePower, count)
+                : Math.sqrt((double) framePower / count);
     }
 
     synchronized Recognition.Status signalStatus() {

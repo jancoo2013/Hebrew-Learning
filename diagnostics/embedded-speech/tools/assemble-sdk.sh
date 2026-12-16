@@ -19,7 +19,7 @@ sed -e "s/<manifest /<manifest package=\"$package\" /" \
 "$tools/aapt2" link -I "$platform" --min-sdk-version 26 --target-sdk-version 35 \
     --version-code 4 --version-name 0.7e --manifest "$out/AndroidManifest.xml" \
     --java "$out/generated" -o "$out/unsigned.apk" "$out/resources.zip"
-mapfile -d '' sources < <(find "$module/src/main/java" "$out/generated" -name '*.java' -print0)
+mapfile -d '' sources < <(find "$module/src/main/java" "$module/../../speech/src/main/java" "$out/generated" -name '*.java' -print0)
 javac --release 17 -Xlint:all -cp "$platform" -d "$out/classes" "${sources[@]}"
 jar --create --file "$out/classes.jar" -C "$out/classes" .
 "$tools/d8" --debug --min-api 26 --lib "$platform" --output "$out/dex" "$out/classes.jar"

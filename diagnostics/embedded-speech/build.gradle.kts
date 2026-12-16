@@ -23,6 +23,7 @@ android {
     if (!providers.gradleProperty("hebCompressModels").isPresent) {
         androidResources.noCompress.addAll(listOf("bin", "onnx"))
     }
+    sourceSets.named("main") { java.srcDir("../../speech/src/main/java") }
     providers.gradleProperty("hebModelBundle").orNull?.let { bundle ->
         sourceSets.named("main") {
             assets.srcDir(file(bundle).resolve("assets"))
