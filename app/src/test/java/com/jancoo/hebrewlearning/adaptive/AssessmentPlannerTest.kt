@@ -20,6 +20,14 @@ class AssessmentPlannerTest {
         assertTrue(tasks.take(3).any { it.skill == Skill.RECALL })
         assertEquals(tasks.size, tasks.map { it.wordId }.distinct().size)
     }
+    @Test fun fullRecognitionBankStillIncludesSpokenRecall() {
+        val tasks = AssessmentPlanner.plan(ids, ids.toSet(), emptyList(), ids.take(5).toSet(), 100)
+        assertEquals(10, tasks.size)
+        assertTrue(tasks.count { it.skill == Skill.RECALL } >= 3)
+        assertTrue(tasks.count { it.skill == Skill.RECOGNITION } >= 3)
+        assertTrue(tasks.take(3).any { it.skill == Skill.RECALL })
+        assertEquals(tasks.size, tasks.map { it.wordId }.distinct().size)
+    }
     @Test fun dueWeakWordPrioritizedAndNoImmediateRepeat() {
         val history = listOf(Evidence(ids[0], Skill.RECALL, Prompt.RUSSIAN_TO_HEBREW, 10, Outcome.REVEALED, 2))
         val tasks = AssessmentPlanner.plan(ids, emptySet(), history, emptySet(), ReviewPolicy.DAY, ids[1])

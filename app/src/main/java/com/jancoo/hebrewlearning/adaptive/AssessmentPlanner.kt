@@ -44,10 +44,25 @@ internal object AssessmentPlanner {
         for (skill in listOf(Skill.RECALL, Skill.RECOGNITION)) {
             val minimum = minOf(3, ranked.count { it.skill == skill }, selected.size / 2)
             while (selected.count { it.skill == skill } < minimum) {
-                val alternative = ranked.firstOrNull { it.skill == skill && it !in selected } ?: break
+                val alternative = ranked.firstOrNull { it.skill == skill && selected.none { s -> s.wordId == it.wordId } }
                 val replace = selected.indexOfLast { it.skill != skill }
                 if (replace < 0) break
-                selected[replace] = alternative
+                if (alternative != null) selected[replace] = alternative
+                else break
+            }
+        }
+        // When every word has a translation question, fresh candidates normally
+        // prefer recognition. Reserve some spoken recall slots even in that case.
+        // Never change the first task or duplicate a word.
+        for (skill in listOf(Skill.RECALL, Skill.RECOGNITION)) {
+            val eligibleCount = if (skill == Skill.RECALL) selected.size
+                else selected.count { it.wordId in choiceIds }
+            val minimum = minOf(3, eligibleCount, selected.size / 2)
+            while (selected.count { it.skill == skill } < minimum) {
+                val replace = (selected.lastIndex downTo 1).firstOrNull { i ->
+                    selected[i].skill != skill && (skill == Skill.RECALL || selected[i].wordId in choiceIds)
+                } ?: break
+                selected[replace] = selected[replace].copy(skill = skill)
             }
         }
         // Keep the highest priority first; distribute the other mode throughout the session.

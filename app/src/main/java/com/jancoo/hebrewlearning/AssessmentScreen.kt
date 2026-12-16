@@ -36,8 +36,8 @@ internal fun AssessmentScreen(entries: List<VocabularyEntry>, speech: SpeechAtte
     val context = LocalContext.current
     val store = remember(context.applicationContext) { ProgressStore(context.applicationContext) }
     val byId = remember(entries) { entries.associateBy { it.id } }
-    // Reuse the existing curated translation choices, not random unvalidated synonyms.
-    val bank = remember { (1..6).flatMap(Placement::questions).associateBy { it.id } }
+    // Full recognition bank is independent of the five-question placement test.
+    val bank = remember(entries) { RecognitionBank.questions(entries) }
     val preferred = remember { Placement.preferredIds(context.getSharedPreferences("heb_ui", android.content.Context.MODE_PRIVATE).getInt("placement_band", 0)) }
     var keys by rememberSaveable { mutableStateOf(arrayListOf<String>()) }
     var index by rememberSaveable { mutableIntStateOf(0) }
