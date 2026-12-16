@@ -6,6 +6,7 @@ import kotlin.math.abs
 internal class NewWordDifficulty(
     private val bands: Map<String, Int>,
     private val placementBand: Int,
+    private val fixedTarget: Int? = null,
 ) {
     private val population = bands.values.groupingBy { it }.eachCount()
 
@@ -45,7 +46,7 @@ internal class NewWordDifficulty(
 
     fun rank(ids: List<String>, states: Map<Pair<String, Skill>, SkillState>,
              limit: Int, history: List<Evidence>): List<String> {
-        val target = targetBand(states, history)
+        val target = fixedTarget?.coerceIn(1, 6) ?: targetBand(states, history)
         val ranked = ids.sortedWith(compareBy<String> { abs(bands.getValue(it) - target) }
             .thenBy { bands.getValue(it) }.thenBy { it })
 
