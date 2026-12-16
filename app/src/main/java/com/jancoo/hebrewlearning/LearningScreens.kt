@@ -47,16 +47,16 @@ internal fun HebrewText(text: String, modifier: Modifier = Modifier, size: Int =
 }
 
 @Composable
-internal fun PlacementScreen(entries: List<VocabularyEntry>, onComplete: (PlacementResult) -> Unit) {
+internal fun PlacementScreen(entries: List<VocabularyEntry>, onComplete: (Int, IntArray) -> Unit) {
     var level by rememberSaveable { mutableIntStateOf(0) }
     var exampleIndices by rememberSaveable { mutableStateOf(Placement.newExampleIndices()) }
     var testing by rememberSaveable { mutableStateOf(false) }
     var index by rememberSaveable { mutableIntStateOf(0) }
-    var score by rememberSaveable { mutableIntStateOf(0) }
+    var answers by rememberSaveable { mutableStateOf(IntArray(5) { -1 }) }
     var answer by rememberSaveable { mutableIntStateOf(-1) }
     val questions = remember(level, testing) { if (testing && level > 0) Placement.questions(level) else emptyList() }
     val entriesById = remember(entries) { entries.associateBy { it.id } }
-    BackHandler(enabled = testing) { testing = false; index = 0; score = 0; answer = -1 }
+    BackHandler(enabled = testing) { testing = false; index = 0; answers = IntArray(5) { -1 }; answer = -1 }
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
         if (!testing) {
             Text("С чего начнём?", style = MaterialTheme.typography.headlineSmall)
@@ -71,16 +71,16 @@ internal fun PlacementScreen(entries: List<VocabularyEntry>, onComplete: (Placem
                     }
                 }
             }
-            Button(onClick = { if (level == 0) onComplete(Placement.result(0, 0)) else { testing = true; index = 0; score = 0; answer = -1 } }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) { Text(if (level == 0) "Начать обучение" else "К пяти вопросам") }
+            Button(onClick = { if (level == 0) onComplete(0, intArrayOf()) else { testing = true; index = 0; answers = IntArray(5) { -1 }; answer = -1 } }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) { Text(if (level == 0) "Начать обучение" else "К пяти вопросам") }
         } else {
             val question = questions.getOrNull(index)
             val entry = question?.let { entriesById[it.id] }
-            TextButton(onClick = { testing = false; index = 0; score = 0; answer = -1 }) { Text("Выбор уровня") }
+            TextButton(onClick = { testing = false; index = 0; answers = IntArray(5) { -1 }; answer = -1 }) { Text("Выбор уровня") }
             Text("Начальная проверка", style = MaterialTheme.typography.headlineSmall)
             Text("Слово ${index + 1} из 5")
             if (question == null || entry == null) {
                 Text("Данные проверки недоступны. Начни с базового обучения.")
-                Button(onClick = { onComplete(Placement.result(0, 0)) }) { Text("Начать обучение") }
+                Button(onClick = { onComplete(0, intArrayOf()) }) { Text("Начать обучение") }
             } else {
                 Text("Выбери перевод")
                 Surface(Modifier.fillMaxWidth(), shape = RoundedCornerShape(12.dp)) { HebrewText(entry.hebrew, Modifier.fillMaxWidth().padding(18.dp), 38) }
@@ -99,9 +99,10 @@ internal fun PlacementScreen(entries: List<VocabularyEntry>, onComplete: (Placem
                     Text(if (answer == question.correct) "Правильно" else "Правильный ответ: " + question.options[question.correct])
                     LaunchedEffect(level, index, answer) {
                         kotlinx.coroutines.delay(2000L)
-                        val nextScore = score + if (answer == question.correct) 1 else 0
-                        if (index == 4) onComplete(Placement.result(level, nextScore))
-                        else { score = nextScore; index++; answer = -1 }
+                        val next = answers.copyOf().apply { this[index] = answer }
+                        answers = next
+                        if (index == questions.lastIndex) onComplete(level, next)
+                        else { index++; answer = -1 }
                     }
                 }
             }

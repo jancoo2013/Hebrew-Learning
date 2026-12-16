@@ -29,6 +29,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import com.jancoo.hebrewlearning.asr.SpeechAttempt
+import com.jancoo.hebrewlearning.adaptive.ProgressStore
 import com.jancoo.hebrewlearning.data.*
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -67,7 +68,38 @@ private fun HebrewLearningApp(repository: CatalogRepository, speech: SpeechAttem
                               theme: Int, setTheme: (Int) -> Unit) {
     val context = LocalContext.current
     val prefs = remember { context.getSharedPreferences("heb_ui", android.content.Context.MODE_PRIVATE) }
+    // Completion in SQLite is authoritative for new placements. Existing completed
+    // installations retain their original level and history, without invented answers.
     var placed by rememberSaveable { mutableStateOf(prefs.getBoolean("placement_complete", false)) }
+    val progressStore = remember(context.applicationContext) { ProgressStore(context.applicationContext) }
+    var placementChecked by remember { mutableStateOf(false) }
+    var placementError by remember { mutableStateOf(false) }
+    var placementRetry by rememberSaveable { mutableIntStateOf(0) }
+    var placementPending by rememberSaveable { mutableStateOf<IntArray?>(null) }
+    var placementAt by rememberSaveable { mutableLongStateOf(0L) }
+    LaunchedEffect(placed, placementPending, placementRetry) {
+        if (placed) return@LaunchedEffect
+        val pending = placementPending
+        val saved = withContext(Dispatchers.IO) {
+            runCatching {
+                val result = if (pending == null) progressStore.readPlacementResult()
+                else progressStore.completePlacement(
+                    PlacementSubmission.fromAnswers(pending[0], pending.copyOfRange(1, pending.size), placementAt)
+                )
+                if (result != null) {
+                    check(prefs.edit().putInt("placement_level", result.selectedLevel)
+                        .putInt("placement_score", result.correct)
+                        .putInt("placement_band", result.suggestedBand)
+                        .putBoolean("placement_complete", true).commit()) { "Placement cache write failed" }
+                }
+                result
+            }
+        }
+        if (saved.isSuccess) {
+            if (saved.getOrNull() != null) placed = true
+            else placementChecked = true
+        } else placementError = true
+    }
     var destination by rememberSaveable { mutableStateOf(Destination.Study) }
     var diagnosticsOpen by rememberSaveable { mutableStateOf(false) }
     var categoryId by rememberSaveable { mutableStateOf<String?>(null) }
@@ -86,15 +118,26 @@ private fun HebrewLearningApp(repository: CatalogRepository, speech: SpeechAttem
     if (!placed) {
         Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
             Box(Modifier.fillMaxSize().safeDrawingPadding()) {
-                when (val current = state) {
-                    is CatalogState.Ready -> PlacementScreen(current.catalog.entries) { result ->
-                        prefs.edit().putInt("placement_level", result.selectedLevel).putInt("placement_score", result.correct)
-                            .putInt("placement_band", result.suggestedBand).putBoolean("placement_complete", true).apply()
-                        placed = true
+                when {
+                    placementError -> Column(Modifier.fillMaxSize().padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Text("Не удалось сохранить или восстановить результаты начальной проверки.")
+                        Button(onClick = { placementError = false; placementRetry++ }) { Text("Повторить") }
                     }
-                    CatalogState.Loading -> CatalogStatus(R.string.catalog_loading)
-                    CatalogState.Unavailable -> CatalogStatus(R.string.catalog_unavailable) { loadAttempt++ }
-                    CatalogState.Invalid -> CatalogStatus(R.string.catalog_invalid) { loadAttempt++ }
+                    !placementChecked || placementPending != null -> Column(Modifier.fillMaxSize().padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        CircularProgressIndicator()
+                        Text(if (placementPending != null) "Сохраняем результаты…" else "Проверяем сохранённые данные…")
+                    }
+                    else -> when (val current = state) {
+                        is CatalogState.Ready -> PlacementScreen(current.catalog.entries) { level, answers ->
+                            if (placementPending == null) {
+                                placementAt = System.currentTimeMillis()
+                                placementPending = intArrayOf(level) + answers
+                            }
+                        }
+                        CatalogState.Loading -> CatalogStatus(R.string.catalog_loading)
+                        CatalogState.Unavailable -> CatalogStatus(R.string.catalog_unavailable) { loadAttempt++ }
+                        CatalogState.Invalid -> CatalogStatus(R.string.catalog_invalid) { loadAttempt++ }
+                    }
                 }
             }
         }
