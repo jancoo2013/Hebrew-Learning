@@ -168,9 +168,14 @@ private fun HebrewLearningApp(repository: CatalogRepository, speech: SpeechAttem
                                 Destination.Study -> {
                                     val category = catalog.categories.firstOrNull { it.id == categoryId }
                                     if (category == null) CategoryList(catalog.categories) { categoryId = it }
-                                    else key(category.id) { StudySession(category, catalog.entries.filter { it.categoryId == category.id }, speech, canRecord) { categoryId = null } }
+                                    else key(category.id) {
+                                        StudySession(
+                                            category, catalog.entries.filter { it.categoryId == category.id },
+                                            speech, canRecord, catalog.difficultyBands,
+                                        ) { categoryId = null }
+                                    }
                                 }
-                                Destination.Assessment -> AssessmentScreen(catalog.entries, speech, canRecord)
+                                Destination.Assessment -> AssessmentScreen(catalog.entries, speech, canRecord, catalog.difficultyBands)
                                 Destination.Dictionary -> {
                                     val entry = catalog.entries.firstOrNull { it.id == dictionaryId }
                                     val category = catalog.categories.firstOrNull { it.id == entry?.categoryId }

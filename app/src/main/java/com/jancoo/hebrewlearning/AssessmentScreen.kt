@@ -31,14 +31,25 @@ import java.util.UUID
 import kotlin.random.Random
 
 @Composable
-internal fun AssessmentScreen(entries: List<VocabularyEntry>, speech: SpeechAttempt, canRecord: () -> Boolean) {
+internal fun AssessmentScreen(
+    entries: List<VocabularyEntry>,
+    speech: SpeechAttempt,
+    canRecord: () -> Boolean,
+    difficultyBands: Map<String, Int>,
+) {
     if (entries.isEmpty()) { Text("Нет слов для проверки"); return }
     val context = LocalContext.current
     val store = remember(context.applicationContext) { ProgressStore(context.applicationContext) }
     val byId = remember(entries) { entries.associateBy { it.id } }
     // Full recognition bank is independent of the five-question placement test.
     val bank = remember(entries) { RecognitionBank.questions(entries) }
-    val preferred = remember { Placement.preferredIds(context.getSharedPreferences("heb_ui", android.content.Context.MODE_PRIVATE).getInt("placement_band", 0)) }
+    val band = remember {
+        context.getSharedPreferences("heb_ui", android.content.Context.MODE_PRIVATE).getInt("placement_band", 0)
+    }
+    val preferred = remember(band) { Placement.preferredIds(band) }
+    val difficulty = remember(difficultyBands, band) {
+        difficultyBands.takeIf { it.isNotEmpty() }?.let { NewWordDifficulty(it, band) }
+    }
     var keys by rememberSaveable { mutableStateOf(arrayListOf<String>()) }
     var index by rememberSaveable { mutableIntStateOf(0) }
     var session by rememberSaveable { mutableStateOf(UUID.randomUUID().toString()) }
@@ -62,7 +73,12 @@ internal fun AssessmentScreen(entries: List<VocabularyEntry>, speech: SpeechAtte
     LaunchedEffect(session, retry) {
         if (keys.isEmpty()) {
             val planned = withContext(Dispatchers.IO) {
-                runCatching { AssessmentPlanner.plan(entries.map { it.id }, bank.keys, store.read(), preferred, System.currentTimeMillis(), lastWord) }
+                runCatching {
+                    AssessmentPlanner.plan(
+                        entries.map { it.id }, bank.keys, store.read(), preferred,
+                        System.currentTimeMillis(), lastWord, difficulty,
+                    )
+                }
             }
             if (planned.isSuccess) keys = ArrayList(planned.getOrThrow().map { it.key })
             else error = true

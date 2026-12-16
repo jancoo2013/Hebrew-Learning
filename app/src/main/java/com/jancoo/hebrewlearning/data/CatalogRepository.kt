@@ -32,6 +32,7 @@ data class VocabularyCategory(
 data class Catalog(
     val categories: List<VocabularyCategory>,
     val entries: List<VocabularyEntry>,
+    val difficultyBands: Map<String, Int> = emptyMap(),
 )
 
 sealed interface CatalogState {
@@ -59,6 +60,28 @@ class CatalogRepository(private val openAsset: (String) -> InputStream) {
             it.readText()
         }
         return requireNotNull(Json.parseToJsonElement(text) as? JsonObject)
+    }
+
+    private fun loadDifficulty(entryIds: Set<String>): Map<String, Int> = try {
+        val metadata = readObject("hebrew-word-difficulty.json")
+        require(metadata["schema_version"] == JsonPrimitive(1))
+        require(metadata.requiredText("language") == "he")
+        val records = requireNotNull(metadata["entries"] as? JsonArray)
+        val bands = buildMap {
+            for (record in records) {
+                val entry = requireNotNull(record as? JsonObject)
+                val id = entry.requiredText("id")
+                val value = requireNotNull(entry["band"] as? JsonPrimitive)
+                val band = requireNotNull(value.intOrNull)
+                require(!value.isString && band in 1..6 && put(id, band) == null)
+            }
+        }
+        require(bands.keys == entryIds)
+        bands
+    } catch (_: IOException) {
+        emptyMap()
+    } catch (_: IllegalArgumentException) {
+        emptyMap()
     }
 
     private fun parseCatalog(vocabulary: JsonObject, palette: JsonObject): Catalog {
@@ -97,7 +120,7 @@ class CatalogRepository(private val openAsset: (String) -> InputStream) {
                 wordCount = counts[id] ?: 0,
             )
         }
-        return Catalog(categories, entries)
+        return Catalog(categories, entries, loadDifficulty(entryIds))
     }
 }
 

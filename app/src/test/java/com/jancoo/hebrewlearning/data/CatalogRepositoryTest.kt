@@ -12,6 +12,7 @@ import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class CatalogRepositoryTest {
@@ -173,19 +174,70 @@ class CatalogRepositoryTest {
         assertEquals(CatalogState.Invalid, repository(paletteData = malformed).load())
     }
 
+    @Test
+    fun difficultyCoversEveryStableIdExactlyOnceWithValidBands() {
+        val catalog = loadCatalog()
+        assertEquals(300, catalog.difficultyBands.size)
+        assertEquals(catalog.entries.map { it.id }.toSet(), catalog.difficultyBands.keys)
+        assertEquals((1..6).toSet(), catalog.difficultyBands.values.toSet())
+        for (category in catalog.entries.groupBy { it.categoryId }.values) {
+            assertTrue(category.map { catalog.difficultyBands.getValue(it.id) }.distinct().size > 1)
+        }
+    }
+
+    @Test
+    fun loadsDifficultyIndependentlyOfVocabularyOrderCategoryAndRecordOrder() {
+        val changed = entriesChanged { entries ->
+            (listOf(JsonObject(entries.first().jsonObject + ("category" to JsonPrimitive("food_drink")))) +
+                entries.drop(1)).reversed()
+        }
+        val metadata = File(assets, "hebrew-word-difficulty.json").readText()
+        val reordered = difficultyChanged(metadata) { it.reversed() }
+        val actual = (repository(changed, difficultyData = reordered).load() as CatalogState.Ready).catalog
+        assertEquals(loadCatalog().difficultyBands, actual.difficultyBands)
+    }
+
+    @Test
+    fun missingOrMalformedDifficultyPreservesTheCatalog() {
+        val metadata = File(assets, "hebrew-word-difficulty.json").readText()
+        val invalidRecords = listOf(
+            difficultyChanged(metadata) { it.drop(1) },
+            difficultyChanged(metadata) { listOf(it[1]) + it.drop(1) },
+            difficultyChanged(metadata) { listOf(JsonObject(it.first().jsonObject + ("id" to JsonPrimitive("he-301")))) + it.drop(1) },
+            difficultyChanged(metadata) { listOf(JsonObject(it.first().jsonObject + ("band" to JsonPrimitive(7)))) + it.drop(1) },
+            difficultyChanged(metadata) { listOf(JsonObject(it.first().jsonObject + ("band" to JsonPrimitive("1")))) + it.drop(1) },
+        )
+        val expected = loadCatalog().copy(difficultyBands = emptyMap())
+        for (invalid in invalidRecords + "{") {
+            assertEquals(CatalogState.Ready(expected), repository(difficultyData = invalid).load())
+        }
+        val missing = CatalogRepository { name ->
+            if (name == "hebrew-word-difficulty.json") throw FileNotFoundException(name)
+            File(assets, name).inputStream()
+        }
+        assertEquals(CatalogState.Ready(expected), missing.load())
+    }
+
+    private fun difficultyChanged(text: String, transform: (JsonArray) -> List<JsonElement>): String {
+        val root = Json.parseToJsonElement(text).jsonObject
+        return JsonObject(root + ("entries" to JsonArray(transform(root.getValue("entries").jsonArray)))).toString()
+    }
+
     private fun loadCatalog(vocabularyData: JsonObject? = null): Catalog =
         (repository(vocabularyData).load() as CatalogState.Ready).catalog
 
     private fun repository(
         vocabularyData: JsonObject? = null,
         paletteData: JsonObject? = null,
+        difficultyData: String? = null,
     ) = CatalogRepository { name ->
         val override = when (name) {
-            "hebrew-core-300.json" -> vocabularyData
-            "card-style.json" -> paletteData
+            "hebrew-core-300.json" -> vocabularyData?.toString()
+            "card-style.json" -> paletteData?.toString()
+            "hebrew-word-difficulty.json" -> difficultyData
             else -> error("Unexpected asset: $name")
         }
-        override?.toString()?.byteInputStream() ?: File(assets, name).inputStream()
+        override?.byteInputStream() ?: File(assets, name).inputStream()
     }
 
     private fun entriesChanged(transform: (JsonArray) -> List<JsonElement>): JsonObject {

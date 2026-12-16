@@ -27,6 +27,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.jancoo.hebrewlearning.adaptive.NewWordDifficulty
 import com.jancoo.hebrewlearning.asr.SpeechAttempt
 import com.jancoo.hebrewlearning.data.VocabularyCategory
 import com.jancoo.hebrewlearning.data.VocabularyEntry
@@ -147,12 +148,24 @@ internal fun DictionaryDetail(entry: VocabularyEntry, category: VocabularyCatego
 }
 
 @Composable
-internal fun StudySession(category: VocabularyCategory, entries: List<VocabularyEntry>, speech: SpeechAttempt, canRecord: () -> Boolean, onDone: () -> Unit) {
+internal fun StudySession(
+    category: VocabularyCategory,
+    entries: List<VocabularyEntry>,
+    speech: SpeechAttempt,
+    canRecord: () -> Boolean,
+    difficultyBands: Map<String, Int>,
+    onDone: () -> Unit,
+) {
     if (entries.isEmpty()) { Text("Нет слов в категории"); return }
     val context = LocalContext.current
     val prefs = remember { context.getSharedPreferences("heb_ui", android.content.Context.MODE_PRIVATE) }
     val store = remember(context.applicationContext) { com.jancoo.hebrewlearning.adaptive.ProgressStore(context.applicationContext) }
     val band = prefs.getInt("placement_band", 0)
+    val difficulty = remember(difficultyBands, band) {
+        difficultyBands.takeIf { it.isNotEmpty() }?.let {
+            NewWordDifficulty(it, band)
+        }
+    }
     val preferred = remember(band) { Placement.preferredIds(band) }
     val byId = remember(entries) { entries.associateBy { it.id } }
     val originalOrder = remember(entries, preferred) { entries.sortedBy { when { it.id in preferred -> 0; it.id in cardReferences -> 1; else -> 2 } }.map { it.id } }
@@ -182,7 +195,7 @@ internal fun StudySession(category: VocabularyCategory, entries: List<Vocabulary
                         val rotated = originalOrder.drop(legacy) + originalOrder.take(legacy)
                         com.jancoo.hebrewlearning.adaptive.StudyPlanner.plan(
                             rotated, store.read(), viewed, preferred, System.currentTimeMillis(),
-                            prefs.getString("study_last_" + category.id, null)
+                            prefs.getString("study_last_" + category.id, null), difficulty
                         )
                     }
                 }

@@ -15,54 +15,74 @@ internal data class ReviewTask(val wordId: String, val skill: Skill) {
  * No image, listening, context or pronunciation grades until suitable assets exist. */
 internal object AssessmentPlanner {
     fun plan(ids: List<String>, choiceIds: Set<String>, history: List<Evidence>,
-             preferred: Set<String>, now: Long, lastWord: String? = null): List<ReviewTask> {
+             preferred: Set<String>, now: Long, lastWord: String? = null,
+             difficulty: NewWordDifficulty? = null): List<ReviewTask> {
         val states = ReviewPolicy.states(history)
         val candidates = ids.distinct().map { id ->
             val recognition = states[id to Skill.RECOGNITION]
             val recall = states[id to Skill.RECALL]
-            val skill = if (id !in choiceIds) Skill.RECALL
-                else if (recognition == null || (recognition.dueMs <= now &&
-                    (recall == null || recognition.dueMs <= recall.dueMs))) Skill.RECOGNITION
-                else Skill.RECALL
+            val skill = when {
+                id !in choiceIds -> Skill.RECALL
+                recall != null && recall.dueMs <= now && (recognition == null ||
+                    recognition.dueMs > now || recall.streak < recognition.streak ||
+                    (recall.streak == recognition.streak && recall.dueMs < recognition.dueMs)) -> Skill.RECALL
+                recognition == null || recognition.dueMs <= now -> Skill.RECOGNITION
+                else -> Skill.RECALL
+            }
             ReviewTask(id, skill)
         }
         val filtered = candidates.filter { it.wordId != lastWord }.ifEmpty { candidates }
         fun state(task: ReviewTask) = states[task.wordId to task.skill]
         val due = filtered.filter { state(it)?.let { s -> s.dueMs <= now } == true }
             .sortedWith(compareBy<ReviewTask> { state(it)!!.streak }.thenBy { state(it)!!.dueMs })
-        val fresh = filtered.filter { state(it) == null }
-            .sortedWith(compareBy<ReviewTask> { if (it.wordId in preferred) 0 else 1 }
-                .thenBy { if (it.skill == Skill.RECOGNITION) 0 else 1 })
+        val untested = filtered.filter { state(it) == null }
         val later = filtered.filter { state(it)?.let { s -> s.dueMs > now } == true }
             .sortedBy { state(it)!!.dueMs }
         // Reserve room for new tasks so weak words cannot monopolize all sessions.
         val newCount = if (due.isEmpty() && later.isEmpty()) 10 else 3
+        val fresh = if (difficulty == null) {
+            untested.sortedWith(compareBy<ReviewTask> { if (it.wordId in preferred) 0 else 1 }
+                .thenBy { if (it.skill == Skill.RECOGNITION) 0 else 1 })
+        } else {
+            val (known, unseen) = untested.partition {
+                val other = if (it.skill == Skill.RECOGNITION) Skill.RECALL else Skill.RECOGNITION
+                states.containsKey(it.wordId to other)
+            }
+            val unseenById = unseen.associateBy { it.wordId }
+            val knownSlots = if (known.isEmpty()) 0 else 1
+            known.take(knownSlots) +
+                difficulty.rank(unseenById.keys.toList(), states, newCount - knownSlots, history).map(unseenById::getValue) +
+                known.drop(knownSlots)
+        }
         val primary = due.take(10 - minOf(newCount, fresh.size))
         val ranked = primary + fresh.take(newCount) + due.drop(primary.size) + later + fresh.drop(newCount)
         val selected = ranked.take(10).toMutableList()
-        // Guarantee exposure to both supported modes if available, without duplicating words.
-        for (skill in listOf(Skill.RECALL, Skill.RECOGNITION)) {
-            val minimum = minOf(3, ranked.count { it.skill == skill }, selected.size / 2)
-            while (selected.count { it.skill == skill } < minimum) {
-                val alternative = ranked.firstOrNull { it.skill == skill && selected.none { s -> s.wordId == it.wordId } }
-                val replace = selected.indexOfLast { it.skill != skill }
-                if (replace < 0) break
-                if (alternative != null) selected[replace] = alternative
-                else break
-            }
-        }
-        // When every word has a translation question, fresh candidates normally
-        // prefer recognition. Reserve some spoken recall slots even in that case.
-        // Never change the first task or duplicate a word.
+        // Mix modes using the chosen words where possible. Preserve the first
+        // task and use non-due slots before changing lower-priority due slots.
         for (skill in listOf(Skill.RECALL, Skill.RECOGNITION)) {
             val eligibleCount = if (skill == Skill.RECALL) selected.size
-                else selected.count { it.wordId in choiceIds }
+                else ranked.count { it.wordId in choiceIds }
             val minimum = minOf(3, eligibleCount, selected.size / 2)
             while (selected.count { it.skill == skill } < minimum) {
-                val replace = (selected.lastIndex downTo 1).firstOrNull { i ->
-                    selected[i].skill != skill && (skill == Skill.RECALL || selected[i].wordId in choiceIds)
-                } ?: break
-                selected[replace] = selected[replace].copy(skill = skill)
+                val replaceable = (selected.lastIndex downTo 1).filter { selected[it].skill != skill }
+                val sameWord = replaceable.filter { next ->
+                    skill == Skill.RECALL || selected[next].wordId in choiceIds
+                }
+                val alternative = ranked.firstOrNull {
+                    it.skill == skill && selected.none { s -> s.wordId == it.wordId }
+                }
+                val convert = sameWord.firstOrNull { selected[it] !in due }
+                val swap = replaceable.firstOrNull { selected[it] !in due }
+                when {
+                    convert != null -> selected[convert] = selected[convert].copy(skill = skill)
+                    swap != null && alternative != null -> selected[swap] = alternative
+                    alternative != null && replaceable.isNotEmpty() -> selected[replaceable.first()] = alternative
+                    sameWord.isNotEmpty() -> {
+                        val i = sameWord.first()
+                        selected[i] = selected[i].copy(skill = skill)
+                    }
+                    else -> break
+                }
             }
         }
         // Keep the highest priority first; distribute the other mode throughout the session.

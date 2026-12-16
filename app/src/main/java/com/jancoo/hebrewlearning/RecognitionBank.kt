@@ -45,7 +45,7 @@ internal object RecognitionBank {
         return buildMap {
             for ((number, alternatives) in distractors) {
                 val entry = byId[id(number)] ?: continue
-                val wrong = alternatives.mapNotNull { byId[id(it)]?.translation }
+                val wrong = alternatives.asIterable().mapNotNull { byId[id(it)]?.translation }
                 val options = listOf(entry.translation) + wrong
                 if (options.size == 3 && options.distinct().size == 3 && options.none { it.isBlank() }) {
                     put(entry.id, PlacementQuestion(entry.id, options, 0))
