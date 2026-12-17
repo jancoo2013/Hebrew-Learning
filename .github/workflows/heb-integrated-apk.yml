@@ -17,7 +17,7 @@ jobs:
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
-          ref: 040954f7e5aa23587d4985b225c81bf01a028f26
+          ref: 3646e4ebf2f56cd3bdc4f5530eb5cbbc56c79fec
           persist-credentials: false
           path: source
       - name: Verify exact published source
@@ -25,8 +25,8 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          test "$(git -C source rev-parse HEAD)" = 040954f7e5aa23587d4985b225c81bf01a028f26
-          test "$(git -C source rev-parse 'HEAD^{tree}')" = b95a10c0c50069db925de439f74b3edd29383aa5
+          test "$(git -C source rev-parse HEAD)" = 3646e4ebf2f56cd3bdc4f5530eb5cbbc56c79fec
+          test "$(git -C source rev-parse 'HEAD^{tree}')" = 92c60448fca6bb4d66b721d882ffacd05baec501
           test -z "$(git -C source status --porcelain)"
           mkdir -p "$RUNNER_TEMP/heb-output"
           git -C source rev-parse HEAD > "$RUNNER_TEMP/heb-output/SOURCE-COMMIT.txt"
