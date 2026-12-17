@@ -5,7 +5,7 @@ package com.jancoo.hebrewlearning.adaptive
 internal object StudyPlanner {
     fun plan(ids: List<String>, history: List<Evidence>, viewedAt: Map<String, Long>,
              preferred: Set<String>, now: Long, lastWord: String? = null,
-             difficulty: NewWordDifficulty? = null): List<String> {
+             difficulty: NewWordDifficulty? = null, storyFocus: Set<String> = emptySet()): List<String> {
         val states = ReviewPolicy.states(history)
         val eligible = ids.distinct()
         val candidates = eligible.filter { it != lastWord }.ifEmpty { eligible }
@@ -35,10 +35,13 @@ internal object StudyPlanner {
         val newCount = if (review.isEmpty() && ordinary.isEmpty()) 10 else 3
         val fresh = difficulty?.rank(unseen, states, newCount, history)
             ?: unseen.sortedBy { if (it in preferred) 0 else 1 }
-        val first = review.take(10 - minOf(newCount, fresh.size))
+        val priority = StoryPolicy.promote(fresh, storyFocus, 2) { it }
+        val usedFocus = priority.take(newCount).count { it in storyFocus }
+        val priorityReview = StoryPolicy.promote(review, storyFocus, (2 - usedFocus).coerceAtLeast(0)) { it }
+        val first = priorityReview.take(10 - minOf(newCount, priority.size))
         // Fill available slots with other unseen words rather than repeat recently
         // viewed words merely to enforce a quota in a small category.
-        return (first + fresh.take(newCount) + review.drop(first.size) + ordinary +
-            fresh.drop(newCount) + deferred).take(10)
+        return (first + priority.take(newCount) + priorityReview.drop(first.size) + ordinary +
+            priority.drop(newCount) + deferred).take(10)
     }
 }

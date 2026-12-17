@@ -269,6 +269,7 @@ internal fun StudySession(
     speech: SpeechAttempt,
     canRecord: () -> Boolean,
     difficultyBands: Map<String, Int>,
+    allCatalogIds: Set<String> = difficultyBands.keys,
     onDone: () -> Unit,
 ) {
     if (entries.isEmpty()) { Text("Нет слов в категории"); return }
@@ -318,12 +319,16 @@ internal fun StudySession(
                         }.toMap()
                         val legacy = prefs.getInt("study_" + category.id, 0).coerceIn(0, originalOrder.lastIndex)
                         val rotated = originalOrder.drop(legacy) + originalOrder.take(legacy)
+                        val history = store.read()
+                        val now = System.currentTimeMillis()
+                        val ready = com.jancoo.hebrewlearning.adaptive.StoryReadiness.refresh(context, allCatalogIds, history)
+                        val focus = com.jancoo.hebrewlearning.adaptive.StoryPolicy.focus(allCatalogIds, history, ready, now)
                         com.jancoo.hebrewlearning.adaptive.StudyPlanner.plan(
-                            rotated, store.read(), viewed, preferred, System.currentTimeMillis(),
+                            rotated, history, viewed, preferred, now,
                             prefs.getString("study_last_" + category.id, null),
                             difficultyBands.takeIf { it.isNotEmpty() }?.let {
                                 NewWordDifficulty(it, bandForQueue, fixedTarget = bandForQueue)
-                            }
+                            }, focus
                         )
                     }
                 }

@@ -51,6 +51,7 @@ internal fun LearningHome(catalog: Catalog, onOpen: (String) -> Unit, onProgress
                 val prefs = context.getSharedPreferences("heb_ui", android.content.Context.MODE_PRIVATE)
                 val history = ProgressStore(context.applicationContext).read()
                 val valid = catalog.entries.map { it.id }.toSet()
+                StoryReadiness.refresh(context, valid, history)
                 val tested = history.filter {
                     it.wordId in valid && it.skill == Skill.RECOGNITION &&
                         it.outcome in setOf(Outcome.CORRECT, Outcome.INCORRECT)

@@ -46,6 +46,7 @@ internal fun AssessmentScreen(
     val context = LocalContext.current
     val store = remember(context.applicationContext) { ProgressStore(context.applicationContext) }
     val byId = remember(entries) { entries.associateBy { it.id } }
+    val catalogIds = remember(entries) { entries.map { it.id }.toSet() }
     // Full recognition bank is independent of the five-question placement test.
     val bank = remember(entries) { RecognitionBank.questions(entries) }
     val recallIds = remember(entries) { SpokenPromptEligibility.ids(entries) }
@@ -102,9 +103,13 @@ internal fun AssessmentScreen(
         if (keys.isEmpty()) {
             val planned = withContext(Dispatchers.IO) {
                 runCatching {
+                    val history = store.read()
+                    val now = System.currentTimeMillis()
+                    val ready = StoryReadiness.refresh(context, catalogIds, history)
                     AssessmentPlanner.plan(
-                        entries.map { it.id }, bank.keys, store.read(), difficultyBands.filterValues { it == level }.keys,
-                        System.currentTimeMillis(), lastWord, difficultyFor(level), recallIds,
+                        entries.map { it.id }, bank.keys, history, difficultyBands.filterValues { it == level }.keys,
+                        now, lastWord, difficultyFor(level), recallIds,
+                        StoryPolicy.focus(catalogIds, history, ready, now),
                     )
                 }
             }
@@ -142,12 +147,16 @@ internal fun AssessmentScreen(
         val saved = withContext(Dispatchers.IO) {
             runCatching {
                 check(store.appendOnce(receipt, event))
+                val history = store.read()
+                val now = System.currentTimeMillis()
+                val ready = StoryReadiness.refresh(context, catalogIds, history)
                 if (shouldReplan) {
                     val used = prefix.map { ReviewTask.fromKey(it).wordId }.toSet()
                     val available = entries.map { it.id }.filterNot { it in used }
                     val next = AssessmentPlanner.plan(
-                        available, bank.keys, store.read(), difficultyBands.filterValues { it == level }.keys,
-                        System.currentTimeMillis(), current.wordId, difficultyFor(level), recallIds,
+                        available, bank.keys, history, difficultyBands.filterValues { it == level }.keys,
+                        now, current.wordId, difficultyFor(level), recallIds,
+                        StoryPolicy.focus(catalogIds, history, ready, now),
                     ).take(remaining)
                     check(next.size == remaining) { "Not enough eligible tasks to preserve session length" }
                     ArrayList(prefix + next.map { it.key })

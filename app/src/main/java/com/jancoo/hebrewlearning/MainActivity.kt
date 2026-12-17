@@ -278,7 +278,7 @@ internal fun HebrewLearningApp(repository: CatalogRepository, speech: SpeechAtte
                                     else key(category.id) {
                                         StudySession(
                                             category, catalog.entries.filter { it.categoryId == category.id },
-                                            speech, canRecord, catalog.difficultyBands,
+                                            speech, canRecord, catalog.difficultyBands, catalog.entries.map { it.id }.toSet(),
                                         ) { categoryId = null }
                                     }
                                 }

@@ -16,12 +16,13 @@ internal data class ReviewTask(val wordId: String, val skill: Skill) {
 internal object AssessmentPlanner {
     fun plan(ids: List<String>, choiceIds: Set<String>, history: List<Evidence>,
              preferred: Set<String>, now: Long, lastWord: String? = null,
-             difficulty: NewWordDifficulty? = null, recallIds: Set<String> = ids.toSet()): List<ReviewTask> {
+             difficulty: NewWordDifficulty? = null, recallIds: Set<String> = ids.toSet(), storyFocus: Set<String> = emptySet()): List<ReviewTask> {
         val states = ReviewPolicy.states(history)
         val candidates = ids.distinct().filter { it in choiceIds || it in recallIds }.map { id ->
             val recognition = states[id to Skill.RECOGNITION]
             val recall = states[id to Skill.RECALL]
             val skill = when {
+                id in storyFocus && id in choiceIds -> Skill.RECOGNITION
                 id !in recallIds -> Skill.RECOGNITION
                 id !in choiceIds -> Skill.RECALL
                 recall != null && recall.dueMs <= now && (recognition == null ||
@@ -55,10 +56,13 @@ internal object AssessmentPlanner {
                 difficulty.rank(unseenById.keys.toList(), states, newCount - knownSlots, history).map(unseenById::getValue) +
                 known.drop(knownSlots)
         }
-        val primary = due.take(10 - minOf(newCount, fresh.size))
+        val priorityFresh = StoryPolicy.promote(fresh, storyFocus, 2) { it.wordId }
+        val usedFocus = priorityFresh.take(newCount).count { it.wordId in storyFocus }
+        val priorityDue = StoryPolicy.promote(due, storyFocus, (2 - usedFocus).coerceAtLeast(0)) { it.wordId }
+        val primary = priorityDue.take(10 - minOf(newCount, priorityFresh.size))
         // When due reviews and the reserved new slots do not fill the session,
         // discover untested knowledge before repeating already-confirmed skills early.
-        val ranked = primary + fresh.take(newCount) + due.drop(primary.size) + fresh.drop(newCount) + later
+        val ranked = primary + priorityFresh.take(newCount) + priorityDue.drop(primary.size) + priorityFresh.drop(newCount) + later
         val selected = ranked.take(10).toMutableList()
         // Mix modes using the chosen words where possible. Preserve the first
         // task and use non-due slots before changing lower-priority due slots.
