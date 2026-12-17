@@ -111,10 +111,14 @@ internal fun JourneyLevelScale(selfAssessment: Int?) {
                 ambientColor = colors.primary, spotColor = colors.primary)
             .clip(shape).background(colors.surfaceVariant)
             .border(1.dp, colors.outline, shape).padding(1.dp)) {
-            if (current > 0) Box(Modifier.fillMaxHeight().fillMaxWidth(current / 4f)
-                .clip(shape).background(Brush.verticalGradient(listOf(
-                    if (dark) Color(0xFFC4FAFF) else colors.primary,
-                    if (dark) Color(0xFF00C8F2) else colors.primary))))
+            // Highlight the selected declaration only: a continuous filled
+            // progress bar would falsely suggest measured language proficiency.
+            Row(Modifier.fillMaxSize()) {
+                repeat(4) { index ->
+                    Box(Modifier.weight(1f).fillMaxHeight().padding(horizontal = 1.dp)
+                        .clip(shape).background(if (current == index + 1) colors.primary else Color.Transparent))
+                }
+            }
         }
     }
 }

@@ -23,9 +23,16 @@ class SharedDifficultyPolicyTest {
         val fresh = ids.take(8).map { event(it, 600001, Outcome.CORRECT) }
         val current = DifficultyState(3, old.size)
         assertEquals(current, SharedDifficultyPolicy.evaluate(current, bands, old + fresh.take(3)))
-        val promoted = SharedDifficultyPolicy.evaluate(current, bands, old + fresh)
-        assertEquals(DifficultyState(4, 16), promoted)
-        assertEquals(promoted, SharedDifficultyPolicy.evaluate(promoted, bands, old + fresh))
+        val upperIds = (13..17).map { "he-" + it.toString().padStart(3, '0') }
+        val expanded = bands + upperIds.associateWith { 4 }
+        assertEquals(current, SharedDifficultyPolicy.evaluate(current, expanded, old + fresh))
+        val probes = upperIds.mapIndexed { index, id ->
+            event(id, 600002, if (index < 4) Outcome.CORRECT else Outcome.INCORRECT)
+        }
+        assertEquals(current, SharedDifficultyPolicy.evaluate(current, expanded, old + fresh + probes.take(4)))
+        val promoted = SharedDifficultyPolicy.evaluate(current, expanded, old + fresh + probes)
+        assertEquals(DifficultyState(4, 21), promoted)
+        assertEquals(promoted, SharedDifficultyPolicy.evaluate(promoted, expanded, old + fresh + probes))
     }
 
     @Test fun boundsAndSingleSteps() {

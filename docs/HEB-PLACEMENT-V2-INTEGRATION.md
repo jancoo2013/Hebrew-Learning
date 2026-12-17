@@ -13,3 +13,9 @@ Owner explicitly authorized integration of the expanded dictionary, question ban
 ## Verification status
 
 Static check of actual candidate data: 500 unique vocabulary IDs, 500 band records, 500 Kotlin question mappings matching the exported bank including all option IDs/text; no duplicate normalized answer parts. Category counts: {"home_objects":40,"food_drink":40,"verbs_basic":60,"communication":34,"relations":45,"verbs_daily":50,"people_health":50,"city_work_services":96,"time_numbers":35,"qualities_states":50}. Reference JS was checked previously. Android compilation, Gradle tests, screenshot captures and migration execution were **not run** in this task. Source is a candidate integration; not accepted as device-tested. No CI workflow changed or started, no APK built. Existing audio validation script remains the original 300-word reviewed recording-plan gate; the added 200 words do not have recorded samples. Release readiness needs revised audio/asset plan and independent linguistic review. Main branch not merged.
+
+## Integration hardening
+
+- Automatic training difficulty now requires both spaced current-band evidence and an actual next-band probe (at least five distinct words, or all words if fewer; 80% latest answers correct). This applies both at initialization and after assessments; manual adjustment is unchanged. Updated corresponding regression tests, not executed.
+- Four-step self-assessment scale highlights only the declared level, never fills a proficiency bar. Legacy retest can be cancelled without deleting history. Settings show the saved recommendation independently from preserved training difficulty.
+- Before any future APK build, update the separate CI branch's pinned source and 300-word APK checks to the new 500-word asset names/counts. No CI branch changes in this task.

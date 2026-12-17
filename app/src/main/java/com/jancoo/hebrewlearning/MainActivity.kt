@@ -109,6 +109,7 @@ internal fun HebrewLearningApp(repository: CatalogRepository, speech: SpeechAtte
     var placementRetry by rememberSaveable { mutableIntStateOf(0) }
     var placementPending by rememberSaveable { mutableStateOf<IntArray?>(null) }
     var placementAt by rememberSaveable { mutableLongStateOf(0L) }
+    var retakingPlacement by rememberSaveable { mutableStateOf(false) }
     var loadAttempt by rememberSaveable { mutableIntStateOf(0) }
     val state by produceState<CatalogState>(CatalogState.Loading, repository, loadAttempt) {
         value = withContext(Dispatchers.IO) { repository.load() }
@@ -148,7 +149,7 @@ internal fun HebrewLearningApp(repository: CatalogRepository, speech: SpeechAtte
             }
         }
         if (saved.isSuccess) {
-            if (saved.getOrNull() != null) { placementPending = null; placed = true }
+            if (saved.getOrNull() != null) { placementPending = null; retakingPlacement = false; placed = true }
             else placementChecked = true
         } else placementError = true
     }
@@ -169,6 +170,15 @@ internal fun HebrewLearningApp(repository: CatalogRepository, speech: SpeechAtte
         }
     }
     BackHandler(enabled = placed && (diagnosticsOpen || dictionaryOpen || dictionaryId != null || categoryId != null || destination != Destination.Study)) { back() }
+    fun cancelRetest() {
+        if (retakingPlacement && placementPending == null) {
+            retakingPlacement = false
+            placementError = false
+            placed = true
+            destination = Destination.Settings
+        }
+    }
+    BackHandler(enabled = !placed && retakingPlacement && placementPending == null) { cancelRetest() }
     if (!placed) {
         Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
             Box(Modifier.fillMaxSize().safeDrawingPadding()) {
@@ -185,7 +195,8 @@ internal fun HebrewLearningApp(repository: CatalogRepository, speech: SpeechAtte
                     else -> when (val current = state) {
                         is CatalogState.Ready -> if (!welcomeDone) WelcomeScreen(prefs.getString("learner_name", "").orEmpty()) { name ->
                             if (prefs.edit().putString("learner_name", name).putBoolean("welcome_complete", true).commit()) welcomeDone = true
-                        } else PlacementScreen(current.catalog.entries, current.catalog.difficultyBands) { level, wordNumbers, results ->
+                        } else PlacementScreen(current.catalog.entries, current.catalog.difficultyBands,
+                            onCancel = if (retakingPlacement) ({ cancelRetest() }) else null) { level, wordNumbers, results ->
                             if (placementPending == null) {
                                 placementAt = System.currentTimeMillis()
                                 placementPending = intArrayOf(level) + wordNumbers + results
@@ -241,6 +252,7 @@ internal fun HebrewLearningApp(repository: CatalogRepository, speech: SpeechAtte
                             speech.cancel()
                             placementPending = null; placementError = false; placementChecked = false
                             welcomeDone = true; categoryId = null; dictionaryId = null; dictionaryOpen = false
+                            retakingPlacement = true
                             destination = Destination.Study; placed = false
                         }) else null)
                     else -> when (val current = state) {
@@ -462,6 +474,17 @@ private fun SettingsContent(theme: Int, setTheme: (Int) -> Unit, openDiagnostics
                     Text(label, fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal)
                 }
             }
+        }
+        val placementPrefs = LocalContext.current.getSharedPreferences("heb_ui", android.content.Context.MODE_PRIVATE)
+        if (placementPrefs.getBoolean("placement_v2_complete", false)) DesignPanel {
+            Text("Начальная проверка словаря", fontWeight = FontWeight.Bold)
+            val recommended = placementPrefs.getInt("placement_band", 1).coerceIn(1, 6)
+            val confirmed = placementPrefs.getInt("placement_confirmed_band", 0)
+            Text("Рекомендуемая стартовая сложность: " + recommended + " из 6")
+            Text(if (confirmed == recommended) "Подтверждена короткой проверкой слов."
+                else "Предварительная рекомендация, не подтверждённый уровень.",
+                style = MaterialTheme.typography.bodySmall)
+            Text("Текущую сложность можно выбрать на главной странице.", style = MaterialTheme.typography.bodySmall)
         }
         if (onRetest != null) DesignPanel {
             Text("Начальная проверка", fontWeight = FontWeight.Bold)

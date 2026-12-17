@@ -57,6 +57,7 @@ internal fun HebrewText(text: String, modifier: Modifier = Modifier, size: Int =
 @Composable
 internal fun PlacementScreen(entries: List<VocabularyEntry>, difficultyBands: Map<String, Int>,
                              feedbackDelay: suspend (Long) -> Unit = { kotlinx.coroutines.delay(it) },
+                             onCancel: (() -> Unit)? = null,
                              onComplete: (Int, IntArray, IntArray) -> Unit) {
     var level by rememberSaveable { mutableIntStateOf(0) }
     var exampleIndices by rememberSaveable { mutableStateOf(Placement.newExampleIndices()) }
@@ -106,6 +107,7 @@ internal fun PlacementScreen(entries: List<VocabularyEntry>, difficultyBands: Ma
     LaunchedEffect(testing, index, quizIds) { placementScroll.scrollTo(0) }
     Column(Modifier.fillMaxSize().verticalScroll(placementScroll).padding(horizontal = 16.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
         if (!testing) {
+            if (onCancel != null) TextButton(onClick = onCancel) { Text("Отменить проверку") }
             DesignPanel {
                 Text("Какой у тебя уровень иврита?", Modifier.fillMaxWidth(), style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
                 Text("Выбери свой примерный уровень. Проверка подберёт сложность слов, но не присвоит уровень ульпана.", color = MaterialTheme.colorScheme.onSurfaceVariant)

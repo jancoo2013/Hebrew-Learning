@@ -66,10 +66,15 @@ class VocabularyDifficultyTest {
     fun spacedEvidenceRaisesOnlyAdjacentBandAndBandSixRemainsReachable() {
         val bandFive = ids.filter { bands[it] == 5 }.take(8)
         val history = repeated(bandFive)
-        assertEquals(5, target(4, repeated(ids.filter { bands[it] == 4 }.take(8))))
-        assertEquals(6, target(5, history))
+        fun probe(band: Int) = ids.filter { bands[it] == band }.take(5).map { correct(it, now) }
+        val four = repeated(ids.filter { bands[it] == 4 }.take(8))
+        assertEquals(4, target(4, four))
+        assertEquals(5, target(4, four + probe(5)))
+        assertEquals(5, target(5, history))
+        assertEquals(6, target(5, history + probe(6)))
         assertEquals(1, target(1, history))
-        assertEquals(2, target(1, repeated(ids.take(8))))
+        assertEquals(1, target(1, repeated(ids.take(8))))
+        assertEquals(2, target(1, repeated(ids.take(8)) + probe(2)))
         for (plan in plans(1, order = ids.takeLast(10))) {
             assertTrue(plan.isNotEmpty() && plan.all { bands[it] == 6 })
         }
@@ -96,7 +101,7 @@ class VocabularyDifficultyTest {
 
     @Test
     fun promotionRequiresEightyPercentConfirmedAndCanRecoverAfterErrors() {
-        val history = repeated(ids.take(8))
+        val history = repeated(ids.take(8)) + ids.filter { bands[it] == 2 }.take(5).map { correct(it, now) }
         val extra = ids.drop(8).take(2).map { correct(it, now) }
         assertEquals(2, target(1, history + extra))
         val wrong = Evidence(ids.first(), Skill.RECOGNITION, Prompt.TEXT_CHOICE, now, Outcome.INCORRECT)
@@ -109,7 +114,9 @@ class VocabularyDifficultyTest {
     fun smallBandUsesItsActualPopulation() {
         val small = mapOf(ids[0] to 5, ids[1] to 5, ids[2] to 6)
         val history = repeated(ids.take(2))
-        assertEquals(6, NewWordDifficulty(small, 5).targetBand(ReviewPolicy.states(history), history))
+        assertEquals(5, NewWordDifficulty(small, 5).targetBand(ReviewPolicy.states(history), history))
+        val probed = history + correct(ids[2], now)
+        assertEquals(6, NewWordDifficulty(small, 5).targetBand(ReviewPolicy.states(probed), probed))
         val wrong = Evidence(ids[2], Skill.RECOGNITION, Prompt.TEXT_CHOICE, now, Outcome.INCORRECT)
         assertEquals(5, NewWordDifficulty(small, 6).targetBand(ReviewPolicy.states(listOf(wrong)), listOf(wrong)))
     }

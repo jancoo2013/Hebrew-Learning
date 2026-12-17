@@ -29,9 +29,17 @@ internal object SharedDifficultyPolicy {
             it.outcome == Outcome.CORRECT &&
                 (states[it.wordId to Skill.RECOGNITION]?.streak ?: 0) >= 2
         }
+        val upper = history.drop(current.since).filter {
+            bands[it.wordId] == current.band + 1 && it.skill == Skill.RECOGNITION &&
+                it.prompt == Prompt.TEXT_CHOICE && it.outcome in setOf(Outcome.CORRECT, Outcome.INCORRECT)
+        }.associateBy { it.wordId }.values
+        val upperPopulation = bands.values.count { it == current.band + 1 }
+        val upperPassed = upperPopulation > 0 && upper.size >= minOf(5, upperPopulation) &&
+            upper.count { it.outcome == Outcome.CORRECT } * 5 >= upper.size * 4
         val next = when {
             current.band > 1 && recent.size >= minOf(5, population) && wrong * 5 >= recent.size * 3 -> current.band - 1
-            current.band < 6 && confirmed >= minOf(8, population) && confirmed * 5 >= recent.size * 4 -> current.band + 1
+            current.band < 6 && confirmed >= minOf(8, population) &&
+                confirmed * 5 >= recent.size * 4 && upperPassed -> current.band + 1
             else -> current.band
         }
         return if (next == current.band) current else DifficultyState(next, history.size)

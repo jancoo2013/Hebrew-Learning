@@ -36,11 +36,17 @@ internal class NewWordDifficulty(
             }
             return confirmed >= minOf(8, size) && confirmed * 5 >= tested.size * 4
         }
-        // Placement is a starting guess, never a floor. A failed upper-band
-        // probe blocks promotion into that band, not progress in easier bands.
+        fun upperPassed(band: Int): Boolean {
+            val size = population[band] ?: return false
+            val tested = byBand[band].orEmpty()
+            return tested.size >= minOf(5, size) &&
+                tested.count { it.outcome == Outcome.CORRECT } * 5 >= tested.size * 4
+        }
+        // Placement is a starting guess, never a floor. Advancing also requires
+        // distinct successful probes from the actual next band.
         var target = placementBand.coerceIn(1, 6)
         while (target > 1 && weak(target)) target--
-        while (target < 6 && strong(target) && !weak(target + 1)) target++
+        while (target < 6 && strong(target) && upperPassed(target + 1)) target++
         return target
     }
 
