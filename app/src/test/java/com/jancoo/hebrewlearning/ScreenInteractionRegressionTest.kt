@@ -134,8 +134,16 @@ class ScreenInteractionRegressionTest {
                 val question = bank.getValue(word.id)
                 chosen.add(word.id)
                 val correct = question.options[question.correct]
-                compose.onNodeWithText(correct).performScrollTo().performClick()
+                // This test controls the Compose clock to verify the feedback duration.
+                // Invoke the real selectable semantics action instead of injecting a touch
+                // event into a scrolling layout while its frame clock is stopped.
+                val correctOption = compose.onNode(hasText(correct) and isSelectable())
+                correctOption.performScrollTo()
+                correctOption.performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.OnClick) { action ->
+                    assertTrue("Displayed answer must accept the click", action())
+                }
                 compose.mainClock.advanceTimeBy(100)
+                compose.waitForIdle()
                 compose.onNodeWithText("Правильно").assertExists()
                 compose.onNodeWithText(correct).assertIsNotEnabled()
                 compose.mainClock.advanceTimeBy(1000)
