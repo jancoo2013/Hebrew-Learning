@@ -156,6 +156,7 @@ internal fun HebrewLearningApp(repository: CatalogRepository, speech: SpeechAtte
     var destination by rememberSaveable { mutableStateOf(Destination.Study) }
     var diagnosticsOpen by rememberSaveable { mutableStateOf(false) }
     var categoryId by rememberSaveable { mutableStateOf<String?>(null) }
+    var personalOpen by rememberSaveable { mutableStateOf(false) }
     var dictionaryId by rememberSaveable { mutableStateOf<String?>(null) }
     var dictionaryOpen by rememberSaveable { mutableStateOf(false) }
     val destinationState = rememberSaveableStateHolder()
@@ -165,11 +166,12 @@ internal fun HebrewLearningApp(repository: CatalogRepository, speech: SpeechAtte
             diagnosticsOpen -> diagnosticsOpen = false
             destination == Destination.Dictionary && dictionaryId != null -> dictionaryId = null
             destination == Destination.Dictionary && dictionaryOpen -> dictionaryOpen = false
+            personalOpen -> personalOpen = false
             categoryId != null -> categoryId = null
             else -> destination = Destination.Study
         }
     }
-    BackHandler(enabled = placed && (diagnosticsOpen || dictionaryOpen || dictionaryId != null || categoryId != null || destination != Destination.Study)) { back() }
+    BackHandler(enabled = placed && (diagnosticsOpen || dictionaryOpen || dictionaryId != null || categoryId != null || personalOpen || destination != Destination.Study)) { back() }
     fun cancelRetest() {
         if (retakingPlacement && placementPending == null) {
             retakingPlacement = false
@@ -211,7 +213,7 @@ internal fun HebrewLearningApp(repository: CatalogRepository, speech: SpeechAtte
         }
         return
     }
-    val learningHome = destination == Destination.Study && categoryId == null && !diagnosticsOpen
+    val learningHome = destination == Destination.Study && categoryId == null && !personalOpen && !diagnosticsOpen
     Scaffold(containerColor = MaterialTheme.colorScheme.background,
         topBar = {
             if (!learningHome) TopAppBar(title = {
@@ -224,17 +226,18 @@ internal fun HebrewLearningApp(repository: CatalogRepository, speech: SpeechAtte
                     }, fontWeight = FontWeight.Bold)
                 }
             }, navigationIcon = {
-                if (categoryId != null || dictionaryOpen || dictionaryId != null || diagnosticsOpen) TextButton(onClick = { back() }) { Text("Назад") }
+                if (personalOpen || categoryId != null || dictionaryOpen || dictionaryId != null || diagnosticsOpen) TextButton(onClick = { back() }) { Text("Назад") }
             }, colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.background))
         },
         bottomBar = {
             SquareNavigation(destination) { tab ->
-                if (destination != tab || diagnosticsOpen || (tab == Destination.Dictionary && dictionaryOpen)) {
+                if (destination != tab || personalOpen || diagnosticsOpen || (tab == Destination.Dictionary && dictionaryOpen)) {
                     speech.cancel()
                     diagnosticsOpen = false
                     dictionaryId = null
                     dictionaryOpen = false
                     categoryId = null
+                    personalOpen = false
                     destination = tab
                 }
             }
@@ -264,7 +267,8 @@ internal fun HebrewLearningApp(repository: CatalogRepository, speech: SpeechAtte
                             when (destination) {
                                 Destination.Study -> {
                                     val category = catalog.categories.firstOrNull { it.id == categoryId }
-                                    if (category == null) LearningHome(
+                                    if (personalOpen) PersonalLessonScreen(catalog, speech, canRecord) { personalOpen = false }
+                                    else if (category == null) LearningHome(
                                         catalog = catalog,
                                         onOpen = { categoryId = it },
                                         onProgress = {
@@ -274,6 +278,7 @@ internal fun HebrewLearningApp(repository: CatalogRepository, speech: SpeechAtte
                                             destination = Destination.Dictionary
                                         },
                                         onSettings = { speech.cancel(); destination = Destination.Settings },
+                                        onPersonal = { personalOpen = true },
                                     )
                                     else key(category.id) {
                                         StudySession(

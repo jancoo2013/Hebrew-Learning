@@ -275,7 +275,7 @@ internal fun AssessmentScreen(
 }
 
 @Composable
-private fun RecognitionQuestion(entry: VocabularyEntry, question: PlacementQuestion, seed: Int, finish: (Outcome) -> Unit) {
+internal fun RecognitionQuestion(entry: VocabularyEntry, question: PlacementQuestion, seed: Int, finish: (Outcome) -> Unit) {
     val correct = question.options[question.correct]
     val options = remember(question, seed) { question.options.shuffled(Random(seed)) }
     var selected by rememberSaveable { mutableStateOf<String?>(null) }
@@ -297,7 +297,7 @@ private fun RecognitionQuestion(entry: VocabularyEntry, question: PlacementQuest
 }
 
 @Composable
-private fun RecallQuestion(entry: VocabularyEntry, speech: SpeechAttempt, canRecord: () -> Boolean, finish: (Outcome) -> Unit) {
+internal fun RecallQuestion(entry: VocabularyEntry, speech: SpeechAttempt, canRecord: () -> Boolean, finish: (Outcome) -> Unit) {
     var state by remember { mutableStateOf<SpeechAttempt.State?>(null) }
     var attempts by rememberSaveable { mutableIntStateOf(0) }
     var matched by rememberSaveable { mutableStateOf(false) }

@@ -106,6 +106,20 @@ internal object RecognitionBank {
 
     private fun id(number: Int) = "he-" + number.toString().padStart(3, '0')
 
+    fun reverseQuestions(entries: List<VocabularyEntry>): Map<String, PlacementQuestion> {
+        val byId = entries.associateBy { it.id }
+        return buildMap {
+            for ((number, alternatives) in distractors) {
+                val entry = byId[id(number)] ?: continue
+                val wrong = alternatives.asIterable().mapNotNull { byId[id(it)]?.hebrew }
+                val options = listOf(entry.hebrew) + wrong
+                if (options.size == 3 && options.distinct().size == 3 && options.none { it.isBlank() }) {
+                    put(entry.id, PlacementQuestion(entry.id, options, 0))
+                }
+            }
+        }
+    }
+
     fun questions(entries: List<VocabularyEntry>): Map<String, PlacementQuestion> {
         val byId = entries.associateBy { it.id }
         return buildMap {

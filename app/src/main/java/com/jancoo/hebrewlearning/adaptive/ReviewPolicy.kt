@@ -2,7 +2,7 @@ package com.jancoo.hebrewlearning.adaptive
 
 /** HEB-06A: evidence is skill-specific. No audio or speech transcript is retained. */
 internal enum class Skill { RECOGNITION, RECALL, CONTEXT, PRONUNCIATION }
-internal enum class Prompt { TEXT_CHOICE, RUSSIAN_TO_HEBREW, IMAGE_TO_HEBREW, LISTENING, CONTEXT, PRONUNCIATION }
+internal enum class Prompt { TEXT_CHOICE, REVERSE_CHOICE, RUSSIAN_TO_HEBREW, IMAGE_TO_HEBREW, LISTENING, CONTEXT, PRONUNCIATION }
 internal enum class Outcome { CORRECT, INCORRECT, HINTED, REVEALED, SKIPPED, SELF_REPORT, ASR_MATCH, TECHNICAL_RETRY }
 internal data class Evidence(
     val wordId: String, val skill: Skill, val prompt: Prompt,
@@ -15,7 +15,7 @@ internal data class Evidence(
         require(outcome != Outcome.HINTED || hint == 1)
         require(outcome != Outcome.REVEALED || hint == 2)
         require(outcome != Outcome.ASR_MATCH || skill == Skill.RECALL)
-        require(prompt != Prompt.TEXT_CHOICE || skill == Skill.RECOGNITION)
+        require(prompt !in setOf(Prompt.TEXT_CHOICE, Prompt.REVERSE_CHOICE) || skill == Skill.RECOGNITION)
     }
 }
 internal data class SkillState(

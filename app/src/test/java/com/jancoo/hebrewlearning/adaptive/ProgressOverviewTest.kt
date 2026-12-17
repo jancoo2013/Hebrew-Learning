@@ -33,6 +33,7 @@ class ProgressOverviewTest {
             recognition("he-001", 600_002, Outcome.INCORRECT))
         val result = ProgressOverview.from(ids, emptySet(), events)
         assertTrue(result.confirmed.isEmpty())
+        assertEquals(setOf("he-001"), result.learnedWords)
         assertEquals(setOf("he-001"), result.tested)
     }
 }

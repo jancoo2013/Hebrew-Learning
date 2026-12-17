@@ -7,8 +7,9 @@ internal data class ProgressOverview(
     val confirmed: Set<String>,
     val spokenMatches: Set<String>,
     val answers: Int,
+    val historicallyConfirmed: Set<String> = confirmed,
 ) {
-    val learnedWords: Set<String> get() = viewed + confirmed
+    val learnedWords: Set<String> get() = viewed + historicallyConfirmed
 
     companion object {
         fun from(ids: Set<String>, viewedIds: Set<String>, history: List<Evidence>): ProgressOverview {
@@ -19,7 +20,9 @@ internal data class ProgressOverview(
                 key.second == Skill.RECOGNITION && state.streak >= 2
             }.keys.map { it.first }.toSet()
             val spoken = events.filter { it.outcome == Outcome.ASR_MATCH }.map { it.wordId }.toSet()
-            return ProgressOverview(viewedIds.intersect(ids), tested, confirmed, spoken, events.size)
+            val attained = PersonalLessonPlanner.milestones(ids, viewedIds, events)
+            val historical = attained.filterValues { it == LearningMilestone.CONSOLIDATED }.keys
+            return ProgressOverview(viewedIds.intersect(ids), tested, confirmed, spoken, events.size, historical)
         }
     }
 }

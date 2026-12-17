@@ -37,13 +37,11 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
 private data class ResumeLesson(val category: VocabularyCategory, val completed: Int, val total: Int, val lastViewed: Long)
-private data class HomeProgress(val tested: Set<String>, val recognized: Set<String>, val resume: ResumeLesson?, val band: Int)
+private data class HomeProgress(val tested: Set<String>, val recognized: Set<String>, val resume: ResumeLesson?, val band: Int, val chapter: ChapterProgress)
 
 @Composable
-internal fun LearningHome(catalog: Catalog, onOpen: (String) -> Unit, onProgress: () -> Unit, onSettings: () -> Unit) {
+internal fun LearningHome(catalog: Catalog, onOpen: (String) -> Unit, onProgress: () -> Unit, onSettings: () -> Unit, onPersonal: () -> Unit = {}) {
     val context = LocalContext.current
-    val selfAssessment = context.getSharedPreferences("heb_ui", android.content.Context.MODE_PRIVATE)
-        .getInt("placement_level", 0).takeIf { it in 1..4 }
     var retry by remember { mutableIntStateOf(0) }
     val progress by produceState<Result<HomeProgress>?>(null, catalog, retry) {
         value = withContext(Dispatchers.IO) {
@@ -51,7 +49,7 @@ internal fun LearningHome(catalog: Catalog, onOpen: (String) -> Unit, onProgress
                 val prefs = context.getSharedPreferences("heb_ui", android.content.Context.MODE_PRIVATE)
                 val history = ProgressStore(context.applicationContext).read()
                 val valid = catalog.entries.map { it.id }.toSet()
-                StoryReadiness.refresh(context, valid, history)
+                val ready = StoryReadiness.refresh(context, valid, history)
                 val tested = history.filter {
                     it.wordId in valid && it.skill == Skill.RECOGNITION &&
                         it.outcome in setOf(Outcome.CORRECT, Outcome.INCORRECT)
@@ -69,7 +67,7 @@ internal fun LearningHome(catalog: Catalog, onOpen: (String) -> Unit, onProgress
                         queue.maxOf { prefs.getLong("viewed_" + it, 0L) })
                 }.maxByOrNull { it.lastViewed }
                 val band = SharedDifficultyStore(context.applicationContext).load(catalog.difficultyBands, history).band
-                HomeProgress(tested, recognized, resume, band)
+                HomeProgress(tested, recognized, resume, band, ChapterProgressPolicy.calculate(valid, recognized, ready))
             }
         }
     }
@@ -100,9 +98,15 @@ internal fun LearningHome(catalog: Catalog, onOpen: (String) -> Unit, onProgress
     Column(Modifier.fillMaxSize().verticalScroll(scroll).padding(bottom = 14.dp),
         verticalArrangement = Arrangement.spacedBy(if (dark) 7.dp else 12.dp)) {
         Column(Modifier.fillMaxWidth().padding(horizontal = if (dark) 10.dp else 16.dp), verticalArrangement = Arrangement.spacedBy(if (dark) 7.dp else 12.dp)) {
-            JourneyHeader(shownBand, onSettings, onDifficulty = { if (shownBand != null) difficultyOpen = true }, selfAssessment = selfAssessment)
+            JourneyHeader(shownBand, onSettings, onDifficulty = { if (shownBand != null) difficultyOpen = true }, chapter = current?.chapter)
             if (manualError) Text("Не удалось сохранить сложность. Попробуй ещё раз.", color = MaterialTheme.colorScheme.error)
-            JourneyScene(onWords = { scope.launch { categoriesRequester.bringIntoView() } })
+            Button(onClick = onPersonal, enabled = current != null, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
+                Text("Продолжить обучение", fontWeight = FontWeight.Bold)
+            }
+            JourneyScene(onWords = onPersonal, wordsActionLabel = "Слова — персональное обучение")
+            TextButton(onClick = { scope.launch { categoriesRequester.bringIntoView() } }, modifier = Modifier.fillMaxWidth()) {
+                Text("Самостоятельное обучение по категориям")
+            }
             ProgressPanel(catalog.entries.size, current, progress?.isFailure == true, dark, onProgress) { retry++ }
             current?.resume?.let { lesson ->
                 Surface(
@@ -115,7 +119,7 @@ internal fun LearningHome(catalog: Catalog, onOpen: (String) -> Unit, onProgress
                     Row(Modifier.padding(14.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                         Icon(painterResource(categoryIcon(lesson.category.id)), null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(30.dp))
                         Column(Modifier.weight(1f)) {
-                            Text("Продолжить занятие", fontWeight = FontWeight.Bold)
+                            Text("Продолжить занятие по категории", fontWeight = FontWeight.Bold)
                             Text(lesson.category.title + " · " + lesson.completed + "/" + lesson.total, style = MaterialTheme.typography.bodySmall)
                         }
                         Text("›", color = MaterialTheme.colorScheme.primary, fontSize = 28.sp)

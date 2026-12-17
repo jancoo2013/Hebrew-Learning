@@ -33,8 +33,9 @@ class AppNavigationRegressionTest {
             compose.waitUntil(30_000) { compose.onAllNodesWithText("Подробнее  ›").fetchSemanticsNodes().isNotEmpty() }
             compose.onNodeWithText("Мой путь в иврите").assertExists()
             compose.onNodeWithText("Сложность 2 из 6").assertExists()
-            compose.onNodeWithContentDescription("Самооценка: Бет").assertExists()
-            compose.onNodeWithContentDescription("Слова — открыть категории").performScrollTo().performClick()
+            compose.onNodeWithContentDescription("Прогресс до следующей главы").assertExists()
+            compose.onNodeWithText("Продолжить обучение").assertExists()
+            compose.onNodeWithText("Самостоятельное обучение по категориям").performScrollTo().performClick()
             compose.waitUntil(10_000) { compose.onAllNodesWithText("Категории слов").fetchSemanticsNodes().isNotEmpty() }
             compose.onNodeWithText("Категории слов").assertIsDisplayed()
             compose.onNodeWithText("Подробнее  ›").performScrollTo().performClick()

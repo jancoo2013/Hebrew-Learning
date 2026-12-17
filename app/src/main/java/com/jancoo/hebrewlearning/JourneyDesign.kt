@@ -34,7 +34,7 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.style.TextAlign
 
-internal val journeyLetters = listOf("א", "ב", "ג", "ד")
+import com.jancoo.hebrewlearning.adaptive.ChapterProgress
 
 /** Only the scenery is shaded. Content and controls are composed above it. */
 @Composable
@@ -64,7 +64,7 @@ internal fun JerusalemBackdrop(modifier: Modifier = Modifier, route: Boolean = f
 }
 
 @Composable
-internal fun JourneyHeader(band: Int?, onSettings: () -> Unit, onDifficulty: (() -> Unit)? = null, selfAssessment: Int? = null) {
+internal fun JourneyHeader(band: Int?, onSettings: () -> Unit, onDifficulty: (() -> Unit)? = null, chapter: ChapterProgress? = null) {
     val colors = MaterialTheme.colorScheme
     val dark = referenceDark()
     Column(Modifier.fillMaxWidth().statusBarsPadding().padding(top = 6.dp),
@@ -82,43 +82,29 @@ internal fun JourneyHeader(band: Int?, onSettings: () -> Unit, onDifficulty: (()
                 color = if (dark) Color(0xFFFFD237) else colors.primary, fontWeight = FontWeight.Bold)
             Text("›", color = colors.onSurface, fontSize = 23.sp)
         }
-        JourneyLevelScale(selfAssessment)
+        JourneyChapterScale(chapter)
     }
 }
 
-/** Four declared language levels; independent of task difficulty and mastery. */
+/** Measured chapter progress, independent of self-assessed ulpan level. */
 @Composable
-internal fun JourneyLevelScale(selfAssessment: Int?) {
+internal fun JourneyChapterScale(chapter: ChapterProgress?) {
     val colors = MaterialTheme.colorScheme
-    val dark = colors.background.luminance() < 0.2f
-    val current = selfAssessment?.takeIf { it in 1..4 } ?: 0
     val shape = RoundedCornerShape(8.dp)
-    Column(Modifier.fillMaxWidth().semantics { contentDescription = if (current == 0) "Самооценка уровня не указана" else "Самооценка: " + AdaptivePlacement.labels[current] },
+    val percent = chapter?.percent
+    Column(Modifier.fillMaxWidth().semantics { contentDescription = "Прогресс до следующей главы" },
         verticalArrangement = Arrangement.spacedBy(4.dp)) {
-        Text(if (current == 0) "Самооценка: не указана" else "Самооценка: " + AdaptivePlacement.labels[current],
-            style = MaterialTheme.typography.labelMedium, color = colors.onSurfaceVariant)
-        Row(Modifier.fillMaxWidth()) {
-            journeyLetters.forEachIndexed { i, letter ->
-                Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
-                    Text(letter, color = if (i + 1 == current) colors.primary else colors.onSurfaceVariant,
-                        fontSize = 21.sp, fontWeight = FontWeight.Bold)
-                    Box(Modifier.width(1.dp).height(5.dp).background(colors.outline))
-                }
-            }
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            Text(when {
+                chapter == null -> "Следующая глава истории"
+                chapter.nextEpisode == null -> "Все главы открыты"
+                else -> "Следующая глава: " + chapter.nextEpisode + " из 5"
+            }, Modifier.weight(1f), style = MaterialTheme.typography.labelMedium, color = colors.onSurfaceVariant)
+            Text(if (percent == null) "—" else "$percent%", color = colors.primary, fontWeight = FontWeight.Bold)
         }
-        Box(Modifier.fillMaxWidth().height(10.dp)
-            .shadow(if (dark && current > 0) 5.dp else 0.dp, shape, clip = false,
-                ambientColor = colors.primary, spotColor = colors.primary)
-            .clip(shape).background(colors.surfaceVariant)
+        Box(Modifier.fillMaxWidth().height(10.dp).clip(shape).background(colors.surfaceVariant)
             .border(1.dp, colors.outline, shape).padding(1.dp)) {
-            // Highlight the selected declaration only: a continuous filled
-            // progress bar would falsely suggest measured language proficiency.
-            Row(Modifier.fillMaxSize()) {
-                repeat(4) { index ->
-                    Box(Modifier.weight(1f).fillMaxHeight().padding(horizontal = 1.dp)
-                        .clip(shape).background(if (current == index + 1) colors.primary else Color.Transparent))
-                }
-            }
+            Box(Modifier.fillMaxHeight().fillMaxWidth((percent ?: 0) / 100f).clip(shape).background(colors.primary))
         }
     }
 }

@@ -99,7 +99,7 @@ internal fun ProgressSection(catalog: Catalog, dictionaryOpen: Boolean, dictiona
         }
         DesignPanel {
             Text("Изученные слова", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
-            Text("${overview.learnedWords.size} слов: просмотренные в обучении и подтверждённо знакомые по переводу.")
+            Text("${overview.learnedWords.size} слов: просмотренные в обучении и когда-либо подтверждённо знакомые по переводу.")
             Button(onClick = onDictionary, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
                 Text("Открыть словарь  ›")
             }

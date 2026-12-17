@@ -98,26 +98,26 @@ class ScreenInteractionRegressionTest {
         compose.onNodeWithText(reference.englishExample).assertDoesNotExist()
     }
 
-    @Test fun journeyShowsFourDeclaredLevelsAndOnlyWordsIsInteractive() {
-        var band by mutableIntStateOf(2)
+    @Test fun journeyShowsChapterProgressAndOnlyWordsIsInteractive() {
+        var chapter by mutableStateOf(com.jancoo.hebrewlearning.adaptive.ChapterProgress(2, 65))
         var dark by mutableStateOf(true)
         var clicks = 0
         compose.setContent {
             MaterialTheme(colorScheme = if (dark) darkColorScheme() else lightColorScheme()) {
                 Column {
-                    JourneyLevelScale(band)
+                    JourneyChapterScale(chapter)
                     JourneyScene(onWords = { clicks++ })
                 }
             }
         }
-        compose.onNodeWithContentDescription("Самооценка: Бет").assertExists()
-        assertEquals(listOf("א", "ב", "ג", "ד"), journeyLetters)
-        journeyLetters.forEach { compose.onNodeWithText(it).assertExists() }
+        compose.onNodeWithContentDescription("Прогресс до следующей главы").assertExists()
+        compose.onNodeWithText("65%").assertExists()
+        listOf("א", "ב", "ג", "ד").forEach { compose.onNodeWithText(it).assertDoesNotExist() }
         compose.onNodeWithText("Живой диалог").assertHasNoClickAction()
         compose.onNodeWithText("Фразы").assertHasNoClickAction()
         compose.onNodeWithContentDescription("Слова — открыть категории").performClick()
-        compose.runOnIdle { assertEquals(1, clicks); band = 4; dark = false }
-        compose.onNodeWithContentDescription("Самооценка: Далет").assertExists()
+        compose.runOnIdle { assertEquals(1, clicks); chapter = com.jancoo.hebrewlearning.adaptive.ChapterProgress(2, 64); dark = false }
+        compose.onNodeWithText("64%").assertExists()
         compose.onNodeWithText("Фразы").assertHasNoClickAction()
     }
 
