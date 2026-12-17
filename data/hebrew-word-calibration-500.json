@@ -4,8 +4,8 @@
   "language": "he",
   "translation_language": "ru",
   "source_commit": "a60125650106a6da09fd968041ae65a9421d5432",
-  "entry_count": 500,
-  "classification": "relative learning difficulty/priority in the expanded 500-word course, not formal proficiency",
+  "entry_count": 524,
+  "classification": "relative learning difficulty/priority in the expanded 500-word course, not formal proficiency; story-specific additions are editorial, not formal Alef certification",
   "tiers": {
     "1": "survival and immediate high-utility basics",
     "2": "routine everyday vocabulary",
@@ -4021,6 +4021,198 @@
       "previous_internal_band": null,
       "proposed_core_tier": 6,
       "corpus_exact_form_rank": 2027
+    },
+    {
+      "id": "he-501",
+      "he": "ללכת לאיבוד",
+      "ru": "потеряться; заблудиться",
+      "previous_internal_band": null,
+      "proposed_core_tier": 3,
+      "corpus_exact_form_rank": null
+    },
+    {
+      "id": "he-502",
+      "he": "לאן",
+      "ru": "куда",
+      "previous_internal_band": null,
+      "proposed_core_tier": 1,
+      "corpus_exact_form_rank": null
+    },
+    {
+      "id": "he-503",
+      "he": "אבוד",
+      "ru": "потерянный; затерянный",
+      "previous_internal_band": null,
+      "proposed_core_tier": 3,
+      "corpus_exact_form_rank": null
+    },
+    {
+      "id": "he-504",
+      "he": "מפה",
+      "ru": "карта (местности)",
+      "previous_internal_band": null,
+      "proposed_core_tier": 2,
+      "corpus_exact_form_rank": null
+    },
+    {
+      "id": "he-505",
+      "he": "חלום",
+      "ru": "сон; мечта",
+      "previous_internal_band": null,
+      "proposed_core_tier": 2,
+      "corpus_exact_form_rank": null
+    },
+    {
+      "id": "he-506",
+      "he": "חורבה",
+      "ru": "руина; развалина",
+      "previous_internal_band": null,
+      "proposed_core_tier": 4,
+      "corpus_exact_form_rank": null
+    },
+    {
+      "id": "he-507",
+      "he": "להוביל",
+      "ru": "вести; направлять",
+      "previous_internal_band": null,
+      "proposed_core_tier": 4,
+      "corpus_exact_form_rank": null
+    },
+    {
+      "id": "he-508",
+      "he": "כאן",
+      "ru": "здесь; тут",
+      "previous_internal_band": null,
+      "proposed_core_tier": 1,
+      "corpus_exact_form_rank": null
+    },
+    {
+      "id": "he-509",
+      "he": "לומר",
+      "ru": "сказать; говорить",
+      "previous_internal_band": null,
+      "proposed_core_tier": 2,
+      "corpus_exact_form_rank": null
+    },
+    {
+      "id": "he-510",
+      "he": "דווקא",
+      "ru": "именно; как раз",
+      "previous_internal_band": null,
+      "proposed_core_tier": 4,
+      "corpus_exact_form_rank": null
+    },
+    {
+      "id": "he-511",
+      "he": "קול",
+      "ru": "голос; звук",
+      "previous_internal_band": null,
+      "proposed_core_tier": 2,
+      "corpus_exact_form_rank": null
+    },
+    {
+      "id": "he-512",
+      "he": "כל",
+      "ru": "весь; каждый",
+      "previous_internal_band": null,
+      "proposed_core_tier": 1,
+      "corpus_exact_form_rank": null
+    },
+    {
+      "id": "he-513",
+      "he": "סיפור",
+      "ru": "рассказ; история",
+      "previous_internal_band": null,
+      "proposed_core_tier": 2,
+      "corpus_exact_form_rank": null
+    },
+    {
+      "id": "he-514",
+      "he": "מעט",
+      "ru": "немного; мало",
+      "previous_internal_band": null,
+      "proposed_core_tier": 2,
+      "corpus_exact_form_rank": null
+    },
+    {
+      "id": "he-515",
+      "he": "לספר",
+      "ru": "рассказывать",
+      "previous_internal_band": null,
+      "proposed_core_tier": 2,
+      "corpus_exact_form_rank": null
+    },
+    {
+      "id": "he-516",
+      "he": "יותר",
+      "ru": "больше; более",
+      "previous_internal_band": null,
+      "proposed_core_tier": 1,
+      "corpus_exact_form_rank": null
+    },
+    {
+      "id": "he-517",
+      "he": "לבד",
+      "ru": "один; в одиночестве",
+      "previous_internal_band": null,
+      "proposed_core_tier": 2,
+      "corpus_exact_form_rank": null
+    },
+    {
+      "id": "he-518",
+      "he": "מדבר",
+      "ru": "пустыня",
+      "previous_internal_band": null,
+      "proposed_core_tier": 3,
+      "corpus_exact_form_rank": null
+    },
+    {
+      "id": "he-519",
+      "he": "סוחר",
+      "ru": "торговец",
+      "previous_internal_band": null,
+      "proposed_core_tier": 4,
+      "corpus_exact_form_rank": null
+    },
+    {
+      "id": "he-520",
+      "he": "שיירה",
+      "ru": "караван; колонна",
+      "previous_internal_band": null,
+      "proposed_core_tier": 4,
+      "corpus_exact_form_rank": null
+    },
+    {
+      "id": "he-521",
+      "he": "סופה",
+      "ru": "буря; шторм",
+      "previous_internal_band": null,
+      "proposed_core_tier": 4,
+      "corpus_exact_form_rank": null
+    },
+    {
+      "id": "he-522",
+      "he": "למות",
+      "ru": "умирать; умереть",
+      "previous_internal_band": null,
+      "proposed_core_tier": 3,
+      "corpus_exact_form_rank": null
+    },
+    {
+      "id": "he-523",
+      "he": "להסתתר",
+      "ru": "прятаться; укрываться",
+      "previous_internal_band": null,
+      "proposed_core_tier": 4,
+      "corpus_exact_form_rank": null
+    },
+    {
+      "id": "he-524",
+      "he": "ארוך",
+      "ru": "длинный",
+      "previous_internal_band": null,
+      "proposed_core_tier": 2,
+      "corpus_exact_form_rank": null
     }
   ]
 }
