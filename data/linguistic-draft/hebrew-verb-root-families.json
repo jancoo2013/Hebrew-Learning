@@ -199,16 +199,16 @@
         "he-074"
       ],
       "member_ids": [
-        "he-074",
-        "he-540"
+        "he-074"
       ],
       "related_for_editorial_review": [
         "he-494"
       ],
       "notes": [
-        "אגדה is a conventional related noun but the speech-to-legend connection is less direct; introduce only after the basic verb."
+        "אגדה is a conventional related noun but the speech-to-legend connection is less direct; introduce only after the basic verb.",
+        "אגדה retained in vocabulary as standalone; no beginner root card attachment."
       ],
-      "status": "editorial_candidate"
+      "status": "single_card_exception"
     },
     {
       "family_id": "verb-family-013",
@@ -1553,8 +1553,8 @@
       ],
       "member_ids": [
         "he-460",
-        "he-369",
-        "he-661"
+        "he-661",
+        "he-680"
       ],
       "related_for_editorial_review": [],
       "notes": [
@@ -1625,7 +1625,7 @@
     },
     {
       "family_id": "verb-family-107",
-      "root": "חוב",
+      "root": "חיב",
       "verb_ids": [
         "he-465"
       ],

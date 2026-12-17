@@ -1,0 +1,6102 @@
+{
+  "schema_version": 1,
+  "status": "editorial_candidate_not_runtime",
+  "source_commit": "0bd4eec696022f97ba5cf4114a29f6b623a9bb1b",
+  "word_count": 680,
+  "word_metadata": [
+    {
+      "id": "he-001",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-002",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-003",
+      "he_niqqud": "לֶאֱכֹל",
+      "root": "אכל",
+      "binyan": "paal",
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-004",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-005",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-006",
+      "he_niqqud": "אַתְּ",
+      "root": null,
+      "binyan": null,
+      "source_status": "needs_review",
+      "verification": "editorial_selected",
+      "homograph_ids": [
+        "he-677"
+      ],
+      "assessment_mode": "context_only"
+    },
+    {
+      "id": "he-007",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-008",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-009",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-010",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-011",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-012",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-013",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-014",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-015",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-016",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-017",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-018",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-019",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-020",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-021",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-022",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-023",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-024",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-025",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-026",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-027",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-028",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-029",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-030",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-031",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-032",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-033",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-034",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-035",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-036",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-037",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-038",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-039",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-040",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-041",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-042",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "corrected",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-043",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-044",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-045",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-046",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-047",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-048",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-049",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-050",
+      "he_niqqud": "שָׁם",
+      "root": null,
+      "binyan": null,
+      "source_status": "needs_review",
+      "verification": "editorial_selected",
+      "homograph_ids": [
+        "he-678"
+      ],
+      "assessment_mode": "context_only"
+    },
+    {
+      "id": "he-051",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-052",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-053",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-054",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-055",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-056",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-057",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-058",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-059",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-060",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-061",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-062",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-063",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-064",
+      "he_niqqud": "לִהְיוֹת",
+      "root": "היה",
+      "binyan": "paal",
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-065",
+      "he_niqqud": "לַעֲשׂוֹת",
+      "root": "עשה",
+      "binyan": "paal",
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-066",
+      "he_niqqud": "לָלֶכֶת",
+      "root": "הלך",
+      "binyan": "paal",
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-067",
+      "he_niqqud": "לָבוֹא",
+      "root": "בוא",
+      "binyan": "paal",
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-068",
+      "he_niqqud": "לַחֲזֹר",
+      "root": "חזר",
+      "binyan": "paal",
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-069",
+      "he_niqqud": "לָצֵאת",
+      "root": "יצא",
+      "binyan": "paal",
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-070",
+      "he_niqqud": "לְהִכָּנֵס",
+      "root": "כנס",
+      "binyan": "nifal",
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-071",
+      "he_niqqud": "לִרְאוֹת",
+      "root": "ראה",
+      "binyan": "paal",
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-072",
+      "he_niqqud": "לִשְׁמֹעַ",
+      "root": "שמע",
+      "binyan": "paal",
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-073",
+      "he_niqqud": "לְדַבֵּר",
+      "root": "דבר",
+      "binyan": "piel",
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-074",
+      "he_niqqud": "לְהַגִּיד",
+      "root": "נגד",
+      "binyan": "hifil",
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-075",
+      "he_niqqud": "לִשְׁאֹל",
+      "root": "שאל",
+      "binyan": "paal",
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-076",
+      "he_niqqud": "לַעֲנוֹת",
+      "root": "ענה",
+      "binyan": "paal",
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-077",
+      "he_niqqud": "לָדַעַת",
+      "root": "ידע",
+      "binyan": "paal",
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-078",
+      "he_niqqud": "לְהָבִין",
+      "root": "בין",
+      "binyan": "hifil",
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-079",
+      "he_niqqud": "לַחְשֹׁב",
+      "root": "חשב",
+      "binyan": "paal",
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-080",
+      "he_niqqud": "לִרְצוֹת",
+      "root": "רצה",
+      "binyan": "paal",
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-081",
+      "he_niqqud": "לֶאֱהֹב",
+      "root": "אהב",
+      "binyan": "paal",
+      "source_status": "corrected",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-082",
+      "he_niqqud": "לִשְׁתּוֹת",
+      "root": "שתה",
+      "binyan": "paal",
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-083",
+      "he_niqqud": "לִישֹׁן",
+      "root": "ישן",
+      "binyan": "paal",
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-084",
+      "he_niqqud": "לָקוּם",
+      "root": "קום",
+      "binyan": "paal",
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-085",
+      "he_niqqud": "לָשֶׁבֶת",
+      "root": "ישב",
+      "binyan": "paal",
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-086",
+      "he_niqqud": "לַעֲמֹד",
+      "root": "עמד",
+      "binyan": "paal",
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-087",
+      "he_niqqud": "לָקַחַת",
+      "root": "לקח",
+      "binyan": "paal",
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-088",
+      "he_niqqud": "לָתֵת",
+      "root": "נתן",
+      "binyan": "paal",
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-089",
+      "he_niqqud": "לְהָבִיא",
+      "root": "בוא",
+      "binyan": "hifil",
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-090",
+      "he_niqqud": "לָשִׂים",
+      "root": "שים",
+      "binyan": "paal",
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-091",
+      "he_niqqud": "לִפְתֹּחַ",
+      "root": "פתח",
+      "binyan": "paal",
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-092",
+      "he_niqqud": "לִסְגֹּר",
+      "root": "סגר",
+      "binyan": "paal",
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-093",
+      "he_niqqud": "לַעֲבֹד",
+      "root": "עבד",
+      "binyan": "paal",
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-094",
+      "he_niqqud": "לִלְמֹד",
+      "root": "למד",
+      "binyan": "paal",
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-095",
+      "he_niqqud": "לִקְרֹא",
+      "root": "קרא",
+      "binyan": "paal",
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-096",
+      "he_niqqud": "לִכְתֹּב",
+      "root": "כתב",
+      "binyan": "paal",
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-097",
+      "he_niqqud": "לִקְנוֹת",
+      "root": "קנה",
+      "binyan": "paal",
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-098",
+      "he_niqqud": "לִמְכֹּר",
+      "root": "מכר",
+      "binyan": "paal",
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-099",
+      "he_niqqud": "לְשַׁלֵּם",
+      "root": "שלם",
+      "binyan": "piel",
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-100",
+      "he_niqqud": "לְקַבֵּל",
+      "root": "קבל",
+      "binyan": "piel",
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-101",
+      "he_niqqud": "לְחַכּוֹת",
+      "root": "חכה",
+      "binyan": "piel",
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-102",
+      "he_niqqud": "לְחַפֵּשׂ",
+      "root": "חפש",
+      "binyan": "piel",
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-103",
+      "he_niqqud": "לִמְצֹא",
+      "root": "מצא",
+      "binyan": "paal",
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-104",
+      "he_niqqud": "לְהַתְחִיל",
+      "root": "תחל",
+      "binyan": "hifil",
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-105",
+      "he_niqqud": "לְסַיֵּם",
+      "root": "סים",
+      "binyan": "piel",
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-106",
+      "he_niqqud": "לַעֲזֹר",
+      "root": "עזר",
+      "binyan": "paal",
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-107",
+      "he_niqqud": "לְהִשְׁתַּמֵּשׁ",
+      "root": "שמש",
+      "binyan": "hitpael",
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-108",
+      "he_niqqud": "לִנְסֹעַ",
+      "root": "נסע",
+      "binyan": "paal",
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-109",
+      "he_niqqud": "לִנְהֹג",
+      "root": "נהג",
+      "binyan": "paal",
+      "source_status": "corrected",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-110",
+      "he_niqqud": "לְהַגִּיעַ",
+      "root": "נגע",
+      "binyan": "hifil",
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-111",
+      "he_niqqud": "לַעֲבֹר",
+      "root": "עבר",
+      "binyan": "paal",
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-112",
+      "he_niqqud": "לְהִשָּׁאֵר",
+      "root": "שאר",
+      "binyan": "nifal",
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-113",
+      "he_niqqud": "לָגוּר",
+      "root": "גור",
+      "binyan": "paal",
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-114",
+      "he_niqqud": "לִחְיוֹת",
+      "root": "חיה",
+      "binyan": "paal",
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-115",
+      "he_niqqud": "לִזְכֹּר",
+      "root": "זכר",
+      "binyan": "paal",
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-116",
+      "he_niqqud": "לִשְׁכֹּחַ",
+      "root": "שכח",
+      "binyan": "paal",
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-117",
+      "he_niqqud": "לְהַרְגִּישׁ",
+      "root": "רגש",
+      "binyan": "hifil",
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-118",
+      "he_niqqud": "לְהַכִּיר",
+      "root": "נכר",
+      "binyan": "hifil",
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-119",
+      "he_niqqud": "לְהַרְאוֹת",
+      "root": "ראה",
+      "binyan": "hifil",
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-120",
+      "he_niqqud": "לִבְחֹר",
+      "root": "בחר",
+      "binyan": "paal",
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-121",
+      "he_niqqud": "לְשַׂחֵק",
+      "root": "שחק",
+      "binyan": "piel",
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-122",
+      "he_niqqud": "לְהִתְקַשֵּׁר",
+      "root": "קשר",
+      "binyan": "hitpael",
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-123",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-124",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-125",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-126",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-127",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-128",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-129",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-130",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-131",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-132",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-133",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-134",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-135",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-136",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-137",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-138",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-139",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-140",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-141",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-142",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-143",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-144",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-145",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-146",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-147",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-148",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-149",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-150",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-151",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-152",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-153",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-154",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-155",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-156",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-157",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-158",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-159",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-160",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-161",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-162",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-163",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-164",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-165",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-166",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-167",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-168",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-169",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-170",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-171",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-172",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-173",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-174",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-175",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-176",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-177",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-178",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-179",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-180",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-181",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-182",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-183",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-184",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-185",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-186",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-187",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-188",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-189",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-190",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-191",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-192",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-193",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-194",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-195",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-196",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-197",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-198",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-199",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-200",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-201",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-202",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-203",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-204",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-205",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-206",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-207",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-208",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-209",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-210",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-211",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-212",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-213",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-214",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-215",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-216",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-217",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-218",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-219",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-220",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-221",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-222",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-223",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-224",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-225",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-226",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-227",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-228",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-229",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-230",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-231",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-232",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-233",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-234",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-235",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-236",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-237",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-238",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-239",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-240",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-241",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-242",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-243",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-244",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-245",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-246",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-247",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-248",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-249",
+      "he_niqqud": "שְׁמוֹנָה",
+      "root": null,
+      "binyan": null,
+      "source_status": "needs_review",
+      "verification": "editorial_selected"
+    },
+    {
+      "id": "he-250",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-251",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-252",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-253",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-254",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-255",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-256",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-257",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-258",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-259",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-260",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-261",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-262",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-263",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-264",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-265",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-266",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-267",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-268",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-269",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-270",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-271",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-272",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-273",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-274",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-275",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-276",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-277",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-278",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-279",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-280",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-281",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "corrected",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-282",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-283",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-284",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-285",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-286",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-287",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-288",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-289",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-290",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-291",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-292",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-293",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-294",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-295",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-296",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-297",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-298",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-299",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-300",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-301",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-302",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-303",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-304",
+      "he_niqqud": "מַרְאָה",
+      "root": null,
+      "binyan": null,
+      "source_status": "corrected",
+      "verification": "editorial_selected"
+    },
+    {
+      "id": "he-305",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-306",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-307",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-308",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-309",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-310",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-311",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-312",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-313",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-314",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-315",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-316",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-317",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-318",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-319",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-320",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-321",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-322",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-323",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-324",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-325",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-326",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-327",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-328",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-329",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-330",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-331",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-332",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-333",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-334",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-335",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-336",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-337",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-338",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-339",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-340",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-341",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-342",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-343",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-344",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-345",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-346",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "corrected",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-347",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-348",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-349",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-350",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-351",
+      "he_niqqud": "לָרוּץ",
+      "root": "רוץ",
+      "binyan": "paal",
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-352",
+      "he_niqqud": "לִקְפֹּץ",
+      "root": "קפץ",
+      "binyan": "paal",
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-353",
+      "he_niqqud": "לִפֹּל",
+      "root": "נפל",
+      "binyan": "paal",
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-354",
+      "he_niqqud": "לְהָרִים",
+      "root": "רום",
+      "binyan": "hifil",
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-355",
+      "he_niqqud": "לְהוֹרִיד",
+      "root": "ירד",
+      "binyan": "hifil",
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-356",
+      "he_niqqud": "לִשְׁטֹף",
+      "root": "שטף",
+      "binyan": "paal",
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-357",
+      "he_niqqud": "לְנַקּוֹת",
+      "root": "נקה",
+      "binyan": "piel",
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-358",
+      "he_niqqud": "לְבַשֵּׁל",
+      "root": "בשל",
+      "binyan": "piel",
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-359",
+      "he_niqqud": "לֶאֱפוֹת",
+      "root": "אפה",
+      "binyan": "paal",
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-360",
+      "he_niqqud": "לַחְתֹּךְ",
+      "root": "חתך",
+      "binyan": "paal",
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-361",
+      "he_niqqud": "לִלְבֹּשׁ",
+      "root": "לבש",
+      "binyan": "paal",
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-362",
+      "he_niqqud": "לִנְעֹל",
+      "root": "נעל",
+      "binyan": "paal",
+      "source_status": "corrected",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-363",
+      "he_niqqud": "לְהַדְלִיק",
+      "root": "דלק",
+      "binyan": "hifil",
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-364",
+      "he_niqqud": "לְכַבּוֹת",
+      "root": "כבה",
+      "binyan": "piel",
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-365",
+      "he_niqqud": "לְתַקֵּן",
+      "root": "תקן",
+      "binyan": "piel",
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-366",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-367",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-368",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-369",
+      "he_niqqud": "הֲנָחָה",
+      "root": null,
+      "binyan": null,
+      "source_status": "needs_review",
+      "verification": "editorial_selected",
+      "homograph_ids": [
+        "he-680"
+      ],
+      "assessment_mode": "context_only"
+    },
+    {
+      "id": "he-370",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-371",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-372",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-373",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-374",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-375",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-376",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-377",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-378",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-379",
+      "he_niqqud": "חֲנָיָה",
+      "root": null,
+      "binyan": null,
+      "source_status": "corrected",
+      "verification": "editorial_selected"
+    },
+    {
+      "id": "he-380",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-381",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-382",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-383",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-384",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-385",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-386",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-387",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-388",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-389",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-390",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-391",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-392",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "corrected",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-393",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "corrected",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-394",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-395",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-396",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-397",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-398",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-399",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-400",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-401",
+      "he_niqqud": "לְהַסְבִּיר",
+      "root": "סבר",
+      "binyan": "hifil",
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-402",
+      "he_niqqud": "לְהַחְלִיט",
+      "root": "חלט",
+      "binyan": "hifil",
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-403",
+      "he_niqqud": "לְהַמְשִׁיךְ",
+      "root": "משך",
+      "binyan": "hifil",
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-404",
+      "he_niqqud": "לְהַפְסִיק",
+      "root": "פסק",
+      "binyan": "hifil",
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-405",
+      "he_niqqud": "לְהַצְלִיחַ",
+      "root": "צלח",
+      "binyan": "hifil",
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-406",
+      "he_niqqud": "לְנַסּוֹת",
+      "root": "נסה",
+      "binyan": "piel",
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-407",
+      "he_niqqud": "לְהַצִּיעַ",
+      "root": "יצע",
+      "binyan": "hifil",
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-408",
+      "he_niqqud": "לְהַסְכִּים",
+      "root": "סכם",
+      "binyan": "hifil",
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-409",
+      "he_niqqud": "לְסָרֵב",
+      "root": "סרב",
+      "binyan": "piel",
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-410",
+      "he_niqqud": "לְבַקֵּשׁ",
+      "root": "בקש",
+      "binyan": "piel",
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-411",
+      "he_niqqud": "לְהַזְמִין",
+      "root": "זמן",
+      "binyan": "hifil",
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-412",
+      "he_niqqud": "לְבַטֵּל",
+      "root": "בטל",
+      "binyan": "piel",
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-413",
+      "he_niqqud": "לִבְדֹּק",
+      "root": "בדק",
+      "binyan": "paal",
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-414",
+      "he_niqqud": "לְהַחְלִיף",
+      "root": "חלף",
+      "binyan": "hifil",
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-415",
+      "he_niqqud": "לְהַחְזִיר",
+      "root": "חזר",
+      "binyan": "hifil",
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-416",
+      "he_niqqud": "לִשְׁלֹחַ",
+      "root": "שלח",
+      "binyan": "paal",
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-417",
+      "he_niqqud": "לַחְתֹּם",
+      "root": "חתם",
+      "binyan": "paal",
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-418",
+      "he_niqqud": "לְמַלֵּא",
+      "root": "מלא",
+      "binyan": "piel",
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-419",
+      "he_niqqud": "לְהָכִין",
+      "root": "כון",
+      "binyan": "hifil",
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-420",
+      "he_niqqud": "לִשְׁמֹר",
+      "root": "שמר",
+      "binyan": "paal",
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-421",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-422",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-423",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-424",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-425",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-426",
+      "he_niqqud": "חַשְׁמַלַאי",
+      "root": null,
+      "binyan": null,
+      "source_status": "corrected",
+      "verification": "editorial_selected"
+    },
+    {
+      "id": "he-427",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-428",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-429",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-430",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-431",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-432",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-433",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-434",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-435",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-436",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-437",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-438",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-439",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-440",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-441",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-442",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-443",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-444",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-445",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-446",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "corrected",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-447",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-448",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-449",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-450",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-451",
+      "he_niqqud": "לְהַשְׁפִּיעַ",
+      "root": "שפע",
+      "binyan": "hifil",
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-452",
+      "he_niqqud": "לְהַשְׁווֹת",
+      "root": "שוה",
+      "binyan": "hifil",
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-453",
+      "he_niqqud": "לְהִתְמוֹדֵד",
+      "root": "מדד",
+      "binyan": "hitpael",
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-454",
+      "he_niqqud": "לְהִתְפַּתֵּחַ",
+      "root": "פתח",
+      "binyan": "hitpael",
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-455",
+      "he_niqqud": "לְהִשְׁתַּפֵּר",
+      "root": "שפר",
+      "binyan": "hitpael",
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-456",
+      "he_niqqud": "לְהִתְכַּוֵּן",
+      "root": "כון",
+      "binyan": "hitpael",
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-457",
+      "he_niqqud": "לְהִתְחַשֵּׁב",
+      "root": "חשב",
+      "binyan": "hitpael",
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-458",
+      "he_niqqud": "לְהַעֲרִיךְ",
+      "root": "ערך",
+      "binyan": "hifil",
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-459",
+      "he_niqqud": "לְהוֹכִיחַ",
+      "root": "יכח",
+      "binyan": "hifil",
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-460",
+      "he_niqqud": "לְהַנִּיחַ",
+      "root": "נוח",
+      "binyan": "hifil",
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-461",
+      "he_niqqud": "לְהַסִּיק",
+      "root": "נסק",
+      "binyan": "hifil",
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-462",
+      "he_niqqud": "לְהַבְחִין",
+      "root": "בחן",
+      "binyan": "hifil",
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-463",
+      "he_niqqud": "לְהִתְנַגֵּד",
+      "root": "נגד",
+      "binyan": "hitpael",
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-464",
+      "he_niqqud": "לְשַׁכְנֵעַ",
+      "root": "שכנע",
+      "binyan": "piel",
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-465",
+      "he_niqqud": "לְהִתְחַיֵּב",
+      "root": "חיב",
+      "binyan": "hitpael",
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-466",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-467",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-468",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-469",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-470",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-471",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-472",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-473",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-474",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-475",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-476",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-477",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-478",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-479",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-480",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-481",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-482",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-483",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-484",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-485",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-486",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-487",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-488",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-489",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-490",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-491",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-492",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-493",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-494",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-495",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-496",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-497",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-498",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-499",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-500",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-501",
+      "he_niqqud": "לָלֶכֶת לְאִבּוּד",
+      "root": "אבד",
+      "binyan": "verb_phrase",
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-502",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-503",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-504",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-505",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-506",
+      "he_niqqud": "חֻרְבָּה",
+      "root": null,
+      "binyan": null,
+      "source_status": "corrected",
+      "verification": "editorial_selected"
+    },
+    {
+      "id": "he-507",
+      "he_niqqud": "לְהוֹבִיל",
+      "root": "יבל",
+      "binyan": "hifil",
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-508",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-509",
+      "he_niqqud": "לוֹמַר",
+      "root": "אמר",
+      "binyan": "paal",
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-510",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-511",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-512",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-513",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-514",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-515",
+      "he_niqqud": "לְסַפֵּר",
+      "root": "ספר",
+      "binyan": "piel",
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-516",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-517",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-518",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-519",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-520",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-521",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-522",
+      "he_niqqud": "לָמוּת",
+      "root": "מות",
+      "binyan": "paal",
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-523",
+      "he_niqqud": "לְהִסְתַּתֵּר",
+      "root": "סתר",
+      "binyan": "hitpael",
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-524",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-525",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-526",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-527",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-528",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-529",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-530",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-531",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-532",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-533",
+      "he_niqqud": "הַחְזָרָה",
+      "root": null,
+      "binyan": null,
+      "source_status": "corrected",
+      "verification": "editorial_selected"
+    },
+    {
+      "id": "he-534",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-535",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-536",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-537",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-538",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-539",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-540",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-541",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-542",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-543",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-544",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-545",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-546",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-547",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-548",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-549",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-550",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-551",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-552",
+      "he_niqqud": "יַשְׁנוּנִי",
+      "root": null,
+      "binyan": null,
+      "source_status": "corrected",
+      "verification": "editorial_selected"
+    },
+    {
+      "id": "he-553",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-554",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-555",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-556",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-557",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-558",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-559",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-560",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-561",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-562",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-563",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-564",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-565",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-566",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-567",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-568",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-569",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-570",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-571",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-572",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-573",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-574",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-575",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-576",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-577",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-578",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-579",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-580",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-581",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-582",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-583",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-584",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-585",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-586",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-587",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-588",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-589",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-590",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-591",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-592",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-593",
+      "he_niqqud": "שִׁכְחָה",
+      "root": null,
+      "binyan": null,
+      "source_status": "corrected",
+      "verification": "editorial_selected"
+    },
+    {
+      "id": "he-594",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-595",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-596",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-597",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-598",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-599",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-600",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-601",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-602",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-603",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-604",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-605",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-606",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-607",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-608",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-609",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-610",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-611",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-612",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-613",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-614",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-615",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-616",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-617",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-618",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-619",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-620",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-621",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-622",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-623",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-624",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-625",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-626",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-627",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-628",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-629",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-630",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-631",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-632",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-633",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-634",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-635",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-636",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-637",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-638",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-639",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-640",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-641",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-642",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-643",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-644",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-645",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-646",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-647",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-648",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-649",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-650",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-651",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-652",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-653",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-654",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-655",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-656",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-657",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-658",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-659",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-660",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-661",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-662",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-663",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-664",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-665",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-666",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-667",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-668",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-669",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-670",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-671",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-672",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-673",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-674",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-675",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-676",
+      "he_niqqud": null,
+      "root": null,
+      "binyan": null,
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "he-677",
+      "he_niqqud": "אֶת",
+      "root": null,
+      "binyan": null,
+      "part_of_speech": "particle",
+      "verification": "editorial_selected",
+      "homograph_ids": [
+        "he-006"
+      ],
+      "assessment_mode": "context_only"
+    },
+    {
+      "id": "he-678",
+      "he_niqqud": "שֵׁם",
+      "root": null,
+      "binyan": null,
+      "part_of_speech": "noun",
+      "verification": "editorial_selected",
+      "homograph_ids": [
+        "he-050"
+      ],
+      "assessment_mode": "context_only"
+    },
+    {
+      "id": "he-679",
+      "he_niqqud": "מַשֶּׁהוּ",
+      "root": null,
+      "binyan": null,
+      "part_of_speech": "pronoun",
+      "verification": "editorial_selected",
+      "homograph_ids": [],
+      "assessment_mode": "eligible_after_bank_validation"
+    },
+    {
+      "id": "he-680",
+      "he_niqqud": "הַנָּחָה",
+      "root": "נוח",
+      "binyan": null,
+      "part_of_speech": "noun",
+      "verification": "editorial_selected",
+      "homograph_ids": [
+        "he-369"
+      ],
+      "assessment_mode": "context_only"
+    }
+  ],
+  "dialogues": [
+    {
+      "id": "episode-01-line-01",
+      "he": "מי אתה?",
+      "ru": "Кто ты?",
+      "pronunciation_ru": "ми ата́?",
+      "he_niqqud": "מִי אַתָּה?",
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "episode-01-line-02",
+      "he": "אני ארי. הלכתי לאיבוד.",
+      "ru": "Я Ари. Я потерялся.",
+      "pronunciation_ru": "ани́ а́ри. hала́хти лэибу́д.",
+      "he_niqqud": "אֲנִי אָרִי. הָלַכְתִּי לְאִבּוּד.",
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "episode-01-line-03",
+      "he": "רוצה לאכול, לשתות?",
+      "ru": "Хочешь есть, пить?",
+      "pronunciation_ru": "роцэ́ леэхо́ль, лишто́т?",
+      "he_niqqud": "רוֹצֶה לֶאֱכֹל, לִשְׁתּוֹת?",
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "episode-01-line-04",
+      "he": "כן.",
+      "ru": "Да.",
+      "pronunciation_ru": "кэн.",
+      "he_niqqud": "כֵּן.",
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "episode-01-line-05",
+      "he": "קח.",
+      "ru": "Держи.",
+      "pronunciation_ru": "ках.",
+      "he_niqqud": "קַח.",
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "episode-01-line-06",
+      "he": "אם אתה לא יודע לאן ללכת, בוא איתי.",
+      "ru": "Если не знаешь, куда идти, пойдём со мной.",
+      "pronunciation_ru": "им ата́ ло йодэ́а лэа́н лале́хэт, бо ити́.",
+      "he_niqqud": "אִם אַתָּה לֹא יוֹדֵעַ לְאָן לָלֶכֶת, בּוֹא אִתִּי.",
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "episode-02-line-01",
+      "he": "לאן אנחנו הולכים?",
+      "ru": "Куда мы идём?",
+      "pronunciation_ru": "лэа́н ана́хну hольхи́м?",
+      "he_niqqud": "לְאָן אֲנַחְנוּ הוֹלְכִים?",
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "episode-02-line-02",
+      "he": "לעיר אבודה.",
+      "ru": "В затерянный город.",
+      "pronunciation_ru": "лэи́р авуда́.",
+      "he_niqqud": "לְעִיר אֲבוּדָה.",
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "episode-02-line-03",
+      "he": "מה זה?",
+      "ru": "Что это?",
+      "pronunciation_ru": "ма зэ?",
+      "he_niqqud": "מָה זֶה?",
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "episode-02-line-04",
+      "he": "זו מפה של אבא שלי. היא תראה לנו את הדרך.",
+      "ru": "Это карта моего отца. Она укажет нам путь.",
+      "pronunciation_ru": "зо мапа́ шэль а́ба шэли́. hи таръэ́ ла́ну эт hадэ́рэх.",
+      "he_niqqud": "זוֹ מַפָּה שֶׁל אַבָּא שֶׁלִּי. הִיא תַּרְאֶה לָנוּ אֶת הַדֶּרֶךְ.",
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "episode-02-line-05",
+      "he": "אתה יודע, לפני כמה חודשים היה לי חלום...",
+      "ru": "Знаешь, пару месяцев назад я видел сон...",
+      "pronunciation_ru": "ата́ йодэ́а, лифнэ́й ка́ма ходаши́м hая́ ли хало́м...",
+      "he_niqqud": "אַתָּה יוֹדֵעַ, לִפְנֵי כַּמָּה חֳדָשִׁים הָיָה לִי חֲלוֹם...",
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "episode-03-line-01",
+      "he": "מה זה פה?",
+      "ru": "Что здесь?",
+      "pronunciation_ru": "ма зэ по?",
+      "he_niqqud": "מָה זֶה פֹּה?",
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "episode-03-line-02",
+      "he": "חורבות. המפה מובילה אותנו לכאן.",
+      "ru": "Руины. Карта ведёт нас сюда.",
+      "pronunciation_ru": "хурво́т. hамапа́ мовила́ ота́ну лэха́н.",
+      "he_niqqud": "חֻרְבוֹת. הַמַּפָּה מוֹבִילָה אוֹתָנוּ לְכָאן.",
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "episode-03-line-03",
+      "he": "ראית את המקום הזה בחלום?",
+      "ru": "Ты видел это место во сне?",
+      "pronunciation_ru": "раи́та эт hамако́м hазэ́ бахало́м?",
+      "he_niqqud": "רָאִיתָ אֶת הַמָּקוֹם הַזֶּה בַּחֲלוֹם?",
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "episode-03-line-04",
+      "he": "לא. בחלום ראיתי אותך. בוא נלך.",
+      "ru": "Нет. Во сне я видел тебя. Пойдём.",
+      "pronunciation_ru": "ло. бахало́м раи́ти отха́. бо нэле́х.",
+      "he_niqqud": "לֹא. בַּחֲלוֹם רָאִיתִי אוֹתְךָ. בּוֹא נֵלֵךְ.",
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "episode-04-line-01",
+      "he": "למה יצאת רק עכשיו?",
+      "ru": "Почему ты вышел только сейчас?",
+      "pronunciation_ru": "ла́ма яца́та рак ахша́в?",
+      "he_niqqud": "לָמָּה יָצָאתָ רַק עַכְשָׁו?",
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "episode-04-line-02",
+      "he": "כי החלום אמר לי לצאת עכשיו.",
+      "ru": "Потому что сон сказал мне выйти сейчас.",
+      "pronunciation_ru": "ки hахало́м ама́р ли лацэ́т ахша́в.",
+      "he_niqqud": "כִּי הַחֲלוֹם אָמַר לִי לָצֵאת עַכְשָׁו.",
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "episode-04-line-03",
+      "he": "למה לקחת אותי איתך? רק בגלל שהלכתי לאיבוד?",
+      "ru": "Зачем ты взял меня с собой? Просто потому что я потерялся?",
+      "pronunciation_ru": "ла́ма лака́хта оти́ итха́? рак бигла́ль шэhала́хти лэибу́д?",
+      "he_niqqud": "לָמָּה לָקַחְתָּ אוֹתִי אִתְּךָ? רַק בִּגְלַל שֶׁהָלַכְתִּי לְאִבּוּד?",
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "episode-04-line-04",
+      "he": "לא. ראיתי בחלום דווקא אותך. קול אמר לי שאתה צריך לבוא איתי.",
+      "ru": "Нет. Я увидел во сне именно тебя. Голос сказал мне, что ты должен пойти со мной.",
+      "pronunciation_ru": "ло. раи́ти бахало́м да́вка отха́. коль ама́р ли шэата́ цари́х лаво́ ити́.",
+      "he_niqqud": "לֹא. רָאִיתִי בַּחֲלוֹם דַּוְקָא אוֹתְךָ. קוֹל אָמַר לִי שֶׁאַתָּה צָרִיךְ לָבוֹא אִתִּי.",
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "episode-04-line-05",
+      "he": "אני עוד לא יודע את כל הסיפור... אבל אני עייף, ועוד מעט בוקר. בוא נלך לישון. מחר אספר לך יותר.",
+      "ru": "Я ещё не знаю всей истории... но я устал, и скоро рассвет. Пойдём спать. Завтра расскажу тебе больше.",
+      "pronunciation_ru": "ани́ од ло йодэ́а эт коль hасипу́р... ава́ль ани́ айэ́ф, вэо́д мэа́т бо́кэр. бо нэле́х лишо́н. маха́р асапэ́р лэха́ йотэ́р.",
+      "he_niqqud": "אֲנִי עוֹד לֹא יוֹדֵעַ אֶת כָּל הַסִּפּוּר... אֲבָל אֲנִי עָיֵף, וְעוֹד מְעַט בֹּקֶר. בּוֹא נֵלֵךְ לִישֹׁן. מָחָר אֲסַפֵּר לְךָ יוֹתֵר.",
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "episode-05-line-01",
+      "he": "איך נשארת לבד בלילה במדבר?",
+      "ru": "Как ты остался один ночью в пустыне?",
+      "pronunciation_ru": "эйх нишъа́рта лэва́д бала́йла бамидба́р?",
+      "he_niqqud": "אֵיךְ נִשְׁאַרְתָּ לְבַד בַּלַּיְלָה בַּמִּדְבָּר?",
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "episode-05-line-02",
+      "he": "אני ואבא שלי, סוחר, הלכנו בשיירה במדבר. התחילה סופה...",
+      "ru": "Мы с моим отцом-торговцем шли в караване по пустыне. Началась буря...",
+      "pronunciation_ru": "ани́ вэа́ба шэли́, сохэ́р, hала́хну бэшаяра́ бамидба́р. hитхи́ла суфа́...",
+      "he_niqqud": "אֲנִי וְאַבָּא שֶׁלִּי, סוֹחֵר, הָלַכְנוּ בְּשַׁיָּרָה בַּמִּדְבָּר. הִתְחִילָה סוּפָה...",
+      "source_status": "needs_review",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "episode-05-line-03",
+      "he": "ואבא שלי מת בסופה.",
+      "ru": "И мой отец умер в буре.",
+      "pronunciation_ru": "вэа́ба шэли́ мэт басуфа́.",
+      "he_niqqud": "וְאַבָּא שֶׁלִּי מֵת בַּסּוּפָה.",
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "episode-05-line-04",
+      "he": "גם אני הייתי בסופה הזאת. אבל המפה הראתה לי מקום להסתתר.",
+      "ru": "Я тоже был в этой буре. Но карта показала мне место, чтобы спрятаться.",
+      "pronunciation_ru": "гам ани́ hаи́ти басуфа́ hазо́т. ава́ль hамапа́ hэръата́ ли мако́м лэhистатэ́р.",
+      "he_niqqud": "גַּם אֲנִי הָיִיתִי בַּסּוּפָה הַזֹּאת. אֲבָל הַמַּפָּה הֶרְאֲתָה לִי מָקוֹם לְהִסְתַּתֵּר.",
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "episode-05-line-05",
+      "he": "אז המפה באמת שומרת עלינו?",
+      "ru": "Значит, карта действительно бережёт нас?",
+      "pronunciation_ru": "аз hамапа́ бээмэ́т шомэ́рэт алэ́йну?",
+      "he_niqqud": "אָז הַמַּפָּה בֶּאֱמֶת שׁוֹמֶרֶת עָלֵינוּ?",
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    },
+    {
+      "id": "episode-05-line-06",
+      "he": "בוא נבדוק. הדרך עוד ארוכה.",
+      "ru": "Пойдём проверим. Дорога ещё длинная.",
+      "pronunciation_ru": "бо нивдо́к. hадэ́рэх од арука́.",
+      "he_niqqud": "בּוֹא נִבְדֹּק. הַדֶּרֶךְ עוֹד אֲרֻכָּה.",
+      "source_status": "ok",
+      "verification": "model_proposed_not_independently_verified"
+    }
+  ],
+  "word_decisions": [
+    {
+      "id": "he-042",
+      "status": "accepted",
+      "before": {
+        "pronunciation_ru": "льяд"
+      },
+      "after": {
+        "pronunciation_ru": "лэя́д"
+      },
+      "reason": "Исправлено произношение: в современном израильском иврите לְיַד произносится «лэя́д» (два слога), а не «льяд»."
+    },
+    {
+      "id": "he-081",
+      "status": "accepted",
+      "before": {
+        "pronunciation_ru": "леэхо́в"
+      },
+      "after": {
+        "pronunciation_ru": "леэhо́в"
+      },
+      "reason": "Критическая ошибка транскрипции: буква ה обозначает /h/ («h»), а не /χ/ («х»). Правильно: «леэhо́в» (в разговорной речи часто «леэо́в»), но не «леэхо́в»."
+    },
+    {
+      "id": "he-109",
+      "status": "accepted",
+      "before": {
+        "pronunciation_ru": "линхо́г"
+      },
+      "after": {
+        "pronunciation_ru": "линhо́г"
+      },
+      "reason": "Критическая ошибка транскрипции: буква ה обозначает /h/ («h»), а не /χ/ («х»). В карточке root-card-he-109 уже верно указано «линhо́г»."
+    },
+    {
+      "id": "he-281",
+      "status": "accepted",
+      "before": {
+        "pronunciation_ru": "махи́р"
+      },
+      "after": {
+        "pronunciation_ru": "маhи́р"
+      },
+      "reason": "Критическая ошибка транскрипции: буква ה обозначает /h/ («h»), а не /χ/ («х»). Правильно: «маhи́р»."
+    },
+    {
+      "id": "he-304",
+      "status": "accepted",
+      "before": {
+        "pronunciation_ru": "мар'а́"
+      },
+      "after": {
+        "pronunciation_ru": "маръа́"
+      },
+      "reason": "Унификация стандарта транскрипции: замена апострофа на «ъ» («маръа́») для единообразия с основной частью словаря (ср. лифъами́м, мисъада́). Внимание: омограф слова מַרְאֶה («маръэ́», внешний вид)."
+    },
+    {
+      "id": "he-346",
+      "status": "accepted",
+      "before": {
+        "pronunciation_ru": "рато́в"
+      },
+      "after": {
+        "pronunciation_ru": "рату́в"
+      },
+      "reason": "Ошибка огласовки в транскрипции: רָטוּב произносится «рату́в», а не «рато́в»."
+    },
+    {
+      "id": "he-362",
+      "status": "accepted",
+      "before": {
+        "pronunciation_ru": "лин'о́ль"
+      },
+      "after": {
+        "pronunciation_ru": "линъо́ль"
+      },
+      "reason": "Унификация стандарта транскрипции: замена апострофа на «ъ» («линъо́ль»), как уже сделано в карточке root-card-he-362."
+    },
+    {
+      "id": "he-379",
+      "status": "retain_existing",
+      "proposed": {
+        "he": "חנייה"
+      },
+      "reason": "Existing חניה / חֲנָיָה (ханая́) is an attested spelling and pronunciation. חנייה / חֲנִיָּה (хания́) is a different valid form; do not mix spelling and reading."
+    },
+    {
+      "id": "he-392",
+      "status": "accepted",
+      "before": {
+        "pronunciation_ru": "ким'а́т"
+      },
+      "after": {
+        "pronunciation_ru": "кимъа́т"
+      },
+      "reason": "Унификация стандарта транскрипции: замена апострофа на «ъ» («кимъа́т»)."
+    },
+    {
+      "id": "he-393",
+      "status": "accepted",
+      "before": {
+        "pronunciation_ru": "беди́юк"
+      },
+      "after": {
+        "pronunciation_ru": "бэдию́к"
+      },
+      "reason": "Ошибка ударения: нормативное и наиболее распространённое произношение בְּדִיּוּק — с ударением на последний слог («бэдию́к»), а не «беди́юк»."
+    },
+    {
+      "id": "he-426",
+      "status": "retain_existing",
+      "proposed": {
+        "pronunciation_ru": "хашмалаи́"
+      },
+      "reason": "Pealim gives חַשְׁמָלַאי chashmalay. Preserve хашмала́й."
+    },
+    {
+      "id": "he-446",
+      "status": "accepted",
+      "before": {
+        "pronunciation_ru": "мат'и́м"
+      },
+      "after": {
+        "pronunciation_ru": "матъи́м"
+      },
+      "reason": "Унификация стандарта транскрипции: замена апострофа на «ъ» («матъи́м»)."
+    },
+    {
+      "id": "he-506",
+      "status": "retain_existing",
+      "proposed": {
+        "pronunciation_ru": "хурва́"
+      },
+      "reason": "Gemini's proposed reading conflicts with its own dagesh. Avneyon records חֻרְבָּה; preserve хурба́, flag alternate ruin readings for audio review."
+    },
+    {
+      "id": "he-533",
+      "status": "accepted",
+      "before": {
+        "pronunciation_ru": "hахазара́"
+      },
+      "after": {
+        "pronunciation_ru": "hахзара́"
+      },
+      "reason": "Нормативное и стандартное современное произношение הַחְזָרָה — «hахзара́» (шва нах под ח), а не «hахазара́»."
+    },
+    {
+      "id": "he-552",
+      "status": "accepted",
+      "before": {
+        "pronunciation_ru": "яшнони́"
+      },
+      "after": {
+        "pronunciation_ru": "яшнуни́"
+      },
+      "reason": "Ошибка гласной в транскрипции: יַשְׁנוּנִי произносится «яшнуни́», а не «яшнони́»."
+    },
+    {
+      "id": "he-593",
+      "status": "retain_existing",
+      "proposed": {
+        "pronunciation_ru": "шихэха́"
+      },
+      "reason": "Pealim gives שִׁכְחָה shichcha; preserve шихха́. Other reading not required."
+    }
+  ],
+  "card_editorial_decisions": [
+    {
+      "anchor_id": "he-064",
+      "candidate_id": null,
+      "status": "defer",
+      "reason": "היות, הווה, הוויה действительно относятся к корню היה, но это книжная/абстрактная лексика уровня 5–6; для базовой карточки להיות лучше оставить одиночную карточку."
+    },
+    {
+      "anchor_id": "he-066",
+      "candidate_id": "he-479",
+      "status": "defer",
+      "reason": "תהליך (процесс) образовано от корня הלך, но семантически абстрактно для базовой карточки ללכת; уместно только в extension."
+    },
+    {
+      "anchor_id": "he-067,he-089",
+      "candidate_id": null,
+      "status": "accept",
+      "reason": "Разделение מבוא (от לבוא) и הבאה (от להביא) логично: оба слова от корня בוא, но הבאה напрямую связано с каузативом להביא."
+    },
+    {
+      "anchor_id": "he-071,he-119",
+      "candidate_id": "he-488",
+      "status": "defer",
+      "reason": "ראיה (доказательство, רְאָיָה) имеет тот же корень ראה, но семантически далеко от базового «видеть»; מראה («зеркало», מַרְאָה) допустимо оставить, но с пометкой об омографе מַרְאֶה («внешний вид»)."
+    },
+    {
+      "anchor_id": "he-072",
+      "candidate_id": "he-485",
+      "status": "defer",
+      "reason": "משמעות (смысл) от корня שמע, но абстрактно — подходит только для extension (уже там)."
+    },
+    {
+      "anchor_id": "he-072",
+      "candidate_id": "he-497",
+      "status": "defer",
+      "reason": "משמעותי (значимый) — производное от משמעות, слишком абстрактно для основной карточки לשמוע."
+    },
+    {
+      "anchor_id": "he-073",
+      "candidate_id": "he-214",
+      "status": "accept",
+      "reason": "דבר («вещь; слово; дело») — однокоренное и базовое слово к לדבר, полезно как расширение."
+    },
+    {
+      "anchor_id": "he-074",
+      "candidate_id": "he-494",
+      "status": "reject",
+      "reason": "מנגד («напротив») относится к омонимичному корню נגד («против»), а не к להגיד («сказать»). אגדה также лучше убрать из карточки из-за семантической отдалённости."
+    },
+    {
+      "anchor_id": "he-079",
+      "candidate_id": "he-231",
+      "status": "accept",
+      "reason": "חשבון («счёт») — прозрачное однокоренное слово к לחשוב (корень חשב), уже в primary."
+    },
+    {
+      "anchor_id": "he-079",
+      "candidate_id": "he-299",
+      "status": "defer",
+      "reason": "חשוב («важный») — от корня חשב, но семантическая связь («думать» → «важный») требует пояснения; лучше в extension."
+    },
+    {
+      "anchor_id": "he-084",
+      "candidate_id": "he-215",
+      "status": "accept",
+      "reason": "מקום («место») — от корня קום, частотное слово, допустимо в карточке לקום."
+    },
+    {
+      "anchor_id": "he-087",
+      "candidate_id": "he-373",
+      "status": "defer",
+      "reason": "לקוח («клиент») — исторически от לקח («брать»), но для начинающего связь неочевидна; лучше в extension."
+    },
+    {
+      "anchor_id": "he-090",
+      "candidate_id": null,
+      "status": "defer",
+      "reason": "משימה («задание») исторически связано с корнем שׂים, но семантически непрозрачно; оставить в extension или убрать из карточки."
+    },
+    {
+      "anchor_id": "he-091",
+      "candidate_id": "he-481",
+      "status": "reject",
+      "reason": "התפתחות («развитие») относится к карточке להתפתח (he-454), а не к базовому «открывать дверь» לפתוח."
+    },
+    {
+      "anchor_id": "he-101",
+      "candidate_id": null,
+      "status": "accept",
+      "reason": "У לחכות нет частотного однокоренного существительного; המתנה — от корня מתן (להמתין), ни в коем случае не объединять в одну корневую карточку. Одиночная карточка оптимальна."
+    },
+    {
+      "anchor_id": "he-111",
+      "candidate_id": "he-238",
+      "status": "defer",
+      "reason": "עברית («иврит») этимологически связано с עבר, но в учебном плане связь «переходить дорогу» → «иврит» скорее культурологическая, чем продуктивно-морфологическая."
+    },
+    {
+      "anchor_id": "he-410",
+      "candidate_id": "he-030",
+      "status": "accept",
+      "reason": "בבקשה («пожалуйста») напрямую образовано от בקשה / לבקש (корень בקש); отличная учебная связь."
+    },
+    {
+      "anchor_id": "he-411",
+      "candidate_id": "he-265",
+      "status": "defer",
+      "reason": "זמן («время») — корень для להזמין («приглашать/заказывать»), но семантический сдвиг требует пояснения; лучше в extension."
+    },
+    {
+      "anchor_id": "he-411",
+      "candidate_id": "he-482",
+      "status": "defer",
+      "reason": "הזדמנות («возможность») — от корня זמן, абстрактно для основной карточки להזמין; только в extension."
+    },
+    {
+      "anchor_id": "he-419",
+      "candidate_id": "he-300",
+      "status": "defer",
+      "reason": "נכון («правильный») — от корня כון, но семантически далеко от «готовить еду» להכין."
+    },
+    {
+      "anchor_id": "he-420",
+      "candidate_id": "he-374",
+      "status": "accept",
+      "reason": "משמרת («смена на работе») — прозрачное производное от корня שמר («охранять/дежурить»)."
+    },
+    {
+      "anchor_id": "he-456",
+      "candidate_id": "he-300",
+      "status": "reject",
+      "reason": "נכון («правильный») семантически далеко от להתכוון («иметь в виду»)."
+    },
+    {
+      "anchor_id": "he-457",
+      "candidate_id": "he-231",
+      "status": "reject",
+      "reason": "חשבון («счёт») относится к карточке לחשוב, а не к להתחשב («считаться с другими»)."
+    },
+    {
+      "anchor_id": "he-457",
+      "candidate_id": "he-299",
+      "status": "reject",
+      "reason": "חשוב («важный») семантически ближе к לחשוב, чем к להתחשב."
+    },
+    {
+      "anchor_id": "he-458",
+      "candidate_id": "he-391",
+      "status": "defer",
+      "reason": "בערך («примерно») — от корня ערך («оценка/стоимость»), допустимо как extension."
+    },
+    {
+      "anchor_id": "he-460",
+      "candidate_id": null,
+      "status": "reject",
+      "reason": "Подтверждено: he-369 הנחה («скидка») нельзя включать в карточку להניח («предполагать; класть»), чтобы не смешивать значения."
+    },
+    {
+      "anchor_id": "he-463",
+      "candidate_id": "he-494",
+      "status": "accept",
+      "reason": "מנגד («напротив; с другой стороны») — точное совпадение корня נגד («против») и смысла с להתנגד («возражать»)."
+    },
+    {
+      "anchor_id": "he-501",
+      "candidate_id": null,
+      "status": "accept",
+      "reason": "Корень אבד действительно относится к компоненту לאיבוד внутри оборота ללכת לאיבוד; это стоит явно отражать в подсветке (подсвечивать только לאיבוד)."
+    }
+  ],
+  "unresolved": [
+    {
+      "id": "he-006",
+      "issue": "Омограф את: в словаре есть только אַתְּ («ты», ж.р.), но отсутствует אֶת (показатель прямого дополнения). Требуется решение редакции о добавлении новой единицы.",
+      "confidence": 95
+    },
+    {
+      "id": "he-050",
+      "issue": "Омограф שם: в словаре есть только שָׁם («там»), но в фразе root-card-he-115 используется שֵׁם («имя»).",
+      "confidence": 95
+    },
+    {
+      "id": "he-369",
+      "issue": "Омограф הנחה: в словаре это «скидка», но в карточке root-card-he-460 оно было привязано к להניח («предполагать; класть»).",
+      "confidence": 95
+    },
+    {
+      "id": "episode-05-line-02",
+      "issue": "Приложение «אני ואבא שלי, סוחר, הלכנו...» звучит слегка неестественно в устной речи; требуется решение редакции, менять ли на «אני ואבא שלי, שהיה סוחר, הלכנו...».",
+      "confidence": 88
+    }
+  ],
+  "standalone_due_to_removed_relation": [
+    "he-540"
+  ],
+  "additional_phrase_lemmas_not_added": [
+    "מוזיקה",
+    "נעים",
+    "שוב",
+    "אחר",
+    "קבוצה"
+  ],
+  "sources_checked": [
+    "https://www.pealim.com/dict/7112-chashmalay/",
+    "https://www.pealim.com/dict/6324-chanaya/",
+    "https://www.pealim.com/dict/6554-chaniya/",
+    "https://www.pealim.com/dict/36-lishkoach/",
+    "https://www.milononline.net/%D7%97%D7%95%D7%A8%D7%91%D7%94/1003952",
+    "https://www.pealim.com/dict/7187-yashnuni/",
+    "https://www.pealim.com/dict/9303-hachzara/",
+    "https://www.pealim.com/dict/871-lehatzia/",
+    "https://www.pealim.com/dict/849-lehorid/",
+    "https://www.pealim.com/dict/807-lehochiach/",
+    "https://www.pealim.com/dict/782-lehovil/",
+    "https://www.pealim.com/dict/564-lehitchayev/",
+    "https://www.pealim.com/dict/3011-hitchayvut/",
+    "https://www.pealim.com/dict/4982-maskana/",
+    "https://www.pealim.com/dict/4696-mezuman/",
+    "https://www.milononline.net/%D7%94%D7%A0%D7%97%D7%94/992515"
+  ],
+  "limitations": [
+    "Gemini supplied repetitive generic ok judgments and no live dictionary consultation; not a proof of independent verification of all 676 words.",
+    "Dialogue vocalizations/transcriptions retained as candidates; original dialogue and story gates unchanged.",
+    "Only selected root spans independently reviewed; all indices structurally checked, not certified morphological annotation.",
+    "New homographs require contextual assessment support and recognition-bank regeneration before runtime activation."
+  ]
+}

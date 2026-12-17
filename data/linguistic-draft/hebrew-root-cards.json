@@ -11,8 +11,10 @@
     "phrase_display_only": true,
     "phrase_out_of_catalog_words": "Allowed in displayed examples; not counted as mastered and must not be used as test targets. Full phrase comprehension belongs to stage 2.",
     "illustration": "One scene per card; text only as separate UI. Shared illustration briefs may be refined by art review.",
-    "root_highlighting": "Use editorial character spans, not automatic substring; weak radicals may disappear. Not generated yet.",
-    "primary_member_selection": "At most three immediate related words. Harder or semantically indirect relatives remain deferred; easier relatives are eligible even if the anchor is advanced. Runtime must count unknown words against the learning budget individually."
+    "root_highlighting": "Zero-based Unicode indices in original unpointed spelling. Mechanically checked, with selected editorial fixes; not enabled at runtime. No automatic substring matching.",
+    "primary_member_selection": "At most three immediate related words. Harder or semantically indirect relatives remain deferred; easier relatives are eligible even if the anchor is advanced. Runtime must count unknown words against the learning budget individually.",
+    "homographs": "Use explicit sense ID and pointed/contextual prompt; do not present isolated ambiguous written/spoken prompts as scored questions.",
+    "standalone_words": "All entries not assigned to family remain available as standalone words, including he-540."
   },
   "cards": [
     {
@@ -32,7 +34,42 @@
         "ru": "иду есть"
       },
       "phrase_scoring": "display_only",
-      "illustration_brief_ru": "Одна сцена вокруг действия «есть; кушать» и контекста «иду есть». Основные связанные понятия: еда, блюдо; кушанье, съедобный. Без надписей; абстрактные значения передать ситуацией."
+      "illustration_brief_ru": "Одна сцена вокруг действия «есть; кушать» и контекста «иду есть». Основные связанные понятия: еда, блюдо; кушанье, съедобный. Без надписей; абстрактные значения передать ситуацией.",
+      "root_spans": [
+        {
+          "word_id": "he-003",
+          "indices": [
+            1,
+            2,
+            4
+          ]
+        },
+        {
+          "word_id": "he-182",
+          "indices": [
+            0,
+            2,
+            3
+          ]
+        },
+        {
+          "word_id": "he-525",
+          "indices": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "word_id": "he-526",
+          "indices": [
+            0,
+            1,
+            3
+          ]
+        }
+      ],
+      "root_spans_status": "structurally_checked_editorial_candidate"
     },
     {
       "card_id": "root-card-he-064",
@@ -47,7 +84,17 @@
         "ru": "хочу быть здесь"
       },
       "phrase_scoring": "display_only",
-      "illustration_brief_ru": "Одна сцена вокруг действия «быть» и контекста «хочу быть здесь». Основные связанные понятия: без дополнительных слов. Без надписей; абстрактные значения передать ситуацией."
+      "illustration_brief_ru": "Одна сцена вокруг действия «быть» и контекста «хочу быть здесь». Основные связанные понятия: без дополнительных слов. Без надписей; абстрактные значения передать ситуацией.",
+      "root_spans": [
+        {
+          "word_id": "he-064",
+          "indices": [
+            1,
+            2
+          ]
+        }
+      ],
+      "root_spans_status": "structurally_checked_editorial_candidate"
     },
     {
       "card_id": "root-card-he-065",
@@ -65,7 +112,33 @@
         "ru": "сделать это"
       },
       "phrase_scoring": "display_only",
-      "illustration_brief_ru": "Одна сцена вокруг действия «делать» и контекста «сделать это». Основные связанные понятия: поступок; дело, деятельность; созидание. Без надписей; абстрактные значения передать ситуацией."
+      "illustration_brief_ru": "Одна сцена вокруг действия «делать» и контекста «сделать это». Основные связанные понятия: поступок; дело, деятельность; созидание. Без надписей; абстрактные значения передать ситуацией.",
+      "root_spans": [
+        {
+          "word_id": "he-065",
+          "indices": [
+            1,
+            2
+          ]
+        },
+        {
+          "word_id": "he-527",
+          "indices": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "word_id": "he-528",
+          "indices": [
+            0,
+            1,
+            4
+          ]
+        }
+      ],
+      "root_spans_status": "structurally_checked_editorial_candidate"
     },
     {
       "card_id": "root-card-he-066",
@@ -82,7 +155,25 @@
         "ru": "иду домой"
       },
       "phrase_scoring": "display_only",
-      "illustration_brief_ru": "Одна сцена вокруг действия «идти» и контекста «иду домой». Основные связанные понятия: ходьба; ходьба пешком. Без надписей; абстрактные значения передать ситуацией."
+      "illustration_brief_ru": "Одна сцена вокруг действия «идти» и контекста «иду домой». Основные связанные понятия: ходьба; ходьба пешком. Без надписей; абстрактные значения передать ситуацией.",
+      "root_spans": [
+        {
+          "word_id": "he-066",
+          "indices": [
+            1,
+            2
+          ]
+        },
+        {
+          "word_id": "he-529",
+          "indices": [
+            0,
+            1,
+            3
+          ]
+        }
+      ],
+      "root_spans_status": "structurally_checked_editorial_candidate"
     },
     {
       "card_id": "root-card-he-067",
@@ -99,7 +190,26 @@
         "ru": "прийти завтра"
       },
       "phrase_scoring": "display_only",
-      "illustration_brief_ru": "Одна сцена вокруг действия «приходить» и контекста «прийти завтра». Основные связанные понятия: без дополнительных слов. Без надписей; абстрактные значения передать ситуацией."
+      "illustration_brief_ru": "Одна сцена вокруг действия «приходить» и контекста «прийти завтра». Основные связанные понятия: без дополнительных слов. Без надписей; абстрактные значения передать ситуацией.",
+      "root_spans": [
+        {
+          "word_id": "he-067",
+          "indices": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "word_id": "he-530",
+          "indices": [
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "root_spans_status": "structurally_checked_editorial_candidate"
     },
     {
       "card_id": "root-card-he-068",
@@ -116,7 +226,26 @@
         "ru": "вернуться домой"
       },
       "phrase_scoring": "display_only",
-      "illustration_brief_ru": "Одна сцена вокруг действия «возвращаться» и контекста «вернуться домой». Основные связанные понятия: возвращение; повторение. Без надписей; абстрактные значения передать ситуацией."
+      "illustration_brief_ru": "Одна сцена вокруг действия «возвращаться» и контекста «вернуться домой». Основные связанные понятия: возвращение; повторение. Без надписей; абстрактные значения передать ситуацией.",
+      "root_spans": [
+        {
+          "word_id": "he-068",
+          "indices": [
+            1,
+            2,
+            4
+          ]
+        },
+        {
+          "word_id": "he-532",
+          "indices": [
+            0,
+            1,
+            2
+          ]
+        }
+      ],
+      "root_spans_status": "structurally_checked_editorial_candidate"
     },
     {
       "card_id": "root-card-he-069",
@@ -135,7 +264,32 @@
         "ru": "выйти из дома"
       },
       "phrase_scoring": "display_only",
-      "illustration_brief_ru": "Одна сцена вокруг действия «выходить» и контекста «выйти из дома». Основные связанные понятия: выход. Без надписей; абстрактные значения передать ситуацией."
+      "illustration_brief_ru": "Одна сцена вокруг действия «выходить» и контекста «выйти из дома». Основные связанные понятия: выход. Без надписей; абстрактные значения передать ситуацией.",
+      "root_spans": [
+        {
+          "word_id": "he-069",
+          "indices": [
+            1,
+            2
+          ]
+        },
+        {
+          "word_id": "he-334",
+          "indices": [
+            0,
+            1,
+            3
+          ]
+        },
+        {
+          "word_id": "he-476",
+          "indices": [
+            2,
+            3
+          ]
+        }
+      ],
+      "root_spans_status": "structurally_checked_editorial_candidate"
     },
     {
       "card_id": "root-card-he-070",
@@ -154,7 +308,34 @@
         "ru": "войти в комнату"
       },
       "phrase_scoring": "display_only",
-      "illustration_brief_ru": "Одна сцена вокруг действия «входить» и контекста «войти в комнату». Основные связанные понятия: вход. Без надписей; абстрактные значения передать ситуацией."
+      "illustration_brief_ru": "Одна сцена вокруг действия «входить» и контекста «войти в комнату». Основные связанные понятия: вход. Без надписей; абстрактные значения передать ситуацией.",
+      "root_spans": [
+        {
+          "word_id": "he-070",
+          "indices": [
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "word_id": "he-333",
+          "indices": [
+            0,
+            1,
+            3
+          ]
+        },
+        {
+          "word_id": "he-534",
+          "indices": [
+            0,
+            1,
+            2
+          ]
+        }
+      ],
+      "root_spans_status": "structurally_checked_editorial_candidate"
     },
     {
       "card_id": "root-card-he-071",
@@ -172,7 +353,33 @@
         "ru": "хочу увидеть"
       },
       "phrase_scoring": "display_only",
-      "illustration_brief_ru": "Одна сцена вокруг действия «видеть» и контекста «хочу увидеть». Основные связанные понятия: зрение, зеркало. Без надписей; абстрактные значения передать ситуацией."
+      "illustration_brief_ru": "Одна сцена вокруг действия «видеть» и контекста «хочу увидеть». Основные связанные понятия: зрение, зеркало. Без надписей; абстрактные значения передать ситуацией.",
+      "root_spans": [
+        {
+          "word_id": "he-071",
+          "indices": [
+            1,
+            2
+          ]
+        },
+        {
+          "word_id": "he-535",
+          "indices": [
+            0,
+            1,
+            4
+          ]
+        },
+        {
+          "word_id": "he-304",
+          "indices": [
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "root_spans_status": "structurally_checked_editorial_candidate"
     },
     {
       "card_id": "root-card-he-072",
@@ -192,7 +399,42 @@
         "ru": "слушать музыку"
       },
       "phrase_scoring": "display_only",
-      "illustration_brief_ru": "Одна сцена вокруг действия «слышать» и контекста «слушать музыку». Основные связанные понятия: слух (способность слышать). Без надписей; абстрактные значения передать ситуацией."
+      "illustration_brief_ru": "Одна сцена вокруг действия «слышать» и контекста «слушать музыку». Основные связанные понятия: слух (способность слышать). Без надписей; абстрактные значения передать ситуацией.",
+      "root_spans": [
+        {
+          "word_id": "he-072",
+          "indices": [
+            1,
+            2,
+            4
+          ]
+        },
+        {
+          "word_id": "he-536",
+          "indices": [
+            0,
+            1,
+            3
+          ]
+        },
+        {
+          "word_id": "he-485",
+          "indices": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "word_id": "he-537",
+          "indices": [
+            0,
+            1,
+            3
+          ]
+        }
+      ],
+      "root_spans_status": "structurally_checked_editorial_candidate"
     },
     {
       "card_id": "root-card-he-073",
@@ -210,7 +452,34 @@
         "ru": "говорить на иврите"
       },
       "phrase_scoring": "display_only",
-      "illustration_brief_ru": "Одна сцена вокруг действия «говорить» и контекста «говорить на иврите». Основные связанные понятия: речь; говорение, официальный представитель; говорящий. Без надписей; абстрактные значения передать ситуацией."
+      "illustration_brief_ru": "Одна сцена вокруг действия «говорить» и контекста «говорить на иврите». Основные связанные понятия: речь; говорение, официальный представитель; говорящий. Без надписей; абстрактные значения передать ситуацией.",
+      "root_spans": [
+        {
+          "word_id": "he-073",
+          "indices": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "word_id": "he-538",
+          "indices": [
+            0,
+            2,
+            4
+          ]
+        },
+        {
+          "word_id": "he-539",
+          "indices": [
+            0,
+            2,
+            3
+          ]
+        }
+      ],
+      "root_spans_status": "structurally_checked_editorial_candidate"
     },
     {
       "card_id": "root-card-he-074",
@@ -218,16 +487,24 @@
       "anchor_id": "he-074",
       "anchor_band": 2,
       "primary_member_ids": [],
-      "extension_member_ids": [
-        "he-540"
-      ],
+      "extension_member_ids": [],
       "phrase": {
         "he": "רוצה להגיד משהו",
         "pronunciation_ru": "роцэ́ лэhаги́д ма́шэhу",
         "ru": "хочу кое-что сказать"
       },
       "phrase_scoring": "display_only",
-      "illustration_brief_ru": "Одна сцена вокруг действия «сказать» и контекста «хочу кое-что сказать». Основные связанные понятия: без дополнительных слов. Без надписей; абстрактные значения передать ситуацией."
+      "illustration_brief_ru": "Одна сцена вокруг действия «сказать» и контекста «хочу кое-что сказать». Основные связанные понятия: без дополнительных слов. Без надписей; абстрактные значения передать ситуацией.",
+      "root_spans": [
+        {
+          "word_id": "he-074",
+          "indices": [
+            2,
+            4
+          ]
+        }
+      ],
+      "root_spans_status": "structurally_checked_editorial_candidate"
     },
     {
       "card_id": "root-card-he-075",
@@ -244,7 +521,26 @@
         "ru": "задать вопрос"
       },
       "phrase_scoring": "display_only",
-      "illustration_brief_ru": "Одна сцена вокруг действия «спрашивать» и контекста «задать вопрос». Основные связанные понятия: вопрос. Без надписей; абстрактные значения передать ситуацией."
+      "illustration_brief_ru": "Одна сцена вокруг действия «спрашивать» и контекста «задать вопрос». Основные связанные понятия: вопрос. Без надписей; абстрактные значения передать ситуацией.",
+      "root_spans": [
+        {
+          "word_id": "he-075",
+          "indices": [
+            1,
+            2,
+            4
+          ]
+        },
+        {
+          "word_id": "he-240",
+          "indices": [
+            0,
+            1,
+            2
+          ]
+        }
+      ],
+      "root_spans_status": "structurally_checked_editorial_candidate"
     },
     {
       "card_id": "root-card-he-076",
@@ -261,7 +557,25 @@
         "ru": "ответить на вопрос"
       },
       "phrase_scoring": "display_only",
-      "illustration_brief_ru": "Одна сцена вокруг действия «отвечать» и контекста «ответить на вопрос». Основные связанные понятия: ответ; отклик. Без надписей; абстрактные значения передать ситуацией."
+      "illustration_brief_ru": "Одна сцена вокруг действия «отвечать» и контекста «ответить на вопрос». Основные связанные понятия: ответ; отклик. Без надписей; абстрактные значения передать ситуацией.",
+      "root_spans": [
+        {
+          "word_id": "he-076",
+          "indices": [
+            1,
+            2
+          ]
+        },
+        {
+          "word_id": "he-541",
+          "indices": [
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "root_spans_status": "structurally_checked_editorial_candidate"
     },
     {
       "card_id": "root-card-he-077",
@@ -280,7 +594,33 @@
         "ru": "хочу знать"
       },
       "phrase_scoring": "display_only",
-      "illustration_brief_ru": "Одна сцена вокруг действия «знать» и контекста «хочу знать». Основные связанные понятия: знания. Без надписей; абстрактные значения передать ситуацией."
+      "illustration_brief_ru": "Одна сцена вокруг действия «знать» и контекста «хочу знать». Основные связанные понятия: знания. Без надписей; абстрактные значения передать ситуацией.",
+      "root_spans": [
+        {
+          "word_id": "he-077",
+          "indices": [
+            1,
+            2
+          ]
+        },
+        {
+          "word_id": "he-542",
+          "indices": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "word_id": "he-486",
+          "indices": [
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "root_spans_status": "structurally_checked_editorial_candidate"
     },
     {
       "card_id": "root-card-he-078",
@@ -298,7 +638,32 @@
         "ru": "трудно понять"
       },
       "phrase_scoring": "display_only",
-      "illustration_brief_ru": "Одна сцена вокруг действия «понимать» и контекста «трудно понять». Основные связанные понятия: понимание, понятный; ясный. Без надписей; абстрактные значения передать ситуацией."
+      "illustration_brief_ru": "Одна сцена вокруг действия «понимать» и контекста «трудно понять». Основные связанные понятия: понимание, понятный; ясный. Без надписей; абстрактные значения передать ситуацией.",
+      "root_spans": [
+        {
+          "word_id": "he-078",
+          "indices": [
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "word_id": "he-543",
+          "indices": [
+            1,
+            2
+          ]
+        },
+        {
+          "word_id": "he-544",
+          "indices": [
+            2,
+            3
+          ]
+        }
+      ],
+      "root_spans_status": "structurally_checked_editorial_candidate"
     },
     {
       "card_id": "root-card-he-079",
@@ -317,7 +682,42 @@
         "ru": "подумать об этом"
       },
       "phrase_scoring": "display_only",
-      "illustration_brief_ru": "Одна сцена вокруг действия «думать» и контекста «подумать об этом». Основные связанные понятия: мысль, компьютер, счёт. Без надписей; абстрактные значения передать ситуацией."
+      "illustration_brief_ru": "Одна сцена вокруг действия «думать» и контекста «подумать об этом». Основные связанные понятия: мысль, компьютер, счёт. Без надписей; абстрактные значения передать ситуацией.",
+      "root_spans": [
+        {
+          "word_id": "he-079",
+          "indices": [
+            1,
+            2,
+            4
+          ]
+        },
+        {
+          "word_id": "he-545",
+          "indices": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "word_id": "he-167",
+          "indices": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "word_id": "he-231",
+          "indices": [
+            0,
+            1,
+            2
+          ]
+        }
+      ],
+      "root_spans_status": "structurally_checked_editorial_candidate"
     },
     {
       "card_id": "root-card-he-080",
@@ -335,7 +735,31 @@
         "ru": "хочу пить"
       },
       "phrase_scoring": "display_only",
-      "illustration_brief_ru": "Одна сцена вокруг действия «хотеть» и контекста «хочу пить». Основные связанные понятия: желание; воля, желательный. Без надписей; абстрактные значения передать ситуацией."
+      "illustration_brief_ru": "Одна сцена вокруг действия «хотеть» и контекста «хочу пить». Основные связанные понятия: желание; воля, желательный. Без надписей; абстрактные значения передать ситуацией.",
+      "root_spans": [
+        {
+          "word_id": "he-080",
+          "indices": [
+            1,
+            2
+          ]
+        },
+        {
+          "word_id": "he-546",
+          "indices": [
+            0,
+            1
+          ]
+        },
+        {
+          "word_id": "he-547",
+          "indices": [
+            0,
+            1
+          ]
+        }
+      ],
+      "root_spans_status": "structurally_checked_editorial_candidate"
     },
     {
       "card_id": "root-card-he-081",
@@ -349,11 +773,38 @@
       "extension_member_ids": [],
       "phrase": {
         "he": "לאהוב את החיים",
-        "pronunciation_ru": "леэхо́в эт hахаи́м",
+        "pronunciation_ru": "леэhо́в эт hахаи́м",
         "ru": "любить жизнь"
       },
       "phrase_scoring": "display_only",
-      "illustration_brief_ru": "Одна сцена вокруг действия «любить» и контекста «любить жизнь». Основные связанные понятия: любовь, любимый. Без надписей; абстрактные значения передать ситуацией."
+      "illustration_brief_ru": "Одна сцена вокруг действия «любить» и контекста «любить жизнь». Основные связанные понятия: любовь, любимый. Без надписей; абстрактные значения передать ситуацией.",
+      "root_spans": [
+        {
+          "word_id": "he-081",
+          "indices": [
+            1,
+            2,
+            4
+          ]
+        },
+        {
+          "word_id": "he-548",
+          "indices": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "word_id": "he-549",
+          "indices": [
+            0,
+            1,
+            3
+          ]
+        }
+      ],
+      "root_spans_status": "structurally_checked_editorial_candidate"
     },
     {
       "card_id": "root-card-he-082",
@@ -370,7 +821,25 @@
         "ru": "пить воду"
       },
       "phrase_scoring": "display_only",
-      "illustration_brief_ru": "Одна сцена вокруг действия «пить» и контекста «пить воду». Основные связанные понятия: питьё; напитки. Без надписей; абстрактные значения передать ситуацией."
+      "illustration_brief_ru": "Одна сцена вокруг действия «пить» и контекста «пить воду». Основные связанные понятия: питьё; напитки. Без надписей; абстрактные значения передать ситуацией.",
+      "root_spans": [
+        {
+          "word_id": "he-082",
+          "indices": [
+            1,
+            2
+          ]
+        },
+        {
+          "word_id": "he-550",
+          "indices": [
+            0,
+            1,
+            4
+          ]
+        }
+      ],
+      "root_spans_status": "structurally_checked_editorial_candidate"
     },
     {
       "card_id": "root-card-he-083",
@@ -388,7 +857,33 @@
         "ru": "иду спать"
       },
       "phrase_scoring": "display_only",
-      "illustration_brief_ru": "Одна сцена вокруг действия «спать» и контекста «иду спать». Основные связанные понятия: сон, сонный. Без надписей; абстрактные значения передать ситуацией."
+      "illustration_brief_ru": "Одна сцена вокруг действия «спать» и контекста «иду спать». Основные связанные понятия: сон, сонный. Без надписей; абстрактные значения передать ситуацией.",
+      "root_spans": [
+        {
+          "word_id": "he-083",
+          "indices": [
+            1,
+            2,
+            4
+          ]
+        },
+        {
+          "word_id": "he-551",
+          "indices": [
+            1,
+            2
+          ]
+        },
+        {
+          "word_id": "he-552",
+          "indices": [
+            0,
+            1,
+            2
+          ]
+        }
+      ],
+      "root_spans_status": "structurally_checked_editorial_candidate"
     },
     {
       "card_id": "root-card-he-084",
@@ -406,7 +901,33 @@
         "ru": "вставать рано"
       },
       "phrase_scoring": "display_only",
-      "illustration_brief_ru": "Одна сцена вокруг действия «вставать» и контекста «вставать рано». Основные связанные понятия: вставание; подъём с места, место. Без надписей; абстрактные значения передать ситуацией."
+      "illustration_brief_ru": "Одна сцена вокруг действия «вставать» и контекста «вставать рано». Основные связанные понятия: вставание; подъём с места, место. Без надписей; абстрактные значения передать ситуацией.",
+      "root_spans": [
+        {
+          "word_id": "he-084",
+          "indices": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "word_id": "he-553",
+          "indices": [
+            0,
+            2
+          ]
+        },
+        {
+          "word_id": "he-215",
+          "indices": [
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "root_spans_status": "structurally_checked_editorial_candidate"
     },
     {
       "card_id": "root-card-he-085",
@@ -424,7 +945,32 @@
         "ru": "сидеть здесь"
       },
       "phrase_scoring": "display_only",
-      "illustration_brief_ru": "Одна сцена вокруг действия «сидеть» и контекста «сидеть здесь». Основные связанные понятия: сидение; заседание, сиденье; место для сидения. Без надписей; абстрактные значения передать ситуацией."
+      "illustration_brief_ru": "Одна сцена вокруг действия «сидеть» и контекста «сидеть здесь». Основные связанные понятия: сидение; заседание, сиденье; место для сидения. Без надписей; абстрактные значения передать ситуацией.",
+      "root_spans": [
+        {
+          "word_id": "he-085",
+          "indices": [
+            1,
+            2
+          ]
+        },
+        {
+          "word_id": "he-554",
+          "indices": [
+            0,
+            1,
+            3
+          ]
+        },
+        {
+          "word_id": "he-555",
+          "indices": [
+            2,
+            3
+          ]
+        }
+      ],
+      "root_spans_status": "structurally_checked_editorial_candidate"
     },
     {
       "card_id": "root-card-he-086",
@@ -443,7 +989,34 @@
         "ru": "стоять в очереди"
       },
       "phrase_scoring": "display_only",
-      "illustration_brief_ru": "Одна сцена вокруг действия «стоять» и контекста «стоять в очереди». Основные связанные понятия: стояние; стойка. Без надписей; абстрактные значения передать ситуацией."
+      "illustration_brief_ru": "Одна сцена вокруг действия «стоять» и контекста «стоять в очереди». Основные связанные понятия: стояние; стойка. Без надписей; абстрактные значения передать ситуацией.",
+      "root_spans": [
+        {
+          "word_id": "he-086",
+          "indices": [
+            1,
+            2,
+            4
+          ]
+        },
+        {
+          "word_id": "he-556",
+          "indices": [
+            0,
+            1,
+            3
+          ]
+        },
+        {
+          "word_id": "he-557",
+          "indices": [
+            0,
+            1,
+            3
+          ]
+        }
+      ],
+      "root_spans_status": "structurally_checked_editorial_candidate"
     },
     {
       "card_id": "root-card-he-087",
@@ -460,7 +1033,25 @@
         "ru": "взять сумку"
       },
       "phrase_scoring": "display_only",
-      "illustration_brief_ru": "Одна сцена вокруг действия «брать» и контекста «взять сумку». Основные связанные понятия: взятие. Без надписей; абстрактные значения передать ситуацией."
+      "illustration_brief_ru": "Одна сцена вокруг действия «брать» и контекста «взять сумку». Основные связанные понятия: взятие. Без надписей; абстрактные значения передать ситуацией.",
+      "root_spans": [
+        {
+          "word_id": "he-087",
+          "indices": [
+            1,
+            2
+          ]
+        },
+        {
+          "word_id": "he-558",
+          "indices": [
+            0,
+            1,
+            3
+          ]
+        }
+      ],
+      "root_spans_status": "structurally_checked_editorial_candidate"
     },
     {
       "card_id": "root-card-he-088",
@@ -478,7 +1069,31 @@
         "ru": "дать подарок"
       },
       "phrase_scoring": "display_only",
-      "illustration_brief_ru": "Одна сцена вокруг действия «давать» и контекста «дать подарок». Основные связанные понятия: подарок, давание; дарение. Без надписей; абстрактные значения передать ситуацией."
+      "illustration_brief_ru": "Одна сцена вокруг действия «давать» и контекста «дать подарок». Основные связанные понятия: подарок, давание; дарение. Без надписей; абстрактные значения передать ситуацией.",
+      "root_spans": [
+        {
+          "word_id": "he-088",
+          "indices": [
+            1
+          ]
+        },
+        {
+          "word_id": "he-559",
+          "indices": [
+            1,
+            2
+          ]
+        },
+        {
+          "word_id": "he-560",
+          "indices": [
+            0,
+            1,
+            3
+          ]
+        }
+      ],
+      "root_spans_status": "structurally_checked_editorial_candidate"
     },
     {
       "card_id": "root-card-he-089",
@@ -495,7 +1110,24 @@
         "ru": "принести воду"
       },
       "phrase_scoring": "display_only",
-      "illustration_brief_ru": "Одна сцена вокруг действия «приносить» и контекста «принести воду». Основные связанные понятия: без дополнительных слов. Без надписей; абстрактные значения передать ситуацией."
+      "illustration_brief_ru": "Одна сцена вокруг действия «приносить» и контекста «принести воду». Основные связанные понятия: без дополнительных слов. Без надписей; абстрактные значения передать ситуацией.",
+      "root_spans": [
+        {
+          "word_id": "he-089",
+          "indices": [
+            2,
+            4
+          ]
+        },
+        {
+          "word_id": "he-531",
+          "indices": [
+            1,
+            2
+          ]
+        }
+      ],
+      "root_spans_status": "structurally_checked_editorial_candidate"
     },
     {
       "card_id": "root-card-he-090",
@@ -512,7 +1144,26 @@
         "ru": "положить на стол"
       },
       "phrase_scoring": "display_only",
-      "illustration_brief_ru": "Одна сцена вокруг действия «класть; ставить» и контекста «положить на стол». Основные связанные понятия: без дополнительных слов. Без надписей; абстрактные значения передать ситуацией."
+      "illustration_brief_ru": "Одна сцена вокруг действия «класть; ставить» и контекста «положить на стол». Основные связанные понятия: без дополнительных слов. Без надписей; абстрактные значения передать ситуацией.",
+      "root_spans": [
+        {
+          "word_id": "he-090",
+          "indices": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "word_id": "he-561",
+          "indices": [
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "root_spans_status": "structurally_checked_editorial_candidate"
     },
     {
       "card_id": "root-card-he-091",
@@ -530,7 +1181,34 @@
         "ru": "открыть дверь"
       },
       "phrase_scoring": "display_only",
-      "illustration_brief_ru": "Одна сцена вокруг действия «открывать» и контекста «открыть дверь». Основные связанные понятия: ключ, открытый. Без надписей; абстрактные значения передать ситуацией."
+      "illustration_brief_ru": "Одна сцена вокруг действия «открывать» и контекста «открыть дверь». Основные связанные понятия: ключ, открытый. Без надписей; абстрактные значения передать ситуацией.",
+      "root_spans": [
+        {
+          "word_id": "he-091",
+          "indices": [
+            1,
+            2,
+            4
+          ]
+        },
+        {
+          "word_id": "he-163",
+          "indices": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "word_id": "he-286",
+          "indices": [
+            0,
+            1,
+            3
+          ]
+        }
+      ],
+      "root_spans_status": "structurally_checked_editorial_candidate"
     },
     {
       "card_id": "root-card-he-092",
@@ -548,7 +1226,34 @@
         "ru": "закрыть окно"
       },
       "phrase_scoring": "display_only",
-      "illustration_brief_ru": "Одна сцена вокруг действия «закрывать» и контекста «закрыть окно». Основные связанные понятия: закрытый, закрытие. Без надписей; абстрактные значения передать ситуацией."
+      "illustration_brief_ru": "Одна сцена вокруг действия «закрывать» и контекста «закрыть окно». Основные связанные понятия: закрытый, закрытие. Без надписей; абстрактные значения передать ситуацией.",
+      "root_spans": [
+        {
+          "word_id": "he-092",
+          "indices": [
+            1,
+            2,
+            4
+          ]
+        },
+        {
+          "word_id": "he-287",
+          "indices": [
+            0,
+            1,
+            3
+          ]
+        },
+        {
+          "word_id": "he-562",
+          "indices": [
+            0,
+            1,
+            3
+          ]
+        }
+      ],
+      "root_spans_status": "structurally_checked_editorial_candidate"
     },
     {
       "card_id": "root-card-he-093",
@@ -567,7 +1272,34 @@
         "ru": "иду работать"
       },
       "phrase_scoring": "display_only",
-      "illustration_brief_ru": "Одна сцена вокруг действия «работать» и контекста «иду работать». Основные связанные понятия: работа. Без надписей; абстрактные значения передать ситуацией."
+      "illustration_brief_ru": "Одна сцена вокруг действия «работать» и контекста «иду работать». Основные связанные понятия: работа. Без надписей; абстрактные значения передать ситуацией.",
+      "root_spans": [
+        {
+          "word_id": "he-093",
+          "indices": [
+            1,
+            2,
+            4
+          ]
+        },
+        {
+          "word_id": "he-219",
+          "indices": [
+            0,
+            1,
+            3
+          ]
+        },
+        {
+          "word_id": "he-372",
+          "indices": [
+            0,
+            2,
+            3
+          ]
+        }
+      ],
+      "root_spans_status": "structurally_checked_editorial_candidate"
     },
     {
       "card_id": "root-card-he-094",
@@ -585,7 +1317,34 @@
         "ru": "учить иврит"
       },
       "phrase_scoring": "display_only",
-      "illustration_brief_ru": "Одна сцена вокруг действия «учиться; изучать» и контекста «учить иврит». Основные связанные понятия: изучение; обучение, ученик. Без надписей; абстрактные значения передать ситуацией."
+      "illustration_brief_ru": "Одна сцена вокруг действия «учиться; изучать» и контекста «учить иврит». Основные связанные понятия: изучение; обучение, ученик. Без надписей; абстрактные значения передать ситуацией.",
+      "root_spans": [
+        {
+          "word_id": "he-094",
+          "indices": [
+            1,
+            2,
+            4
+          ]
+        },
+        {
+          "word_id": "he-563",
+          "indices": [
+            0,
+            2,
+            4
+          ]
+        },
+        {
+          "word_id": "he-564",
+          "indices": [
+            1,
+            2,
+            4
+          ]
+        }
+      ],
+      "root_spans_status": "structurally_checked_editorial_candidate"
     },
     {
       "card_id": "root-card-he-095",
@@ -603,7 +1362,34 @@
         "ru": "читать книгу"
       },
       "phrase_scoring": "display_only",
-      "illustration_brief_ru": "Одна сцена вокруг действия «читать; звать» и контекста «читать книгу». Основные связанные понятия: чтение; призыв, читатель. Без надписей; абстрактные значения передать ситуацией."
+      "illustration_brief_ru": "Одна сцена вокруг действия «читать; звать» и контекста «читать книгу». Основные связанные понятия: чтение; призыв, читатель. Без надписей; абстрактные значения передать ситуацией.",
+      "root_spans": [
+        {
+          "word_id": "he-095",
+          "indices": [
+            1,
+            2,
+            4
+          ]
+        },
+        {
+          "word_id": "he-565",
+          "indices": [
+            0,
+            1,
+            3
+          ]
+        },
+        {
+          "word_id": "he-566",
+          "indices": [
+            0,
+            2,
+            3
+          ]
+        }
+      ],
+      "root_spans_status": "structurally_checked_editorial_candidate"
     },
     {
       "card_id": "root-card-he-096",
@@ -622,7 +1408,34 @@
         "ru": "написать сообщение"
       },
       "phrase_scoring": "display_only",
-      "illustration_brief_ru": "Одна сцена вокруг действия «писать» и контекста «написать сообщение». Основные связанные понятия: адрес. Без надписей; абстрактные значения передать ситуацией."
+      "illustration_brief_ru": "Одна сцена вокруг действия «писать» и контекста «написать сообщение». Основные связанные понятия: адрес. Без надписей; абстрактные значения передать ситуацией.",
+      "root_spans": [
+        {
+          "word_id": "he-096",
+          "indices": [
+            1,
+            2,
+            4
+          ]
+        },
+        {
+          "word_id": "he-239",
+          "indices": [
+            0,
+            1,
+            3
+          ]
+        },
+        {
+          "word_id": "he-433",
+          "indices": [
+            0,
+            1,
+            2
+          ]
+        }
+      ],
+      "root_spans_status": "structurally_checked_editorial_candidate"
     },
     {
       "card_id": "root-card-he-097",
@@ -640,7 +1453,33 @@
         "ru": "купить хлеб"
       },
       "phrase_scoring": "display_only",
-      "illustration_brief_ru": "Одна сцена вокруг действия «покупать» и контекста «купить хлеб». Основные связанные понятия: покупка, покупатель. Без надписей; абстрактные значения передать ситуацией."
+      "illustration_brief_ru": "Одна сцена вокруг действия «покупать» и контекста «купить хлеб». Основные связанные понятия: покупка, покупатель. Без надписей; абстрактные значения передать ситуацией.",
+      "root_spans": [
+        {
+          "word_id": "he-097",
+          "indices": [
+            1,
+            2
+          ]
+        },
+        {
+          "word_id": "he-567",
+          "indices": [
+            0,
+            1,
+            4
+          ]
+        },
+        {
+          "word_id": "he-568",
+          "indices": [
+            0,
+            2,
+            3
+          ]
+        }
+      ],
+      "root_spans_status": "structurally_checked_editorial_candidate"
     },
     {
       "card_id": "root-card-he-098",
@@ -658,7 +1497,34 @@
         "ru": "продать автомобиль"
       },
       "phrase_scoring": "display_only",
-      "illustration_brief_ru": "Одна сцена вокруг действия «продавать» и контекста «продать автомобиль». Основные связанные понятия: продажа, продавец. Без надписей; абстрактные значения передать ситуацией."
+      "illustration_brief_ru": "Одна сцена вокруг действия «продавать» и контекста «продать автомобиль». Основные связанные понятия: продажа, продавец. Без надписей; абстрактные значения передать ситуацией.",
+      "root_spans": [
+        {
+          "word_id": "he-098",
+          "indices": [
+            1,
+            2,
+            4
+          ]
+        },
+        {
+          "word_id": "he-569",
+          "indices": [
+            0,
+            1,
+            3
+          ]
+        },
+        {
+          "word_id": "he-570",
+          "indices": [
+            0,
+            2,
+            3
+          ]
+        }
+      ],
+      "root_spans_status": "structurally_checked_editorial_candidate"
     },
     {
       "card_id": "root-card-he-099",
@@ -671,11 +1537,30 @@
       ],
       "phrase": {
         "he": "לשלם במזומן",
-        "pronunciation_ru": "лэшале́м бимзома́н",
+        "pronunciation_ru": "лэшале́м бимзума́н",
         "ru": "платить наличными"
       },
       "phrase_scoring": "display_only",
-      "illustration_brief_ru": "Одна сцена вокруг действия «платить» и контекста «платить наличными». Основные связанные понятия: без дополнительных слов. Без надписей; абстрактные значения передать ситуацией."
+      "illustration_brief_ru": "Одна сцена вокруг действия «платить» и контекста «платить наличными». Основные связанные понятия: без дополнительных слов. Без надписей; абстрактные значения передать ситуацией.",
+      "root_spans": [
+        {
+          "word_id": "he-099",
+          "indices": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "word_id": "he-430",
+          "indices": [
+            1,
+            2,
+            4
+          ]
+        }
+      ],
+      "root_spans_status": "structurally_checked_editorial_candidate"
     },
     {
       "card_id": "root-card-he-100",
@@ -692,7 +1577,26 @@
         "ru": "получить квитанцию"
       },
       "phrase_scoring": "display_only",
-      "illustration_brief_ru": "Одна сцена вокруг действия «получать» и контекста «получить квитанцию». Основные связанные понятия: квитанция; приём. Без надписей; абстрактные значения передать ситуацией."
+      "illustration_brief_ru": "Одна сцена вокруг действия «получать» и контекста «получить квитанцию». Основные связанные понятия: квитанция; приём. Без надписей; абстрактные значения передать ситуацией.",
+      "root_spans": [
+        {
+          "word_id": "he-100",
+          "indices": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "word_id": "he-367",
+          "indices": [
+            0,
+            1,
+            2
+          ]
+        }
+      ],
+      "root_spans_status": "structurally_checked_editorial_candidate"
     },
     {
       "card_id": "root-card-he-101",
@@ -707,7 +1611,17 @@
         "ru": "ждать автобус"
       },
       "phrase_scoring": "display_only",
-      "illustration_brief_ru": "Одна сцена вокруг действия «ждать» и контекста «ждать автобус». Основные связанные понятия: без дополнительных слов. Без надписей; абстрактные значения передать ситуацией."
+      "illustration_brief_ru": "Одна сцена вокруг действия «ждать» и контекста «ждать автобус». Основные связанные понятия: без дополнительных слов. Без надписей; абстрактные значения передать ситуацией.",
+      "root_spans": [
+        {
+          "word_id": "he-101",
+          "indices": [
+            1,
+            2
+          ]
+        }
+      ],
+      "root_spans_status": "structurally_checked_editorial_candidate"
     },
     {
       "card_id": "root-card-he-102",
@@ -724,7 +1638,26 @@
         "ru": "искать работу"
       },
       "phrase_scoring": "display_only",
-      "illustration_brief_ru": "Одна сцена вокруг действия «искать» и контекста «искать работу». Основные связанные понятия: поиск. Без надписей; абстрактные значения передать ситуацией."
+      "illustration_brief_ru": "Одна сцена вокруг действия «искать» и контекста «искать работу». Основные связанные понятия: поиск. Без надписей; абстрактные значения передать ситуацией.",
+      "root_spans": [
+        {
+          "word_id": "he-102",
+          "indices": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "word_id": "he-571",
+          "indices": [
+            0,
+            2,
+            4
+          ]
+        }
+      ],
+      "root_spans_status": "structurally_checked_editorial_candidate"
     },
     {
       "card_id": "root-card-he-103",
@@ -743,7 +1676,34 @@
         "ru": "найти дорогу"
       },
       "phrase_scoring": "display_only",
-      "illustration_brief_ru": "Одна сцена вокруг действия «находить» и контекста «найти дорогу». Основные связанные понятия: находка; выгодная покупка. Без надписей; абстрактные значения передать ситуацией."
+      "illustration_brief_ru": "Одна сцена вокруг действия «находить» и контекста «найти дорогу». Основные связанные понятия: находка; выгодная покупка. Без надписей; абстрактные значения передать ситуацией.",
+      "root_spans": [
+        {
+          "word_id": "he-103",
+          "indices": [
+            1,
+            2,
+            4
+          ]
+        },
+        {
+          "word_id": "he-572",
+          "indices": [
+            0,
+            1,
+            3
+          ]
+        },
+        {
+          "word_id": "he-573",
+          "indices": [
+            0,
+            2,
+            3
+          ]
+        }
+      ],
+      "root_spans_status": "structurally_checked_editorial_candidate"
     },
     {
       "card_id": "root-card-he-104",
@@ -761,7 +1721,34 @@
         "ru": "начать работать"
       },
       "phrase_scoring": "display_only",
-      "illustration_brief_ru": "Одна сцена вокруг действия «начинать» и контекста «начать работать». Основные связанные понятия: начало, начальный; первоначальный. Без надписей; абстрактные значения передать ситуацией."
+      "illustration_brief_ru": "Одна сцена вокруг действия «начинать» и контекста «начать работать». Основные связанные понятия: начало, начальный; первоначальный. Без надписей; абстрактные значения передать ситуацией.",
+      "root_spans": [
+        {
+          "word_id": "he-104",
+          "indices": [
+            2,
+            3,
+            5
+          ]
+        },
+        {
+          "word_id": "he-574",
+          "indices": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "word_id": "he-575",
+          "indices": [
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "root_spans_status": "structurally_checked_editorial_candidate"
     },
     {
       "card_id": "root-card-he-105",
@@ -778,7 +1765,26 @@
         "ru": "закончить работу"
       },
       "phrase_scoring": "display_only",
-      "illustration_brief_ru": "Одна сцена вокруг действия «заканчивать» и контекста «закончить работу». Основные связанные понятия: завершение; окончание. Без надписей; абстрактные значения передать ситуацией."
+      "illustration_brief_ru": "Одна сцена вокруг действия «заканчивать» и контекста «закончить работу». Основные связанные понятия: завершение; окончание. Без надписей; абстрактные значения передать ситуацией.",
+      "root_spans": [
+        {
+          "word_id": "he-105",
+          "indices": [
+            1,
+            2,
+            4
+          ]
+        },
+        {
+          "word_id": "he-576",
+          "indices": [
+            0,
+            1,
+            3
+          ]
+        }
+      ],
+      "root_spans_status": "structurally_checked_editorial_candidate"
     },
     {
       "card_id": "root-card-he-106",
@@ -796,7 +1802,34 @@
         "ru": "помочь другу"
       },
       "phrase_scoring": "display_only",
-      "illustration_brief_ru": "Одна сцена вокруг действия «помогать» и контекста «помочь другу». Основные связанные понятия: помощь, помощник. Без надписей; абстрактные значения передать ситуацией."
+      "illustration_brief_ru": "Одна сцена вокруг действия «помогать» и контекста «помочь другу». Основные связанные понятия: помощь, помощник. Без надписей; абстрактные значения передать ситуацией.",
+      "root_spans": [
+        {
+          "word_id": "he-106",
+          "indices": [
+            1,
+            2,
+            4
+          ]
+        },
+        {
+          "word_id": "he-577",
+          "indices": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "word_id": "he-578",
+          "indices": [
+            0,
+            2,
+            3
+          ]
+        }
+      ],
+      "root_spans_status": "structurally_checked_editorial_candidate"
     },
     {
       "card_id": "root-card-he-107",
@@ -814,7 +1847,34 @@
         "ru": "пользоваться компьютером"
       },
       "phrase_scoring": "display_only",
-      "illustration_brief_ru": "Одна сцена вокруг действия «использовать» и контекста «пользоваться компьютером». Основные связанные понятия: использование, практичный; полезный. Без надписей; абстрактные значения передать ситуацией."
+      "illustration_brief_ru": "Одна сцена вокруг действия «использовать» и контекста «пользоваться компьютером». Основные связанные понятия: использование, практичный; полезный. Без надписей; абстрактные значения передать ситуацией.",
+      "root_spans": [
+        {
+          "word_id": "he-107",
+          "indices": [
+            2,
+            4,
+            5
+          ]
+        },
+        {
+          "word_id": "he-579",
+          "indices": [
+            0,
+            2,
+            4
+          ]
+        },
+        {
+          "word_id": "he-580",
+          "indices": [
+            0,
+            2,
+            4
+          ]
+        }
+      ],
+      "root_spans_status": "structurally_checked_editorial_candidate"
     },
     {
       "card_id": "root-card-he-108",
@@ -832,7 +1892,34 @@
         "ru": "ехать на поезде"
       },
       "phrase_scoring": "display_only",
-      "illustration_brief_ru": "Одна сцена вокруг действия «ехать» и контекста «ехать на поезде». Основные связанные понятия: поездка, пассажир. Без надписей; абстрактные значения передать ситуацией."
+      "illustration_brief_ru": "Одна сцена вокруг действия «ехать» и контекста «ехать на поезде». Основные связанные понятия: поездка, пассажир. Без надписей; абстрактные значения передать ситуацией.",
+      "root_spans": [
+        {
+          "word_id": "he-108",
+          "indices": [
+            1,
+            2,
+            4
+          ]
+        },
+        {
+          "word_id": "he-581",
+          "indices": [
+            0,
+            1,
+            3
+          ]
+        },
+        {
+          "word_id": "he-582",
+          "indices": [
+            0,
+            2,
+            3
+          ]
+        }
+      ],
+      "root_spans_status": "structurally_checked_editorial_candidate"
     },
     {
       "card_id": "root-card-he-109",
@@ -850,7 +1937,34 @@
         "ru": "водить автомобиль"
       },
       "phrase_scoring": "display_only",
-      "illustration_brief_ru": "Одна сцена вокруг действия «водить машину» и контекста «водить автомобиль». Основные связанные понятия: вождение, водитель. Без надписей; абстрактные значения передать ситуацией."
+      "illustration_brief_ru": "Одна сцена вокруг действия «водить машину» и контекста «водить автомобиль». Основные связанные понятия: вождение, водитель. Без надписей; абстрактные значения передать ситуацией.",
+      "root_spans": [
+        {
+          "word_id": "he-109",
+          "indices": [
+            1,
+            2,
+            4
+          ]
+        },
+        {
+          "word_id": "he-583",
+          "indices": [
+            0,
+            1,
+            3
+          ]
+        },
+        {
+          "word_id": "he-584",
+          "indices": [
+            0,
+            1,
+            2
+          ]
+        }
+      ],
+      "root_spans_status": "structurally_checked_editorial_candidate"
     },
     {
       "card_id": "root-card-he-110",
@@ -867,7 +1981,24 @@
         "ru": "прибыть вовремя"
       },
       "phrase_scoring": "display_only",
-      "illustration_brief_ru": "Одна сцена вокруг действия «прибывать; добираться» и контекста «прибыть вовремя». Основные связанные понятия: прибытие. Без надписей; абстрактные значения передать ситуацией."
+      "illustration_brief_ru": "Одна сцена вокруг действия «прибывать; добираться» и контекста «прибыть вовремя». Основные связанные понятия: прибытие. Без надписей; абстрактные значения передать ситуацией.",
+      "root_spans": [
+        {
+          "word_id": "he-110",
+          "indices": [
+            2,
+            4
+          ]
+        },
+        {
+          "word_id": "he-585",
+          "indices": [
+            1,
+            2
+          ]
+        }
+      ],
+      "root_spans_status": "structurally_checked_editorial_candidate"
     },
     {
       "card_id": "root-card-he-111",
@@ -884,7 +2015,26 @@
         "ru": "перейти дорогу"
       },
       "phrase_scoring": "display_only",
-      "illustration_brief_ru": "Одна сцена вокруг действия «проходить; переходить» и контекста «перейти дорогу». Основные связанные понятия: переход; проход. Без надписей; абстрактные значения передать ситуацией."
+      "illustration_brief_ru": "Одна сцена вокруг действия «проходить; переходить» и контекста «перейти дорогу». Основные связанные понятия: переход; проход. Без надписей; абстрактные значения передать ситуацией.",
+      "root_spans": [
+        {
+          "word_id": "he-111",
+          "indices": [
+            1,
+            2,
+            4
+          ]
+        },
+        {
+          "word_id": "he-586",
+          "indices": [
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "root_spans_status": "structurally_checked_editorial_candidate"
     },
     {
       "card_id": "root-card-he-112",
@@ -901,7 +2051,26 @@
         "ru": "остаться дома"
       },
       "phrase_scoring": "display_only",
-      "illustration_brief_ru": "Одна сцена вокруг действия «оставаться» и контекста «остаться дома». Основные связанные понятия: остаток. Без надписей; абстрактные значения передать ситуацией."
+      "illustration_brief_ru": "Одна сцена вокруг действия «оставаться» и контекста «остаться дома». Основные связанные понятия: остаток. Без надписей; абстрактные значения передать ситуацией.",
+      "root_spans": [
+        {
+          "word_id": "he-112",
+          "indices": [
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "word_id": "he-587",
+          "indices": [
+            0,
+            1,
+            2
+          ]
+        }
+      ],
+      "root_spans_status": "structurally_checked_editorial_candidate"
     },
     {
       "card_id": "root-card-he-113",
@@ -918,7 +2087,26 @@
         "ru": "жить в городе"
       },
       "phrase_scoring": "display_only",
-      "illustration_brief_ru": "Одна сцена вокруг действия «жить; проживать» и контекста «жить в городе». Основные связанные понятия: проживание; жильё. Без надписей; абстрактные значения передать ситуацией."
+      "illustration_brief_ru": "Одна сцена вокруг действия «жить; проживать» и контекста «жить в городе». Основные связанные понятия: проживание; жильё. Без надписей; абстрактные значения передать ситуацией.",
+      "root_spans": [
+        {
+          "word_id": "he-113",
+          "indices": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "word_id": "he-588",
+          "indices": [
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "root_spans_status": "structurally_checked_editorial_candidate"
     },
     {
       "card_id": "root-card-he-114",
@@ -936,7 +2124,31 @@
         "ru": "жить спокойно"
       },
       "phrase_scoring": "display_only",
-      "illustration_brief_ru": "Одна сцена вокруг действия «жить; быть живым» и контекста «жить спокойно». Основные связанные понятия: жизнь, живой. Без надписей; абстрактные значения передать ситуацией."
+      "illustration_brief_ru": "Одна сцена вокруг действия «жить; быть живым» и контекста «жить спокойно». Основные связанные понятия: жизнь, живой. Без надписей; абстрактные значения передать ситуацией.",
+      "root_spans": [
+        {
+          "word_id": "he-114",
+          "indices": [
+            1,
+            2
+          ]
+        },
+        {
+          "word_id": "he-589",
+          "indices": [
+            0,
+            1
+          ]
+        },
+        {
+          "word_id": "he-590",
+          "indices": [
+            0,
+            1
+          ]
+        }
+      ],
+      "root_spans_status": "structurally_checked_editorial_candidate"
     },
     {
       "card_id": "root-card-he-115",
@@ -954,7 +2166,34 @@
         "ru": "помнить имя"
       },
       "phrase_scoring": "display_only",
-      "illustration_brief_ru": "Одна сцена вокруг действия «помнить» и контекста «помнить имя». Основные связанные понятия: память; воспоминание, сувенир; памятная вещь. Без надписей; абстрактные значения передать ситуацией."
+      "illustration_brief_ru": "Одна сцена вокруг действия «помнить» и контекста «помнить имя». Основные связанные понятия: память; воспоминание, сувенир; памятная вещь. Без надписей; абстрактные значения передать ситуацией.",
+      "root_spans": [
+        {
+          "word_id": "he-115",
+          "indices": [
+            1,
+            2,
+            4
+          ]
+        },
+        {
+          "word_id": "he-591",
+          "indices": [
+            0,
+            2,
+            3
+          ]
+        },
+        {
+          "word_id": "he-592",
+          "indices": [
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "root_spans_status": "structurally_checked_editorial_candidate"
     },
     {
       "card_id": "root-card-he-116",
@@ -972,7 +2211,34 @@
         "ru": "не забыть"
       },
       "phrase_scoring": "display_only",
-      "illustration_brief_ru": "Одна сцена вокруг действия «забывать» и контекста «не забыть». Основные связанные понятия: забвение; потеря памяти, забытый. Без надписей; абстрактные значения передать ситуацией."
+      "illustration_brief_ru": "Одна сцена вокруг действия «забывать» и контекста «не забыть». Основные связанные понятия: забвение; потеря памяти, забытый. Без надписей; абстрактные значения передать ситуацией.",
+      "root_spans": [
+        {
+          "word_id": "he-116",
+          "indices": [
+            1,
+            2,
+            4
+          ]
+        },
+        {
+          "word_id": "he-593",
+          "indices": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "word_id": "he-594",
+          "indices": [
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "root_spans_status": "structurally_checked_editorial_candidate"
     },
     {
       "card_id": "root-card-he-117",
@@ -991,7 +2257,42 @@
         "ru": "чувствовать себя хорошо"
       },
       "phrase_scoring": "display_only",
-      "illustration_brief_ru": "Одна сцена вокруг действия «чувствовать» и контекста «чувствовать себя хорошо». Основные связанные понятия: ощущение; самочувствие, чувство; эмоция, чувствительный. Без надписей; абстрактные значения передать ситуацией."
+      "illustration_brief_ru": "Одна сцена вокруг действия «чувствовать» и контекста «чувствовать себя хорошо». Основные связанные понятия: ощущение; самочувствие, чувство; эмоция, чувствительный. Без надписей; абстрактные значения передать ситуацией.",
+      "root_spans": [
+        {
+          "word_id": "he-117",
+          "indices": [
+            2,
+            3,
+            5
+          ]
+        },
+        {
+          "word_id": "he-595",
+          "indices": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "word_id": "he-596",
+          "indices": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "word_id": "he-597",
+          "indices": [
+            0,
+            1,
+            3
+          ]
+        }
+      ],
+      "root_spans_status": "structurally_checked_editorial_candidate"
     },
     {
       "card_id": "root-card-he-118",
@@ -1010,7 +2311,31 @@
         "ru": "приятно познакомиться"
       },
       "phrase_scoring": "display_only",
-      "illustration_brief_ru": "Одна сцена вокруг действия «знать; быть знакомым» и контекста «приятно познакомиться». Основные связанные понятия: знакомство. Без надписей; абстрактные значения передать ситуацией."
+      "illustration_brief_ru": "Одна сцена вокруг действия «знать; быть знакомым» и контекста «приятно познакомиться». Основные связанные понятия: знакомство. Без надписей; абстрактные значения передать ситуацией.",
+      "root_spans": [
+        {
+          "word_id": "he-118",
+          "indices": [
+            2,
+            4
+          ]
+        },
+        {
+          "word_id": "he-598",
+          "indices": [
+            2,
+            3
+          ]
+        },
+        {
+          "word_id": "he-599",
+          "indices": [
+            1,
+            2
+          ]
+        }
+      ],
+      "root_spans_status": "structurally_checked_editorial_candidate"
     },
     {
       "card_id": "root-card-he-119",
@@ -1028,7 +2353,33 @@
         "ru": "показать дорогу"
       },
       "phrase_scoring": "display_only",
-      "illustration_brief_ru": "Одна сцена вокруг действия «показывать» и контекста «показать дорогу». Основные связанные понятия: зеркало, зрение. Без надписей; абстрактные значения передать ситуацией."
+      "illustration_brief_ru": "Одна сцена вокруг действия «показывать» и контекста «показать дорогу». Основные связанные понятия: зеркало, зрение. Без надписей; абстрактные значения передать ситуацией.",
+      "root_spans": [
+        {
+          "word_id": "he-119",
+          "indices": [
+            2,
+            3
+          ]
+        },
+        {
+          "word_id": "he-304",
+          "indices": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "word_id": "he-535",
+          "indices": [
+            0,
+            1,
+            4
+          ]
+        }
+      ],
+      "root_spans_status": "structurally_checked_editorial_candidate"
     },
     {
       "card_id": "root-card-he-120",
@@ -1045,7 +2396,26 @@
         "ru": "выбрать место"
       },
       "phrase_scoring": "display_only",
-      "illustration_brief_ru": "Одна сцена вокруг действия «выбирать» и контекста «выбрать место». Основные связанные понятия: выбор. Без надписей; абстрактные значения передать ситуацией."
+      "illustration_brief_ru": "Одна сцена вокруг действия «выбирать» и контекста «выбрать место». Основные связанные понятия: выбор. Без надписей; абстрактные значения передать ситуацией.",
+      "root_spans": [
+        {
+          "word_id": "he-120",
+          "indices": [
+            1,
+            2,
+            4
+          ]
+        },
+        {
+          "word_id": "he-600",
+          "indices": [
+            0,
+            1,
+            3
+          ]
+        }
+      ],
+      "root_spans_status": "structurally_checked_editorial_candidate"
     },
     {
       "card_id": "root-card-he-121",
@@ -1063,7 +2433,34 @@
         "ru": "играть с друзьями"
       },
       "phrase_scoring": "display_only",
-      "illustration_brief_ru": "Одна сцена вокруг действия «играть» и контекста «играть с друзьями». Основные связанные понятия: игра, игрок; актёр. Без надписей; абстрактные значения передать ситуацией."
+      "illustration_brief_ru": "Одна сцена вокруг действия «играть» и контекста «играть с друзьями». Основные связанные понятия: игра, игрок; актёр. Без надписей; абстрактные значения передать ситуацией.",
+      "root_spans": [
+        {
+          "word_id": "he-121",
+          "indices": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "word_id": "he-601",
+          "indices": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "word_id": "he-602",
+          "indices": [
+            0,
+            1,
+            2
+          ]
+        }
+      ],
+      "root_spans_status": "structurally_checked_editorial_candidate"
     },
     {
       "card_id": "root-card-he-122",
@@ -1082,7 +2479,34 @@
         "ru": "позвонить другу"
       },
       "phrase_scoring": "display_only",
-      "illustration_brief_ru": "Одна сцена вокруг действия «звонить; связываться» и контекста «позвонить другу». Основные связанные понятия: связь; контакт. Без надписей; абстрактные значения передать ситуацией."
+      "illustration_brief_ru": "Одна сцена вокруг действия «звонить; связываться» и контекста «позвонить другу». Основные связанные понятия: связь; контакт. Без надписей; абстрактные значения передать ситуацией.",
+      "root_spans": [
+        {
+          "word_id": "he-122",
+          "indices": [
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "word_id": "he-603",
+          "indices": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "word_id": "he-604",
+          "indices": [
+            2,
+            3,
+            4
+          ]
+        }
+      ],
+      "root_spans_status": "structurally_checked_editorial_candidate"
     },
     {
       "card_id": "root-card-he-351",
@@ -1099,7 +2523,25 @@
         "ru": "бегать утром"
       },
       "phrase_scoring": "display_only",
-      "illustration_brief_ru": "Одна сцена вокруг действия «бежать» и контекста «бегать утром». Основные связанные понятия: бег. Без надписей; абстрактные значения передать ситуацией."
+      "illustration_brief_ru": "Одна сцена вокруг действия «бежать» и контекста «бегать утром». Основные связанные понятия: бег. Без надписей; абстрактные значения передать ситуацией.",
+      "root_spans": [
+        {
+          "word_id": "he-351",
+          "indices": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "word_id": "he-605",
+          "indices": [
+            0,
+            2
+          ]
+        }
+      ],
+      "root_spans_status": "structurally_checked_editorial_candidate"
     },
     {
       "card_id": "root-card-he-352",
@@ -1116,7 +2558,26 @@
         "ru": "прыгнуть в воду"
       },
       "phrase_scoring": "display_only",
-      "illustration_brief_ru": "Одна сцена вокруг действия «прыгать» и контекста «прыгнуть в воду». Основные связанные понятия: прыжок. Без надписей; абстрактные значения передать ситуацией."
+      "illustration_brief_ru": "Одна сцена вокруг действия «прыгать» и контекста «прыгнуть в воду». Основные связанные понятия: прыжок. Без надписей; абстрактные значения передать ситуацией.",
+      "root_spans": [
+        {
+          "word_id": "he-352",
+          "indices": [
+            1,
+            2,
+            4
+          ]
+        },
+        {
+          "word_id": "he-606",
+          "indices": [
+            0,
+            1,
+            3
+          ]
+        }
+      ],
+      "root_spans_status": "structurally_checked_editorial_candidate"
     },
     {
       "card_id": "root-card-he-353",
@@ -1133,7 +2594,25 @@
         "ru": "не упасть"
       },
       "phrase_scoring": "display_only",
-      "illustration_brief_ru": "Одна сцена вокруг действия «падать» и контекста «не упасть». Основные связанные понятия: падение. Без надписей; абстрактные значения передать ситуацией."
+      "illustration_brief_ru": "Одна сцена вокруг действия «падать» и контекста «не упасть». Основные связанные понятия: падение. Без надписей; абстрактные значения передать ситуацией.",
+      "root_spans": [
+        {
+          "word_id": "he-353",
+          "indices": [
+            2,
+            4
+          ]
+        },
+        {
+          "word_id": "he-607",
+          "indices": [
+            0,
+            1,
+            3
+          ]
+        }
+      ],
+      "root_spans_status": "structurally_checked_editorial_candidate"
     },
     {
       "card_id": "root-card-he-354",
@@ -1150,7 +2629,24 @@
         "ru": "поднять руку"
       },
       "phrase_scoring": "display_only",
-      "illustration_brief_ru": "Одна сцена вокруг действия «поднимать» и контекста «поднять руку». Основные связанные понятия: подъём; поднятие. Без надписей; абстрактные значения передать ситуацией."
+      "illustration_brief_ru": "Одна сцена вокруг действия «поднимать» и контекста «поднять руку». Основные связанные понятия: подъём; поднятие. Без надписей; абстрактные значения передать ситуацией.",
+      "root_spans": [
+        {
+          "word_id": "he-354",
+          "indices": [
+            2,
+            4
+          ]
+        },
+        {
+          "word_id": "he-608",
+          "indices": [
+            1,
+            2
+          ]
+        }
+      ],
+      "root_spans_status": "structurally_checked_editorial_candidate"
     },
     {
       "card_id": "root-card-he-355",
@@ -1168,7 +2664,32 @@
         "ru": "снять обувь"
       },
       "phrase_scoring": "display_only",
-      "illustration_brief_ru": "Одна сцена вокруг действия «опускать; снимать» и контекста «снять обувь». Основные связанные понятия: снятие; опускание; скачивание, спуск; снижение. Без надписей; абстрактные значения передать ситуацией."
+      "illustration_brief_ru": "Одна сцена вокруг действия «опускать; снимать» и контекста «снять обувь». Основные связанные понятия: снятие; опускание; скачивание, спуск; снижение. Без надписей; абстрактные значения передать ситуацией.",
+      "root_spans": [
+        {
+          "word_id": "he-355",
+          "indices": [
+            3,
+            5
+          ]
+        },
+        {
+          "word_id": "he-609",
+          "indices": [
+            2,
+            3
+          ]
+        },
+        {
+          "word_id": "he-610",
+          "indices": [
+            0,
+            1,
+            3
+          ]
+        }
+      ],
+      "root_spans_status": "structurally_checked_editorial_candidate"
     },
     {
       "card_id": "root-card-he-356",
@@ -1185,7 +2706,26 @@
         "ru": "мыть руки"
       },
       "phrase_scoring": "display_only",
-      "illustration_brief_ru": "Одна сцена вокруг действия «мыть; ополаскивать» и контекста «мыть руки». Основные связанные понятия: мытьё; ополаскивание. Без надписей; абстрактные значения передать ситуацией."
+      "illustration_brief_ru": "Одна сцена вокруг действия «мыть; ополаскивать» и контекста «мыть руки». Основные связанные понятия: мытьё; ополаскивание. Без надписей; абстрактные значения передать ситуацией.",
+      "root_spans": [
+        {
+          "word_id": "he-356",
+          "indices": [
+            1,
+            2,
+            4
+          ]
+        },
+        {
+          "word_id": "he-611",
+          "indices": [
+            0,
+            1,
+            3
+          ]
+        }
+      ],
+      "root_spans_status": "structurally_checked_editorial_candidate"
     },
     {
       "card_id": "root-card-he-357",
@@ -1203,7 +2743,31 @@
         "ru": "убирать дом"
       },
       "phrase_scoring": "display_only",
-      "illustration_brief_ru": "Одна сцена вокруг действия «чистить; убирать» и контекста «убирать дом». Основные связанные понятия: чистый, чистота; уборка. Без надписей; абстрактные значения передать ситуацией."
+      "illustration_brief_ru": "Одна сцена вокруг действия «чистить; убирать» и контекста «убирать дом». Основные связанные понятия: чистый, чистота; уборка. Без надписей; абстрактные значения передать ситуацией.",
+      "root_spans": [
+        {
+          "word_id": "he-357",
+          "indices": [
+            1,
+            2
+          ]
+        },
+        {
+          "word_id": "he-290",
+          "indices": [
+            0,
+            1
+          ]
+        },
+        {
+          "word_id": "he-612",
+          "indices": [
+            0,
+            2
+          ]
+        }
+      ],
+      "root_spans_status": "structurally_checked_editorial_candidate"
     },
     {
       "card_id": "root-card-he-358",
@@ -1221,7 +2785,34 @@
         "ru": "готовить суп"
       },
       "phrase_scoring": "display_only",
-      "illustration_brief_ru": "Одна сцена вокруг действия «готовить пищу» и контекста «готовить суп». Основные связанные понятия: приготовление пищи, варёный; приготовленный. Без надписей; абстрактные значения передать ситуацией."
+      "illustration_brief_ru": "Одна сцена вокруг действия «готовить пищу» и контекста «готовить суп». Основные связанные понятия: приготовление пищи, варёный; приготовленный. Без надписей; абстрактные значения передать ситуацией.",
+      "root_spans": [
+        {
+          "word_id": "he-358",
+          "indices": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "word_id": "he-613",
+          "indices": [
+            0,
+            2,
+            4
+          ]
+        },
+        {
+          "word_id": "he-614",
+          "indices": [
+            1,
+            3,
+            4
+          ]
+        }
+      ],
+      "root_spans_status": "structurally_checked_editorial_candidate"
     },
     {
       "card_id": "root-card-he-359",
@@ -1239,7 +2830,33 @@
         "ru": "печь хлеб"
       },
       "phrase_scoring": "display_only",
-      "illustration_brief_ru": "Одна сцена вокруг действия «печь; выпекать» и контекста «печь хлеб». Основные связанные понятия: выпекание, печёное изделие. Без надписей; абстрактные значения передать ситуацией."
+      "illustration_brief_ru": "Одна сцена вокруг действия «печь; выпекать» и контекста «печь хлеб». Основные связанные понятия: выпекание, печёное изделие. Без надписей; абстрактные значения передать ситуацией.",
+      "root_spans": [
+        {
+          "word_id": "he-359",
+          "indices": [
+            1,
+            2
+          ]
+        },
+        {
+          "word_id": "he-615",
+          "indices": [
+            0,
+            1,
+            4
+          ]
+        },
+        {
+          "word_id": "he-616",
+          "indices": [
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "root_spans_status": "structurally_checked_editorial_candidate"
     },
     {
       "card_id": "root-card-he-360",
@@ -1257,7 +2874,34 @@
         "ru": "резать хлеб"
       },
       "phrase_scoring": "display_only",
-      "illustration_brief_ru": "Одна сцена вокруг действия «резать» и контекста «резать хлеб». Основные связанные понятия: резка; разрезание, кусок. Без надписей; абстрактные значения передать ситуацией."
+      "illustration_brief_ru": "Одна сцена вокруг действия «резать» и контекста «резать хлеб». Основные связанные понятия: резка; разрезание, кусок. Без надписей; абстрактные значения передать ситуацией.",
+      "root_spans": [
+        {
+          "word_id": "he-360",
+          "indices": [
+            1,
+            2,
+            4
+          ]
+        },
+        {
+          "word_id": "he-617",
+          "indices": [
+            0,
+            2,
+            4
+          ]
+        },
+        {
+          "word_id": "he-618",
+          "indices": [
+            0,
+            1,
+            3
+          ]
+        }
+      ],
+      "root_spans_status": "structurally_checked_editorial_candidate"
     },
     {
       "card_id": "root-card-he-361",
@@ -1274,7 +2918,26 @@
         "ru": "надеть рубашку"
       },
       "phrase_scoring": "display_only",
-      "illustration_brief_ru": "Одна сцена вокруг действия «надевать одежду» и контекста «надеть рубашку». Основные связанные понятия: одежда; наряд. Без надписей; абстрактные значения передать ситуацией."
+      "illustration_brief_ru": "Одна сцена вокруг действия «надевать одежду» и контекста «надеть рубашку». Основные связанные понятия: одежда; наряд. Без надписей; абстрактные значения передать ситуацией.",
+      "root_spans": [
+        {
+          "word_id": "he-361",
+          "indices": [
+            0,
+            2,
+            4
+          ]
+        },
+        {
+          "word_id": "he-619",
+          "indices": [
+            0,
+            1,
+            3
+          ]
+        }
+      ],
+      "root_spans_status": "structurally_checked_editorial_candidate"
     },
     {
       "card_id": "root-card-he-362",
@@ -1292,7 +2955,34 @@
         "ru": "надеть обувь"
       },
       "phrase_scoring": "display_only",
-      "illustration_brief_ru": "Одна сцена вокруг действия «надевать обувь; запирать» и контекста «надеть обувь». Основные связанные понятия: обувь; туфли, замок. Без надписей; абстрактные значения передать ситуацией."
+      "illustration_brief_ru": "Одна сцена вокруг действия «надевать обувь; запирать» и контекста «надеть обувь». Основные связанные понятия: обувь; туфли, замок. Без надписей; абстрактные значения передать ситуацией.",
+      "root_spans": [
+        {
+          "word_id": "he-362",
+          "indices": [
+            1,
+            2,
+            4
+          ]
+        },
+        {
+          "word_id": "he-174",
+          "indices": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "word_id": "he-620",
+          "indices": [
+            1,
+            2,
+            4
+          ]
+        }
+      ],
+      "root_spans_status": "structurally_checked_editorial_candidate"
     },
     {
       "card_id": "root-card-he-363",
@@ -1310,7 +3000,34 @@
         "ru": "включить свет"
       },
       "phrase_scoring": "display_only",
-      "illustration_brief_ru": "Одна сцена вокруг действия «включать; зажигать» и контекста «включить свет». Основные связанные понятия: включение; зажигание, включённый; горящий. Без надписей; абстрактные значения передать ситуацией."
+      "illustration_brief_ru": "Одна сцена вокруг действия «включать; зажигать» и контекста «включить свет». Основные связанные понятия: включение; зажигание, включённый; горящий. Без надписей; абстрактные значения передать ситуацией.",
+      "root_spans": [
+        {
+          "word_id": "he-363",
+          "indices": [
+            2,
+            3,
+            5
+          ]
+        },
+        {
+          "word_id": "he-621",
+          "indices": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "word_id": "he-622",
+          "indices": [
+            0,
+            1,
+            3
+          ]
+        }
+      ],
+      "root_spans_status": "structurally_checked_editorial_candidate"
     },
     {
       "card_id": "root-card-he-364",
@@ -1328,7 +3045,31 @@
         "ru": "выключить свет"
       },
       "phrase_scoring": "display_only",
-      "illustration_brief_ru": "Одна сцена вокруг действия «выключать; гасить» и контекста «выключить свет». Основные связанные понятия: выключение; тушение, выключенный; погасший. Без надписей; абстрактные значения передать ситуацией."
+      "illustration_brief_ru": "Одна сцена вокруг действия «выключать; гасить» и контекста «выключить свет». Основные связанные понятия: выключение; тушение, выключенный; погасший. Без надписей; абстрактные значения передать ситуацией.",
+      "root_spans": [
+        {
+          "word_id": "he-364",
+          "indices": [
+            1,
+            2
+          ]
+        },
+        {
+          "word_id": "he-623",
+          "indices": [
+            0,
+            2
+          ]
+        },
+        {
+          "word_id": "he-624",
+          "indices": [
+            0,
+            1
+          ]
+        }
+      ],
+      "root_spans_status": "structurally_checked_editorial_candidate"
     },
     {
       "card_id": "root-card-he-365",
@@ -1346,7 +3087,34 @@
         "ru": "починить станок"
       },
       "phrase_scoring": "display_only",
-      "illustration_brief_ru": "Одна сцена вокруг действия «ремонтировать; исправлять» и контекста «починить станок». Основные связанные понятия: ремонт; исправление, исправный; нормальный. Без надписей; абстрактные значения передать ситуацией."
+      "illustration_brief_ru": "Одна сцена вокруг действия «ремонтировать; исправлять» и контекста «починить станок». Основные связанные понятия: ремонт; исправление, исправный; нормальный. Без надписей; абстрактные значения передать ситуацией.",
+      "root_spans": [
+        {
+          "word_id": "he-365",
+          "indices": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "word_id": "he-438",
+          "indices": [
+            0,
+            2,
+            4
+          ]
+        },
+        {
+          "word_id": "he-625",
+          "indices": [
+            0,
+            1,
+            3
+          ]
+        }
+      ],
+      "root_spans_status": "structurally_checked_editorial_candidate"
     },
     {
       "card_id": "root-card-he-401",
@@ -1363,7 +3131,26 @@
         "ru": "объяснить проблему"
       },
       "phrase_scoring": "display_only",
-      "illustration_brief_ru": "Одна сцена вокруг действия «объяснять» и контекста «объяснить проблему». Основные связанные понятия: объяснение. Без надписей; абстрактные значения передать ситуацией."
+      "illustration_brief_ru": "Одна сцена вокруг действия «объяснять» и контекста «объяснить проблему». Основные связанные понятия: объяснение. Без надписей; абстрактные значения передать ситуацией.",
+      "root_spans": [
+        {
+          "word_id": "he-401",
+          "indices": [
+            2,
+            3,
+            5
+          ]
+        },
+        {
+          "word_id": "he-626",
+          "indices": [
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "root_spans_status": "structurally_checked_editorial_candidate"
     },
     {
       "card_id": "root-card-he-402",
@@ -1380,7 +3167,26 @@
         "ru": "нужно решить"
       },
       "phrase_scoring": "display_only",
-      "illustration_brief_ru": "Одна сцена вокруг действия «решать; принимать решение» и контекста «нужно решить». Основные связанные понятия: решение. Без надписей; абстрактные значения передать ситуацией."
+      "illustration_brief_ru": "Одна сцена вокруг действия «решать; принимать решение» и контекста «нужно решить». Основные связанные понятия: решение. Без надписей; абстрактные значения передать ситуацией.",
+      "root_spans": [
+        {
+          "word_id": "he-402",
+          "indices": [
+            2,
+            3,
+            5
+          ]
+        },
+        {
+          "word_id": "he-472",
+          "indices": [
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "root_spans_status": "structurally_checked_editorial_candidate"
     },
     {
       "card_id": "root-card-he-403",
@@ -1399,7 +3205,34 @@
         "ru": "продолжить работать"
       },
       "phrase_scoring": "display_only",
-      "illustration_brief_ru": "Одна сцена вокруг действия «продолжать» и контекста «продолжить работать». Основные связанные понятия: продолжение. Без надписей; абстрактные значения передать ситуацией."
+      "illustration_brief_ru": "Одна сцена вокруг действия «продолжать» и контекста «продолжить работать». Основные связанные понятия: продолжение. Без надписей; абстрактные значения передать ситуацией.",
+      "root_spans": [
+        {
+          "word_id": "he-403",
+          "indices": [
+            2,
+            3,
+            5
+          ]
+        },
+        {
+          "word_id": "he-627",
+          "indices": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "word_id": "he-628",
+          "indices": [
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "root_spans_status": "structurally_checked_editorial_candidate"
     },
     {
       "card_id": "root-card-he-404",
@@ -1416,7 +3249,26 @@
         "ru": "перестать работать"
       },
       "phrase_scoring": "display_only",
-      "illustration_brief_ru": "Одна сцена вокруг действия «прекращать» и контекста «перестать работать». Основные связанные понятия: перерыв; прекращение. Без надписей; абстрактные значения передать ситуацией."
+      "illustration_brief_ru": "Одна сцена вокруг действия «прекращать» и контекста «перестать работать». Основные связанные понятия: перерыв; прекращение. Без надписей; абстрактные значения передать ситуацией.",
+      "root_spans": [
+        {
+          "word_id": "he-404",
+          "indices": [
+            2,
+            3,
+            5
+          ]
+        },
+        {
+          "word_id": "he-629",
+          "indices": [
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "root_spans_status": "structurally_checked_editorial_candidate"
     },
     {
       "card_id": "root-card-he-405",
@@ -1434,7 +3286,34 @@
         "ru": "хочу добиться успеха"
       },
       "phrase_scoring": "display_only",
-      "illustration_brief_ru": "Одна сцена вокруг действия «добиваться успеха» и контекста «хочу добиться успеха». Основные связанные понятия: успех, удачный; успешный. Без надписей; абстрактные значения передать ситуацией."
+      "illustration_brief_ru": "Одна сцена вокруг действия «добиваться успеха» и контекста «хочу добиться успеха». Основные связанные понятия: успех, удачный; успешный. Без надписей; абстрактные значения передать ситуацией.",
+      "root_spans": [
+        {
+          "word_id": "he-405",
+          "indices": [
+            2,
+            3,
+            5
+          ]
+        },
+        {
+          "word_id": "he-630",
+          "indices": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "word_id": "he-631",
+          "indices": [
+            2,
+            3,
+            4
+          ]
+        }
+      ],
+      "root_spans_status": "structurally_checked_editorial_candidate"
     },
     {
       "card_id": "root-card-he-406",
@@ -1452,7 +3331,31 @@
         "ru": "попробовать ещё раз"
       },
       "phrase_scoring": "display_only",
-      "illustration_brief_ru": "Одна сцена вокруг действия «пытаться; пробовать» и контекста «попробовать ещё раз». Основные связанные понятия: опыт; попытка, эксперимент. Без надписей; абстрактные значения передать ситуацией."
+      "illustration_brief_ru": "Одна сцена вокруг действия «пытаться; пробовать» и контекста «попробовать ещё раз». Основные связанные понятия: опыт; попытка, эксперимент. Без надписей; абстрактные значения передать ситуацией.",
+      "root_spans": [
+        {
+          "word_id": "he-406",
+          "indices": [
+            1,
+            2
+          ]
+        },
+        {
+          "word_id": "he-480",
+          "indices": [
+            0,
+            2
+          ]
+        },
+        {
+          "word_id": "he-632",
+          "indices": [
+            0,
+            2
+          ]
+        }
+      ],
+      "root_spans_status": "structurally_checked_editorial_candidate"
     },
     {
       "card_id": "root-card-he-407",
@@ -1469,7 +3372,24 @@
         "ru": "предложить решение"
       },
       "phrase_scoring": "display_only",
-      "illustration_brief_ru": "Одна сцена вокруг действия «предлагать» и контекста «предложить решение». Основные связанные понятия: предложение. Без надписей; абстрактные значения передать ситуацией."
+      "illustration_brief_ru": "Одна сцена вокруг действия «предлагать» и контекста «предложить решение». Основные связанные понятия: предложение. Без надписей; абстрактные значения передать ситуацией.",
+      "root_spans": [
+        {
+          "word_id": "he-407",
+          "indices": [
+            2,
+            4
+          ]
+        },
+        {
+          "word_id": "he-474",
+          "indices": [
+            1,
+            2
+          ]
+        }
+      ],
+      "root_spans_status": "structurally_checked_editorial_candidate"
     },
     {
       "card_id": "root-card-he-408",
@@ -1487,7 +3407,34 @@
         "ru": "согласиться с этим"
       },
       "phrase_scoring": "display_only",
-      "illustration_brief_ru": "Одна сцена вокруг действия «соглашаться» и контекста «согласиться с этим». Основные связанные понятия: соглашение, согласие. Без надписей; абстрактные значения передать ситуацией."
+      "illustration_brief_ru": "Одна сцена вокруг действия «соглашаться» и контекста «согласиться с этим». Основные связанные понятия: соглашение, согласие. Без надписей; абстрактные значения передать ситуацией.",
+      "root_spans": [
+        {
+          "word_id": "he-408",
+          "indices": [
+            2,
+            3,
+            5
+          ]
+        },
+        {
+          "word_id": "he-473",
+          "indices": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "word_id": "he-633",
+          "indices": [
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "root_spans_status": "structurally_checked_editorial_candidate"
     },
     {
       "card_id": "root-card-he-409",
@@ -1504,7 +3451,26 @@
         "ru": "отказаться от предложения"
       },
       "phrase_scoring": "display_only",
-      "illustration_brief_ru": "Одна сцена вокруг действия «отказываться» и контекста «отказаться от предложения». Основные связанные понятия: отказ. Без надписей; абстрактные значения передать ситуацией."
+      "illustration_brief_ru": "Одна сцена вокруг действия «отказываться» и контекста «отказаться от предложения». Основные связанные понятия: отказ. Без надписей; абстрактные значения передать ситуацией.",
+      "root_spans": [
+        {
+          "word_id": "he-409",
+          "indices": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "word_id": "he-634",
+          "indices": [
+            0,
+            2,
+            4
+          ]
+        }
+      ],
+      "root_spans_status": "structurally_checked_editorial_candidate"
     },
     {
       "card_id": "root-card-he-410",
@@ -1521,7 +3487,26 @@
         "ru": "попросить помощи"
       },
       "phrase_scoring": "display_only",
-      "illustration_brief_ru": "Одна сцена вокруг действия «просить» и контекста «попросить помощи». Основные связанные понятия: просьба; заявление. Без надписей; абстрактные значения передать ситуацией."
+      "illustration_brief_ru": "Одна сцена вокруг действия «просить» и контекста «попросить помощи». Основные связанные понятия: просьба; заявление. Без надписей; абстрактные значения передать ситуацией.",
+      "root_spans": [
+        {
+          "word_id": "he-410",
+          "indices": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "word_id": "he-635",
+          "indices": [
+            0,
+            1,
+            2
+          ]
+        }
+      ],
+      "root_spans_status": "structurally_checked_editorial_candidate"
     },
     {
       "card_id": "root-card-he-411",
@@ -1539,7 +3524,34 @@
         "ru": "заказать еду"
       },
       "phrase_scoring": "display_only",
-      "illustration_brief_ru": "Одна сцена вокруг действия «заказывать; приглашать» и контекста «заказать еду». Основные связанные понятия: заказ; приглашение, приглашённый. Без надписей; абстрактные значения передать ситуацией."
+      "illustration_brief_ru": "Одна сцена вокруг действия «заказывать; приглашать» и контекста «заказать еду». Основные связанные понятия: заказ; приглашение, приглашённый. Без надписей; абстрактные значения передать ситуацией.",
+      "root_spans": [
+        {
+          "word_id": "he-411",
+          "indices": [
+            2,
+            3,
+            5
+          ]
+        },
+        {
+          "word_id": "he-437",
+          "indices": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "word_id": "he-636",
+          "indices": [
+            2,
+            3,
+            4
+          ]
+        }
+      ],
+      "root_spans_status": "structurally_checked_editorial_candidate"
     },
     {
       "card_id": "root-card-he-412",
@@ -1557,7 +3569,34 @@
         "ru": "отменить заказ"
       },
       "phrase_scoring": "display_only",
-      "illustration_brief_ru": "Одна сцена вокруг действия «отменять» и контекста «отменить заказ». Основные связанные понятия: отмена, отменённый. Без надписей; абстрактные значения передать ситуацией."
+      "illustration_brief_ru": "Одна сцена вокруг действия «отменять» и контекста «отменить заказ». Основные связанные понятия: отмена, отменённый. Без надписей; абстрактные значения передать ситуацией.",
+      "root_spans": [
+        {
+          "word_id": "he-412",
+          "indices": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "word_id": "he-637",
+          "indices": [
+            0,
+            2,
+            4
+          ]
+        },
+        {
+          "word_id": "he-638",
+          "indices": [
+            1,
+            3,
+            4
+          ]
+        }
+      ],
+      "root_spans_status": "structurally_checked_editorial_candidate"
     },
     {
       "card_id": "root-card-he-413",
@@ -1574,7 +3613,26 @@
         "ru": "проверить счёт"
       },
       "phrase_scoring": "display_only",
-      "illustration_brief_ru": "Одна сцена вокруг действия «проверять» и контекста «проверить счёт». Основные связанные понятия: проверка; обследование. Без надписей; абстрактные значения передать ситуацией."
+      "illustration_brief_ru": "Одна сцена вокруг действия «проверять» и контекста «проверить счёт». Основные связанные понятия: проверка; обследование. Без надписей; абстрактные значения передать ситуацией.",
+      "root_spans": [
+        {
+          "word_id": "he-413",
+          "indices": [
+            1,
+            2,
+            4
+          ]
+        },
+        {
+          "word_id": "he-388",
+          "indices": [
+            0,
+            1,
+            3
+          ]
+        }
+      ],
+      "root_spans_status": "structurally_checked_editorial_candidate"
     },
     {
       "card_id": "root-card-he-414",
@@ -1592,7 +3650,34 @@
         "ru": "переодеться"
       },
       "phrase_scoring": "display_only",
-      "illustration_brief_ru": "Одна сцена вокруг действия «заменять; обменивать» и контекста «переодеться». Основные связанные понятия: замена; обмен, заменитель. Без надписей; абстрактные значения передать ситуацией."
+      "illustration_brief_ru": "Одна сцена вокруг действия «заменять; обменивать» и контекста «переодеться». Основные связанные понятия: замена; обмен, заменитель. Без надписей; абстрактные значения передать ситуацией.",
+      "root_spans": [
+        {
+          "word_id": "he-414",
+          "indices": [
+            2,
+            3,
+            5
+          ]
+        },
+        {
+          "word_id": "he-639",
+          "indices": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "word_id": "he-640",
+          "indices": [
+            1,
+            2,
+            4
+          ]
+        }
+      ],
+      "root_spans_status": "structurally_checked_editorial_candidate"
     },
     {
       "card_id": "root-card-he-415",
@@ -1609,7 +3694,26 @@
         "ru": "вернуть ключ"
       },
       "phrase_scoring": "display_only",
-      "illustration_brief_ru": "Одна сцена вокруг действия «возвращать что-либо» и контекста «вернуть ключ». Основные связанные понятия: возврат чего-либо. Без надписей; абстрактные значения передать ситуацией."
+      "illustration_brief_ru": "Одна сцена вокруг действия «возвращать что-либо» и контекста «вернуть ключ». Основные связанные понятия: возврат чего-либо. Без надписей; абстрактные значения передать ситуацией.",
+      "root_spans": [
+        {
+          "word_id": "he-415",
+          "indices": [
+            2,
+            3,
+            5
+          ]
+        },
+        {
+          "word_id": "he-533",
+          "indices": [
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "root_spans_status": "structurally_checked_editorial_candidate"
     },
     {
       "card_id": "root-card-he-416",
@@ -1627,7 +3731,34 @@
         "ru": "отправить сообщение"
       },
       "phrase_scoring": "display_only",
-      "illustration_brief_ru": "Одна сцена вокруг действия «отправлять» и контекста «отправить сообщение». Основные связанные понятия: доставка; отправление, курьер; посланник. Без надписей; абстрактные значения передать ситуацией."
+      "illustration_brief_ru": "Одна сцена вокруг действия «отправлять» и контекста «отправить сообщение». Основные связанные понятия: доставка; отправление, курьер; посланник. Без надписей; абстрактные значения передать ситуацией.",
+      "root_spans": [
+        {
+          "word_id": "he-416",
+          "indices": [
+            1,
+            2,
+            4
+          ]
+        },
+        {
+          "word_id": "he-432",
+          "indices": [
+            1,
+            2,
+            4
+          ]
+        },
+        {
+          "word_id": "he-641",
+          "indices": [
+            0,
+            1,
+            3
+          ]
+        }
+      ],
+      "root_spans_status": "structurally_checked_editorial_candidate"
     },
     {
       "card_id": "root-card-he-417",
@@ -1645,7 +3776,34 @@
         "ru": "подписать договор"
       },
       "phrase_scoring": "display_only",
-      "illustration_brief_ru": "Одна сцена вокруг действия «подписывать» и контекста «подписать договор». Основные связанные понятия: подпись, подписанный. Без надписей; абстрактные значения передать ситуацией."
+      "illustration_brief_ru": "Одна сцена вокруг действия «подписывать» и контекста «подписать договор». Основные связанные понятия: подпись, подписанный. Без надписей; абстрактные значения передать ситуацией.",
+      "root_spans": [
+        {
+          "word_id": "he-417",
+          "indices": [
+            1,
+            2,
+            4
+          ]
+        },
+        {
+          "word_id": "he-423",
+          "indices": [
+            0,
+            1,
+            3
+          ]
+        },
+        {
+          "word_id": "he-642",
+          "indices": [
+            0,
+            1,
+            3
+          ]
+        }
+      ],
+      "root_spans_status": "structurally_checked_editorial_candidate"
     },
     {
       "card_id": "root-card-he-418",
@@ -1663,7 +3821,33 @@
         "ru": "заполнить бланк"
       },
       "phrase_scoring": "display_only",
-      "illustration_brief_ru": "Одна сцена вокруг действия «заполнять» и контекста «заполнить бланк». Основные связанные понятия: заполнение; наполнение, полный. Без надписей; абстрактные значения передать ситуацией."
+      "illustration_brief_ru": "Одна сцена вокруг действия «заполнять» и контекста «заполнить бланк». Основные связанные понятия: заполнение; наполнение, полный. Без надписей; абстрактные значения передать ситуацией.",
+      "root_spans": [
+        {
+          "word_id": "he-418",
+          "indices": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "word_id": "he-643",
+          "indices": [
+            0,
+            2
+          ]
+        },
+        {
+          "word_id": "he-288",
+          "indices": [
+            0,
+            1,
+            2
+          ]
+        }
+      ],
+      "root_spans_status": "structurally_checked_editorial_candidate"
     },
     {
       "card_id": "root-card-he-419",
@@ -1681,7 +3865,31 @@
         "ru": "приготовить еду"
       },
       "phrase_scoring": "display_only",
-      "illustration_brief_ru": "Одна сцена вокруг действия «подготавливать» и контекста «приготовить еду». Основные связанные понятия: подготовка, готовый. Без надписей; абстрактные значения передать ситуацией."
+      "illustration_brief_ru": "Одна сцена вокруг действия «подготавливать» и контекста «приготовить еду». Основные связанные понятия: подготовка, готовый. Без надписей; абстрактные значения передать ситуацией.",
+      "root_spans": [
+        {
+          "word_id": "he-419",
+          "indices": [
+            2,
+            4
+          ]
+        },
+        {
+          "word_id": "he-644",
+          "indices": [
+            1,
+            2
+          ]
+        },
+        {
+          "word_id": "he-645",
+          "indices": [
+            2,
+            3
+          ]
+        }
+      ],
+      "root_spans_status": "structurally_checked_editorial_candidate"
     },
     {
       "card_id": "root-card-he-420",
@@ -1699,7 +3907,34 @@
         "ru": "охранять дом"
       },
       "phrase_scoring": "display_only",
-      "illustration_brief_ru": "Одна сцена вокруг действия «хранить; охранять» и контекста «охранять дом». Основные связанные понятия: охрана; хранение, охранник; сторож. Без надписей; абстрактные значения передать ситуацией."
+      "illustration_brief_ru": "Одна сцена вокруг действия «хранить; охранять» и контекста «охранять дом». Основные связанные понятия: охрана; хранение, охранник; сторож. Без надписей; абстрактные значения передать ситуацией.",
+      "root_spans": [
+        {
+          "word_id": "he-420",
+          "indices": [
+            1,
+            2,
+            4
+          ]
+        },
+        {
+          "word_id": "he-646",
+          "indices": [
+            0,
+            1,
+            3
+          ]
+        },
+        {
+          "word_id": "he-647",
+          "indices": [
+            0,
+            2,
+            3
+          ]
+        }
+      ],
+      "root_spans_status": "structurally_checked_editorial_candidate"
     },
     {
       "card_id": "root-card-he-451",
@@ -1716,7 +3951,26 @@
         "ru": "повлиять на результат"
       },
       "phrase_scoring": "display_only",
-      "illustration_brief_ru": "Одна сцена вокруг действия «влиять» и контекста «повлиять на результат». Основные связанные понятия: влияние. Без надписей; абстрактные значения передать ситуацией."
+      "illustration_brief_ru": "Одна сцена вокруг действия «влиять» и контекста «повлиять на результат». Основные связанные понятия: влияние. Без надписей; абстрактные значения передать ситуацией.",
+      "root_spans": [
+        {
+          "word_id": "he-451",
+          "indices": [
+            2,
+            3,
+            5
+          ]
+        },
+        {
+          "word_id": "he-478",
+          "indices": [
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "root_spans_status": "structurally_checked_editorial_candidate"
     },
     {
       "card_id": "root-card-he-452",
@@ -1734,7 +3988,33 @@
         "ru": "сравнить цены"
       },
       "phrase_scoring": "display_only",
-      "illustration_brief_ru": "Одна сцена вокруг действия «сравнивать» и контекста «сравнить цены». Основные связанные понятия: сравнение, равный; равноценный. Без надписей; абстрактные значения передать ситуацией."
+      "illustration_brief_ru": "Одна сцена вокруг действия «сравнивать» и контекста «сравнить цены». Основные связанные понятия: сравнение, равный; равноценный. Без надписей; абстрактные значения передать ситуацией.",
+      "root_spans": [
+        {
+          "word_id": "he-452",
+          "indices": [
+            2,
+            3
+          ]
+        },
+        {
+          "word_id": "he-648",
+          "indices": [
+            1,
+            2,
+            5
+          ]
+        },
+        {
+          "word_id": "he-649",
+          "indices": [
+            0,
+            1,
+            3
+          ]
+        }
+      ],
+      "root_spans_status": "structurally_checked_editorial_candidate"
     },
     {
       "card_id": "root-card-he-453",
@@ -1752,7 +4032,34 @@
         "ru": "справиться с проблемой"
       },
       "phrase_scoring": "display_only",
-      "illustration_brief_ru": "Одна сцена вокруг действия «справляться; противостоять» и контекста «справиться с проблемой». Основные связанные понятия: без дополнительных слов. Без надписей; абстрактные значения передать ситуацией."
+      "illustration_brief_ru": "Одна сцена вокруг действия «справляться; противостоять» и контекста «справиться с проблемой». Основные связанные понятия: без дополнительных слов. Без надписей; абстрактные значения передать ситуацией.",
+      "root_spans": [
+        {
+          "word_id": "he-453",
+          "indices": [
+            3,
+            5,
+            6
+          ]
+        },
+        {
+          "word_id": "he-650",
+          "indices": [
+            2,
+            4,
+            5
+          ]
+        },
+        {
+          "word_id": "he-651",
+          "indices": [
+            0,
+            4,
+            5
+          ]
+        }
+      ],
+      "root_spans_status": "structurally_checked_editorial_candidate"
     },
     {
       "card_id": "root-card-he-454",
@@ -1769,7 +4076,26 @@
         "ru": "хочу развиваться"
       },
       "phrase_scoring": "display_only",
-      "illustration_brief_ru": "Одна сцена вокруг действия «развиваться» и контекста «хочу развиваться». Основные связанные понятия: развитие. Без надписей; абстрактные значения передать ситуацией."
+      "illustration_brief_ru": "Одна сцена вокруг действия «развиваться» и контекста «хочу развиваться». Основные связанные понятия: развитие. Без надписей; абстрактные значения передать ситуацией.",
+      "root_spans": [
+        {
+          "word_id": "he-454",
+          "indices": [
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "word_id": "he-481",
+          "indices": [
+            2,
+            3,
+            4
+          ]
+        }
+      ],
+      "root_spans_status": "structurally_checked_editorial_candidate"
     },
     {
       "card_id": "root-card-he-455",
@@ -1787,7 +4113,34 @@
         "ru": "улучшить свой иврит"
       },
       "phrase_scoring": "display_only",
-      "illustration_brief_ru": "Одна сцена вокруг действия «улучшаться» и контекста «улучшить свой иврит». Основные связанные понятия: улучшение, улучшенный. Без надписей; абстрактные значения передать ситуацией."
+      "illustration_brief_ru": "Одна сцена вокруг действия «улучшаться» и контекста «улучшить свой иврит». Основные связанные понятия: улучшение, улучшенный. Без надписей; абстрактные значения передать ситуацией.",
+      "root_spans": [
+        {
+          "word_id": "he-455",
+          "indices": [
+            2,
+            4,
+            5
+          ]
+        },
+        {
+          "word_id": "he-652",
+          "indices": [
+            0,
+            2,
+            4
+          ]
+        },
+        {
+          "word_id": "he-653",
+          "indices": [
+            1,
+            3,
+            4
+          ]
+        }
+      ],
+      "root_spans_status": "structurally_checked_editorial_candidate"
     },
     {
       "card_id": "root-card-he-456",
@@ -1805,7 +4158,34 @@
         "ru": "что ты имеешь в виду"
       },
       "phrase_scoring": "display_only",
-      "illustration_brief_ru": "Одна сцена вокруг действия «намереваться; иметь в виду» и контекста «что ты имеешь в виду». Основные связанные понятия: направление, намерение. Без надписей; абстрактные значения передать ситуацией."
+      "illustration_brief_ru": "Одна сцена вокруг действия «намереваться; иметь в виду» и контекста «что ты имеешь в виду». Основные связанные понятия: направление, намерение. Без надписей; абстрактные значения передать ситуацией.",
+      "root_spans": [
+        {
+          "word_id": "he-456",
+          "indices": [
+            3,
+            4,
+            6
+          ]
+        },
+        {
+          "word_id": "he-380",
+          "indices": [
+            0,
+            2,
+            4
+          ]
+        },
+        {
+          "word_id": "he-654",
+          "indices": [
+            0,
+            1,
+            3
+          ]
+        }
+      ],
+      "root_spans_status": "structurally_checked_editorial_candidate"
     },
     {
       "card_id": "root-card-he-457",
@@ -1823,7 +4203,34 @@
         "ru": "считаться с другими"
       },
       "phrase_scoring": "display_only",
-      "illustration_brief_ru": "Одна сцена вокруг действия «учитывать; считаться с» и контекста «считаться с другими». Основные связанные понятия: учёт чужих интересов; внимательность, внимательный к другим. Без надписей; абстрактные значения передать ситуацией."
+      "illustration_brief_ru": "Одна сцена вокруг действия «учитывать; считаться с» и контекста «считаться с другими». Основные связанные понятия: учёт чужих интересов; внимательность, внимательный к другим. Без надписей; абстрактные значения передать ситуацией.",
+      "root_spans": [
+        {
+          "word_id": "he-457",
+          "indices": [
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "word_id": "he-655",
+          "indices": [
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "word_id": "he-656",
+          "indices": [
+            2,
+            3,
+            4
+          ]
+        }
+      ],
+      "root_spans_status": "structurally_checked_editorial_candidate"
     },
     {
       "card_id": "root-card-he-458",
@@ -1841,7 +4248,34 @@
         "ru": "ценить работу"
       },
       "phrase_scoring": "display_only",
-      "illustration_brief_ru": "Одна сцена вокруг действия «оценивать; ценить» и контекста «ценить работу». Основные связанные понятия: оценка; уважение, ценность; значение. Без надписей; абстрактные значения передать ситуацией."
+      "illustration_brief_ru": "Одна сцена вокруг действия «оценивать; ценить» и контекста «ценить работу». Основные связанные понятия: оценка; уважение, ценность; значение. Без надписей; абстрактные значения передать ситуацией.",
+      "root_spans": [
+        {
+          "word_id": "he-458",
+          "indices": [
+            2,
+            3,
+            5
+          ]
+        },
+        {
+          "word_id": "he-657",
+          "indices": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "word_id": "he-658",
+          "indices": [
+            0,
+            1,
+            2
+          ]
+        }
+      ],
+      "root_spans_status": "structurally_checked_editorial_candidate"
     },
     {
       "card_id": "root-card-he-459",
@@ -1859,7 +4293,31 @@
         "ru": "доказать это"
       },
       "phrase_scoring": "display_only",
-      "illustration_brief_ru": "Одна сцена вокруг действия «доказывать» и контекста «доказать это». Основные связанные понятия: доказательство, доказанный. Без надписей; абстрактные значения передать ситуацией."
+      "illustration_brief_ru": "Одна сцена вокруг действия «доказывать» и контекста «доказать это». Основные связанные понятия: доказательство, доказанный. Без надписей; абстрактные значения передать ситуацией.",
+      "root_spans": [
+        {
+          "word_id": "he-459",
+          "indices": [
+            3,
+            5
+          ]
+        },
+        {
+          "word_id": "he-659",
+          "indices": [
+            2,
+            3
+          ]
+        },
+        {
+          "word_id": "he-660",
+          "indices": [
+            2,
+            3
+          ]
+        }
+      ],
+      "root_spans_status": "structurally_checked_editorial_candidate"
     },
     {
       "card_id": "root-card-he-460",
@@ -1867,17 +4325,43 @@
       "anchor_id": "he-460",
       "anchor_band": 6,
       "primary_member_ids": [
-        "he-661",
-        "he-369"
+        "he-661"
       ],
-      "extension_member_ids": [],
+      "extension_member_ids": [
+        "he-680"
+      ],
       "phrase": {
         "he": "להניח על השולחן",
         "pronunciation_ru": "лэhани́ах аль hашульха́н",
         "ru": "положить на стол"
       },
       "phrase_scoring": "display_only",
-      "illustration_brief_ru": "Одна сцена вокруг действия «предполагать; класть» и контекста «положить на стол». Основные связанные понятия: положенный; помещённый, скидка. Без надписей; абстрактные значения передать ситуацией."
+      "illustration_brief_ru": "Одна сцена вокруг действия «предполагать; класть» и контекста «положить на стол». Основные связанные понятия: положенный; помещённый. Без надписей; абстрактные значения передать ситуацией.",
+      "root_note_ru": "הַנָּחָה — предположение; укладывание. הֲנָחָה — скидка, отдельный ID he-369.",
+      "root_spans": [
+        {
+          "word_id": "he-460",
+          "indices": [
+            2,
+            4
+          ]
+        },
+        {
+          "word_id": "he-661",
+          "indices": [
+            2,
+            3
+          ]
+        },
+        {
+          "word_id": "he-680",
+          "indices": [
+            1,
+            2
+          ]
+        }
+      ],
+      "root_spans_status": "structurally_checked_editorial_candidate"
     },
     {
       "card_id": "root-card-he-461",
@@ -1894,7 +4378,24 @@
         "ru": "сделать вывод"
       },
       "phrase_scoring": "display_only",
-      "illustration_brief_ru": "Одна сцена вокруг действия «делать вывод» и контекста «сделать вывод». Основные связанные понятия: вывод. Без надписей; абстрактные значения передать ситуацией."
+      "illustration_brief_ru": "Одна сцена вокруг действия «делать вывод» и контекста «сделать вывод». Основные связанные понятия: вывод. Без надписей; абстрактные значения передать ситуацией.",
+      "root_spans": [
+        {
+          "word_id": "he-461",
+          "indices": [
+            2,
+            4
+          ]
+        },
+        {
+          "word_id": "he-489",
+          "indices": [
+            1,
+            2
+          ]
+        }
+      ],
+      "root_spans_status": "structurally_checked_editorial_candidate"
     },
     {
       "card_id": "root-card-he-462",
@@ -1913,7 +4414,34 @@
         "ru": "заметить различие"
       },
       "phrase_scoring": "display_only",
-      "illustration_brief_ru": "Одна сцена вокруг действия «различать; замечать» и контекста «заметить различие». Основные связанные понятия: различение; распознавание. Без надписей; абстрактные значения передать ситуацией."
+      "illustration_brief_ru": "Одна сцена вокруг действия «различать; замечать» и контекста «заметить различие». Основные связанные понятия: различение; распознавание. Без надписей; абстрактные значения передать ситуацией.",
+      "root_spans": [
+        {
+          "word_id": "he-462",
+          "indices": [
+            2,
+            3,
+            5
+          ]
+        },
+        {
+          "word_id": "he-662",
+          "indices": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "word_id": "he-663",
+          "indices": [
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "root_spans_status": "structurally_checked_editorial_candidate"
     },
     {
       "card_id": "root-card-he-463",
@@ -1932,7 +4460,34 @@
         "ru": "возражать против решения"
       },
       "phrase_scoring": "display_only",
-      "illustration_brief_ru": "Одна сцена вокруг действия «возражать; противостоять» и контекста «возражать против решения». Основные связанные понятия: сопротивление; возражение. Без надписей; абстрактные значения передать ситуацией."
+      "illustration_brief_ru": "Одна сцена вокруг действия «возражать; противостоять» и контекста «возражать против решения». Основные связанные понятия: сопротивление; возражение. Без надписей; абстрактные значения передать ситуацией.",
+      "root_spans": [
+        {
+          "word_id": "he-463",
+          "indices": [
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "word_id": "he-664",
+          "indices": [
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "word_id": "he-665",
+          "indices": [
+            2,
+            3,
+            4
+          ]
+        }
+      ],
+      "root_spans_status": "structurally_checked_editorial_candidate"
     },
     {
       "card_id": "root-card-he-464",
@@ -1950,11 +4505,41 @@
         "ru": "трудно убедить"
       },
       "phrase_scoring": "display_only",
-      "illustration_brief_ru": "Одна сцена вокруг действия «убеждать» и контекста «трудно убедить». Основные связанные понятия: убеждение; уговоры, убедительный. Без надписей; абстрактные значения передать ситуацией."
+      "illustration_brief_ru": "Одна сцена вокруг действия «убеждать» и контекста «трудно убедить». Основные связанные понятия: убеждение; уговоры, убедительный. Без надписей; абстрактные значения передать ситуацией.",
+      "root_spans": [
+        {
+          "word_id": "he-464",
+          "indices": [
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "word_id": "he-666",
+          "indices": [
+            0,
+            1,
+            2,
+            4
+          ]
+        },
+        {
+          "word_id": "he-667",
+          "indices": [
+            1,
+            2,
+            3,
+            4
+          ]
+        }
+      ],
+      "root_spans_status": "structurally_checked_editorial_candidate"
     },
     {
       "card_id": "root-card-he-465",
-      "root": "חוב",
+      "root": "חיב",
       "anchor_id": "he-465",
       "anchor_band": 6,
       "primary_member_ids": [
@@ -1969,7 +4554,41 @@
         "ru": "не хочу брать обязательства"
       },
       "phrase_scoring": "display_only",
-      "illustration_brief_ru": "Одна сцена вокруг действия «обязаться» и контекста «не хочу брать обязательства». Основные связанные понятия: долг, обязанность, обязательство. Без надписей; абстрактные значения передать ситуацией."
+      "illustration_brief_ru": "Одна сцена вокруг действия «обязаться» и контекста «не хочу брать обязательства». Основные связанные понятия: долг, обязанность, обязательство. Без надписей; абстрактные значения передать ситуацией.",
+      "root_note_ru": "В словах חוב и חובה корень ח־י־ב представлен с чередованием י/ו; выделяем только бесспорно видимые общие согласные.",
+      "root_spans": [
+        {
+          "word_id": "he-465",
+          "indices": [
+            3,
+            4,
+            6
+          ]
+        },
+        {
+          "word_id": "he-429",
+          "indices": [
+            0,
+            2
+          ]
+        },
+        {
+          "word_id": "he-468",
+          "indices": [
+            0,
+            2
+          ]
+        },
+        {
+          "word_id": "he-469",
+          "indices": [
+            2,
+            3,
+            5
+          ]
+        }
+      ],
+      "root_spans_status": "structurally_checked_editorial_candidate"
     },
     {
       "card_id": "root-card-he-501",
@@ -1987,7 +4606,34 @@
         "ru": "не хочу заблудиться"
       },
       "phrase_scoring": "display_only",
-      "illustration_brief_ru": "Одна сцена вокруг действия «потеряться; заблудиться» и контекста «не хочу заблудиться». Основные связанные понятия: потерянный; затерянный, потеря; утрата. Без надписей; абстрактные значения передать ситуацией."
+      "illustration_brief_ru": "Одна сцена вокруг действия «потеряться; заблудиться» и контекста «не хочу заблудиться». Основные связанные понятия: потерянный; затерянный, потеря; утрата. Без надписей; абстрактные значения передать ситуацией.",
+      "root_spans": [
+        {
+          "word_id": "he-501",
+          "indices": [
+            6,
+            8,
+            10
+          ]
+        },
+        {
+          "word_id": "he-503",
+          "indices": [
+            0,
+            1,
+            3
+          ]
+        },
+        {
+          "word_id": "he-668",
+          "indices": [
+            0,
+            2,
+            3
+          ]
+        }
+      ],
+      "root_spans_status": "structurally_checked_editorial_candidate"
     },
     {
       "card_id": "root-card-he-507",
@@ -2005,7 +4651,31 @@
         "ru": "вести группу"
       },
       "phrase_scoring": "display_only",
-      "illustration_brief_ru": "Одна сцена вокруг действия «вести; направлять» и контекста «вести группу». Основные связанные понятия: перевозка; ведение, ведущий; перевозчик. Без надписей; абстрактные значения передать ситуацией."
+      "illustration_brief_ru": "Одна сцена вокруг действия «вести; направлять» и контекста «вести группу». Основные связанные понятия: перевозка; ведение, ведущий; перевозчик. Без надписей; абстрактные значения передать ситуацией.",
+      "root_spans": [
+        {
+          "word_id": "he-507",
+          "indices": [
+            3,
+            5
+          ]
+        },
+        {
+          "word_id": "he-669",
+          "indices": [
+            2,
+            3
+          ]
+        },
+        {
+          "word_id": "he-670",
+          "indices": [
+            2,
+            4
+          ]
+        }
+      ],
+      "root_spans_status": "structurally_checked_editorial_candidate"
     },
     {
       "card_id": "root-card-he-509",
@@ -2024,7 +4694,33 @@
         "ru": "хочу кое-что сказать"
       },
       "phrase_scoring": "display_only",
-      "illustration_brief_ru": "Одна сцена вокруг действия «сказать; говорить» и контекста «хочу кое-что сказать». Основные связанные понятия: высказывание. Без надписей; абстрактные значения передать ситуацией."
+      "illustration_brief_ru": "Одна сцена вокруг действия «сказать; говорить» и контекста «хочу кое-что сказать». Основные связанные понятия: высказывание. Без надписей; абстрактные значения передать ситуацией.",
+      "root_spans": [
+        {
+          "word_id": "he-509",
+          "indices": [
+            2,
+            3
+          ]
+        },
+        {
+          "word_id": "he-671",
+          "indices": [
+            0,
+            1,
+            3
+          ]
+        },
+        {
+          "word_id": "he-672",
+          "indices": [
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "root_spans_status": "structurally_checked_editorial_candidate"
     },
     {
       "card_id": "root-card-he-515",
@@ -2042,7 +4738,34 @@
         "ru": "рассказать историю"
       },
       "phrase_scoring": "display_only",
-      "illustration_brief_ru": "Одна сцена вокруг действия «рассказывать» и контекста «рассказать историю». Основные связанные понятия: рассказ; история, книга. Без надписей; абстрактные значения передать ситуацией."
+      "illustration_brief_ru": "Одна сцена вокруг действия «рассказывать» и контекста «рассказать историю». Основные связанные понятия: рассказ; история, книга. Без надписей; абстрактные значения передать ситуацией.",
+      "root_spans": [
+        {
+          "word_id": "he-515",
+          "indices": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "word_id": "he-513",
+          "indices": [
+            0,
+            2,
+            4
+          ]
+        },
+        {
+          "word_id": "he-168",
+          "indices": [
+            0,
+            1,
+            2
+          ]
+        }
+      ],
+      "root_spans_status": "structurally_checked_editorial_candidate"
     },
     {
       "card_id": "root-card-he-522",
@@ -2060,7 +4783,33 @@
         "ru": "не хочу умереть"
       },
       "phrase_scoring": "display_only",
-      "illustration_brief_ru": "Одна сцена вокруг действия «умирать; умереть» и контекста «не хочу умереть». Основные связанные понятия: смерть, мёртвый. Без надписей; абстрактные значения передать ситуацией."
+      "illustration_brief_ru": "Одна сцена вокруг действия «умирать; умереть» и контекста «не хочу умереть». Основные связанные понятия: смерть, мёртвый. Без надписей; абстрактные значения передать ситуацией.",
+      "root_spans": [
+        {
+          "word_id": "he-522",
+          "indices": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "word_id": "he-673",
+          "indices": [
+            0,
+            1,
+            3
+          ]
+        },
+        {
+          "word_id": "he-674",
+          "indices": [
+            0,
+            1
+          ]
+        }
+      ],
+      "root_spans_status": "structurally_checked_editorial_candidate"
     },
     {
       "card_id": "root-card-he-523",
@@ -2078,7 +4827,34 @@
         "ru": "укрыться от бури"
       },
       "phrase_scoring": "display_only",
-      "illustration_brief_ru": "Одна сцена вокруг действия «прятаться; укрываться» и контекста «укрыться от бури». Основные связанные понятия: укрытие, скрытый. Без надписей; абстрактные значения передать ситуацией."
+      "illustration_brief_ru": "Одна сцена вокруг действия «прятаться; укрываться» и контекста «укрыться от бури». Основные связанные понятия: укрытие, скрытый. Без надписей; абстрактные значения передать ситуацией.",
+      "root_spans": [
+        {
+          "word_id": "he-523",
+          "indices": [
+            2,
+            3,
+            5
+          ]
+        },
+        {
+          "word_id": "he-675",
+          "indices": [
+            1,
+            2,
+            4
+          ]
+        },
+        {
+          "word_id": "he-676",
+          "indices": [
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "root_spans_status": "structurally_checked_editorial_candidate"
     }
   ]
 }

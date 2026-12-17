@@ -2,8 +2,8 @@
   "schema_version": 1,
   "status": "editorial_proposal_not_runtime",
   "language": "he",
-  "entry_count": 676,
-  "source_commit": "5622856ffe6c497d1719a79ad8dd76893087b85e",
+  "entry_count": 680,
+  "source_commit": "0bd4eec696022f97ba5cf4114a29f6b623a9bb1b",
   "classification": "Internal 1–6 difficulty, not ulpan levels. Original 524 bands unchanged. New bands individually assigned by everyday utility, abstraction, morphological transparency and context; no corpus ranks claimed.",
   "entries": [
     {
@@ -2709,6 +2709,22 @@
     {
       "id": "he-676",
       "band": 4
+    },
+    {
+      "id": "he-677",
+      "band": 1
+    },
+    {
+      "id": "he-678",
+      "band": 1
+    },
+    {
+      "id": "he-679",
+      "band": 2
+    },
+    {
+      "id": "he-680",
+      "band": 5
     }
   ]
 }
