@@ -21,6 +21,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -73,16 +75,15 @@ internal fun ReferenceMic(label: String, enabled: Boolean = true, recording: Boo
                           onClick: () -> Unit) {
     val dark = referenceDark()
     val accent = if (recording) Color(0xFFFF827A) else Color(0xFF6FEAFF)
-    Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(6.dp)) {
+    Column(Modifier.fillMaxWidth().semantics { contentDescription = label }
+        .clickable(enabled = enabled, role = Role.Button, onClick = onClick).padding(vertical = 4.dp),
+        horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp)) {
         Box(Modifier.size(92.dp)
             .shadow(if (dark && enabled) 16.dp else 2.dp, CircleShape, clip = false,
                 ambientColor = accent, spotColor = accent)
             .clip(CircleShape)
             .background(Brush.radialGradient(listOf(Color(0xFF49626F), Color(0xFF263E49), Color(0xFF14232C))))
-            .border(2.dp, accent.copy(alpha = if (enabled) .95f else .35f), CircleShape)
-            .semantics { contentDescription = label }
-            .clickable(enabled = enabled, role = Role.Button, onClick = onClick),
+            .border(2.dp, accent.copy(alpha = if (enabled) .95f else .35f), CircleShape),
             contentAlignment = Alignment.Center) {
             if (recording) Box(Modifier.size(28.dp).background(Color.White, RoundedCornerShape(5.dp)))
             else Icon(painterResource(R.drawable.ic_assessment), null,
@@ -141,7 +142,7 @@ internal fun WelcomeScreen(initialName: String, onContinue: (String) -> Unit) {
 
 @Composable
 internal fun ReferenceProgressRoute(onWords: () -> Unit) {
-    if (!referenceDark()) {
+    if (!referenceDark() || LocalDensity.current.fontScale > 1.15f) {
         JourneyScene(onWords, "Открыть изученные слова")
         return
     }
@@ -151,21 +152,24 @@ internal fun ReferenceProgressRoute(onWords: () -> Unit) {
         Box(Modifier.fillMaxWidth().height(h).clip(RoundedCornerShape(14.dp))) {
             Image(painterResource(R.drawable.heb_ref_progress), null, Modifier.matchParentSize(),
                 contentScale = ContentScale.FillBounds)
-            @Composable fun Stage(title: String, detail: String, top: Float, active: Boolean) {
-                val action = if (active) Modifier.semantics { contentDescription = "Открыть изученные слова" }
-                    .clickable(role = Role.Button, onClick = onWords) else Modifier
-                Box(Modifier.offset(x = w * .16f, y = h * top).width(w * .76f).height(h * .215f)
-                    .then(action).padding(start = w * .30f, end = w * .07f),
-                    contentAlignment = Alignment.CenterStart) {
-                    Column {
-                        Text(title, fontSize = 16.sp, lineHeight = 18.sp, fontWeight = FontWeight.Bold, color = Color.White)
-                        Text(detail, fontSize = 12.sp, lineHeight = 14.sp, color = Color(0xFFF0F0F0))
-                    }
-                }
-            }
-            Stage("Слова (א)", "Активный этап", .07f, true)
-            Stage("Фразы", "Скоро", .405f, false)
-            Stage("Диалог", "Скоро", .75f, false)
+            ReferenceProgressStage("Слова (א)", "Активный этап", w, h, .07f, onWords)
+            ReferenceProgressStage("Фразы", "Скоро", w, h, .405f, null)
+            ReferenceProgressStage("Диалог", "Скоро", w, h, .75f, null)
+        }
+    }
+}
+
+@Composable
+private fun ReferenceProgressStage(title: String, detail: String, w: Dp, h: Dp,
+                                   top: Float, onWords: (() -> Unit)?) {
+    val action = if (onWords != null) Modifier.semantics { contentDescription = "Открыть изученные слова" }
+        .clickable(role = Role.Button, onClick = onWords) else Modifier
+    Box(Modifier.offset(x = w * .16f, y = h * top).width(w * .76f).height(h * .215f)
+        .then(action).padding(start = w * .30f, end = w * .07f),
+        contentAlignment = Alignment.CenterStart) {
+        Column {
+            Text(title, fontSize = 16.sp, lineHeight = 18.sp, fontWeight = FontWeight.Bold, color = Color.White)
+            Text(detail, fontSize = 12.sp, lineHeight = 14.sp, color = Color(0xFFF0F0F0))
         }
     }
 }
