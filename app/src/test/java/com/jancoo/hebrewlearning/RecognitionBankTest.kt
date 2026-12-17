@@ -36,14 +36,14 @@ class RecognitionBankTest {
     @Test fun missingDistractorsDoNotCreateBrokenQuestions() {
         assertTrue(RecognitionBank.questions(entries.take(1)).isEmpty())
     }
-    /** Exercise the actual packaged 500-word catalog against the original 300-word fixture. */
-    @Test fun expandedBankCoversAll500WordsAndPreservesExistingQuestions() {
+    /** Exercise the actual packaged 524-unit catalog against the original 300-word fixture. */
+    @Test fun expandedBankCoversAll524UnitsAndPreservesExistingQuestions() {
         val assets = File(checkNotNull(System.getProperty("catalogAssetsDir")))
         val catalog = (CatalogRepository { File(assets, it).inputStream() }.load() as CatalogState.Ready).catalog
         assertEquals(entries, catalog.entries.take(300))
-        assertEquals(500, catalog.entries.size)
+        assertEquals(524, catalog.entries.size)
         val bank = RecognitionBank.questions(catalog.entries)
-        assertEquals(500, bank.size)
+        assertEquals(524, bank.size)
         assertEquals(catalog.entries.map { it.id }.toSet(), bank.keys)
         assertEquals(bank, RecognitionBank.questions(catalog.entries.reversed()))
         val oldIds = entries.map { it.id }.toSet()
