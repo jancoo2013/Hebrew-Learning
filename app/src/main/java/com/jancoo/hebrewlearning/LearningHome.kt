@@ -77,8 +77,8 @@ internal fun LearningHome(catalog: Catalog, onOpen: (String) -> Unit, onProgress
     val categoriesRequester = remember { BringIntoViewRequester() }
     val scope = rememberCoroutineScope()
     Column(Modifier.fillMaxSize().verticalScroll(scroll).padding(bottom = 14.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        verticalArrangement = Arrangement.spacedBy(if (dark) 7.dp else 12.dp)) {
+        Column(Modifier.fillMaxWidth().padding(horizontal = if (dark) 10.dp else 16.dp), verticalArrangement = Arrangement.spacedBy(if (dark) 7.dp else 12.dp)) {
             JourneyHeader(current?.band, onSettings)
             JourneyScene(onWords = { scope.launch { categoriesRequester.bringIntoView() } })
             ProgressPanel(catalog.entries.size, current, progress?.isFailure == true, dark, onProgress) { retry++ }
@@ -156,12 +156,20 @@ private fun ProgressPanel(total: Int, current: HomeProgress?, failed: Boolean, d
                 }, color = primary, style = MaterialTheme.typography.bodyMedium)
                 if (current != null) Text("Узнано дважды с интервалом: " + current.recognized.size, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
-            if (tested != null) Box(Modifier.size(58.dp), contentAlignment = Alignment.Center) {
+            if (tested != null && !dark) Box(Modifier.size(58.dp), contentAlignment = Alignment.Center) {
                 CircularProgressIndicator(progress = { fraction.coerceIn(0f, 1f) },
                     modifier = Modifier.fillMaxSize().padding(3.dp), color = primary,
                     trackColor = MaterialTheme.colorScheme.surfaceVariant, strokeWidth = 5.dp)
                 Text((fraction * 100).toInt().toString() + "%", fontWeight = FontWeight.Bold, style = MaterialTheme.typography.labelLarge)
             }
+        }
+        if (dark && tested != null) Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Box(Modifier.weight(1f).height(9.dp).clip(CircleShape).background(MaterialTheme.colorScheme.surfaceVariant)) {
+                if (fraction > 0f) Box(Modifier.fillMaxHeight().fillMaxWidth(fraction.coerceIn(0f, 1f))
+                    .clip(CircleShape).background(Brush.verticalGradient(listOf(Color(0xFFABF7FF), Color(0xFF00A8CD)))))
+            }
+            Text("$tested / $total", fontWeight = FontWeight.Bold, style = MaterialTheme.typography.labelLarge)
         }
         if (failed) TextButton(onClick = onRetry) { Text("Повторить") }
         else TextButton(onClick = onProgress, modifier = Modifier.align(Alignment.End)) { Text("Подробнее  ›") }
