@@ -10,6 +10,7 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.jancoo.hebrewlearning.adaptive.*
@@ -141,10 +142,10 @@ internal fun PersonalLessonScreen(catalog: Catalog, speech: SpeechAttempt, canRe
         }
     }
 
-    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
+    Column(Modifier.fillMaxSize().testTag("personal-lesson-screen").verticalScroll(rememberScrollState()).padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp)) {
         if (error) {
-            Text("Не удалось сохранить занятие. Учебная история сохранена.")
+            Text("Не удалось сохранить занятие. Учебная история сохранена.", Modifier.testTag("personal-lesson-error"))
             ReferenceButton(onClick = { error = false; retry++ }, modifier = Modifier.fillMaxWidth()) { Text("Повторить") }
             return@Column
         }
@@ -179,6 +180,7 @@ internal fun PersonalLessonScreen(catalog: Catalog, speech: SpeechAttempt, canRe
         val entry = byId.getValue(step.wordId)
         LessonProgress(index, steps.size, continuous = true)
         key(session, index) {
+            Column(Modifier.fillMaxWidth().testTag("personal-step-" + step.key), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             when (step.mode) {
                 LessonMode.INTRO -> {
                     Text("Новое слово", style = MaterialTheme.typography.titleLarge)
@@ -207,6 +209,7 @@ internal fun PersonalLessonScreen(catalog: Catalog, speech: SpeechAttempt, canRe
                     } else OutlinedButton(onClick = { advance(Outcome.SKIPPED.name) }) { Text("Пропустить") }
                 }
                 LessonMode.RECALL -> RecallQuestion(entry, speech, canRecord) { advance(it.name) }
+            }
             }
         }
     }

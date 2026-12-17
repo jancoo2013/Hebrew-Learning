@@ -82,6 +82,15 @@ class PersonalLessonPlannerTest {
         }
     }
 
+    @Test fun aReturningLearnerMayStartWithReviewBeforeIntroduction() {
+        val history = listOf(event(ids.first(), 0, Outcome.INCORRECT))
+        val plan = PersonalLessonPlanner.plan(ids, valid, valid, valid, history, emptySet(),
+            ReviewPolicy.DAY, null, StoryPolicy.cumulative(1))
+        assertEquals(LessonStep(ids.first(), LessonMode.FORWARD), plan.first())
+        assertTrue(plan.any { it.mode == LessonMode.INTRO })
+        assertTrue(plan.any { it.mode == LessonMode.REVERSE })
+    }
+
     @Test fun mixKeepsDueWordsAndHidesPrerequisites() {
         val history = ids.take(20).mapIndexed { i,id -> event(id, i.toLong(), Outcome.INCORRECT) }
         val focus = StoryPolicy.cumulative(1)

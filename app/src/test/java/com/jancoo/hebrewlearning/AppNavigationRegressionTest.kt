@@ -32,12 +32,25 @@ class AppNavigationRegressionTest {
         compose.onNodeWithTag("journey-start").performScrollTo().assertIsEnabled()
     }
 
-    private fun waitForIntro() {
+    private fun waitForStep(prefs: android.content.SharedPreferences, position: Int): LessonStep {
+        val ready = hasTestTag("personal-lesson-error")
         try {
-            compose.waitUntil(30_000) { compose.onAllNodesWithText("Новое слово").fetchSemanticsNodes().isNotEmpty() }
-        } catch (e: Exception) {
-            throw AssertionError("Expected introduction after starting the real lesson\n" + compose.onRoot().printToString(), e)
+            compose.waitUntil(30_000) {
+                if (compose.onAllNodes(ready).fetchSemanticsNodes().isNotEmpty()) return@waitUntil true
+                val key = prefs.getString("personal_queue_v1", null)?.split(',')?.getOrNull(position)
+                key != null && compose.onAllNodesWithTag("personal-step-" + key).fetchSemanticsNodes().size == 1
+            }
+        } catch (e: Throwable) {
+            val tree = runCatching { compose.onRoot().printToString() }.getOrDefault("No composition")
+            throw AssertionError("Lesson step " + position + " missing; queue=" +
+                prefs.getString("personal_queue_v1", null) + "; cursor=" +
+                prefs.getInt("personal_cursor_v1", -1) + "\n" + tree, e)
         }
+        compose.onNodeWithTag("personal-lesson-screen").assertExists()
+        compose.onNodeWithTag("personal-lesson-error").assertDoesNotExist()
+        val key = requireNotNull(prefs.getString("personal_queue_v1", null)).split(',')[position]
+        compose.onNodeWithTag("personal-step-" + key).assertExists()
+        return LessonStep.fromKey(key)
     }
 
     @Test fun personalLessonStartsWithoutCategoryAndResumesAfterBack() {
@@ -45,22 +58,56 @@ class AppNavigationRegressionTest {
         val prefs = context.getSharedPreferences("heb_ui", Context.MODE_PRIVATE)
         assertTrue(prefs.edit().clear().putBoolean("placement_complete", true)
             .putInt("placement_band", 1).putInt("theme", 1).commit())
+        val store = ProgressStore(context)
+        val catalog = (com.jancoo.hebrewlearning.data.CatalogRepository { context.assets.open(it) }
+            .load() as com.jancoo.hebrewlearning.data.CatalogState.Ready).catalog
+        val bank = RecognitionBank.questions(catalog.entries)
+        val reverse = RecognitionBank.reverseQuestions(catalog.entries)
+        assertFalse(prefs.contains("personal_queue_v1"))
         ActivityScenario.launch(MainActivity::class.java).use {
             waitForEnabledStart()
             compose.onNodeWithTag("journey-start").performClick()
-            waitForIntro()
+            val first = waitForStep(prefs, 0)
             val queue = requireNotNull(prefs.getString("personal_queue_v1", null))
-            val firstId = queue.substringBefore(':')
-            compose.onNodeWithText("Далее").performScrollTo().performClick()
-            compose.waitUntil(30_000) { prefs.getInt("personal_cursor_v1", 0) == 1 }
-            assertTrue(prefs.contains("viewed_" + firstId))
+            val session = requireNotNull(prefs.getString("personal_session_v1", null))
+            val plan = queue.split(',').map { LessonStep.fromKey(it) }
+            assertTrue(plan.size > 1)
+            assertEquals(plan.size, plan.distinct().size)
+            assertTrue(plan.map { it.wordId }.distinct().size <= 10)
+            assertTrue(plan.all { it.wordId in bank })
+            assertTrue(store.readSession(session).isEmpty())
+            when (first.mode) {
+                LessonMode.INTRO -> {
+                    compose.onNodeWithText("Новое слово").assertExists()
+                    compose.onNodeWithText("Далее").performScrollTo().performClick()
+                }
+                LessonMode.FORWARD, LessonMode.REVERSE -> {
+                    val question = (if (first.mode == LessonMode.FORWARD) bank else reverse).getValue(first.wordId)
+                    compose.onNode(hasText(question.options[question.correct]) and isSelectable())
+                        .performScrollTo().performClick()
+                }
+                LessonMode.RECALL -> fail("Generated first step must introduce or review a word")
+            }
+            val next = waitForStep(prefs, 1)
+            assertEquals(plan[1], next)
+            assertEquals(1, prefs.getInt("personal_cursor_v1", 0))
+            val evidence = store.readSession(session)
+            if (first.mode == LessonMode.INTRO) {
+                assertTrue(prefs.contains("viewed_" + first.wordId))
+                assertTrue(evidence.isEmpty())
+            } else {
+                assertEquals(1, evidence.size)
+                assertEquals(first.wordId, evidence.single().wordId)
+                assertEquals(Outcome.CORRECT, evidence.single().outcome)
+            }
             compose.onNodeWithText("Назад").performClick()
             waitForEnabledStart()
             compose.onNodeWithTag("journey-start").performClick()
-            waitForIntro()
+            assertEquals(next, waitForStep(prefs, 1))
             assertEquals(queue, prefs.getString("personal_queue_v1", null))
+            assertEquals(session, prefs.getString("personal_session_v1", null))
             assertEquals(1, prefs.getInt("personal_cursor_v1", 0))
-            assertTrue(ProgressStore(context).read().none { it.wordId == firstId })
+            assertEquals(evidence, store.readSession(session))
         }
     }
 
