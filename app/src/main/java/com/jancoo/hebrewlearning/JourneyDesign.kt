@@ -25,6 +25,8 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.text
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -39,33 +41,46 @@ internal fun JerusalemBackdrop(modifier: Modifier = Modifier, route: Boolean = f
     val colors = MaterialTheme.colorScheme
     val dark = colors.background.luminance() < 0.2f
     Box(modifier.background(colors.background)) {
-        Image(painterResource(if (dark) R.drawable.heb_jerusalem_reference else R.drawable.heb_jerusalem_dusk), null,
-            Modifier.fillMaxWidth().align(if (route) Alignment.Center else Alignment.BottomCenter)
-                .fillMaxHeight(if (route) 1f else 0.48f), contentScale = ContentScale.Crop)
-        Box(Modifier.matchParentSize().background(Brush.verticalGradient(
-            if (dark && route) listOf(Color(0x8018191B), Color(0x4518191B), Color(0xB318191B))
-            else if (dark) listOf(colors.background, colors.background.copy(alpha = 0.93f), colors.background.copy(alpha = 0.55f))
-            else listOf(colors.background.copy(alpha = 0.97f), colors.background.copy(alpha = 0.85f), colors.background.copy(alpha = 0.68f)))))
-        if (dark) Box(Modifier.matchParentSize().background(Brush.horizontalGradient(listOf(
-            Color.Black.copy(alpha = 0.27f), Color.Transparent, Color.Black.copy(alpha = 0.27f)))))
+        if (dark) {
+            Image(painterResource(R.drawable.heb_r8_city), null,
+                Modifier.fillMaxWidth().align(Alignment.BottomCenter).fillMaxHeight(if (route) 1f else .42f),
+                contentScale = ContentScale.Crop)
+            Image(painterResource(R.drawable.heb_r8_sky), null,
+                Modifier.fillMaxWidth().align(Alignment.BottomCenter).fillMaxHeight(.18f),
+                contentScale = ContentScale.Crop)
+            // Shade ONLY the scenery. The next layer and all controls retain their colors.
+            Box(Modifier.matchParentSize().background(Brush.verticalGradient(listOf(
+                Color(0xFF18191B), Color(0xED18191B), Color(0xA618191B), Color(0x4D18191B)))))
+        } else {
+            Image(painterResource(R.drawable.heb_jerusalem_dusk), null,
+                Modifier.fillMaxWidth().align(Alignment.BottomCenter).fillMaxHeight(.48f), contentScale = ContentScale.Crop)
+            Box(Modifier.matchParentSize().background(Brush.verticalGradient(listOf(
+                colors.background.copy(alpha = .97f), colors.background.copy(alpha = .85f), colors.background.copy(alpha = .68f)))))
+        }
         ReferenceFoliage(Modifier.align(Alignment.TopStart))
     }
 }
 
 @Composable
 internal fun JourneyHeader(band: Int?, onSettings: () -> Unit) {
-    Column(Modifier.fillMaxWidth().statusBarsPadding().padding(top = 8.dp),
-        verticalArrangement = Arrangement.spacedBy(6.dp)) {
-        Text("Мой путь в иврите", Modifier.fillMaxWidth(), style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
-        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
-            Surface(shape = RoundedCornerShape(20.dp), color = MaterialTheme.colorScheme.surfaceVariant,
-                border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.outline)) {
-                Text(if (band == null) "Уровень: —" else "Уровень: " + journeyLetters[(band - 1).coerceIn(0,5)],
-                    Modifier.padding(horizontal = 14.dp, vertical = 8.dp), fontWeight = FontWeight.SemiBold)
-            }
-            IconButton(onClick = onSettings) {
-                Icon(painterResource(R.drawable.ic_settings), "Настройки", modifier = Modifier.size(24.dp))
-            }
+    val colors = MaterialTheme.colorScheme
+    val dark = referenceDark()
+    val names = listOf("Алеф", "Бет", "Гимель", "Далет", "Хей", "Вав")
+    Column(Modifier.fillMaxWidth().statusBarsPadding().padding(top = 6.dp),
+        horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(5.dp)) {
+        Text("Мой путь в иврите", Modifier.fillMaxWidth(), style = MaterialTheme.typography.headlineSmall,
+            fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
+        val shape = RoundedCornerShape(28.dp)
+        Row(Modifier.clip(shape).background(referenceSurfaceBrush())
+            .border(1.dp, colors.outline, shape).clickable(role = Role.Button, onClick = onSettings)
+            .heightIn(min = 40.dp).padding(horizontal = 16.dp, vertical = 6.dp),
+            verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(7.dp)) {
+            Text("🏆", fontSize = 19.sp)
+            Text("Уровень:", color = colors.onSurface, fontWeight = FontWeight.SemiBold)
+            val i = band?.minus(1)?.coerceIn(0, 5)
+            Text(if (i == null) "—" else names[i] + " (" + journeyLetters[i] + ")",
+                color = if (dark) Color(0xFFFFD237) else colors.primary, fontWeight = FontWeight.Bold)
+            Text("›", color = colors.onSurface, fontSize = 23.sp)
         }
         JourneyLevelScale(band)
     }
@@ -102,65 +117,43 @@ internal fun JourneyLevelScale(band: Int?) {
     }
 }
 
-/** Actual artwork from the owner-approved reference; all stage labels and actions are live Compose. */
+/** Owner-approved route art. Fixed stage names/statuses are part of the illustrations.
+ * The hit areas and accessible names are live; no dynamic user data is baked into this asset.
+ * Never overlay a scrim, retouch, or redraw the stone path or its lights.
+ */
 @Composable
 internal fun JourneyScene(onWords: () -> Unit, wordsActionLabel: String = "Слова — открыть категории") {
-    val dark = MaterialTheme.colorScheme.background.luminance() < 0.2f
+    val dark = referenceDark()
     val fontScale = LocalDensity.current.fontScale
     BoxWithConstraints(Modifier.fillMaxWidth()) {
         if (!dark || fontScale > 1.15f || maxWidth < 280.dp) {
             LegacyJourneyScene(onWords, wordsActionLabel)
         } else {
             val w = maxWidth
-            val h = w * (298f / 335f)
-            Box(Modifier.fillMaxWidth().height(h).clip(RoundedCornerShape(13.dp))) {
-                Image(painterResource(R.drawable.heb_journey_reference), null,
-                    Modifier.matchParentSize(), contentScale = ContentScale.FillBounds)
-                ReferenceStage("Живой диалог", "שיחה", "Скоро в следующих версиях",
-                    Color(0xFFEAC57B), Color(0xFF282724), Color(0xFF56514A),
-                    Modifier.offset(x = w * .49f, y = h * .185f).width(w * .48f).height(h * .195f),
-                    null, "")
-                ReferenceStage("Фразы", "משפטים", "Скоро в следующих версиях",
-                    Color(0xFFB8E755), Color(0xFF173514), Color(0xFF486E24),
-                    Modifier.offset(x = w * .17f, y = h * .465f).width(w * .48f).height(h * .195f),
-                    null, "")
-                ReferenceStage("Слова", "מילים", null,
-                    Color(0xFF7DEEFF), Color(0xFF0053A8), Color(0xFF0098E1),
-                    Modifier.offset(x = w * .035f, y = h * .793f).width(w * .40f).height(h * .18f),
-                    onWords, wordsActionLabel)
+            val h = w * (845f / 941f)
+            Box(Modifier.fillMaxWidth().height(h)) {
+                Image(painterResource(R.drawable.heb_r8_journey), null, Modifier.matchParentSize(),
+                    contentScale = ContentScale.FillBounds)
+                ArtworkStage("Живой диалог", "Скоро в следующих версиях",
+                    Modifier.offset(x = w * .50f, y = h * .015f).width(w * .46f).height(h * .33f))
+                ArtworkStage("Фразы", "Скоро в следующих версиях",
+                    Modifier.offset(x = w * .19f, y = h * .31f).width(w * .45f).height(h * .31f))
+                ArtworkStage("Слова", wordsActionLabel,
+                    Modifier.offset(x = w * .075f, y = h * .62f).width(w * .40f).height(h * .33f), onWords)
             }
         }
     }
 }
 
+/** Accessible hit region over unmodified illustration. Locked stages have no action. */
 @Composable
-private fun ReferenceStage(title: String, hebrew: String, detail: String?, accent: Color,
-                           bottom: Color, top: Color, modifier: Modifier, onClick: (() -> Unit)?,
-                           actionLabel: String) {
-    val active = onClick != null
-    val shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp, bottomStart = 13.dp, bottomEnd = 13.dp)
-    val action = if (active) Modifier.semantics { contentDescription = actionLabel }
-        .clickable(role = Role.Button) { onClick?.invoke() } else Modifier
-    Box(modifier.shadow(7.dp, shape, clip = false, ambientColor = accent, spotColor = accent)
-        .clip(shape).background(Brush.verticalGradient(listOf(top, bottom, bottom)))
-        .border(1.4.dp, accent, shape).then(action).padding(horizontal = 5.dp, vertical = 2.dp),
-        contentAlignment = Alignment.Center) {
-        Column(Modifier.fillMaxWidth().padding(end = 20.dp), horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.Center) {
-            Text(title, color = Color.White, fontWeight = FontWeight.Bold, fontSize = 13.sp,
-                lineHeight = 14.sp, textAlign = TextAlign.Center, maxLines = 1)
-            Text(hebrew, color = Color.White, fontWeight = FontWeight.Bold, fontSize = 14.sp,
-                lineHeight = 15.sp, textAlign = TextAlign.Center, maxLines = 1)
-            if (detail != null) Text(detail, color = Color(0xFFF3F0E8), fontSize = 8.sp,
-                lineHeight = 9.sp, textAlign = TextAlign.Center, maxLines = 1)
-        }
-        Box(Modifier.align(Alignment.CenterEnd).size(21.dp)
-            .clip(RoundedCornerShape(50)).background(if (active) Color(0xFF66B72D) else Color(0xFF252A2C))
-            .border(1.dp, if (active) Color(0xFFC4FF91) else Color(0xFF8A9394), RoundedCornerShape(50)),
-            contentAlignment = Alignment.Center) {
-            Text(if (active) "✓" else "🔒", color = Color.White, fontSize = 12.sp, lineHeight = 13.sp)
-        }
+internal fun ArtworkStage(title: String, description: String, modifier: Modifier, onClick: (() -> Unit)? = null) {
+    val semantics = Modifier.semantics {
+        text = AnnotatedString(title)
+        contentDescription = description
     }
+    val action = if (onClick != null) Modifier.clickable(role = Role.Button, onClick = onClick) else Modifier
+    Box(modifier.then(semantics).then(action))
 }
 
 @Composable

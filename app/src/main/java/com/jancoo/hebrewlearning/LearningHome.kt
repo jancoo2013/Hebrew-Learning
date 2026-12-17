@@ -134,11 +134,9 @@ private fun ProgressPanel(total: Int, current: HomeProgress?, failed: Boolean, d
     Column(Modifier.fillMaxWidth()
         .shadow(8.dp, shape, clip = false, ambientColor = primary.copy(alpha = 0.30f), spotColor = primary.copy(alpha = 0.32f))
         .clip(shape)
-        .background(Brush.verticalGradient(listOf(
-            lerp(MaterialTheme.colorScheme.surface, Color.White, if (dark) 0.065f else 0.0f),
-            MaterialTheme.colorScheme.surface)))
+        .background(referenceSurfaceBrush(primary))
         .border(1.dp, if (dark) Color(0xFF858689) else Color(0xFFE1EBFA), shape)
-        .padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        .padding(if (dark) 10.dp else 14.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             Box(Modifier.size(47.dp).background(MaterialTheme.colorScheme.primaryContainer, RoundedCornerShape(15.dp)), contentAlignment = Alignment.Center) {
                 Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -154,7 +152,7 @@ private fun ProgressPanel(total: Int, current: HomeProgress?, failed: Boolean, d
                     tested == null -> "Загружаем историю…"
                     else -> "Проверено " + tested + " из " + total + " слов"
                 }, color = primary, style = MaterialTheme.typography.bodyMedium)
-                if (current != null) Text("Узнано дважды с интервалом: " + current.recognized.size, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                if (current != null && !dark) Text("Узнано дважды с интервалом: " + current.recognized.size, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             if (tested != null && !dark) Box(Modifier.size(58.dp), contentAlignment = Alignment.Center) {
                 CircularProgressIndicator(progress = { fraction.coerceIn(0f, 1f) },

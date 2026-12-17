@@ -12,7 +12,7 @@ internal val cardReferences = mapOf(
     "he-096" to CardReference(R.drawable.heb_096, "לִכְתּוֹב", "to write", "אֲנִי אוֹהֵב לִכְתּוֹב.", "ани́ оhэ́в лихто́в.", "Я люблю писать.", "I like to write."),
     "he-148" to CardReference(R.drawable.heb_148, "שֵׁן", "tooth", "כּוֹאֶבֶת לִי שֵׁן.", "коэ́вэт ли шэн.", "У меня болит зуб.", "I have a toothache."),
     "he-163" to CardReference(R.drawable.heb_163, "מַפְתֵּחַ", "key", "אֵיפֹה הַמַּפְתֵּחַ?", "э́йфо hамафтэ́ах?", "Где ключ?", "Where is the key?"),
-    "he-196" to CardReference(R.drawable.heb_196, "תַּפּוּחַ", "apple", "יֵשׁ לִי תַּפּוּחַ.", "еш ли тапу́ах.", "У меня есть яблоко.", "I have an apple."),
+    "he-196" to CardReference(R.drawable.heb_r8_apple, "תַּפּוּחַ", "apple", "יֵשׁ לִי תַּפּוּחַ.", "еш ли тапу́ах.", "У меня есть яблоко.", "I have an apple."),
     "he-223" to CardReference(R.drawable.heb_223, "אוֹטוֹבּוּס", "bus", "הָאוֹטוֹבּוּס מַגִּיעַ.", "hаото́бус маги́а.", "Автобус подъезжает.", "The bus is arriving."),
     "he-253" to CardReference(R.drawable.heb_253, "לַיְלָה", "night", "עַכְשָׁו לַיְלָה.", "ахша́в ла́йла.", "Сейчас ночь.", "It is night now."),
     "he-289" to CardReference(R.drawable.heb_289, "רֵיק", "empty", "הַבַּקְבּוּק רֵיק.", "hабакбу́к рейк.", "Бутылка пустая.", "The bottle is empty.")

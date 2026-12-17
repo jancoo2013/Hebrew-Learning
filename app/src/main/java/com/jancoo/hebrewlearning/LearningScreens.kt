@@ -96,10 +96,13 @@ internal fun PlacementScreen(entries: List<VocabularyEntry>, difficultyBands: Ma
             OutlinedButton(onClick = { exampleIndices = Placement.newExampleIndices(exampleIndices) }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) { Text("Перезагрузить тест") }
             Placement.labels.forEachIndexed { n, label ->
                 Surface(shape = RoundedCornerShape(17.dp),
-                    color = if (n == level) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surface,
+                    color = if (referenceDark()) Color.Transparent else if (n == level) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surface,
                     shadowElevation = if (n == level) 5.dp else 2.dp,
                     modifier = Modifier.fillMaxWidth().selectable(selected = n == level, role = Role.RadioButton, onClick = { level = n }).then(if (n == level) Modifier.border(1.dp, MaterialTheme.colorScheme.primary, RoundedCornerShape(12.dp)) else Modifier)) {
-                    Row(Modifier.heightIn(min = 48.dp).padding(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Row(Modifier.heightIn(min = 48.dp).clip(RoundedCornerShape(17.dp))
+                        .background(if (referenceDark() && n == level) Brush.verticalGradient(listOf(Color(0xFF324E59), Color(0xFF19282F))) else referenceSurfaceBrush())
+                        .border(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = .5f), RoundedCornerShape(17.dp))
+                        .padding(8.dp), verticalAlignment = Alignment.CenterVertically) {
                         val badgeColor = listOf(Color(0xFF549A2D), Color(0xFF8463B6), Color(0xFF168ED0), Color(0xFF70A828), Color(0xFFD39321), Color(0xFF9B6450), Color(0xFF727F91))[n.coerceIn(0,6)]
                         Box(Modifier.size(44.dp).clip(RoundedCornerShape(12.dp))
                             .background(Brush.verticalGradient(listOf(lerp(badgeColor, Color.White, .24f), badgeColor)))

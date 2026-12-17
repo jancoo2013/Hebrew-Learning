@@ -58,20 +58,7 @@ class MainActivity : ComponentActivity() {
             val preferences = remember { getSharedPreferences("heb_ui", MODE_PRIVATE) }
             var theme by rememberSaveable { mutableIntStateOf(preferences.getInt("theme", 0).coerceIn(0, 2)) }
             val dark = when (theme) { 1 -> false; 2 -> true; else -> isSystemInDarkTheme() }
-            val colors = if (dark) darkColorScheme(
-                primary = Color(0xFF65C5E4), onPrimary = Color(0xFF10282F),
-                primaryContainer = Color(0xFF23434A), onPrimaryContainer = Color(0xFFE0F2F4),
-                background = Color(0xFF18191B), onBackground = Color(0xFFE9E9E9),
-                surface = Color(0xFF292A2C), onSurface = Color(0xFFE9E9E9),
-                surfaceVariant = Color(0xFF37383A), onSurfaceVariant = Color(0xFFD0D0D0),
-                secondary = Color(0xFFDEC46E), outline = Color(0xFF77797C))
-            else lightColorScheme(
-                primary = Color(0xFF2165D4), onPrimary = Color.White,
-                primaryContainer = Color(0xFFE4F0FF), onPrimaryContainer = Color(0xFF12458B),
-                background = Color(0xFFF3F7FD), onBackground = Color(0xFF152642),
-                surface = Color.White, onSurface = Color(0xFF152642),
-                surfaceVariant = Color(0xFFE7EFF9), onSurfaceVariant = Color(0xFF425670),
-                secondary = Color(0xFF486888), outline = Color(0xFF7B8DA5))
+            val colors = appColorScheme(dark)
             MaterialTheme(colorScheme = colors) {
                 HebrewLearningApp(repository, speech, { lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED) }, theme) {
                     theme = it; preferences.edit().putInt("theme", it).apply()
@@ -81,17 +68,33 @@ class MainActivity : ComponentActivity() {
     }
 }
 
+/** Shared production palette for the activity and screenshot harness. */
+internal fun appColorScheme(dark: Boolean): ColorScheme = if (dark) darkColorScheme(
+        primary = Color(0xFF65C5E4), onPrimary = Color(0xFF10282F),
+        primaryContainer = Color(0xFF23434A), onPrimaryContainer = Color(0xFFE0F2F4),
+        background = Color(0xFF18191B), onBackground = Color(0xFFE9E9E9),
+        surface = Color(0xFF292A2C), onSurface = Color(0xFFE9E9E9),
+        surfaceVariant = Color(0xFF37383A), onSurfaceVariant = Color(0xFFD0D0D0),
+        secondary = Color(0xFFDEC46E), outline = Color(0xFF77797C))
+    else lightColorScheme(
+        primary = Color(0xFF2165D4), onPrimary = Color.White,
+        primaryContainer = Color(0xFFE4F0FF), onPrimaryContainer = Color(0xFF12458B),
+        background = Color(0xFFF3F7FD), onBackground = Color(0xFF152642),
+        surface = Color.White, onSurface = Color(0xFF152642),
+        surfaceVariant = Color(0xFFE7EFF9), onSurfaceVariant = Color(0xFF425670),
+        secondary = Color(0xFF486888), outline = Color(0xFF7B8DA5))
+
 private enum class Destination(val label: Int, val icon: Int, val accent: Long) {
     Study(R.string.tab_study, R.drawable.heb_nav_study, 0xFF249BDD),
     Assessment(R.string.tab_assessment, R.drawable.heb_nav_assessment, 0xFFFFE02B),
     // Retain the serialized enum name for compatibility with saved navigation state.
-    Dictionary(R.string.tab_progress, R.drawable.heb_nav_progress, 0xFF70C63D),
+    Dictionary(R.string.tab_progress, R.drawable.heb_nav_progress, 0xFF8853F5),
     Settings(R.string.tab_settings, R.drawable.heb_nav_settings, 0xFFB5C4D2),
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun HebrewLearningApp(repository: CatalogRepository, speech: SpeechAttempt, canRecord: () -> Boolean,
+internal fun HebrewLearningApp(repository: CatalogRepository, speech: SpeechAttempt, canRecord: () -> Boolean,
                               theme: Int, setTheme: (Int) -> Unit) {
     val context = LocalContext.current
     val prefs = remember { context.getSharedPreferences("heb_ui", android.content.Context.MODE_PRIVATE) }
@@ -269,7 +272,7 @@ private fun SquareNavigation(destination: Destination, onSelect: (Destination) -
     Surface(
         modifier = Modifier.fillMaxWidth().shadow(9.dp, shape, clip = false)
             .border(1.dp, colors.outline.copy(alpha = if (dark) 0.55f else 0.20f), shape),
-        shape = shape, color = colors.surface, tonalElevation = 0.dp,
+        shape = shape, color = if (dark) Color(0xFF171C22) else colors.surface, tonalElevation = 0.dp,
     ) {
         Row(Modifier.fillMaxWidth().navigationBarsPadding().selectableGroup()
             .padding(horizontal = 5.dp, vertical = if (dark) 3.dp else 6.dp),
@@ -284,12 +287,18 @@ private fun SquareNavigation(destination: Destination, onSelect: (Destination) -
                     .padding(horizontal = 1.dp, vertical = 4.dp),
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    Icon(painterResource(tab.icon), null, tint = Color.Unspecified,
-                        modifier = Modifier.size(if (dark) 38.dp else 41.dp)
-                            .shadow(if (selected) 6.dp else 2.dp, RoundedCornerShape(11.dp), clip = false,
-                                ambientColor = accent.copy(alpha = if (dark && selected) 0.60f else 0.20f),
-                                spotColor = accent.copy(alpha = if (dark && selected) 0.65f else 0.28f))
-                            .alpha(if (selected) 1f else 0.85f))
+                    if (dark) {
+                        val art = when (tab) {
+                            Destination.Study -> R.drawable.heb_r8_nav_home
+                            Destination.Assessment -> R.drawable.heb_r8_nav_check
+                            Destination.Dictionary -> R.drawable.heb_r8_nav_progress
+                            Destination.Settings -> R.drawable.heb_r8_nav_settings
+                        }
+                        androidx.compose.foundation.Image(painterResource(art), null,
+                            Modifier.size(45.dp, 39.dp).alpha(if (selected) 1f else .85f),
+                            contentScale = androidx.compose.ui.layout.ContentScale.Fit)
+                    } else Icon(painterResource(tab.icon), null, tint = Color.Unspecified,
+                        modifier = Modifier.size(41.dp).alpha(if (selected) 1f else .85f))
                     Text(stringResource(tab.label), color = if (selected) colors.onSurface else colors.onSurfaceVariant,
                         fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
                         fontSize = 11.sp, textAlign = TextAlign.Center)
@@ -415,7 +424,7 @@ internal fun DictionaryList(catalog: Catalog, learnedIds: Set<String>, onOpen: (
 private fun SettingsContent(theme: Int, setTheme: (Int) -> Unit, openDiagnostics: () -> Unit) {
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         DesignPanel {
-            Text("☾  Оформление", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+            Text("☾  Тема оформления", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
             Text("Выбери удобную тему", color = MaterialTheme.colorScheme.onSurfaceVariant)
             listOf("Системная", "Светлая", "Тёмная").forEachIndexed { index, label ->
                 val selected = theme == index
@@ -431,7 +440,7 @@ private fun SettingsContent(theme: Int, setTheme: (Int) -> Unit, openDiagnostics
             }
         }
         DesignPanel {
-            Text("Звук и речь", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+            Text("Звук и озвучка", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
             Row(Modifier.fillMaxWidth().heightIn(min = 56.dp).clip(RoundedCornerShape(13.dp))
                 .clickable(role = Role.Button, onClick = openDiagnostics).padding(vertical = 8.dp),
                 verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {

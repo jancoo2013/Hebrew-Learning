@@ -120,8 +120,8 @@ internal fun WelcomeScreen(initialName: String, onContinue: (String) -> Unit) {
             Spacer(Modifier.height(14.dp))
             HebrewText("ברוכים הבאים", Modifier.fillMaxWidth(), 32)
             Text("Добро пожаловать!", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
-            Image(painterResource(R.drawable.heb_ref_welcome_city), null,
-                Modifier.fillMaxWidth().aspectRatio(267f / 138f).clip(RoundedCornerShape(16.dp)),
+            Image(painterResource(R.drawable.heb_r8_city), null,
+                Modifier.fillMaxWidth().aspectRatio(306f / 149f).clip(RoundedCornerShape(16.dp)),
                 contentScale = ContentScale.Crop)
             Text("Введите своё имя", fontWeight = FontWeight.SemiBold)
             OutlinedTextField(name, { name = it.take(60) }, Modifier.fillMaxWidth(),
@@ -132,8 +132,8 @@ internal fun WelcomeScreen(initialName: String, onContinue: (String) -> Unit) {
             ReferenceButton(onClick = { onContinue(name.trim()) }, modifier = Modifier.fillMaxWidth(.78f), gold = true) {
                 Text("Начать", fontWeight = FontWeight.Bold); Spacer(Modifier.width(12.dp)); Text("›", fontSize = 23.sp)
             }
-            if (dark) Image(painterResource(R.drawable.heb_ref_welcome_path), null,
-                Modifier.fillMaxWidth().aspectRatio(262f / 103f).clip(RoundedCornerShape(14.dp)),
+            if (dark) Image(painterResource(R.drawable.heb_r8_welcome_path), null,
+                Modifier.fillMaxWidth().aspectRatio(306f / 67f).clip(RoundedCornerShape(14.dp)),
                 contentScale = ContentScale.Crop)
             Text("Имя хранится только на этом устройстве.", style = MaterialTheme.typography.bodySmall, textAlign = TextAlign.Center)
         }
@@ -148,28 +148,16 @@ internal fun ReferenceProgressRoute(onWords: () -> Unit) {
     }
     BoxWithConstraints(Modifier.fillMaxWidth()) {
         val w = maxWidth
-        val h = w * (259f / 275f)
-        Box(Modifier.fillMaxWidth().height(h).clip(RoundedCornerShape(14.dp))) {
-            Image(painterResource(R.drawable.heb_ref_progress), null, Modifier.matchParentSize(),
+        val h = w * (290f / 312f)
+        Box(Modifier.fillMaxWidth().height(h)) {
+            Image(painterResource(R.drawable.heb_r8_progress), null, Modifier.matchParentSize(),
                 contentScale = ContentScale.FillBounds)
-            ReferenceProgressStage("Слова (א)", "Активный этап", w, h, .07f, onWords)
-            ReferenceProgressStage("Фразы", "Скоро", w, h, .405f, null)
-            ReferenceProgressStage("Диалог", "Скоро", w, h, .75f, null)
-        }
-    }
-}
-
-@Composable
-private fun ReferenceProgressStage(title: String, detail: String, w: Dp, h: Dp,
-                                   top: Float, onWords: (() -> Unit)?) {
-    val action = if (onWords != null) Modifier.semantics { contentDescription = "Открыть изученные слова" }
-        .clickable(role = Role.Button, onClick = onWords) else Modifier
-    Box(Modifier.offset(x = w * .16f, y = h * top).width(w * .76f).height(h * .215f)
-        .then(action).padding(start = w * .30f, end = w * .07f),
-        contentAlignment = Alignment.CenterStart) {
-        Column {
-            Text(title, fontSize = 16.sp, lineHeight = 18.sp, fontWeight = FontWeight.Bold, color = Color.White)
-            Text(detail, fontSize = 12.sp, lineHeight = 14.sp, color = Color(0xFFF0F0F0))
+            ArtworkStage("Слова (א)", "Открыть изученные слова",
+                Modifier.offset(x = w * .16f, y = h * .045f).width(w * .78f).height(h * .24f), onWords)
+            ArtworkStage("Фразы", "Скоро",
+                Modifier.offset(x = w * .16f, y = h * .40f).width(w * .76f).height(h * .21f))
+            ArtworkStage("Диалог", "Скоро",
+                Modifier.offset(x = w * .16f, y = h * .73f).width(w * .78f).height(h * .24f))
         }
     }
 }
