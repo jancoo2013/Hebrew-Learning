@@ -59,12 +59,12 @@ class MainActivity : ComponentActivity() {
             var theme by rememberSaveable { mutableIntStateOf(preferences.getInt("theme", 0).coerceIn(0, 2)) }
             val dark = when (theme) { 1 -> false; 2 -> true; else -> isSystemInDarkTheme() }
             val colors = if (dark) darkColorScheme(
-                primary = Color(0xFF9EC8FF), onPrimary = Color(0xFF092B54),
-                primaryContainer = Color(0xFF1D416E), onPrimaryContainer = Color(0xFFD7E8FF),
-                background = Color(0xFF101A2A), onBackground = Color(0xFFE8EFF9),
-                surface = Color(0xFF182638), onSurface = Color(0xFFE8EFF9),
-                surfaceVariant = Color(0xFF26384D), onSurfaceVariant = Color(0xFFC6D5E9),
-                secondary = Color(0xFFA5C7E9), outline = Color(0xFF7589A1))
+                primary = Color(0xFF65C5E4), onPrimary = Color(0xFF10282F),
+                primaryContainer = Color(0xFF23434A), onPrimaryContainer = Color(0xFFE0F2F4),
+                background = Color(0xFF18191B), onBackground = Color(0xFFE9E9E9),
+                surface = Color(0xFF292A2C), onSurface = Color(0xFFE9E9E9),
+                surfaceVariant = Color(0xFF37383A), onSurfaceVariant = Color(0xFFD0D0D0),
+                secondary = Color(0xFFDEC46E), outline = Color(0xFF77797C))
             else lightColorScheme(
                 primary = Color(0xFF2165D4), onPrimary = Color.White,
                 primaryContainer = Color(0xFFE4F0FF), onPrimaryContainer = Color(0xFF12458B),
@@ -153,6 +153,7 @@ private fun HebrewLearningApp(repository: CatalogRepository, speech: SpeechAttem
     if (!placed) {
         Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
             Box(Modifier.fillMaxSize().safeDrawingPadding()) {
+                JerusalemBackdrop(Modifier.matchParentSize())
                 when {
                     placementError -> Column(Modifier.fillMaxSize().padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         Text("Не удалось сохранить или восстановить результаты начальной проверки.")
@@ -204,6 +205,7 @@ private fun HebrewLearningApp(repository: CatalogRepository, speech: SpeechAttem
         }
     ) { padding ->
         Box(Modifier.fillMaxSize().padding(padding)) {
+            if (!learningHome) JerusalemBackdrop(Modifier.matchParentSize())
             destinationState.SaveableStateProvider(destination.name) {
                 when {
                     diagnosticsOpen -> SpeechDiagnosticScreen(speech, canRecord) { back() }
@@ -257,7 +259,8 @@ private fun SquareNavigation(destination: Destination, onSelect: (Destination) -
     val dark = colors.background.luminance() < 0.2f
     val shape = RoundedCornerShape(topStart = 22.dp, topEnd = 22.dp)
     Surface(
-        modifier = Modifier.fillMaxWidth().shadow(9.dp, shape, clip = false),
+        modifier = Modifier.fillMaxWidth().shadow(9.dp, shape, clip = false)
+            .border(1.dp, colors.outline.copy(alpha = if (dark) 0.55f else 0.20f), shape),
         shape = shape, color = colors.surface, tonalElevation = 0.dp,
     ) {
         Row(Modifier.fillMaxWidth().navigationBarsPadding().selectableGroup()

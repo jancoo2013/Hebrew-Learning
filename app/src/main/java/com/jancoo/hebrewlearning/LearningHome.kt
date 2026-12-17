@@ -20,6 +20,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.positionInRoot
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
@@ -70,15 +72,16 @@ internal fun LearningHome(catalog: Catalog, onOpen: (String) -> Unit, onProgress
     val current = progress?.getOrNull()
     val dark = MaterialTheme.colorScheme.background.luminance() < 0.2f
     val fontScale = LocalDensity.current.fontScale
-    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(bottom = 14.dp),
+    val scroll = rememberScrollState()
+    var categoriesOffset by remember { mutableIntStateOf(0) }
+    var jumpToCategories by remember { mutableIntStateOf(0) }
+    LaunchedEffect(jumpToCategories) { if (jumpToCategories > 0) scroll.animateScrollTo(categoriesOffset.coerceIn(0, scroll.maxValue)) }
+    Column(Modifier.fillMaxSize().verticalScroll(scroll).padding(bottom = 14.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        JerusalemHeader(dark, onSettings)
         Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            JourneyHeader(current?.band, onSettings)
+            JourneyScene(onWords = { jumpToCategories++ })
             ProgressPanel(catalog.entries.size, current, progress?.isFailure == true, dark, onProgress) { retry++ }
-            current?.let { snapshot ->
-                Text("Текущая сложность: " + snapshot.band + " из 6", color = MaterialTheme.colorScheme.primary,
-                    style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
-            }
             current?.resume?.let { lesson ->
                 Surface(
                     onClick = { onOpen(lesson.category.id) },
@@ -97,7 +100,9 @@ internal fun LearningHome(catalog: Catalog, onOpen: (String) -> Unit, onProgress
                     }
                 }
             }
-            Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Column(Modifier.onGloballyPositioned { coordinates ->
+                categoriesOffset = (coordinates.positionInRoot().y + scroll.value).toInt()
+            }, verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Text("Категории слов", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
                 Text("Проверено переводом / всего слов", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
@@ -122,33 +127,6 @@ internal fun LearningHome(catalog: Catalog, onOpen: (String) -> Unit, onProgress
 }
 
 @Composable
-private fun JerusalemHeader(dark: Boolean, onSettings: () -> Unit) {
-    val shape = RoundedCornerShape(bottomStart = 27.dp, bottomEnd = 27.dp)
-    Box(Modifier.fillMaxWidth().heightIn(min = 192.dp).shadow(9.dp, shape, clip = false,
-        ambientColor = Color(0xFF2165D4), spotColor = Color(0xFF2165D4)).clip(shape)) {
-        Image(painterResource(R.drawable.heb_jerusalem_hero), null, Modifier.matchParentSize(), contentScale = ContentScale.Crop)
-        Box(Modifier.matchParentSize().background(Brush.verticalGradient(
-            if (dark) listOf(Color(0xE0081937), Color(0x5510203C), Color(0x2210203C))
-            else listOf(Color(0xDF0C438C), Color(0x5C145B9C), Color.Transparent)
-        )))
-        Column(Modifier.fillMaxWidth().padding(start = 18.dp, end = 12.dp, top = 12.dp, bottom = 78.dp)) {
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                Box(Modifier.size(44.dp).background(Color.White, RoundedCornerShape(14.dp)), contentAlignment = Alignment.Center) {
-                    Text("א", color = Color(0xFF2165D4), fontSize = 29.sp, fontWeight = FontWeight.Bold)
-                }
-                Column(Modifier.weight(1f)) {
-                    Text("Hebrew Learning", color = Color.White, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
-                    Text("Изучай иврит шаг за шагом", color = Color(0xFFE7F3FF), style = MaterialTheme.typography.bodyMedium)
-                }
-                IconButton(onClick = onSettings) {
-                    Icon(painterResource(R.drawable.ic_settings), "Настройки", tint = Color.White, modifier = Modifier.size(25.dp))
-                }
-            }
-        }
-    }
-}
-
-@Composable
 private fun ProgressPanel(total: Int, current: HomeProgress?, failed: Boolean, dark: Boolean,
                           onProgress: () -> Unit, onRetry: () -> Unit) {
     val shape = RoundedCornerShape(22.dp)
@@ -158,8 +136,10 @@ private fun ProgressPanel(total: Int, current: HomeProgress?, failed: Boolean, d
     Column(Modifier.fillMaxWidth()
         .shadow(8.dp, shape, clip = false, ambientColor = primary.copy(alpha = 0.30f), spotColor = primary.copy(alpha = 0.32f))
         .clip(shape)
-        .background(MaterialTheme.colorScheme.surface)
-        .border(1.dp, if (dark) primary.copy(alpha = 0.20f) else Color(0xFFE1EBFA), shape)
+        .background(Brush.verticalGradient(listOf(
+            lerp(MaterialTheme.colorScheme.surface, Color.White, if (dark) 0.065f else 0.0f),
+            MaterialTheme.colorScheme.surface)))
+        .border(1.dp, if (dark) Color(0xFF858689) else Color(0xFFE1EBFA), shape)
         .padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             Box(Modifier.size(47.dp).background(MaterialTheme.colorScheme.primaryContainer, RoundedCornerShape(15.dp)), contentAlignment = Alignment.Center) {
@@ -170,7 +150,7 @@ private fun ProgressPanel(total: Int, current: HomeProgress?, failed: Boolean, d
                 }
             }
             Column(Modifier.weight(1f)) {
-                Text("Мой прогресс", fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleMedium)
+                Text("Текущий этап: Слова", fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleMedium)
                 Text(when {
                     failed -> "Не удалось прочитать историю"
                     tested == null -> "Загружаем историю…"
@@ -196,8 +176,8 @@ private fun CategoryTile(category: VocabularyCategory, tested: Int?, dark: Boole
     val source = Color(category.backgroundColor)
     val border = Color(category.borderColor)
     // Keep the approved category identity, but give bright colors depth.
-    val top = if (dark) lerp(source, Color(0xFF17283F), 0.55f) else lerp(source, Color.White, 0.12f)
-    val bottom = if (dark) lerp(border, Color(0xFF0B1423), 0.48f) else lerp(source, border, 0.33f)
+    val top = if (dark) lerp(source, Color(0xFF28292B), 0.58f) else lerp(source, Color.White, 0.12f)
+    val bottom = if (dark) lerp(border, Color(0xFF191A1C), 0.56f) else lerp(source, border, 0.33f)
     // White text requires contrast at both ends of the gradient.
     val whiteContrast = 1.05f / (maxOf(top.luminance(), bottom.luminance()) + 0.05f)
     val darkText = Color(0xFF071526)

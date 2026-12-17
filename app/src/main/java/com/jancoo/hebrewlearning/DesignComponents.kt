@@ -37,14 +37,14 @@ internal fun DesignPanel(
     val colors = MaterialTheme.colorScheme
     val dark = colors.background.luminance() < 0.2f
     val shape = RoundedCornerShape(20.dp)
-    val top = lerp(colors.surface, accent, if (dark) 0.10f else 0.035f)
+    val top = if (dark) lerp(colors.surface, Color.White, 0.09f) else lerp(colors.surface, accent, 0.035f)
     Column(modifier.fillMaxWidth()
         .shadow(if (dark) 7.dp else 5.dp, shape, clip = false,
             ambientColor = accent.copy(alpha = if (dark) 0.32f else 0.16f),
             spotColor = accent.copy(alpha = if (dark) 0.36f else 0.20f))
         .clip(shape)
         .background(Brush.verticalGradient(listOf(top, colors.surface)))
-        .border(1.dp, accent.copy(alpha = if (dark) 0.23f else 0.13f), shape)
+        .border(1.dp, if (dark) Color(0xFF65676A) else accent.copy(alpha = 0.13f), shape)
         .padding(14.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp), content = content)
 }
@@ -81,7 +81,7 @@ internal fun DesignAnswer(
     val success = answered && correct
     val failure = answered && selected && !correct
     val accent = when {
-        success -> if (dark) Color(0xFF72DCA2) else Color(0xFF20864D)
+        success -> if (dark) Color(0xFFA4D66B) else Color(0xFF20864D)
         failure -> if (dark) Color(0xFFFFA0A8) else Color(0xFFBA4156)
         else -> colors.primary
     }
@@ -92,8 +92,8 @@ internal fun DesignAnswer(
         .shadow(if (dark && (success || failure)) 6.dp else 3.dp, shape, clip = false,
             ambientColor = accent.copy(alpha = 0.25f), spotColor = accent.copy(alpha = 0.32f))
         .clip(shape)
-        .background(Brush.verticalGradient(listOf(lerp(base, accent, 0.06f), base)))
-        .border(1.dp, accent.copy(alpha = if (success || failure) 0.8f else 0.23f), shape)
+        .background(Brush.verticalGradient(listOf(lerp(base, if (dark && !success && !failure) Color.White else accent, if (dark) 0.10f else 0.06f), base)))
+        .border(1.dp, if (dark && !success && !failure) Color(0xFF727477) else accent.copy(alpha = if (success || failure) 0.8f else 0.23f), shape)
         .selectable(selected = selected, enabled = !answered, role = Role.RadioButton, onClick = onClick)
         .padding(horizontal = 14.dp, vertical = 11.dp),
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {

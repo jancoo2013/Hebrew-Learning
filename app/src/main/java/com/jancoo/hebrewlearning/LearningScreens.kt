@@ -146,8 +146,9 @@ internal fun PlacementScreen(entries: List<VocabularyEntry>, difficultyBands: Ma
 internal fun WordCard(entry: VocabularyEntry, category: VocabularyCategory, revealed: Boolean) {
     val ref = cardReferences[entry.id]
     val ink = Color(0xFF101820)
-    val bg = Color(category.backgroundColor)
+    val raw = Color(category.backgroundColor)
     val edge = Color(category.borderColor)
+    val bg = if (MaterialTheme.colorScheme.background.luminance() < 0.2f) lerp(raw, Color(0xFFBCAB91), 0.20f) else raw
     val pale = lerp(bg, Color.White, 0.78f)
     val shape = RoundedCornerShape(24.dp)
     val dark = MaterialTheme.colorScheme.background.luminance() < 0.2f
@@ -155,7 +156,7 @@ internal fun WordCard(entry: VocabularyEntry, category: VocabularyCategory, reve
         .shadow(if (dark) 10.dp else 7.dp, shape, clip = false,
             ambientColor = edge.copy(alpha = 0.34f), spotColor = edge.copy(alpha = 0.48f))
         .clip(shape)
-        .background(Brush.verticalGradient(listOf(lerp(bg, Color.White, 0.24f), bg)))
+        .background(Brush.verticalGradient(listOf(lerp(bg, Color.White, if (dark) 0.12f else 0.24f), bg)))
         .border(1.2.dp, edge.copy(alpha = 0.70f), shape)
         .padding(16.dp),
         horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(9.dp)) {
