@@ -405,7 +405,7 @@ internal fun StudySession(
         LessonProgress(index, ids.size)
         Text("Текущая сложность: " + currentBand + " из 6", style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant)
-        WordCard(entry, category, revealed)
+        LearningWordCard(entry, category, revealed)
         ReferenceButton(onClick = {
             if (!revealed) {
                 if (prefs.edit().putBoolean(revealKey, true).commit()) revealed = true else error = true

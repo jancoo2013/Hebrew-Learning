@@ -184,7 +184,7 @@ internal fun PersonalLessonScreen(catalog: Catalog, speech: SpeechAttempt, canRe
             when (step.mode) {
                 LessonMode.INTRO -> {
                     Text("Новое слово", style = MaterialTheme.typography.titleLarge)
-                    WordCard(entry, catalog.categories.first { it.id == entry.categoryId }, true)
+                    LearningWordCard(entry, catalog.categories.first { it.id == entry.categoryId }, true)
                     ReferenceButton(onClick = { advance("INTRO") }, modifier = Modifier.fillMaxWidth(), gold = true) { Text("Далее") }
                 }
                 LessonMode.FORWARD -> RecognitionQuestion(entry, bank.getValue(entry.id), session.hashCode() + index) { advance(it.name) }
