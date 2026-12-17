@@ -194,6 +194,14 @@ androidComponents {
             val legacyVocabulary = rootProject.layout.projectDirectory.file("data/hebrew-core-300.json")
             test.inputs.file(legacyVocabulary)
             test.systemProperty("legacyVocabularyFile", legacyVocabulary.asFile.absolutePath)
+            val rootBankFixtureDir = rootProject.layout.projectDirectory.dir("data")
+            test.inputs.files(
+                rootBankFixtureDir.file("hebrew-recognition-bank-680.json").asFile,
+                rootBankFixtureDir.file("hebrew-recognition-bank-500.json").asFile,
+                rootBankFixtureDir.file("linguistic-draft/hebrew-core-root-expanded.json").asFile,
+                rootBankFixtureDir.file("linguistic-draft/hebrew-root-difficulty-676.json").asFile,
+            )
+            test.systemProperty("rootBankFixtureDir", rootBankFixtureDir.asFile.absolutePath)
             test.systemProperty("referenceScreensDir", layout.buildDirectory.dir("reports/reference-screens").get().asFile.absolutePath)
         }
     }
