@@ -17,7 +17,7 @@ jobs:
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
-          ref: b79f2a2ed6d8e4e2f7348530dd41d31b225a38cc
+          ref: b3a83f855860dd89af7ec56e1c9c3a0d73e0d4c8
           persist-credentials: false
           path: source
       - name: Verify exact published source
@@ -25,8 +25,8 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          test "$(git -C source rev-parse HEAD)" = b79f2a2ed6d8e4e2f7348530dd41d31b225a38cc
-          test "$(git -C source rev-parse 'HEAD^{tree}')" = 4d0d6247a3ab25c7f92e56d24e75863220569078
+          test "$(git -C source rev-parse HEAD)" = b3a83f855860dd89af7ec56e1c9c3a0d73e0d4c8
+          test "$(git -C source rev-parse 'HEAD^{tree}')" = b7375260b8219644499b8405d5caeda385bf665a
           test -z "$(git -C source status --porcelain)"
           mkdir -p "$RUNNER_TEMP/heb-output"
           git -C source rev-parse HEAD > "$RUNNER_TEMP/heb-output/SOURCE-COMMIT.txt"
@@ -98,6 +98,7 @@ jobs:
           assessment = ET.parse(drawables / 'heb_nav_assessment.xml').getroot()
           assert any(p.get(ns+'fillColor') == '#FFE02B' for p in assessment.iter('path'))
           ET.parse(drawables / 'heb_jerusalem_hero.xml')
+          ET.parse(drawables / 'heb_jerusalem_dusk.xml')
           print('PASS: offline manifest and vector resource constraints')
           PY
       - name: Run host unit and Android interaction tests only
