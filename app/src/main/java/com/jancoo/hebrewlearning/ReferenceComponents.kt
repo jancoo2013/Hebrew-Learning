@@ -16,6 +16,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.lerp
@@ -44,8 +49,37 @@ internal fun ReferenceFoliage(modifier: Modifier = Modifier) {
 internal fun referenceSurfaceBrush(accent: Color = Color.Unspecified): Brush {
     val colors = MaterialTheme.colorScheme
     return if (referenceDark()) Brush.verticalGradient(listOf(
-        Color(0xFF4A4D50), Color(0xFF2D3032), Color(0xFF202224)))
+        Color(0xFF666C71), Color(0xFF353B40), Color(0xFF1A1E22), Color(0xFF252A2F)))
     else Brush.verticalGradient(listOf(colors.surface, if (accent == Color.Unspecified) colors.surfaceVariant else lerp(colors.surface, accent, .08f)))
+}
+
+/** Software- and hardware-visible glow, independent of elevation shadows. */
+internal fun Modifier.referenceGlow(accent: Color, radius: Dp, strength: Float = .60f): Modifier =
+    drawBehind {
+        val r = radius.toPx()
+        for (i in 8 downTo 1) {
+            val spread = i.dp.toPx()
+            drawRoundRect(accent.copy(alpha = strength * (9-i) / 72f),
+                topLeft = Offset(-spread, -spread),
+                size = Size(size.width + 2*spread, size.height + 2*spread),
+                cornerRadius = CornerRadius(r + spread),
+                style = Stroke(width = 2.dp.toPx()))
+        }
+    }
+
+@Composable
+internal fun DifficultyDialog(band: Int, enabled: Boolean, onChange: (Int) -> Unit, onClose: () -> Unit) {
+    AlertDialog(onDismissRequest = { if (enabled) onClose() },
+        title = { Text("Сложность обучения") },
+        text = {
+            Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Text("Изменение применяется к следующим заданиям и новым учебным занятиям.",
+                    style = MaterialTheme.typography.bodyMedium)
+                DifficultyWheel(band, enabled, onChange)
+            }
+        },
+        confirmButton = { TextButton(onClick = onClose, enabled = enabled) { Text("Готово") } })
 }
 
 @Composable
@@ -61,7 +95,8 @@ internal fun ReferenceButton(onClick: () -> Unit, modifier: Modifier = Modifier,
     val brush = if (gold && enabled) Brush.verticalGradient(listOf(Color(0xFFFFF0A3), Color(0xFFFFC53E), Color(0xFFDB8D05)))
         else referenceSurfaceBrush()
     Button(onClick = onClick, enabled = enabled,
-        modifier = modifier.heightIn(min = 48.dp).shadow(if (enabled) 7.dp else 0.dp, shape, clip = false,
+        modifier = modifier.heightIn(min = 48.dp).then(if (gold && enabled) Modifier.referenceGlow(accent, 28.dp, .65f) else Modifier)
+            .shadow(if (enabled) 7.dp else 0.dp, shape, clip = false,
             ambientColor = accent.copy(alpha = .5f), spotColor = accent.copy(alpha = .65f))
             .clip(shape).background(brush).border(1.dp, accent.copy(alpha = if (enabled) .9f else .35f), shape),
         shape = shape, colors = ButtonDefaults.buttonColors(containerColor = Color.Transparent,
@@ -78,16 +113,17 @@ internal fun ReferenceMic(label: String, enabled: Boolean = true, recording: Boo
     Column(Modifier.fillMaxWidth().semantics { contentDescription = label }
         .clickable(enabled = enabled, role = Role.Button, onClick = onClick).padding(vertical = 4.dp),
         horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp)) {
-        Box(Modifier.size(92.dp)
+        Box(Modifier.size(118.dp)
+            .then(if (dark && enabled) Modifier.referenceGlow(accent, 59.dp, 1f) else Modifier)
             .shadow(if (dark && enabled) 16.dp else 2.dp, CircleShape, clip = false,
                 ambientColor = accent, spotColor = accent)
             .clip(CircleShape)
-            .background(Brush.radialGradient(listOf(Color(0xFF49626F), Color(0xFF263E49), Color(0xFF14232C))))
+            .background(Brush.radialGradient(listOf(Color(0xFF315D79), Color(0xFF142B40), Color(0xFF081A2B), Color(0xFF00A9F0))))
             .border(2.dp, accent.copy(alpha = if (enabled) .95f else .35f), CircleShape),
             contentAlignment = Alignment.Center) {
             if (recording) Box(Modifier.size(28.dp).background(Color.White, RoundedCornerShape(5.dp)))
             else Icon(painterResource(R.drawable.ic_assessment), null,
-                modifier = Modifier.size(45.dp), tint = if (enabled) Color.White else Color(0xFF8A969E))
+                modifier = Modifier.size(57.dp), tint = if (enabled) Color.White else Color(0xFF8A969E))
         }
         Text(label, color = MaterialTheme.colorScheme.onSurface, fontWeight = FontWeight.SemiBold, textAlign = TextAlign.Center)
     }
@@ -100,8 +136,9 @@ internal fun ReferenceWordPrompt(word: String) {
     } else {
         val shape = RoundedCornerShape(23.dp)
         val glow = Color(0xFFFFCF80)
-        Box(Modifier.fillMaxWidth().shadow(9.dp, shape, clip = false, ambientColor = glow, spotColor = glow)
-            .clip(shape).background(Brush.verticalGradient(listOf(Color(0xFFFFE9C9), Color(0xFFDDB78B))))
+        Box(Modifier.fillMaxWidth().referenceGlow(glow, 23.dp, .65f)
+            .shadow(9.dp, shape, clip = false, ambientColor = glow, spotColor = glow)
+            .clip(shape).background(Brush.radialGradient(listOf(Color(0xFFFFF4DE), Color(0xFFFFD39A), Color(0xFFE5AB64))))
             .border(1.5.dp, Color(0xFFFFE0AD), shape).padding(vertical = 17.dp, horizontal = 8.dp)) {
             HebrewText(word, Modifier.fillMaxWidth(), 40, Color(0xFF1F2526))
         }
@@ -113,28 +150,39 @@ internal fun WelcomeScreen(initialName: String, onContinue: (String) -> Unit) {
     var name by rememberSaveable { mutableStateOf(initialName) }
     val dark = referenceDark()
     val colors = MaterialTheme.colorScheme
-    Box(Modifier.fillMaxSize()) {
-        JerusalemBackdrop(Modifier.matchParentSize())
+    BoxWithConstraints(Modifier.fillMaxSize().background(colors.background)) {
+        val screenHeight = maxHeight
+        if (dark) {
+            // Images are scenery layers, not cards. Both edges fade into the same charcoal.
+            Box(Modifier.fillMaxWidth().height(screenHeight * .48f).offset(y = screenHeight * .10f)) {
+                Image(painterResource(R.drawable.heb_r8_city), null, Modifier.matchParentSize(), contentScale = ContentScale.Crop)
+                Box(Modifier.matchParentSize().background(Brush.verticalGradient(
+                    0f to colors.background, .22f to Color(0x4018191B),
+                    .67f to Color(0x3018191B), 1f to colors.background)))
+            }
+            Box(Modifier.fillMaxWidth().align(Alignment.BottomCenter).height(screenHeight * .25f)) {
+                Image(painterResource(R.drawable.heb_r8_welcome_path), null, Modifier.matchParentSize(), contentScale = ContentScale.Crop)
+                Box(Modifier.matchParentSize().background(Brush.verticalGradient(
+                    0f to colors.background, .35f to Color(0x7018191B), 1f to Color(0x3018191B))))
+            }
+            ReferenceFoliage(Modifier.align(Alignment.TopStart))
+        } else JerusalemBackdrop(Modifier.matchParentSize())
         Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 18.dp, vertical = 18.dp),
-            horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            Spacer(Modifier.height(14.dp))
+            horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Spacer(Modifier.height(20.dp))
             HebrewText("ברוכים הבאים", Modifier.fillMaxWidth(), 32)
             Text("Добро пожаловать!", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
-            Image(painterResource(R.drawable.heb_r8_city), null,
-                Modifier.fillMaxWidth().aspectRatio(306f / 149f).clip(RoundedCornerShape(16.dp)),
-                contentScale = ContentScale.Crop)
+            Spacer(Modifier.height((screenHeight * .24f).coerceAtMost(180.dp)))
             Text("Введите своё имя", fontWeight = FontWeight.SemiBold)
             OutlinedTextField(name, { name = it.take(60) }, Modifier.fillMaxWidth(),
                 singleLine = true, label = { Text("Имя (необязательно)") },
                 shape = RoundedCornerShape(26.dp),
                 colors = OutlinedTextFieldDefaults.colors(
                     focusedContainerColor = colors.surface, unfocusedContainerColor = colors.surface))
+            Spacer(Modifier.height(14.dp))
             ReferenceButton(onClick = { onContinue(name.trim()) }, modifier = Modifier.fillMaxWidth(.78f), gold = true) {
                 Text("Начать", fontWeight = FontWeight.Bold); Spacer(Modifier.width(12.dp)); Text("›", fontSize = 23.sp)
             }
-            if (dark) Image(painterResource(R.drawable.heb_r8_welcome_path), null,
-                Modifier.fillMaxWidth().aspectRatio(306f / 67f).clip(RoundedCornerShape(14.dp)),
-                contentScale = ContentScale.Crop)
             Text("Имя хранится только на этом устройстве.", style = MaterialTheme.typography.bodySmall, textAlign = TextAlign.Center)
         }
     }

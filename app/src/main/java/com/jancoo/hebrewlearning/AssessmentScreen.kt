@@ -252,7 +252,7 @@ internal fun AssessmentScreen(
                 else Text("Измени сложность колёсиком при необходимости.", style = MaterialTheme.typography.bodySmall)
             }
             DifficultyWheel(shared!!.band, manualRequest == null && difficultyBands.isNotEmpty(),
-                onChange = { requested -> if (manualRequest == null) manualRequest = requested })
+                onChange = { requested -> if (manualRequest == null) manualRequest = requested }, compact = true)
         }
         key(session, index) {
             val question = bank[entry.id]
@@ -320,10 +320,7 @@ private fun RecallQuestion(entry: VocabularyEntry, speech: SpeechAttempt, canRec
     val phase = state?.phase ?: SpeechAttempt.Phase.IDLE
     val busy = phase == SpeechAttempt.Phase.LOADING || phase == SpeechAttempt.Phase.RECORDING || phase == SpeechAttempt.Phase.RECOGNIZING
     Text(stringResource(R.string.assessment_prompt), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
-    DesignPanel {
-        Text(entry.translation, Modifier.fillMaxWidth().padding(vertical = 15.dp),
-            style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
-    }
+    ReferenceWordPrompt(entry.translation)
     val message = when (phase) {
         SpeechAttempt.Phase.LOADING -> "Подготовка микрофона"
         SpeechAttempt.Phase.RECORDING -> "Идёт запись"

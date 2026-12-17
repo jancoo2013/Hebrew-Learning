@@ -6,6 +6,7 @@ import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.background
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.ui.draw.alpha
@@ -268,7 +269,7 @@ internal fun HebrewLearningApp(repository: CatalogRepository, speech: SpeechAtte
 private fun SquareNavigation(destination: Destination, onSelect: (Destination) -> Unit) {
     val colors = MaterialTheme.colorScheme
     val dark = colors.background.luminance() < 0.2f
-    val shape = RoundedCornerShape(topStart = 22.dp, topEnd = 22.dp)
+    val shape = RoundedCornerShape(22.dp)
     Surface(
         modifier = Modifier.fillMaxWidth().shadow(9.dp, shape, clip = false)
             .border(1.dp, colors.outline.copy(alpha = if (dark) 0.55f else 0.20f), shape),
@@ -282,7 +283,7 @@ private fun SquareNavigation(destination: Destination, onSelect: (Destination) -
                 val accent = Color(tab.accent)
                 Column(Modifier.weight(1f).heightIn(min = if (dark) 60.dp else 70.dp)
                     .clip(RoundedCornerShape(15.dp))
-                    .background(if (selected) lerp(colors.surface, accent, if (dark) 0.15f else 0.10f) else Color.Transparent)
+                    .background(if (selected && !dark) lerp(colors.surface, accent, .10f) else Color.Transparent)
                     .selectable(selected = selected, role = Role.Tab, onClick = { onSelect(tab) })
                     .padding(horizontal = 1.dp, vertical = 4.dp),
                     horizontalAlignment = Alignment.CenterHorizontally,
@@ -295,7 +296,7 @@ private fun SquareNavigation(destination: Destination, onSelect: (Destination) -
                             Destination.Settings -> R.drawable.heb_r8_nav_settings
                         }
                         androidx.compose.foundation.Image(painterResource(art), null,
-                            Modifier.size(45.dp, 39.dp).alpha(if (selected) 1f else .85f),
+                            Modifier.size(48.dp, 42.dp).then(if (selected) Modifier.referenceGlow(accent, 12.dp, .65f) else Modifier).alpha(if (selected) 1f else .90f),
                             contentScale = androidx.compose.ui.layout.ContentScale.Fit)
                     } else Icon(painterResource(tab.icon), null, tint = Color.Unspecified,
                         modifier = Modifier.size(41.dp).alpha(if (selected) 1f else .85f))
@@ -334,7 +335,7 @@ internal fun DictionaryList(catalog: Catalog, learnedIds: Set<String>, onOpen: (
             (it.hebrew.contains(query.trim(), true) || it.hebrewWithNiqqud.orEmpty().contains(query.trim(), true) || it.translation.contains(query.trim(), true)) }
     }
     Column(Modifier.fillMaxSize().padding(horizontal = 10.dp, vertical = 5.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
-        DesignPanel {
+        Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(5.dp)) {
             Text("Словарь иврита", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 FilterChip(selected = !allWords, onClick = { allWords = false },
@@ -345,8 +346,10 @@ internal fun DictionaryList(catalog: Catalog, learnedIds: Set<String>, onOpen: (
             Text(if (allWords) "Полный словарь" else "Просмотренные и подтверждённо знакомые слова",
                 color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodySmall)
             OutlinedTextField(query, { query = it }, Modifier.fillMaxWidth(), singleLine = true,
-                shape = RoundedCornerShape(15.dp), label = { Text("Поиск слова") },
-                placeholder = { Text("Иврит или русский") })
+                shape = RoundedCornerShape(25.dp), label = { Text("Поиск слова") },
+                placeholder = { Text("Иврит или русский") }, colors = OutlinedTextFieldDefaults.colors(
+                    focusedContainerColor = MaterialTheme.colorScheme.surface,
+                    unfocusedContainerColor = MaterialTheme.colorScheme.surface))
         }
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             Box(Modifier.weight(1f)) {
@@ -423,7 +426,7 @@ internal fun DictionaryList(catalog: Catalog, learnedIds: Set<String>, onOpen: (
 @Composable
 private fun SettingsContent(theme: Int, setTheme: (Int) -> Unit, openDiagnostics: () -> Unit) {
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        DesignPanel {
+        Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Text("☾  Тема оформления", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
             Text("Выбери удобную тему", color = MaterialTheme.colorScheme.onSurfaceVariant)
             listOf("Системная", "Светлая", "Тёмная").forEachIndexed { index, label ->
@@ -439,10 +442,11 @@ private fun SettingsContent(theme: Int, setTheme: (Int) -> Unit, openDiagnostics
                 }
             }
         }
-        DesignPanel {
+        Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Text("Звук и озвучка", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
             Row(Modifier.fillMaxWidth().heightIn(min = 56.dp).clip(RoundedCornerShape(13.dp))
-                .clickable(role = Role.Button, onClick = openDiagnostics).padding(vertical = 8.dp),
+                .background(referenceSurfaceBrush()).border(1.dp, MaterialTheme.colorScheme.outline, RoundedCornerShape(13.dp))
+                .clickable(role = Role.Button, onClick = openDiagnostics).padding(horizontal = 10.dp, vertical = 8.dp),
                 verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 Box(Modifier.size(44.dp).background(MaterialTheme.colorScheme.primaryContainer, RoundedCornerShape(13.dp)),
                     contentAlignment = Alignment.Center) {

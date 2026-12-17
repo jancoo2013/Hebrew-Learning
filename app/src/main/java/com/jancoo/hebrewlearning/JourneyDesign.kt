@@ -15,6 +15,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
@@ -42,15 +43,16 @@ internal fun JerusalemBackdrop(modifier: Modifier = Modifier, route: Boolean = f
     val dark = colors.background.luminance() < 0.2f
     Box(modifier.background(colors.background)) {
         if (dark) {
-            Image(painterResource(R.drawable.heb_r8_city), null,
-                Modifier.fillMaxWidth().align(Alignment.BottomCenter).fillMaxHeight(if (route) 1f else .42f),
-                contentScale = ContentScale.Crop)
-            Image(painterResource(R.drawable.heb_r8_sky), null,
-                Modifier.fillMaxWidth().align(Alignment.BottomCenter).fillMaxHeight(.18f),
-                contentScale = ContentScale.Crop)
-            // Shade ONLY the scenery. The next layer and all controls retain their colors.
-            Box(Modifier.matchParentSize().background(Brush.verticalGradient(listOf(
-                Color(0xFF18191B), Color(0xED18191B), Color(0xA618191B), Color(0x4D18191B)))))
+            // A single image and a matching opaque-to-transparent scrim, never
+            // two hard-edged rectangular landscapes. The route artwork is separate.
+            Box(Modifier.fillMaxWidth().align(Alignment.BottomCenter)
+                .fillMaxHeight(if (route) 1f else .60f)) {
+                Image(painterResource(R.drawable.heb_r8_city), null,
+                    Modifier.matchParentSize(), contentScale = ContentScale.Crop)
+                Box(Modifier.matchParentSize().background(Brush.verticalGradient(
+                    0f to Color(0xFF18191B), .18f to Color(0xE618191B),
+                    .48f to Color(0x7518191B), 1f to Color(0x3318191B))))
+            }
         } else {
             Image(painterResource(R.drawable.heb_jerusalem_dusk), null,
                 Modifier.fillMaxWidth().align(Alignment.BottomCenter).fillMaxHeight(.48f), contentScale = ContentScale.Crop)
@@ -62,7 +64,7 @@ internal fun JerusalemBackdrop(modifier: Modifier = Modifier, route: Boolean = f
 }
 
 @Composable
-internal fun JourneyHeader(band: Int?, onSettings: () -> Unit) {
+internal fun JourneyHeader(band: Int?, onSettings: () -> Unit, onDifficulty: (() -> Unit)? = null) {
     val colors = MaterialTheme.colorScheme
     val dark = referenceDark()
     val names = listOf("Алеф", "Бет", "Гимель", "Далет", "Хей", "Вав")
@@ -72,7 +74,8 @@ internal fun JourneyHeader(band: Int?, onSettings: () -> Unit) {
             fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
         val shape = RoundedCornerShape(28.dp)
         Row(Modifier.clip(shape).background(referenceSurfaceBrush())
-            .border(1.dp, colors.outline, shape).clickable(role = Role.Button, onClick = onSettings)
+            .border(1.dp, colors.outline, shape).semantics { contentDescription = "Ручная регулировка сложности" }
+            .clickable(role = Role.Button, onClick = onDifficulty ?: onSettings)
             .heightIn(min = 40.dp).padding(horizontal = 16.dp, vertical = 6.dp),
             verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(7.dp)) {
             Text("🏆", fontSize = 19.sp)
@@ -111,8 +114,8 @@ internal fun JourneyLevelScale(band: Int?) {
             .border(1.dp, colors.outline, shape).padding(1.dp)) {
             if (current > 0) Box(Modifier.fillMaxHeight().fillMaxWidth(current / 6f)
                 .clip(shape).background(Brush.verticalGradient(listOf(
-                    if (dark) Color(0xFFA4F6FF) else colors.primary,
-                    if (dark) Color(0xFF00A4D5) else colors.primary))))
+                    if (dark) Color(0xFFC4FAFF) else colors.primary,
+                    if (dark) Color(0xFF00C8F2) else colors.primary))))
         }
     }
 }

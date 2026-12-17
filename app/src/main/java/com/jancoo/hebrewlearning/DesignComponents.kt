@@ -44,7 +44,7 @@ internal fun DesignPanel(
             spotColor = accent.copy(alpha = if (dark) 0.36f else 0.20f))
         .clip(shape)
         .background(if (dark) referenceSurfaceBrush(accent) else Brush.verticalGradient(listOf(top, colors.surface)))
-        .border(1.dp, if (dark) Color(0xFF65676A) else accent.copy(alpha = 0.13f), shape)
+        .border(1.dp, if (dark) Color(0xFF929A9F) else accent.copy(alpha = 0.13f), shape)
         .padding(14.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp), content = content)
 }
@@ -95,11 +95,12 @@ internal fun DesignAnswer(
     val base = if (success || failure) lerp(colors.surface, accent, if (dark) 0.14f else 0.10f) else colors.surface
     val shape = RoundedCornerShape(17.dp)
     Row(Modifier.fillMaxWidth().heightIn(min = 52.dp)
+        .then(if (dark && success) Modifier.referenceGlow(Color(0xFFA8F43A), 17.dp, .8f) else Modifier)
         .shadow(if (dark && (success || failure)) 6.dp else 3.dp, shape, clip = false,
             ambientColor = accent.copy(alpha = 0.25f), spotColor = accent.copy(alpha = 0.32f))
         .clip(shape)
         .background(when {
-            dark && success -> Brush.verticalGradient(listOf(Color(0xFF568E19), Color(0xFF31660A), Color(0xFF244806)))
+            dark && success -> Brush.verticalGradient(listOf(Color(0xFF99DB1F), Color(0xFF519B06), Color(0xFF265C03)))
             dark && failure -> Brush.verticalGradient(listOf(Color(0xFF914247), Color(0xFF54272B)))
             dark -> referenceSurfaceBrush()
             else -> Brush.verticalGradient(listOf(lerp(base, accent, .06f), base))
@@ -121,7 +122,7 @@ internal fun DesignAnswer(
 
 /** Compact tactile one-band difficulty control. */
 @Composable
-internal fun DifficultyWheel(level: Int, enabled: Boolean, onChange: (Int) -> Unit, modifier: Modifier = Modifier) {
+internal fun DifficultyWheel(level: Int, enabled: Boolean, onChange: (Int) -> Unit, modifier: Modifier = Modifier, compact: Boolean = false) {
     val colors = MaterialTheme.colorScheme
     val dark = colors.background.luminance() < 0.2f
     val current = level.coerceIn(1, 6)
@@ -132,15 +133,15 @@ internal fun DifficultyWheel(level: Int, enabled: Boolean, onChange: (Int) -> Un
         .shadow(5.dp, shape, clip = false, ambientColor = colors.primary.copy(alpha = 0.3f),
             spotColor = colors.primary.copy(alpha = 0.4f))
         .clip(shape)
-        .background(colors.surface)
-        .border(1.dp, colors.primary.copy(alpha = 0.35f), shape)
+        .background(referenceSurfaceBrush())
+        .border(1.dp, colors.primary.copy(alpha = 0.55f), shape)
         .padding(vertical = 6.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-        Text("Уровень", fontSize = 10.sp, color = colors.onSurfaceVariant, textAlign = TextAlign.Center)
+        if (!compact) Text("Уровень", fontSize = 10.sp, color = colors.onSurfaceVariant, textAlign = TextAlign.Center)
         TextButton(onClick = { onChange(current + 1) }, enabled = enabled && current < 6,
             modifier = Modifier.size(48.dp).semantics { contentDescription = "Повысить сложность на один уровень" },
             contentPadding = PaddingValues(0.dp)) { Text("+", fontSize = 25.sp, fontWeight = FontWeight.Bold) }
         val drum = RoundedCornerShape(8.dp)
-        Box(Modifier.width(46.dp).height(62.dp).clip(drum)
+        Box(Modifier.width(46.dp).height(if (compact) 38.dp else 62.dp).clip(drum)
             .background(Brush.verticalGradient(listOf(Color(0xFF0E3767), Color(0xFF247BCF), Color(0xFF0C2D57))))
             .border(1.dp, colors.primary.copy(alpha = if (dark) 0.8f else 0.4f), drum)
             .semantics { contentDescription = "Сложность " + current + " из 6" }
@@ -161,6 +162,6 @@ internal fun DifficultyWheel(level: Int, enabled: Boolean, onChange: (Int) -> Un
         TextButton(onClick = { onChange(current - 1) }, enabled = enabled && current > 1,
             modifier = Modifier.size(48.dp).semantics { contentDescription = "Понизить сложность на один уровень" },
             contentPadding = PaddingValues(0.dp)) { Text("−", fontSize = 25.sp, fontWeight = FontWeight.Bold) }
-        Text("из 6", fontSize = 11.sp, color = colors.onSurfaceVariant)
+        if (!compact) Text("из 6", fontSize = 11.sp, color = colors.onSurfaceVariant)
     }
 }

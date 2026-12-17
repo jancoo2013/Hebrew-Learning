@@ -158,11 +158,12 @@ internal fun WordCard(entry: VocabularyEntry, category: VocabularyCategory, reve
     val ink = Color(0xFF101820)
     val raw = Color(category.backgroundColor)
     val edge = Color(category.borderColor)
-    val bg = if (referenceDark()) lerp(raw, Color(0xFFFFDFAB), 0.52f) else raw
+    val bg = if (referenceDark()) lerp(raw, Color(0xFFFFD18B), if (entry.id == "he-196") .96f else .48f) else raw
     val pale = lerp(bg, Color.White, 0.78f)
     val shape = RoundedCornerShape(24.dp)
     val dark = MaterialTheme.colorScheme.background.luminance() < 0.2f
     Column(Modifier.fillMaxWidth()
+        .then(if (dark) Modifier.referenceGlow(if (entry.id == "he-196") Color(0xFFFFC36B) else edge, 24.dp, .78f) else Modifier)
         .shadow(if (dark) 10.dp else 7.dp, shape, clip = false,
             ambientColor = edge.copy(alpha = 0.34f), spotColor = edge.copy(alpha = 0.48f))
         .clip(shape)
@@ -174,7 +175,7 @@ internal fun WordCard(entry: VocabularyEntry, category: VocabularyCategory, reve
             textAlign = TextAlign.Center, fontWeight = FontWeight.SemiBold,
             modifier = Modifier.clip(RoundedCornerShape(9.dp)).background(pale).padding(horizontal = 10.dp, vertical = 5.dp))
         if (ref != null) Image(painterResource(ref.image), contentDescription = null,
-            modifier = Modifier.fillMaxWidth().heightIn(max = 200.dp).aspectRatio(540f / 255f)
+            modifier = Modifier.fillMaxWidth().heightIn(max = 240.dp).aspectRatio(if (entry.id == "he-196") 1.12f else 540f / 255f)
                 .clip(RoundedCornerShape(18.dp)), contentScale = ContentScale.Fit)
         HebrewText(ref?.niqqud ?: entry.hebrewWithNiqqud ?: entry.hebrew, Modifier.fillMaxWidth(), 40, ink)
         Text(entry.pronunciation, color = ink, textAlign = TextAlign.Center, style = MaterialTheme.typography.titleMedium)
@@ -198,8 +199,8 @@ internal fun DictionaryDetail(entry: VocabularyEntry, category: VocabularyCatego
         val ref = cardReferences[entry.id]
         val shape = RoundedCornerShape(24.dp)
         val ink = Color(0xFF202627)
-        Row(Modifier.fillMaxWidth().clip(shape)
-            .background(Brush.verticalGradient(listOf(Color(0xFFFFE8C6), lerp(Color(category.backgroundColor), Color(0xFFF8D19E), .65f))))
+        Row(Modifier.fillMaxWidth().then(if (referenceDark()) Modifier.referenceGlow(Color(0xFFFFC36B), 24.dp, .65f) else Modifier).clip(shape)
+            .background(Brush.verticalGradient(listOf(Color(0xFFFFE8C6), lerp(Color(category.backgroundColor), Color(0xFFF8D19E), if (entry.id == "he-196") .95f else .65f))))
             .border(1.5.dp, Color(0xFFFFD28A), shape).padding(12.dp),
             verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             if (ref != null) Image(painterResource(ref.image), null,
@@ -323,7 +324,6 @@ internal fun StudySession(
         Text("Текущая сложность: " + currentBand + " из 6", style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant)
         WordCard(entry, category, revealed)
-        key(entry.id) { DesignPanel { StudySpeech(speech, canRecord) } }
         ReferenceButton(onClick = {
             if (!revealed) {
                 if (prefs.edit().putBoolean(revealKey, true).commit()) revealed = true else error = true
@@ -336,6 +336,7 @@ internal fun StudySession(
                 } else error = true
             }
         }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) { Text(if (revealed) "Следующее слово" else "Показать перевод") }
+        key(entry.id) { DesignPanel { StudySpeech(speech, canRecord) } }
     }
 }
 

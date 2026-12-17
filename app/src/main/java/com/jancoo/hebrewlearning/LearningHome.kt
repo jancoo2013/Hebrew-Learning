@@ -76,10 +76,29 @@ internal fun LearningHome(catalog: Catalog, onOpen: (String) -> Unit, onProgress
     val scroll = rememberScrollState()
     val categoriesRequester = remember { BringIntoViewRequester() }
     val scope = rememberCoroutineScope()
+    var difficultyOpen by remember { mutableStateOf(false) }
+    var manualBand by remember { mutableStateOf<Int?>(null) }
+    var manualBusy by remember { mutableStateOf(false) }
+    var manualError by remember { mutableStateOf(false) }
+    val shownBand = manualBand ?: current?.band
+    if (difficultyOpen && shownBand != null) DifficultyDialog(shownBand, !manualBusy, { requested ->
+        if (!manualBusy) {
+            manualBusy = true
+            manualError = false
+            scope.launch {
+                val result = withContext(Dispatchers.IO) { runCatching {
+                    SharedDifficultyStore(context.applicationContext).manual(catalog.difficultyBands, requested).band
+                } }
+                result.onSuccess { manualBand = it; retry++ }.onFailure { manualError = true }
+                manualBusy = false
+            }
+        }
+    }, { difficultyOpen = false })
     Column(Modifier.fillMaxSize().verticalScroll(scroll).padding(bottom = 14.dp),
         verticalArrangement = Arrangement.spacedBy(if (dark) 7.dp else 12.dp)) {
         Column(Modifier.fillMaxWidth().padding(horizontal = if (dark) 10.dp else 16.dp), verticalArrangement = Arrangement.spacedBy(if (dark) 7.dp else 12.dp)) {
-            JourneyHeader(current?.band, onSettings)
+            JourneyHeader(shownBand, onSettings, onDifficulty = { if (shownBand != null) difficultyOpen = true })
+            if (manualError) Text("Не удалось сохранить сложность. Попробуй ещё раз.", color = MaterialTheme.colorScheme.error)
             JourneyScene(onWords = { scope.launch { categoriesRequester.bringIntoView() } })
             ProgressPanel(catalog.entries.size, current, progress?.isFailure == true, dark, onProgress) { retry++ }
             current?.resume?.let { lesson ->
@@ -146,7 +165,10 @@ private fun ProgressPanel(total: Int, current: HomeProgress?, failed: Boolean, d
                 }
             }
             Column(Modifier.weight(1f)) {
-                Text("Текущий этап: Слова", fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleMedium)
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text("Текущий этап: ", fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleMedium)
+                    Text("Слова", color = primary, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleMedium)
+                }
                 Text(when {
                     failed -> "Не удалось прочитать историю"
                     tested == null -> "Загружаем историю…"

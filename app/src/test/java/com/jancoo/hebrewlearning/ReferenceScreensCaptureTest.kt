@@ -78,6 +78,11 @@ class ReferenceScreensCaptureTest {
         ActivityScenario.launch(MainActivity::class.java).use { scenario ->
             waitFor("Подробнее  ›")
             screenshot(scenario, "03-home")
+            compose.onNodeWithContentDescription("Ручная регулировка сложности").assertIsDisplayed().performClick()
+            compose.onNodeWithContentDescription("Повысить сложность на один уровень").assertIsDisplayed().performClick()
+            compose.waitUntil(30_000) { prefs.getInt("difficulty_current", 0) == 3 }
+            compose.onNodeWithContentDescription("Сложность 3 из 6").assertExists()
+            compose.onNodeWithText("Готово").performClick()
             compose.onNodeWithContentDescription("Слова — открыть категории").performScrollTo().performClick()
             waitFor("Категории слов")
             compose.onNodeWithText("Еда и напитки").performScrollTo().performClick()
@@ -87,6 +92,9 @@ class ReferenceScreensCaptureTest {
             waitFor("Подробнее  ›")
             compose.onNodeWithText("Проверка").performClick()
             waitFor("Автоматическая адаптация включена")
+            compose.onNodeWithContentDescription("Повысить сложность на один уровень").assertIsDisplayed()
+            compose.onNodeWithContentDescription("Понизить сложность на один уровень").assertIsDisplayed()
+            compose.onNodeWithContentDescription("Сложность 3 из 6").assertIsDisplayed()
             var recognitionCaptured = false
             var recallCaptured = false
             // Actual adaptive planner decides order. Do not assume a fixed second question.
