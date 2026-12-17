@@ -1,4 +1,4 @@
-name: HEB integrated verified Android APK
+name: HEB-04R5 verified dark design APK
 on:
   push:
     branches: [ci/heb-05c-build]
@@ -17,7 +17,7 @@ jobs:
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
-          ref: b79f2a2ed6d8e4e2f7348530dd41d31b225a38cc
+          ref: b3a83f855860dd89af7ec56e1c9c3a0d73e0d4c8
           persist-credentials: false
           path: source
       - name: Verify exact published source
@@ -25,8 +25,8 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          test "$(git -C source rev-parse HEAD)" = b79f2a2ed6d8e4e2f7348530dd41d31b225a38cc
-          test "$(git -C source rev-parse 'HEAD^{tree}')" = 4d0d6247a3ab25c7f92e56d24e75863220569078
+          test "$(git -C source rev-parse HEAD)" = b3a83f855860dd89af7ec56e1c9c3a0d73e0d4c8
+          test "$(git -C source rev-parse 'HEAD^{tree}')" = b7375260b8219644499b8405d5caeda385bf665a
           test -z "$(git -C source status --porcelain)"
           mkdir -p "$RUNNER_TEMP/heb-output"
           git -C source rev-parse HEAD > "$RUNNER_TEMP/heb-output/SOURCE-COMMIT.txt"
@@ -90,7 +90,7 @@ jobs:
           cat > "$RUNNER_TEMP/heb-debug.init.gradle" <<'EOF'
           gradle.beforeProject { p ->
               p.pluginManager.withPlugin('com.android.application') {
-                  p.android.buildTypes.getByName('debug').applicationIdSuffix = '.hebintegrated'
+                  p.android.buildTypes.getByName('debug').applicationIdSuffix = '.heb04r5'
               }
           }
           EOF
@@ -100,12 +100,12 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          apk="$RUNNER_TEMP/heb-output/HEB-integrated-debug.apk"
+          apk="$RUNNER_TEMP/heb-output/HEB-04R5-debug.apk"
           cp source/app/build/outputs/apk/debug/app-debug.apk "$apk"
           tools="$ANDROID_HOME/build-tools/35.0.0"
           "$tools/apksigner" verify --verbose "$apk"
           "$tools/aapt2" dump badging "$apk" | tee "$RUNNER_TEMP/heb-output/APK-BADGING.txt"
-          grep -q "package: name='com.jancoo.hebrewlearning.hebintegrated'" "$RUNNER_TEMP/heb-output/APK-BADGING.txt"
+          grep -q "package: name='com.jancoo.hebrewlearning.heb04r5'" "$RUNNER_TEMP/heb-output/APK-BADGING.txt"
           perms="$("$tools/aapt2" dump permissions "$apk")"
           printf '%s\n' "$perms"
           if grep -q 'android.permission.INTERNET' <<<"$perms"; then exit 1; fi
@@ -124,12 +124,12 @@ jobs:
               assert not any(n.startswith('assets/models/whisper/') or n.endswith('libheb_whisper.so') for n in names)
           PY
           cd "$RUNNER_TEMP/heb-output"
-          sha256sum HEB-integrated-debug.apk > SHA256SUMS.txt
+          sha256sum HEB-04R5-debug.apk > SHA256SUMS.txt
       - name: Upload verified APK and source identity
         if: steps.source.outputs.ready == 'true'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: HEB-integrated-apk
+          name: HEB-04R5-dark-design-apk
           path: ${{ runner.temp }}/heb-output/
           if-no-files-found: error
           retention-days: 7
