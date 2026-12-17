@@ -42,6 +42,8 @@ private data class HomeProgress(val tested: Set<String>, val recognized: Set<Str
 @Composable
 internal fun LearningHome(catalog: Catalog, onOpen: (String) -> Unit, onProgress: () -> Unit, onSettings: () -> Unit) {
     val context = LocalContext.current
+    val selfAssessment = context.getSharedPreferences("heb_ui", android.content.Context.MODE_PRIVATE)
+        .getInt("placement_level", 0).takeIf { it in 1..4 }
     var retry by remember { mutableIntStateOf(0) }
     val progress by produceState<Result<HomeProgress>?>(null, catalog, retry) {
         value = withContext(Dispatchers.IO) {
@@ -97,7 +99,7 @@ internal fun LearningHome(catalog: Catalog, onOpen: (String) -> Unit, onProgress
     Column(Modifier.fillMaxSize().verticalScroll(scroll).padding(bottom = 14.dp),
         verticalArrangement = Arrangement.spacedBy(if (dark) 7.dp else 12.dp)) {
         Column(Modifier.fillMaxWidth().padding(horizontal = if (dark) 10.dp else 16.dp), verticalArrangement = Arrangement.spacedBy(if (dark) 7.dp else 12.dp)) {
-            JourneyHeader(shownBand, onSettings, onDifficulty = { if (shownBand != null) difficultyOpen = true })
+            JourneyHeader(shownBand, onSettings, onDifficulty = { if (shownBand != null) difficultyOpen = true }, selfAssessment = selfAssessment)
             if (manualError) Text("Не удалось сохранить сложность. Попробуй ещё раз.", color = MaterialTheme.colorScheme.error)
             JourneyScene(onWords = { scope.launch { categoriesRequester.bringIntoView() } })
             ProgressPanel(catalog.entries.size, current, progress?.isFailure == true, dark, onProgress) { retry++ }
@@ -174,7 +176,7 @@ private fun ProgressPanel(total: Int, current: HomeProgress?, failed: Boolean, d
                     tested == null -> "Загружаем историю…"
                     else -> "Проверено " + tested + " из " + total + " слов"
                 }, color = primary, style = MaterialTheme.typography.bodyMedium)
-                if (current != null && !dark) Text("Узнано дважды с интервалом: " + current.recognized.size, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                if (current != null) Text("Узнано дважды с интервалом: " + current.recognized.size + " из " + total, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             if (tested != null && !dark) Box(Modifier.size(58.dp), contentAlignment = Alignment.Center) {
                 CircularProgressIndicator(progress = { fraction.coerceIn(0f, 1f) },

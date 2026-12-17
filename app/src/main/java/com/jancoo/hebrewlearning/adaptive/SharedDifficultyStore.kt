@@ -25,12 +25,23 @@ internal class SharedDifficultyStore(context: Context) {
     }
 
     fun load(bands: Map<String, Int>, history: List<Evidence>? = null): DifficultyState = synchronized(lock) {
-        read()?.let { return@synchronized it }
         val events = history ?: progress.read()
+        read()?.let {
+            if (prefs.getInt("difficulty_catalog_version", 0) != 2) {
+                // The same word IDs now have calibrated bands. Keep the existing setting,
+                // but do not apply old evidence as a new promotion window.
+                val migrated = save(it.copy(since = events.size))
+                check(prefs.edit().putInt("difficulty_catalog_version", 2).commit())
+                return@synchronized migrated
+            }
+            return@synchronized it
+        }
         val initial = prefs.getInt("placement_band", 0)
         val target = if (bands.isEmpty()) initial.coerceIn(1, 6)
             else NewWordDifficulty(bands, initial).targetBand(ReviewPolicy.states(events), events)
-        save(DifficultyState(target, events.size))
+        val initialState = save(DifficultyState(target, events.size))
+        check(prefs.edit().putInt("difficulty_catalog_version", 2).commit())
+        initialState
     }
 
     fun manual(bands: Map<String, Int>, requested: Int): DifficultyState = synchronized(lock) {

@@ -103,7 +103,7 @@ internal fun AssessmentScreen(
             val planned = withContext(Dispatchers.IO) {
                 runCatching {
                     AssessmentPlanner.plan(
-                        entries.map { it.id }, bank.keys, store.read(), Placement.preferredIds(level),
+                        entries.map { it.id }, bank.keys, store.read(), difficultyBands.filterValues { it == level }.keys,
                         System.currentTimeMillis(), lastWord, difficultyFor(level), recallIds,
                     )
                 }
@@ -146,7 +146,7 @@ internal fun AssessmentScreen(
                     val used = prefix.map { ReviewTask.fromKey(it).wordId }.toSet()
                     val available = entries.map { it.id }.filterNot { it in used }
                     val next = AssessmentPlanner.plan(
-                        available, bank.keys, store.read(), Placement.preferredIds(level),
+                        available, bank.keys, store.read(), difficultyBands.filterValues { it == level }.keys,
                         System.currentTimeMillis(), current.wordId, difficultyFor(level), recallIds,
                     ).take(remaining)
                     check(next.size == remaining) { "Not enough eligible tasks to preserve session length" }

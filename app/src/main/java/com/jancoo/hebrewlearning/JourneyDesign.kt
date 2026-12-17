@@ -34,7 +34,7 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.style.TextAlign
 
-internal val journeyLetters = listOf("א", "ב", "ג", "ד", "ה", "ו")
+internal val journeyLetters = listOf("א", "ב", "ג", "ד")
 
 /** Only the scenery is shaded. Content and controls are composed above it. */
 @Composable
@@ -64,10 +64,9 @@ internal fun JerusalemBackdrop(modifier: Modifier = Modifier, route: Boolean = f
 }
 
 @Composable
-internal fun JourneyHeader(band: Int?, onSettings: () -> Unit, onDifficulty: (() -> Unit)? = null) {
+internal fun JourneyHeader(band: Int?, onSettings: () -> Unit, onDifficulty: (() -> Unit)? = null, selfAssessment: Int? = null) {
     val colors = MaterialTheme.colorScheme
     val dark = referenceDark()
-    val names = listOf("Алеф", "Бет", "Гимель", "Далет", "Хей", "Вав")
     Column(Modifier.fillMaxWidth().statusBarsPadding().padding(top = 6.dp),
         horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(5.dp)) {
         Text("Мой путь в иврите", Modifier.fillMaxWidth(), style = MaterialTheme.typography.headlineSmall,
@@ -79,25 +78,25 @@ internal fun JourneyHeader(band: Int?, onSettings: () -> Unit, onDifficulty: (()
             .heightIn(min = 40.dp).padding(horizontal = 16.dp, vertical = 6.dp),
             verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(7.dp)) {
             Text("🏆", fontSize = 19.sp)
-            Text("Уровень:", color = colors.onSurface, fontWeight = FontWeight.SemiBold)
-            val i = band?.minus(1)?.coerceIn(0, 5)
-            Text(if (i == null) "—" else names[i] + " (" + journeyLetters[i] + ")",
+            Text(if (band == null) "Сложность —" else "Сложность " + band + " из 6",
                 color = if (dark) Color(0xFFFFD237) else colors.primary, fontWeight = FontWeight.Bold)
             Text("›", color = colors.onSurface, fontSize = 23.sp)
         }
-        JourneyLevelScale(band)
+        JourneyLevelScale(selfAssessment)
     }
 }
 
-/** These are the six internal difficulty bands, not certified language proficiency. */
+/** Four declared language levels; independent of task difficulty and mastery. */
 @Composable
-internal fun JourneyLevelScale(band: Int?) {
+internal fun JourneyLevelScale(selfAssessment: Int?) {
     val colors = MaterialTheme.colorScheme
     val dark = colors.background.luminance() < 0.2f
-    val current = band?.coerceIn(1, 6) ?: 0
+    val current = selfAssessment?.takeIf { it in 1..4 } ?: 0
     val shape = RoundedCornerShape(8.dp)
-    Column(Modifier.fillMaxWidth().semantics { contentDescription = if (current == 0) "Уровень пока неизвестен" else "Сложность ${current} из 6" },
+    Column(Modifier.fillMaxWidth().semantics { contentDescription = if (current == 0) "Самооценка уровня не указана" else "Самооценка: " + AdaptivePlacement.labels[current] },
         verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        Text(if (current == 0) "Самооценка: не указана" else "Самооценка: " + AdaptivePlacement.labels[current],
+            style = MaterialTheme.typography.labelMedium, color = colors.onSurfaceVariant)
         Row(Modifier.fillMaxWidth()) {
             journeyLetters.forEachIndexed { i, letter ->
                 Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
@@ -112,7 +111,7 @@ internal fun JourneyLevelScale(band: Int?) {
                 ambientColor = colors.primary, spotColor = colors.primary)
             .clip(shape).background(colors.surfaceVariant)
             .border(1.dp, colors.outline, shape).padding(1.dp)) {
-            if (current > 0) Box(Modifier.fillMaxHeight().fillMaxWidth(current / 6f)
+            if (current > 0) Box(Modifier.fillMaxHeight().fillMaxWidth(current / 4f)
                 .clip(shape).background(Brush.verticalGradient(listOf(
                     if (dark) Color(0xFFC4FAFF) else colors.primary,
                     if (dark) Color(0xFF00C8F2) else colors.primary))))

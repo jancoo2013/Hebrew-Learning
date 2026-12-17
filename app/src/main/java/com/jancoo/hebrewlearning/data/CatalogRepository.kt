@@ -44,7 +44,7 @@ sealed interface CatalogState {
 
 class CatalogRepository(private val openAsset: (String) -> InputStream) {
     fun load(): CatalogState = try {
-        val vocabulary = readObject("hebrew-core-300.json")
+        val vocabulary = readObject("hebrew-core-500.json")
         val palette = readObject("card-style.json").requiredObject("palette")
         CatalogState.Ready(parseCatalog(vocabulary, palette))
     } catch (_: CharacterCodingException) {
@@ -63,7 +63,7 @@ class CatalogRepository(private val openAsset: (String) -> InputStream) {
     }
 
     private fun loadDifficulty(entryIds: Set<String>): Map<String, Int> = try {
-        val metadata = readObject("hebrew-word-difficulty.json")
+        val metadata = readObject("hebrew-word-difficulty-500.json")
         require(metadata["schema_version"] == JsonPrimitive(1))
         require(metadata.requiredText("language") == "he")
         val records = requireNotNull(metadata["entries"] as? JsonArray)

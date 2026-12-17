@@ -26,6 +26,8 @@ import kotlinx.coroutines.withContext
 internal fun ProgressSection(catalog: Catalog, dictionaryOpen: Boolean, dictionaryId: String?,
                              onDictionary: () -> Unit, onWord: (String) -> Unit) {
     val context = LocalContext.current
+    val selfAssessment = context.getSharedPreferences("heb_ui", android.content.Context.MODE_PRIVATE)
+        .getInt("placement_level", 0).takeIf { it in 1..4 }
     var retry by remember { mutableIntStateOf(0) }
     val saved = rememberSaveableStateHolder()
     val result by produceState<Result<Pair<ProgressOverview, Int>>?>(null, catalog, retry) {
@@ -71,7 +73,7 @@ internal fun ProgressSection(catalog: Catalog, dictionaryOpen: Boolean, dictiona
         ReferenceProgressRoute(onDictionary)
         DesignPanel {
             Text("Статистика", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
-            JourneyLevelScale(band)
+            JourneyLevelScale(selfAssessment)
             Text("Текущая сложность: " + band + " из 6", color = MaterialTheme.colorScheme.primary,
                 fontWeight = FontWeight.SemiBold)
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {

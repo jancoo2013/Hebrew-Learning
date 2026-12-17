@@ -109,28 +109,46 @@ internal fun HebrewLearningApp(repository: CatalogRepository, speech: SpeechAtte
     var placementRetry by rememberSaveable { mutableIntStateOf(0) }
     var placementPending by rememberSaveable { mutableStateOf<IntArray?>(null) }
     var placementAt by rememberSaveable { mutableLongStateOf(0L) }
-    LaunchedEffect(placed, placementPending, placementRetry) {
+    var loadAttempt by rememberSaveable { mutableIntStateOf(0) }
+    val state by produceState<CatalogState>(CatalogState.Loading, repository, loadAttempt) {
+        value = withContext(Dispatchers.IO) { repository.load() }
+    }
+    LaunchedEffect(placed, placementPending, placementRetry, state) {
         if (placed) return@LaunchedEffect
         val pending = placementPending
+        val currentCatalog = (state as? CatalogState.Ready)?.catalog
+        if (pending != null && currentCatalog == null) return@LaunchedEffect
         val saved = withContext(Dispatchers.IO) {
             runCatching {
-                val result = if (pending == null) progressStore.readPlacementResult()
-                else progressStore.completePlacement(
-                    PlacementSubmission.fromResults(pending[0],
-                        pending.copyOfRange(1, 1 + (pending.size - 1) / 2),
-                        pending.copyOfRange(1 + (pending.size - 1) / 2, pending.size), placementAt)
-                )
+                val result = if (pending == null) progressStore.readAdaptivePlacement()
+                else {
+                    val catalog = requireNotNull(currentCatalog)
+                    progressStore.completeAdaptivePlacement(
+                        AdaptivePlacementSubmission.fromResults(pending[0],
+                            pending.copyOfRange(1, 1 + (pending.size - 1) / 2),
+                            pending.copyOfRange(1 + (pending.size - 1) / 2, pending.size),
+                            catalog.difficultyBands, RecognitionBank.questions(catalog.entries).keys, placementAt))
+                }
                 if (result != null) {
-                    check(prefs.edit().putInt("placement_level", result.selectedLevel)
+                    val editor = prefs.edit().putInt("placement_level", result.selectedLevel)
                         .putInt("placement_score", result.correct)
                         .putInt("placement_band", result.suggestedBand)
-                        .putBoolean("placement_complete", true).commit()) { "Placement cache write failed" }
+                        .putInt("placement_confirmed_band", result.confirmedBand ?: 0)
+                        .putInt("placement_answered", result.answered)
+                        .putBoolean("placement_v2_complete", true)
+                        .putBoolean("placement_complete", true)
+                    // A previously saved setting may have been chosen manually; do not overwrite it.
+                    if (!prefs.contains("difficulty_current")) {
+                        editor.putInt("difficulty_current", result.suggestedBand)
+                    }
+                    editor.putInt("difficulty_since", progressStore.read().size).putInt("difficulty_catalog_version", 2)
+                    check(editor.commit()) { "Placement cache write failed" }
                 }
                 result
             }
         }
         if (saved.isSuccess) {
-            if (saved.getOrNull() != null) placed = true
+            if (saved.getOrNull() != null) { placementPending = null; placed = true }
             else placementChecked = true
         } else placementError = true
     }
@@ -139,11 +157,7 @@ internal fun HebrewLearningApp(repository: CatalogRepository, speech: SpeechAtte
     var categoryId by rememberSaveable { mutableStateOf<String?>(null) }
     var dictionaryId by rememberSaveable { mutableStateOf<String?>(null) }
     var dictionaryOpen by rememberSaveable { mutableStateOf(false) }
-    var loadAttempt by rememberSaveable { mutableIntStateOf(0) }
     val destinationState = rememberSaveableStateHolder()
-    val state by produceState<CatalogState>(CatalogState.Loading, repository, loadAttempt) {
-        value = withContext(Dispatchers.IO) { repository.load() }
-    }
     fun back() {
         speech.cancel()
         when {
@@ -221,7 +235,14 @@ internal fun HebrewLearningApp(repository: CatalogRepository, speech: SpeechAtte
             destinationState.SaveableStateProvider(destination.name) {
                 when {
                     diagnosticsOpen -> SpeechDiagnosticScreen(speech, canRecord) { back() }
-                    destination == Destination.Settings -> SettingsContent(theme, setTheme) { diagnosticsOpen = true }
+                    destination == Destination.Settings -> SettingsContent(theme, setTheme,
+                        openDiagnostics = { diagnosticsOpen = true },
+                        onRetest = if (!prefs.getBoolean("placement_v2_complete", false)) ({
+                            speech.cancel()
+                            placementPending = null; placementError = false; placementChecked = false
+                            welcomeDone = true; categoryId = null; dictionaryId = null; dictionaryOpen = false
+                            destination = Destination.Study; placed = false
+                        }) else null)
                     else -> when (val current = state) {
                         CatalogState.Loading -> CatalogStatus(R.string.catalog_loading)
                         CatalogState.Unavailable -> CatalogStatus(R.string.catalog_unavailable) { loadAttempt++ }
@@ -424,7 +445,7 @@ internal fun DictionaryList(catalog: Catalog, learnedIds: Set<String>, onOpen: (
 }
 
 @Composable
-private fun SettingsContent(theme: Int, setTheme: (Int) -> Unit, openDiagnostics: () -> Unit) {
+private fun SettingsContent(theme: Int, setTheme: (Int) -> Unit, openDiagnostics: () -> Unit, onRetest: (() -> Unit)?) {
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Text("☾  Тема оформления", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
@@ -441,6 +462,11 @@ private fun SettingsContent(theme: Int, setTheme: (Int) -> Unit, openDiagnostics
                     Text(label, fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal)
                 }
             }
+        }
+        if (onRetest != null) DesignPanel {
+            Text("Начальная проверка", fontWeight = FontWeight.Bold)
+            Text("Новая проверка словаря. История и сохранённая ручная сложность не сбрасываются.", style = MaterialTheme.typography.bodySmall)
+            Button(onClick = onRetest, modifier = Modifier.fillMaxWidth()) { Text("Пройти проверку") }
         }
         Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Text("Звук и озвучка", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)

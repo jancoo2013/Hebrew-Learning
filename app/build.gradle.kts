@@ -160,8 +160,8 @@ androidComponents {
         val assets = tasks.register<PackageCatalog>(
             "package${variant.name.replaceFirstChar(Char::uppercaseChar)}Catalog",
         ) {
-            vocabulary.set(rootProject.layout.projectDirectory.file("data/hebrew-core-300.json"))
-            difficulty.set(rootProject.layout.projectDirectory.file("data/hebrew-word-difficulty.json"))
+            vocabulary.set(rootProject.layout.projectDirectory.file("data/hebrew-core-500.json"))
+            difficulty.set(rootProject.layout.projectDirectory.file("data/hebrew-word-difficulty-500.json"))
             palette.set(rootProject.layout.projectDirectory.file("design/card-style.json"))
             outputDirectory.set(layout.buildDirectory.dir("generated/catalog/${variant.name}"))
         }
@@ -191,6 +191,9 @@ androidComponents {
             val expandedVocabulary = rootProject.layout.projectDirectory.file("data/hebrew-core-500.json")
             test.inputs.file(expandedVocabulary)
             test.systemProperty("expandedVocabularyFile", expandedVocabulary.asFile.absolutePath)
+            val legacyVocabulary = rootProject.layout.projectDirectory.file("data/hebrew-core-300.json")
+            test.inputs.file(legacyVocabulary)
+            test.systemProperty("legacyVocabularyFile", legacyVocabulary.asFile.absolutePath)
             test.systemProperty("referenceScreensDir", layout.buildDirectory.dir("reports/reference-screens").get().asFile.absolutePath)
         }
     }

@@ -62,39 +62,56 @@ internal fun PlacementScreen(entries: List<VocabularyEntry>, difficultyBands: Ma
     var exampleIndices by rememberSaveable { mutableStateOf(Placement.newExampleIndices()) }
     var testing by rememberSaveable { mutableStateOf(false) }
     var index by rememberSaveable { mutableIntStateOf(0) }
-    var answers by rememberSaveable { mutableStateOf(IntArray(5) { -1 }) }
     var answer by rememberSaveable { mutableIntStateOf(-1) }
+    var completedIds by rememberSaveable { mutableStateOf(IntArray(0)) }
+    var completedResults by rememberSaveable { mutableStateOf(IntArray(0)) }
+    var quizIds by rememberSaveable { mutableStateOf(arrayListOf<String>()) }
+    var previousIds by rememberSaveable { mutableStateOf(arrayListOf<String>()) }
+    var quizSeed by rememberSaveable { mutableLongStateOf(0L) }
+    var unavailable by rememberSaveable { mutableStateOf(false) }
     val context = LocalContext.current
     val prefs = remember { context.getSharedPreferences("heb_ui", android.content.Context.MODE_PRIVATE) }
     val bank = remember(entries) { RecognitionBank.questions(entries) }
-    var quizIds by rememberSaveable { mutableStateOf(arrayListOf<String>()) }
-    var quizSeed by rememberSaveable { mutableLongStateOf(0L) }
-    val questions = remember(quizIds, quizSeed, bank) { PlacementQuiz.restore(quizIds, bank, quizSeed) }
-    fun startQuiz() {
-        val key = "placement_last_quiz_" + level
-        val previous = prefs.getString(key, null)?.split(',')?.toSet().orEmpty()
-        quizIds = ArrayList(PlacementQuiz.pick(level, bank, difficultyBands, previous))
-        quizSeed = kotlin.random.Random.nextLong()
-        prefs.edit().putString(key, quizIds.joinToString(",")).apply()
-        testing = true
-        index = 0
-        answers = IntArray(5) { -1 }
-        answer = -1
-    }
     val entriesById = remember(entries) { entries.associateBy { it.id } }
-    BackHandler(enabled = testing) { testing = false; index = 0; answers = IntArray(5) { -1 }; answer = -1 }
-    // The level picker is taller than a question. Do not carry its scrolled
-    // position into the quiz or hide the next question after answer feedback.
+    val questions = remember(quizIds, quizSeed, bank) { PlacementQuiz.restore(quizIds, bank, quizSeed) }
+
+    fun reset() {
+        testing = false; index = 0; answer = -1; unavailable = false
+        completedIds = IntArray(0); completedResults = IntArray(0); quizIds = arrayListOf()
+    }
+    fun loadRound(plan: PlacementDecision.Probe, used: IntArray) {
+        val picked = runCatching {
+            AdaptivePlacement.pick(plan, entries, difficultyBands, bank.keys,
+                used.map(AdaptivePlacement::wordId).toSet(), previousIds.toSet())
+        }
+        index = 0; answer = -1
+        if (picked.isSuccess) {
+            quizIds = ArrayList(picked.getOrThrow())
+            quizSeed = kotlin.random.Random.nextLong()
+            unavailable = false
+        } else {
+            quizIds = arrayListOf()
+            unavailable = true
+        }
+    }
+    fun startQuiz() {
+        reset()
+        previousIds = ArrayList(prefs.getString("placement_v2_last_quiz_" + level, null)
+            ?.split(',')?.filter { it.isNotBlank() }.orEmpty())
+        testing = true
+        loadRound(AdaptivePlacement.decide(level) as PlacementDecision.Probe, IntArray(0))
+    }
+    BackHandler(enabled = testing) { reset() }
     val placementScroll = rememberScrollState()
-    LaunchedEffect(testing, index) { placementScroll.scrollTo(0) }
+    LaunchedEffect(testing, index, quizIds) { placementScroll.scrollTo(0) }
     Column(Modifier.fillMaxSize().verticalScroll(placementScroll).padding(horizontal = 16.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
         if (!testing) {
             DesignPanel {
                 Text("Какой у тебя уровень иврита?", Modifier.fillMaxWidth(), style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
-                Text("Выбери самый сложный пример, который можешь прочитать и понять.", color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text("Выбери свой примерный уровень. Проверка подберёт сложность слов, но не присвоит уровень ульпана.", color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             OutlinedButton(onClick = { exampleIndices = Placement.newExampleIndices(exampleIndices) }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) { Text("Перезагрузить тест") }
-            Placement.labels.forEachIndexed { n, label ->
+            AdaptivePlacement.labels.forEachIndexed { n, label ->
                 Surface(shape = RoundedCornerShape(17.dp),
                     color = if (referenceDark()) Color.Transparent else if (n == level) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surface,
                     shadowElevation = if (n == level) 5.dp else 2.dp,
@@ -107,44 +124,61 @@ internal fun PlacementScreen(entries: List<VocabularyEntry>, difficultyBands: Ma
                         Box(Modifier.size(44.dp).clip(RoundedCornerShape(12.dp))
                             .background(Brush.verticalGradient(listOf(lerp(badgeColor, Color.White, .24f), badgeColor)))
                             .border(1.dp, badgeColor, RoundedCornerShape(12.dp)), contentAlignment = Alignment.Center) {
-                            Text(if (n == 0) "✦" else journeyLetters[n-1], color = Color.White, fontSize = 25.sp, fontWeight = FontWeight.Bold)
+                            Text(when (n) { 0 -> "✦"; 5 -> "?"; else -> journeyLetters[n-1] }, color = Color.White, fontSize = 25.sp, fontWeight = FontWeight.Bold)
                         }
                         Spacer(Modifier.width(10.dp))
-                        Column(Modifier.weight(1f)) { Text(label, fontWeight = if (n == level) FontWeight.Bold else FontWeight.Medium); if (n != 0) HebrewText("(${Placement.examplePools[n][exampleIndices[n]]})", Modifier.fillMaxWidth(), 17) }
+                        Column(Modifier.weight(1f)) { Text(label, fontWeight = if (n == level) FontWeight.Bold else FontWeight.Medium); if (n in 1..4) HebrewText("(${Placement.examplePools[n][exampleIndices[n]]})", Modifier.fillMaxWidth(), 17) }
                         RadioButton(n == level, onClick = null, modifier = Modifier.padding(start = 5.dp))
                     }
                 }
             }
-            ReferenceButton(onClick = { if (level == 0) onComplete(0, intArrayOf(), intArrayOf()) else startQuiz() }, modifier = Modifier.fillMaxWidth(), gold = true) { Text(if (level == 0) "Начать обучение" else "К пяти вопросам") }
+            ReferenceButton(onClick = { if (level == 0) onComplete(0, intArrayOf(), intArrayOf()) else startQuiz() },
+                modifier = Modifier.fillMaxWidth(), gold = true) { Text(if (level == 0) "Начать обучение" else "Начать проверку") }
         } else {
             val question = questions.getOrNull(index)
             val entry = question?.let { entriesById[it.id] }
-            TextButton(onClick = { testing = false; index = 0; answers = IntArray(5) { -1 }; answer = -1 }) { Text("Выбор уровня") }
+            TextButton(onClick = { reset() }) { Text("Выбор уровня") }
             Text("Начальная проверка", style = MaterialTheme.typography.headlineSmall)
+            Text("Раунд " + (completedIds.size / 5 + 1) + " · " + if (level == 5) "до 10 вопросов" else "до 15 вопросов",
+                style = MaterialTheme.typography.bodySmall)
             LessonProgress(index, 5, continuous = true)
-            if (questions.size != 5 || question == null || entry == null) {
-                Text("Данные проверки недоступны. Начни с базового обучения.")
+            if (unavailable || questions.size != 5 || question == null || entry == null) {
+                Text("Данные проверки недоступны. Можно начать базовое обучение без оценки.")
                 Button(onClick = { onComplete(0, intArrayOf(), intArrayOf()) }) { Text("Начать обучение") }
             } else {
                 Text("Выбери перевод")
                 ReferenceWordPrompt(entry.hebrew)
                 question.options.forEachIndexed { n, label ->
-                    DesignAnswer(label, answer == n, n == question.correct, answer >= 0) {
+                    DesignAnswer(label, answer == n, n == question.correct, answer >= 0, showFeedback = false) {
                         if (answer < 0) answer = n
                     }
                 }
                 if (answer >= 0) {
-                    Text(if (answer == question.correct) "Правильно" else "Правильный ответ: " + question.options[question.correct])
-                    LaunchedEffect(level, index, answer) {
-                        feedbackDelay(2000L)
-                        val next = answers.copyOf().apply { this[index] = answer }
-                        answers = next
-                        if (index == questions.lastIndex) {
-                            val wordNumbers = questions.map { it.id.removePrefix("he-").toInt() }.toIntArray()
-                            val results = questions.mapIndexed { n, q -> if (next[n] == q.correct) 1 else 0 }.toIntArray()
-                            onComplete(level, wordNumbers, results)
+                    Text("Ответ принят")
+                    LaunchedEffect(level, quizIds, index, answer) {
+                        feedbackDelay(300L)
+                        val nextIds = completedIds + question.id.removePrefix("he-").toInt()
+                        val nextResults = completedResults + if (answer == question.correct) 1 else 0
+                        if (index < 4) {
+                            completedIds = nextIds; completedResults = nextResults
+                            index++; answer = -1
+                        } else {
+                            val decision = runCatching {
+                                AdaptivePlacement.replay(level, nextIds, nextResults, difficultyBands, bank.keys)
+                            }.getOrNull()
+                            when (decision) {
+                                is PlacementDecision.Done -> {
+                                    prefs.edit().putString("placement_v2_last_quiz_" + level,
+                                        nextIds.map(AdaptivePlacement::wordId).joinToString(",")).apply()
+                                    onComplete(level, nextIds, nextResults)
+                                }
+                                is PlacementDecision.Probe -> {
+                                    completedIds = nextIds; completedResults = nextResults
+                                    loadRound(decision, nextIds)
+                                }
+                                null -> { unavailable = true; answer = -1 }
+                            }
                         }
-                        else { index++; answer = -1 }
                     }
                 }
             }
@@ -271,7 +305,7 @@ internal fun StudySession(
                 ids = ArrayList(saved)
             } else {
                 val bandForQueue = level.getOrThrow()
-                val preferred = Placement.preferredIds(bandForQueue)
+                val preferred = difficultyBands.filterValues { it == bandForQueue }.keys
                 val originalOrder = entries.sortedBy {
                     when { it.id in preferred -> 0; it.id in cardReferences -> 1; else -> 2 }
                 }.map { it.id }

@@ -80,12 +80,12 @@ internal fun LessonProgress(index: Int, total: Int, label: String = "Слово"
 @Composable
 internal fun DesignAnswer(
     label: String, selected: Boolean, correct: Boolean, answered: Boolean,
-    onClick: () -> Unit,
+    showFeedback: Boolean = true, onClick: () -> Unit,
 ) {
     val colors = MaterialTheme.colorScheme
     val dark = colors.background.luminance() < 0.2f
-    val success = answered && correct
-    val failure = answered && selected && !correct
+    val success = showFeedback && answered && correct
+    val failure = showFeedback && answered && selected && !correct
     val accent = when {
         success -> if (dark) Color(0xFFA4D66B) else Color(0xFF20864D)
         failure -> if (dark) Color(0xFFFFA0A8) else Color(0xFFBA4156)
@@ -136,7 +136,7 @@ internal fun DifficultyWheel(level: Int, enabled: Boolean, onChange: (Int) -> Un
         .background(referenceSurfaceBrush())
         .border(1.dp, colors.primary.copy(alpha = 0.55f), shape)
         .padding(vertical = 6.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-        if (!compact) Text("Уровень", fontSize = 10.sp, color = colors.onSurfaceVariant, textAlign = TextAlign.Center)
+        if (!compact) Text("Сложность", fontSize = 10.sp, color = colors.onSurfaceVariant, textAlign = TextAlign.Center)
         TextButton(onClick = { onChange(current + 1) }, enabled = enabled && current < 6,
             modifier = Modifier.size(48.dp).semantics { contentDescription = "Повысить сложность на один уровень" },
             contentPadding = PaddingValues(0.dp)) { Text("+", fontSize = 25.sp, fontWeight = FontWeight.Bold) }

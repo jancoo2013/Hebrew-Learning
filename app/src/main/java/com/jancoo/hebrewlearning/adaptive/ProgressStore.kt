@@ -6,6 +6,8 @@ import android.database.sqlite.SQLiteDatabase
 import android.database.sqlite.SQLiteOpenHelper
 import com.jancoo.hebrewlearning.PlacementResult
 import com.jancoo.hebrewlearning.PlacementSubmission
+import com.jancoo.hebrewlearning.AdaptivePlacementResult
+import com.jancoo.hebrewlearning.AdaptivePlacementSubmission
 
 /** Local transactional history. Each receipt can be committed only once.
  * The earlier SharedPreferences prototype was never released to a device. */
@@ -98,17 +100,52 @@ internal class ProgressStore(context: Context) {
         }
     }
 
-    private class Database(context: Context) : SQLiteOpenHelper(context, "heb_progress.db", null, 2) {
+    /** v2 is separate from the legacy completion; all existing evidence remains intact. */
+    fun readAdaptivePlacement(): AdaptivePlacementResult? = readAdaptivePlacement(helper.readableDatabase)
+
+    private fun readAdaptivePlacement(db: SQLiteDatabase): AdaptivePlacementResult? =
+        db.query("placement_v2", arrayOf("level", "score", "band", "confirmed", "answered"),
+            "id = 1", null, null, null, null).use { cursor ->
+            if (cursor.moveToFirst()) AdaptivePlacementResult(cursor.getInt(0), cursor.getInt(1),
+                cursor.getInt(2), if (cursor.isNull(3)) null else cursor.getInt(3), cursor.getInt(4))
+            else null
+        }
+
+    fun completeAdaptivePlacement(submission: AdaptivePlacementSubmission): AdaptivePlacementResult {
+        val db = helper.writableDatabase
+        db.beginTransaction()
+        try {
+            val previous = readAdaptivePlacement(db)
+            if (previous != null) { db.setTransactionSuccessful(); return previous }
+            submission.evidence.forEachIndexed { index, event -> insertOnce(db, "placement-v2-" + index, event) }
+            val r = submission.result
+            val values = ContentValues().apply {
+                put("id", 1); put("level", r.selectedLevel); put("score", r.correct); put("band", r.suggestedBand)
+                if (r.confirmedBand == null) putNull("confirmed") else put("confirmed", r.confirmedBand)
+                put("answered", r.answered)
+            }
+            db.insertOrThrow("placement_v2", null, values)
+            db.setTransactionSuccessful()
+            return r
+        } finally { db.endTransaction() }
+    }
+
+    private class Database(context: Context) : SQLiteOpenHelper(context, "heb_progress.db", null, 3) {
         private fun createPlacementTable(db: SQLiteDatabase) {
             db.execSQL("CREATE TABLE placement_completion (id INTEGER PRIMARY KEY CHECK(id = 1), level INTEGER NOT NULL CHECK(level BETWEEN 0 AND 6), score INTEGER NOT NULL CHECK(score BETWEEN 0 AND 5), band INTEGER NOT NULL CHECK(band BETWEEN 0 AND 6))")
+        }
+        private fun createAdaptivePlacementTable(db: SQLiteDatabase) {
+            db.execSQL("CREATE TABLE placement_v2 (id INTEGER PRIMARY KEY CHECK(id = 1), level INTEGER NOT NULL CHECK(level BETWEEN 0 AND 5), score INTEGER NOT NULL CHECK(score BETWEEN 0 AND answered), band INTEGER NOT NULL CHECK(band BETWEEN 1 AND 6), confirmed INTEGER CHECK(confirmed IS NULL OR confirmed = band), answered INTEGER NOT NULL CHECK(answered IN (0,5,10,15)))")
         }
         override fun onCreate(db: SQLiteDatabase) {
             db.execSQL("CREATE TABLE evidence (_id INTEGER PRIMARY KEY, receipt TEXT NOT NULL UNIQUE, event TEXT NOT NULL)")
             createPlacementTable(db)
+            createAdaptivePlacementTable(db)
         }
         override fun onUpgrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) {
-            if (oldVersion == 1 && newVersion == 2) createPlacementTable(db)
-            else error("No progress migration from " + oldVersion + " to " + newVersion)
+            require(oldVersion in 1..2 && newVersion == 3) { "Unsupported progress migration" }
+            if (oldVersion == 1) createPlacementTable(db)
+            createAdaptivePlacementTable(db)
         }
     }
 
