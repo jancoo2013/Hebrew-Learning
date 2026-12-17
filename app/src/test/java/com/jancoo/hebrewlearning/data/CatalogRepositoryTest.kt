@@ -25,14 +25,14 @@ class CatalogRepositoryTest {
     }
 
     @Test
-    fun loadsAll500Entries() {
-        assertEquals(500, loadCatalog().entries.size)
+    fun loadsAll524Entries() {
+        assertEquals(524, loadCatalog().entries.size)
     }
 
     @Test
     fun keepsExactlyTheOriginalIdsEvenWhenEntriesAreReordered() {
         val ids = loadCatalog().entries.map(VocabularyEntry::id)
-        val expectedIds = (1..500).map { "he-" + it.toString().padStart(3, '0') }
+        val expectedIds = (1..524).map { "he-" + it.toString().padStart(3, '0') }
         assertEquals(expectedIds.toSet(), ids.toSet())
         assertEquals(ids.size, ids.toSet().size)
         assertEquals(ids.reversed(), loadCatalog(entriesChanged { it.reversed() }).entries.map { it.id })
@@ -57,16 +57,16 @@ class CatalogRepositoryTest {
             catalog.categories.associate { it.id to it.title },
         )
         assertEquals(mapOf(
-                "home_objects" to 40,
+                "home_objects" to 41,
                 "food_drink" to 40,
-                "verbs_basic" to 60,
-                "communication" to 34,
-                "relations" to 45,
+                "verbs_basic" to 66,
+                "communication" to 37,
+                "relations" to 51,
                 "verbs_daily" to 50,
                 "people_health" to 50,
-                "city_work_services" to 96,
+                "city_work_services" to 100,
                 "time_numbers" to 35,
-                "qualities_states" to 50
+                "qualities_states" to 54
             ), catalog.categories.associate { it.id to it.wordCount })
         val expectedMapping = vocabulary.getValue("entries").jsonArray.associate { record ->
             val entry = record.jsonObject
@@ -76,7 +76,7 @@ class CatalogRepositoryTest {
 
         val movedEntry = firstEntryChanged("category" to JsonPrimitive("food_drink"))
         val counts = loadCatalog(movedEntry).categories.associate { it.id to it.wordCount }
-        assertEquals(39, counts.getValue("home_objects"))
+        assertEquals(40, counts.getValue("home_objects"))
         assertEquals(41, counts.getValue("food_drink"))
     }
 
@@ -188,7 +188,7 @@ class CatalogRepositoryTest {
     @Test
     fun difficultyCoversEveryStableIdExactlyOnceWithValidBands() {
         val catalog = loadCatalog()
-        assertEquals(500, catalog.difficultyBands.size)
+        assertEquals(524, catalog.difficultyBands.size)
         assertEquals(catalog.entries.map { it.id }.toSet(), catalog.difficultyBands.keys)
         assertEquals((1..6).toSet(), catalog.difficultyBands.values.toSet())
         for (category in catalog.entries.groupBy { it.categoryId }.values) {
@@ -214,7 +214,7 @@ class CatalogRepositoryTest {
         val invalidRecords = listOf(
             difficultyChanged(metadata) { it.drop(1) },
             difficultyChanged(metadata) { listOf(it[1]) + it.drop(1) },
-            difficultyChanged(metadata) { listOf(JsonObject(it.first().jsonObject + ("id" to JsonPrimitive("he-501")))) + it.drop(1) },
+            difficultyChanged(metadata) { listOf(JsonObject(it.first().jsonObject + ("id" to JsonPrimitive("he-999")))) + it.drop(1) },
             difficultyChanged(metadata) { listOf(JsonObject(it.first().jsonObject + ("band" to JsonPrimitive(7)))) + it.drop(1) },
             difficultyChanged(metadata) { listOf(JsonObject(it.first().jsonObject + ("band" to JsonPrimitive("1")))) + it.drop(1) },
         )
