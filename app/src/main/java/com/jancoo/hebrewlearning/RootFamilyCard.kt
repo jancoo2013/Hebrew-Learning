@@ -74,7 +74,6 @@ internal fun LearningWordCard(entry: VocabularyEntry, category: VocabularyCatego
             Image(painterResource(ref.image), null, Modifier.fillMaxWidth().heightIn(max = 200.dp)
                 .aspectRatio(540f / 255f).clip(RoundedCornerShape(16.dp)), contentScale = ContentScale.Fit)
         }
-        HebrewText(family.root, Modifier.fillMaxWidth(), 20, gold)
         family.words.forEachIndexed { index, word ->
             if (index > 0) HorizontalDivider(color = gold.copy(alpha = .25f))
             val marked = buildAnnotatedString {
