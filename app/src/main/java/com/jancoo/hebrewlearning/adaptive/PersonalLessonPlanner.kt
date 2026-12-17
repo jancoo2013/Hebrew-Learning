@@ -68,7 +68,9 @@ internal object PersonalLessonPlanner {
         // Keep the mix across categories; difficult story words may use one reserved slot.
         val budget = newBudget(history)
         val rankedFresh = difficulty?.rank(fresh, states, budget, history) ?: fresh
-        val selectedNew = StoryPolicy.promote(rankedFresh, focus, 1) { it }.take(budget)
+        val selectedNew = if (budget == 1 && history.count { it.skill == Skill.RECOGNITION } % 3 == 0)
+            (rankedFresh.firstOrNull { it in focus } ?: rankedFresh.firstOrNull())?.let { listOf(it) }.orEmpty()
+            else StoryPolicy.promote(rankedFresh, focus, 1) { it }.take(budget)
         val selectedReview = StoryPolicy.promote(review, focus, 2) { it }.take(10 - selectedNew.size)
         // Prefer due words. Early practice only if there is nothing new or due.
         val selectedOld = if (selectedNew.isEmpty() && selectedReview.isEmpty()) later.take(5) else selectedReview

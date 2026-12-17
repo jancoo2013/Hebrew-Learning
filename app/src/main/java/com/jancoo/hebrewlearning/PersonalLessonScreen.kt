@@ -45,12 +45,13 @@ internal fun PersonalLessonScreen(catalog: Catalog, speech: SpeechAttempt, canRe
     var result by remember { mutableStateOf<List<Evidence>?>(null) }
     var pending by rememberSaveable { mutableStateOf<String?>(null) }
     var pendingAt by rememberSaveable { mutableLongStateOf(0L) }
+    var pendingReceipt by rememberSaveable { mutableStateOf<String?>(null) }
 
     LaunchedEffect(catalog, retry) {
         if (steps.isNotEmpty()) return@LaunchedEffect
         val loaded = withContext(Dispatchers.IO) {
             runCatching {
-                val existing = prefs.getString(QUEUE, null)?.split(',')?.map(LessonStep::fromKey)
+                val existing = prefs.getString(QUEUE, null)?.split(',')?.map { LessonStep.fromKey(it) }
                 val existingSession = prefs.getString(SESSION, null)
                 val cursor = prefs.getInt(CURSOR, 0)
                 val valid = existing != null && existing.isNotEmpty() && existingSession != null &&
@@ -87,6 +88,10 @@ internal fun PersonalLessonScreen(catalog: Catalog, speech: SpeechAttempt, canRe
     LaunchedEffect(session, index, pending, retry) {
         val step = current ?: return@LaunchedEffect
         val outcome = pending ?: return@LaunchedEffect
+        if (pendingReceipt != session + "-" + index) {
+            pending = null; pendingReceipt = null
+            return@LaunchedEffect
+        }
         busy = true
         val saved = withContext(Dispatchers.IO) {
             runCatching {
@@ -98,7 +103,7 @@ internal fun PersonalLessonScreen(catalog: Catalog, speech: SpeechAttempt, canRe
                         LessonMode.FORWARD -> Prompt.TEXT_CHOICE
                         LessonMode.REVERSE -> Prompt.REVERSE_CHOICE
                         LessonMode.RECALL -> Prompt.RUSSIAN_TO_HEBREW
-                        LessonMode.INTRO -> error("Introduction is not evidence")
+                        LessonMode.INTRO -> kotlin.error("Introduction is not evidence")
                     }
                     val value = Outcome.valueOf(outcome)
                     val event = Evidence(step.wordId, skill, prompt, pendingAt, value,
@@ -110,7 +115,7 @@ internal fun PersonalLessonScreen(catalog: Catalog, speech: SpeechAttempt, canRe
             }
         }
         busy = false
-        if (saved.isSuccess) { pending = null; index++ } else error = true
+        if (saved.isSuccess) { pending = null; pendingReceipt = null; index++ } else error = true
     }
     LaunchedEffect(session, index, retry) {
         if (steps.isEmpty() || index < steps.size) return@LaunchedEffect
@@ -129,6 +134,7 @@ internal fun PersonalLessonScreen(catalog: Catalog, speech: SpeechAttempt, canRe
         if (pending == null && !busy) {
             speech.cancel()
             pendingAt = System.currentTimeMillis()
+            pendingReceipt = session + "-" + index
             pending = outcome
         }
     }
