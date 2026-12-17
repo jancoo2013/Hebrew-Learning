@@ -24,7 +24,7 @@ class AppNavigationRegressionTest {
     @Test fun progressUsesActualHistoryDictionaryFiltersAndThemeSurviveNavigation() {
         val context = RuntimeEnvironment.getApplication()
         val prefs = context.getSharedPreferences("heb_ui", Context.MODE_PRIVATE)
-        prefs.edit().clear().putBoolean("placement_complete", true).putInt("placement_band", 2)
+        prefs.edit().clear().putBoolean("placement_complete", true).putInt("placement_band", 2).putInt("placement_level", 2)
             .putLong("viewed_he-001", 1L).putInt("theme", 1).commit()
         val store = ProgressStore(context)
         store.appendOnce("nav-test-1", Evidence("he-001", Skill.RECOGNITION, Prompt.TEXT_CHOICE, 1, Outcome.CORRECT))
@@ -32,19 +32,20 @@ class AppNavigationRegressionTest {
         ActivityScenario.launch(MainActivity::class.java).use { scenario ->
             compose.waitUntil(30_000) { compose.onAllNodesWithText("Подробнее  ›").fetchSemanticsNodes().isNotEmpty() }
             compose.onNodeWithText("Мой путь в иврите").assertExists()
-            compose.onNodeWithContentDescription("Сложность 2 из 6").assertExists()
+            compose.onNodeWithText("Сложность 2 из 6").assertExists()
+            compose.onNodeWithContentDescription("Самооценка: Бет").assertExists()
             compose.onNodeWithContentDescription("Слова — открыть категории").performScrollTo().performClick()
             compose.waitUntil(10_000) { compose.onAllNodesWithText("Категории слов").fetchSemanticsNodes().isNotEmpty() }
             compose.onNodeWithText("Категории слов").assertIsDisplayed()
             compose.onNodeWithText("Подробнее  ›").performScrollTo().performClick()
-            compose.waitUntil(30_000) { compose.onAllNodesWithText("1 из 300 слов").fetchSemanticsNodes().isNotEmpty() }
+            compose.waitUntil(30_000) { compose.onAllNodesWithText("1 из 500 слов").fetchSemanticsNodes().isNotEmpty() }
             compose.onNodeWithText("Мой прогресс").assertExists()
             compose.onNodeWithText("Открыть словарь  ›").performScrollTo().performClick()
             compose.onNodeWithText("Изученные (1)").assertExists()
-            compose.onNodeWithText("Все (300)").performClick()
-            compose.onNodeWithText("Все (300)").assertIsSelected()
+            compose.onNodeWithText("Все (500)").performClick()
+            compose.onNodeWithText("Все (500)").assertIsSelected()
             compose.onNode(hasSetTextAction()).performTextInput("дом")
-            compose.onNodeWithText("Все (300)").assertIsSelected()
+            compose.onNodeWithText("Все (500)").assertIsSelected()
             compose.onNodeWithText("Назад").performClick()
             compose.onNodeWithText("Мой прогресс").assertExists()
             compose.onNodeWithText("Настройки").performClick()

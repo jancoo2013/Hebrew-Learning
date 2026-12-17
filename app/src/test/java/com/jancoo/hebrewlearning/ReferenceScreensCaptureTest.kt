@@ -72,7 +72,7 @@ class ReferenceScreensCaptureTest {
     @Test fun actualHomeLearningProgressDictionarySettingsScreens() {
         val context = RuntimeEnvironment.getApplication()
         val prefs = context.getSharedPreferences("heb_ui", Context.MODE_PRIVATE)
-        assertTrue(prefs.edit().clear().putBoolean("placement_complete", true).putInt("placement_band", 2)
+        assertTrue(prefs.edit().clear().putBoolean("placement_complete", true).putInt("placement_band", 2).putInt("placement_level", 2)
             .putInt("theme", 2).putLong("viewed_he-196", 1L)
             .putString("study_queue_food_drink", "he-196").putInt("study_pos_food_drink", 0).commit())
         ActivityScenario.launch(MainActivity::class.java).use { scenario ->
@@ -87,7 +87,8 @@ class ReferenceScreensCaptureTest {
             compose.waitUntil(30_000) { compose.onAllNodes(dialogBand).fetchSemanticsNodes().size == 1 }
             compose.onNode(dialogBand).assertIsDisplayed()
             compose.onNodeWithText("Готово").assertIsEnabled().performClick()
-            compose.onNodeWithContentDescription("Сложность 3 из 6").assertIsDisplayed()
+            compose.onNodeWithText("Сложность 3 из 6").assertIsDisplayed()
+            compose.onNodeWithContentDescription("Самооценка: Бет").assertExists()
             compose.onNodeWithContentDescription("Слова — открыть категории").performScrollTo().performClick()
             waitFor("Категории слов")
             compose.onNodeWithText("Еда и напитки").performScrollTo().performClick()

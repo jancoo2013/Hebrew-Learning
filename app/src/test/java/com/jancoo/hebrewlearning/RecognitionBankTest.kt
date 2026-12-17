@@ -9,7 +9,10 @@ import org.junit.Test
 class RecognitionBankTest {
     private val entries by lazy {
         val assets = File(checkNotNull(System.getProperty("catalogAssetsDir")))
-        (CatalogRepository { File(assets, it).inputStream() }.load() as CatalogState.Ready).catalog.entries
+        val original = File(checkNotNull(System.getProperty("legacyVocabularyFile")))
+        (CatalogRepository { name ->
+            if (name == "hebrew-core-500.json") original.inputStream() else File(assets, name).inputStream()
+        }.load() as CatalogState.Ready).catalog.entries
     }
 
     @Test fun coversAll300WordsWithOneCorrectOption() {
@@ -33,14 +36,11 @@ class RecognitionBankTest {
     @Test fun missingDistractorsDoNotCreateBrokenQuestions() {
         assertTrue(RecognitionBank.questions(entries.take(1)).isEmpty())
     }
-    /** Exercise the future 500-word catalog without packaging it into the 300-word APK. */
+    /** Exercise the actual packaged 500-word catalog against the original 300-word fixture. */
     @Test fun expandedBankCoversAll500WordsAndPreservesExistingQuestions() {
         val assets = File(checkNotNull(System.getProperty("catalogAssetsDir")))
-        val expanded = File(checkNotNull(System.getProperty("expandedVocabularyFile")))
-        val catalog = (CatalogRepository { name ->
-            if (name == "hebrew-core-300.json") expanded.inputStream()
-            else File(assets, name).inputStream()
-        }.load() as CatalogState.Ready).catalog
+        val catalog = (CatalogRepository { File(assets, it).inputStream() }.load() as CatalogState.Ready).catalog
+        assertEquals(entries, catalog.entries.take(300))
         assertEquals(500, catalog.entries.size)
         val bank = RecognitionBank.questions(catalog.entries)
         assertEquals(500, bank.size)

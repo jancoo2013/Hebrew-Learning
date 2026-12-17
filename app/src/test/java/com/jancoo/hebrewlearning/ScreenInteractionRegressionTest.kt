@@ -98,7 +98,7 @@ class ScreenInteractionRegressionTest {
         compose.onNodeWithText(reference.englishExample).assertDoesNotExist()
     }
 
-    @Test fun journeyShowsSixRealBandsAndOnlyWordsIsInteractive() {
+    @Test fun journeyShowsFourDeclaredLevelsAndOnlyWordsIsInteractive() {
         var band by mutableIntStateOf(2)
         var dark by mutableStateOf(true)
         var clicks = 0
@@ -110,19 +110,20 @@ class ScreenInteractionRegressionTest {
                 }
             }
         }
-        compose.onNodeWithContentDescription("Сложность 2 из 6").assertExists()
+        compose.onNodeWithContentDescription("Самооценка: Бет").assertExists()
+        assertEquals(listOf("א", "ב", "ג", "ד"), journeyLetters)
         journeyLetters.forEach { compose.onNodeWithText(it).assertExists() }
         compose.onNodeWithText("Живой диалог").assertHasNoClickAction()
         compose.onNodeWithText("Фразы").assertHasNoClickAction()
         compose.onNodeWithContentDescription("Слова — открыть категории").performClick()
-        compose.runOnIdle { assertEquals(1, clicks); band = 6; dark = false }
-        compose.onNodeWithContentDescription("Сложность 6 из 6").assertExists()
+        compose.runOnIdle { assertEquals(1, clicks); band = 4; dark = false }
+        compose.onNodeWithContentDescription("Самооценка: Далет").assertExists()
         compose.onNodeWithText("Фразы").assertHasNoClickAction()
     }
 
-    @Test fun realPlacementAutomaticallyAdvancesAndCommitsActualDisplayedAnswers() {
+    @Test fun placementProbesHarderWordsBeforeAdvancingAndCommitsActualAnswers() {
         var result: Triple<Int, IntArray, IntArray>? = null
-        val feedbackGates = List(5) { CompletableDeferred<Unit>() }
+        val feedbackGates = List(10) { CompletableDeferred<Unit>() }
         val requestedDelays = mutableListOf<Long>()
         compose.setContent {
             MaterialTheme {
@@ -135,57 +136,59 @@ class ScreenInteractionRegressionTest {
                 }
             }
         }
-        compose.onNodeWithText(Placement.labels[2]).performScrollTo().performClick()
-        compose.onNodeWithText("К пяти вопросам").performScrollTo().performClick()
-        // Keep the Compose clock running; only the feedback delay is controlled.
+        compose.onNodeWithText("Бет").performScrollTo().performClick()
+        compose.onNodeWithText("Начать проверку").performScrollTo().performClick()
         compose.waitForIdle()
         compose.onNodeWithText("Начальная проверка").assertExists()
-        compose.onNodeWithText("Слово 1 из 5").assertIsDisplayed()
         val bank = RecognitionBank.questions(catalog.entries)
         val chosen = mutableListOf<String>()
-        for (i in 0..4) {
-                compose.onNodeWithText("Слово ${i + 1} из 5").assertIsDisplayed()
-                val options = compose.onAllNodes(isSelectable())
-                options.assertCountEquals(3)
-                // The displayed Hebrew word determines the valid answer, not a fixed question index.
-                val visibleTexts = compose.onAllNodes(hasText("", substring = true), useUnmergedTree = true)
-                    .fetchSemanticsNodes().flatMap { node ->
-                        node.config.getOrNull(androidx.compose.ui.semantics.SemanticsProperties.Text).orEmpty()
-                            .map { it.text }
-                    }.toSet()
-                val words = catalog.entries.filter { it.hebrew in visibleTexts &&
-                    bank.getValue(it.id).options.all { option -> option in visibleTexts } }
-                assertEquals("Expected one word matching the displayed Hebrew and three options", 1, words.size)
-                val word = words.single()
-                val question = bank.getValue(word.id)
-                chosen.add(word.id)
-                val correct = question.options[question.correct]
-                val correctOption = compose.onNode(hasText(correct) and isSelectable())
-                correctOption.performScrollTo().performClick()
-                compose.waitForIdle()
-                compose.onNodeWithText("Правильно").assertExists()
-                correctOption.assertIsSelected().assertIsNotEnabled()
-                compose.onAllNodes(isSelectable()).assertCountEquals(3)
-                compose.onNodeWithText("Слово ${i + 1} из 5").assertExists()
-                compose.runOnIdle {
-                    assertEquals(List(i + 1) { 2000L }, requestedDelays)
-                    assertNull("Must not submit before feedback has ended", result)
-                    assertTrue(feedbackGates[i].complete(Unit))
+        for (i in 0..9) {
+            val position = i % 5 + 1
+            compose.onNodeWithText("Слово " + position + " из 5").assertIsDisplayed()
+            compose.onAllNodes(isSelectable()).assertCountEquals(3)
+            val visibleTexts = compose.onAllNodes(hasText("", substring = true), useUnmergedTree = true)
+                .fetchSemanticsNodes().flatMap { node ->
+                    node.config.getOrNull(androidx.compose.ui.semantics.SemanticsProperties.Text).orEmpty().map { it.text }
+                }.toSet()
+            val words = catalog.entries.filter { it.hebrew in visibleTexts &&
+                bank.getValue(it.id).options.all { option -> option in visibleTexts } }
+            assertEquals("Expected one matching visible prompt", 1, words.size)
+            val word = words.single()
+            assertEquals(if (i < 5) 4 else 5, catalog.difficultyBands.getValue(word.id))
+            assertFalse(word.id in chosen)
+            chosen.add(word.id)
+            val question = bank.getValue(word.id)
+            val expectedCorrect = i < 5
+            val answer = question.options[if (expectedCorrect) question.correct else (question.correct + 1) % 3]
+            val option = compose.onNode(hasText(answer) and isSelectable())
+            option.performScrollTo().performClick()
+            compose.waitForIdle()
+            compose.onNodeWithText("Ответ принят").assertExists()
+            compose.onNodeWithText("Правильно").assertDoesNotExist()
+            option.assertIsSelected().assertIsNotEnabled()
+            compose.runOnIdle {
+                assertEquals(List(i + 1) { 300L }, requestedDelays)
+                assertNull(result)
+                assertTrue(feedbackGates[i].complete(Unit))
+            }
+            compose.waitForIdle()
+            if (i < 9) {
+                val next = (i + 1) % 5 + 1
+                compose.waitUntil(5_000) {
+                    compose.onAllNodesWithText("Слово " + next + " из 5").fetchSemanticsNodes().size == 1
                 }
-                compose.waitForIdle()
-                if (i < 4) {
-                    compose.waitUntil(5_000) {
-                        compose.onAllNodesWithText("Слово ${i + 2} из 5").fetchSemanticsNodes().size == 1
-                    }
-                }
+            }
         }
         compose.runOnIdle {
-            assertEquals(List(5) { 2000L }, requestedDelays)
             val submitted = requireNotNull(result)
             assertEquals(2, submitted.first)
-            assertEquals(chosen, submitted.second.map { "he-" + it.toString().padStart(3, '0') })
-            assertEquals(5, submitted.second.toSet().size)
-            assertArrayEquals(IntArray(5) { 1 }, submitted.third)
+            assertEquals(chosen, submitted.second.map(AdaptivePlacement::wordId))
+            assertArrayEquals(IntArray(10) { if (it < 5) 1 else 0 }, submitted.third)
+            val evaluated = AdaptivePlacementSubmission.fromResults(submitted.first, submitted.second,
+                submitted.third, catalog.difficultyBands, bank.keys, 100)
+            assertEquals(4, evaluated.result.suggestedBand)
+            assertEquals(4, evaluated.result.confirmedBand)
+            assertEquals(10, evaluated.result.answered)
         }
     }
 }

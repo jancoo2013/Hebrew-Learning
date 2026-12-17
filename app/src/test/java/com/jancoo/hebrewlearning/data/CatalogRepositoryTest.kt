@@ -18,21 +18,21 @@ import org.junit.Test
 class CatalogRepositoryTest {
     private val assets = File(checkNotNull(System.getProperty("catalogAssetsDir")))
     private val vocabulary by lazy {
-        Json.parseToJsonElement(File(assets, "hebrew-core-300.json").readText()).jsonObject
+        Json.parseToJsonElement(File(assets, "hebrew-core-500.json").readText()).jsonObject
     }
     private val palette by lazy {
         Json.parseToJsonElement(File(assets, "card-style.json").readText()).jsonObject
     }
 
     @Test
-    fun loadsAll300Entries() {
-        assertEquals(300, loadCatalog().entries.size)
+    fun loadsAll500Entries() {
+        assertEquals(500, loadCatalog().entries.size)
     }
 
     @Test
     fun keepsExactlyTheOriginalIdsEvenWhenEntriesAreReordered() {
         val ids = loadCatalog().entries.map(VocabularyEntry::id)
-        val expectedIds = (1..300).map { "he-" + it.toString().padStart(3, '0') }
+        val expectedIds = (1..500).map { "he-" + it.toString().padStart(3, '0') }
         assertEquals(expectedIds.toSet(), ids.toSet())
         assertEquals(ids.size, ids.toSet().size)
         assertEquals(ids.reversed(), loadCatalog(entriesChanged { it.reversed() }).entries.map { it.id })
@@ -56,7 +56,18 @@ class CatalogRepositoryTest {
             ),
             catalog.categories.associate { it.id to it.title },
         )
-        assertEquals(List(10) { 30 }, catalog.categories.map { it.wordCount })
+        assertEquals(mapOf(
+                "home_objects" to 40,
+                "food_drink" to 40,
+                "verbs_basic" to 60,
+                "communication" to 34,
+                "relations" to 45,
+                "verbs_daily" to 50,
+                "people_health" to 50,
+                "city_work_services" to 96,
+                "time_numbers" to 35,
+                "qualities_states" to 50
+            ), catalog.categories.associate { it.id to it.wordCount })
         val expectedMapping = vocabulary.getValue("entries").jsonArray.associate { record ->
             val entry = record.jsonObject
             entry.getValue("id").jsonPrimitive.content to entry.getValue("category").jsonPrimitive.content
@@ -65,8 +76,8 @@ class CatalogRepositoryTest {
 
         val movedEntry = firstEntryChanged("category" to JsonPrimitive("food_drink"))
         val counts = loadCatalog(movedEntry).categories.associate { it.id to it.wordCount }
-        assertEquals(29, counts.getValue("home_objects"))
-        assertEquals(31, counts.getValue("food_drink"))
+        assertEquals(39, counts.getValue("home_objects"))
+        assertEquals(41, counts.getValue("food_drink"))
     }
 
     @Test
@@ -130,7 +141,7 @@ class CatalogRepositoryTest {
 
     @Test
     fun missingVocabularyOrPaletteIsUnavailable() {
-        for (missing in listOf("hebrew-core-300.json", "card-style.json")) {
+        for (missing in listOf("hebrew-core-500.json", "card-style.json")) {
             val result = CatalogRepository { name ->
                 if (name == missing) throw FileNotFoundException(name)
                 File(assets, name).inputStream()
@@ -143,7 +154,7 @@ class CatalogRepositoryTest {
     fun malformedJsonAndInvalidUtf8AreInvalid() {
         for (malformed in listOf("{".toByteArray(), byteArrayOf(0xC3.toByte(), 0x28))) {
             val result = CatalogRepository { name ->
-                if (name == "hebrew-core-300.json") malformed.inputStream()
+                if (name == "hebrew-core-500.json") malformed.inputStream()
                 else File(assets, name).inputStream()
             }.load()
             assertEquals(CatalogState.Invalid, result)
@@ -157,7 +168,7 @@ class CatalogRepositoryTest {
             firstEntryChanged("category" to JsonPrimitive("unknown_category")),
             firstEntryChanged("he" to JsonNull),
             firstEntryChanged("pronunciation_ru" to JsonPrimitive(123)),
-            JsonObject(vocabulary + ("entry_count" to JsonPrimitive(299))),
+            JsonObject(vocabulary + ("entry_count" to JsonPrimitive(499))),
         )
         for (case in cases) assertEquals(CatalogState.Invalid, repository(case).load())
     }
@@ -177,7 +188,7 @@ class CatalogRepositoryTest {
     @Test
     fun difficultyCoversEveryStableIdExactlyOnceWithValidBands() {
         val catalog = loadCatalog()
-        assertEquals(300, catalog.difficultyBands.size)
+        assertEquals(500, catalog.difficultyBands.size)
         assertEquals(catalog.entries.map { it.id }.toSet(), catalog.difficultyBands.keys)
         assertEquals((1..6).toSet(), catalog.difficultyBands.values.toSet())
         for (category in catalog.entries.groupBy { it.categoryId }.values) {
@@ -191,7 +202,7 @@ class CatalogRepositoryTest {
             (listOf(JsonObject(entries.first().jsonObject + ("category" to JsonPrimitive("food_drink")))) +
                 entries.drop(1)).reversed()
         }
-        val metadata = File(assets, "hebrew-word-difficulty.json").readText()
+        val metadata = File(assets, "hebrew-word-difficulty-500.json").readText()
         val reordered = difficultyChanged(metadata) { it.reversed() }
         val actual = (repository(changed, difficultyData = reordered).load() as CatalogState.Ready).catalog
         assertEquals(loadCatalog().difficultyBands, actual.difficultyBands)
@@ -199,11 +210,11 @@ class CatalogRepositoryTest {
 
     @Test
     fun missingOrMalformedDifficultyPreservesTheCatalog() {
-        val metadata = File(assets, "hebrew-word-difficulty.json").readText()
+        val metadata = File(assets, "hebrew-word-difficulty-500.json").readText()
         val invalidRecords = listOf(
             difficultyChanged(metadata) { it.drop(1) },
             difficultyChanged(metadata) { listOf(it[1]) + it.drop(1) },
-            difficultyChanged(metadata) { listOf(JsonObject(it.first().jsonObject + ("id" to JsonPrimitive("he-301")))) + it.drop(1) },
+            difficultyChanged(metadata) { listOf(JsonObject(it.first().jsonObject + ("id" to JsonPrimitive("he-501")))) + it.drop(1) },
             difficultyChanged(metadata) { listOf(JsonObject(it.first().jsonObject + ("band" to JsonPrimitive(7)))) + it.drop(1) },
             difficultyChanged(metadata) { listOf(JsonObject(it.first().jsonObject + ("band" to JsonPrimitive("1")))) + it.drop(1) },
         )
@@ -212,7 +223,7 @@ class CatalogRepositoryTest {
             assertEquals(CatalogState.Ready(expected), repository(difficultyData = invalid).load())
         }
         val missing = CatalogRepository { name ->
-            if (name == "hebrew-word-difficulty.json") throw FileNotFoundException(name)
+            if (name == "hebrew-word-difficulty-500.json") throw FileNotFoundException(name)
             File(assets, name).inputStream()
         }
         assertEquals(CatalogState.Ready(expected), missing.load())
@@ -232,9 +243,9 @@ class CatalogRepositoryTest {
         difficultyData: String? = null,
     ) = CatalogRepository { name ->
         val override = when (name) {
-            "hebrew-core-300.json" -> vocabularyData?.toString()
+            "hebrew-core-500.json" -> vocabularyData?.toString()
             "card-style.json" -> paletteData?.toString()
-            "hebrew-word-difficulty.json" -> difficultyData
+            "hebrew-word-difficulty-500.json" -> difficultyData
             else -> error("Unexpected asset: $name")
         }
         override?.byteInputStream() ?: File(assets, name).inputStream()

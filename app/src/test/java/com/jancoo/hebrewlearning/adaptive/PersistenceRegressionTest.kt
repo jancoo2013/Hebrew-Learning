@@ -3,6 +3,8 @@ package com.jancoo.hebrewlearning.adaptive
 import android.content.Context
 import android.database.sqlite.SQLiteDatabase
 import com.jancoo.hebrewlearning.PlacementSubmission
+import com.jancoo.hebrewlearning.AdaptivePlacementSubmission
+import com.jancoo.hebrewlearning.AdaptivePlacement
 import org.junit.Assert.*
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -55,5 +57,29 @@ class PersistenceRegressionTest {
         assertEquals(adjusted, SharedDifficultyStore(context).load(bands))
         assertEquals(adjusted, SharedDifficultyStore(context).afterAssessment(bands, store.read()))
         assertEquals(7, store.read().size)
+
+        // A v2 result can be stored alongside a legacy completion, atomically.
+        val ids = ((351..355) + (401..405)).toIntArray()
+        val newBands = ids.associate { AdaptivePlacement.wordId(it) to if (it < 400) 4 else 5 }
+        val v2 = AdaptivePlacementSubmission.fromResults(2, ids,
+            IntArray(10) { if (it < 5) 1 else 0 }, newBands, newBands.keys, 300)
+        val before = store.read()
+        assertNull(store.readAdaptivePlacement())
+        context.openOrCreateDatabase("heb_progress.db", Context.MODE_PRIVATE, null).use { db ->
+            assertEquals(3, db.version)
+            db.execSQL("CREATE TRIGGER fail_placement_v2 BEFORE INSERT ON placement_v2 BEGIN SELECT RAISE(ABORT,'injected failure'); END")
+        }
+        assertTrue(runCatching { store.completeAdaptivePlacement(v2) }.isFailure)
+        assertNull(store.readAdaptivePlacement())
+        assertEquals(before, store.read())
+        context.openOrCreateDatabase("heb_progress.db", Context.MODE_PRIVATE, null).use { db ->
+            db.execSQL("DROP TRIGGER fail_placement_v2")
+        }
+        assertEquals(v2.result, store.completeAdaptivePlacement(v2))
+        assertEquals(v2.result, ProgressStore(context).completeAdaptivePlacement(v2))
+        assertEquals(v2.result, store.readAdaptivePlacement())
+        assertEquals(submission.result, store.readPlacementResult())
+        assertEquals(before + v2.evidence, store.read())
+        assertEquals(17, store.read().size)
     }
 }

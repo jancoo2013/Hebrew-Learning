@@ -23,29 +23,22 @@ class IntegratedLearningRegressionTest {
         for (level in 1..6) {
             var previous = emptySet<String>()
             val observed = mutableSetOf<String>()
+            val plan = PlacementDecision.Probe(List(5) { level })
             for (seed in 0..39) {
-                val chosen = PlacementQuiz.pick(level, bank, bands, previous, Random(seed))
-                assertEquals("level=$level seed=$seed", 5, chosen.distinct().size)
-                assertNotEquals(previous, chosen.toSet())
-                val available = bands.values.count { it == level }
-                assertTrue(chosen.count { bands[it] == level } >= minOf(5, available) - 1)
+                val chosen = AdaptivePlacement.pick(plan, catalog.entries, bands, bank.keys,
+                    emptySet(), previous, Random(seed))
+                assertEquals(5, chosen.distinct().size)
+                assertTrue(chosen.none { it in previous })
+                assertTrue(chosen.all { bands[it] == level })
                 val restored = PlacementQuiz.restore(chosen, bank, seed.toLong())
                 assertEquals(restored, PlacementQuiz.restore(chosen, bank, seed.toLong()))
-                val outcomes = restored.mapIndexed { i, q ->
+                restored.forEach { q ->
                     assertEquals(bank.getValue(q.id).options[bank.getValue(q.id).correct], q.options[q.correct])
-                    val answer = if (i % 2 == 0) q.correct else (q.correct + 1) % 3
-                    if (answer == q.correct) 1 else 0
-                }.toIntArray()
-                val submission = PlacementSubmission.fromResults(level,
-                    chosen.map { it.substringAfter("he-").toInt() }.toIntArray(), outcomes, 100)
-                assertEquals(chosen, submission.evidence.map { it.wordId })
-                assertEquals(3, submission.result.correct)
-                assertEquals(2, submission.evidence.count { it.outcome == Outcome.INCORRECT })
-                assertTrue(submission.evidence.all { it.skill == Skill.RECOGNITION })
+                }
                 previous = chosen.toSet()
                 observed.addAll(chosen)
             }
-            assertTrue("No variation at band $level", observed.size > 5)
+            assertTrue("No variation at band " + level, observed.size > 5)
         }
     }
 
