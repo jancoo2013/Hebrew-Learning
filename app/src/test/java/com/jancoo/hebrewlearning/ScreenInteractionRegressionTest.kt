@@ -98,6 +98,28 @@ class ScreenInteractionRegressionTest {
         compose.onNodeWithText(reference.englishExample).assertDoesNotExist()
     }
 
+    @Test fun journeyShowsSixRealBandsAndOnlyWordsIsInteractive() {
+        var band by mutableIntStateOf(2)
+        var dark by mutableStateOf(true)
+        var clicks = 0
+        compose.setContent {
+            MaterialTheme(colorScheme = if (dark) darkColorScheme() else lightColorScheme()) {
+                Column {
+                    JourneyLevelScale(band)
+                    JourneyScene(onWords = { clicks++ })
+                }
+            }
+        }
+        compose.onNodeWithContentDescription("Сложность 2 из 6").assertExists()
+        journeyLetters.forEach { compose.onNodeWithText(it).assertExists() }
+        compose.onNodeWithText("Живой диалог").assertHasNoClickAction()
+        compose.onNodeWithText("Фразы").assertHasNoClickAction()
+        compose.onNodeWithContentDescription("Слова — открыть категории").performClick()
+        compose.runOnIdle { assertEquals(1, clicks); band = 6; dark = false }
+        compose.onNodeWithContentDescription("Сложность 6 из 6").assertExists()
+        compose.onNodeWithText("Фразы").assertHasNoClickAction()
+    }
+
     @Test fun realPlacementAutomaticallyAdvancesAndCommitsActualDisplayedAnswers() {
         var result: Triple<Int, IntArray, IntArray>? = null
         val feedbackGates = List(5) { CompletableDeferred<Unit>() }

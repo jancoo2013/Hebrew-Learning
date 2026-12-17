@@ -20,8 +20,9 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.layout.onGloballyPositioned
-import androidx.compose.ui.layout.positionInRoot
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
+import kotlinx.coroutines.launch
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
@@ -73,14 +74,13 @@ internal fun LearningHome(catalog: Catalog, onOpen: (String) -> Unit, onProgress
     val dark = MaterialTheme.colorScheme.background.luminance() < 0.2f
     val fontScale = LocalDensity.current.fontScale
     val scroll = rememberScrollState()
-    var categoriesOffset by remember { mutableIntStateOf(0) }
-    var jumpToCategories by remember { mutableIntStateOf(0) }
-    LaunchedEffect(jumpToCategories) { if (jumpToCategories > 0) scroll.animateScrollTo(categoriesOffset.coerceIn(0, scroll.maxValue)) }
+    val categoriesRequester = remember { BringIntoViewRequester() }
+    val scope = rememberCoroutineScope()
     Column(Modifier.fillMaxSize().verticalScroll(scroll).padding(bottom = 14.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             JourneyHeader(current?.band, onSettings)
-            JourneyScene(onWords = { jumpToCategories++ })
+            JourneyScene(onWords = { scope.launch { categoriesRequester.bringIntoView() } })
             ProgressPanel(catalog.entries.size, current, progress?.isFailure == true, dark, onProgress) { retry++ }
             current?.resume?.let { lesson ->
                 Surface(
@@ -100,9 +100,7 @@ internal fun LearningHome(catalog: Catalog, onOpen: (String) -> Unit, onProgress
                     }
                 }
             }
-            Column(Modifier.onGloballyPositioned { coordinates ->
-                categoriesOffset = (coordinates.positionInRoot().y + scroll.value).toInt()
-            }, verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Column(Modifier.bringIntoViewRequester(categoriesRequester), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Text("Категории слов", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
                 Text("Проверено переводом / всего слов", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }

@@ -31,7 +31,12 @@ class AppNavigationRegressionTest {
         store.appendOnce("nav-test-2", Evidence("he-001", Skill.RECOGNITION, Prompt.TEXT_CHOICE, 600001, Outcome.CORRECT))
         ActivityScenario.launch(MainActivity::class.java).use { scenario ->
             compose.waitUntil(30_000) { compose.onAllNodesWithText("Подробнее  ›").fetchSemanticsNodes().isNotEmpty() }
-            compose.onNodeWithText("Подробнее  ›").performClick()
+            compose.onNodeWithText("Мой путь в иврите").assertExists()
+            compose.onNodeWithContentDescription("Сложность 2 из 6").assertExists()
+            compose.onNodeWithContentDescription("Слова — открыть категории").performScrollTo().performClick()
+            compose.waitUntil(10_000) { compose.onAllNodesWithText("Категории слов").fetchSemanticsNodes().isNotEmpty() }
+            compose.onNodeWithText("Категории слов").assertIsDisplayed()
+            compose.onNodeWithText("Подробнее  ›").performScrollTo().performClick()
             compose.waitUntil(30_000) { compose.onAllNodesWithText("1 из 300 слов").fetchSemanticsNodes().isNotEmpty() }
             compose.onNodeWithText("Мой прогресс").assertExists()
             compose.onNodeWithText("Открыть словарь  ›").performScrollTo().performClick()
