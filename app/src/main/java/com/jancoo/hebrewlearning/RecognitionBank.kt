@@ -76,7 +76,32 @@ internal object RecognitionBank {
         481 to intArrayOf(488, 472), 482 to intArrayOf(477, 476), 483 to intArrayOf(484, 466), 484 to intArrayOf(483, 488), 485 to intArrayOf(477, 470),
         486 to intArrayOf(466, 479), 487 to intArrayOf(470, 469), 488 to intArrayOf(480, 475), 489 to intArrayOf(470, 471), 490 to intArrayOf(477, 475),
         491 to intArrayOf(492, 493), 492 to intArrayOf(491, 493), 493 to intArrayOf(491, 492), 494 to intArrayOf(493, 495), 495 to intArrayOf(492, 493),
-        496 to intArrayOf(498, 499), 497 to intArrayOf(496, 500), 498 to intArrayOf(496, 500), 499 to intArrayOf(496, 498), 500 to intArrayOf(496, 498)
+        496 to intArrayOf(498, 499), 497 to intArrayOf(496, 500), 498 to intArrayOf(496, 500), 499 to intArrayOf(496, 498), 500 to intArrayOf(496, 498),
+        // Story episodes 1–5: stable IDs, recognition only.
+        501 to intArrayOf(66, 68),
+        502 to intArrayOf(19, 20),
+        503 to intArrayOf(276, 290),
+        504 to intArrayOf(168, 178),
+        505 to intArrayOf(228, 475),
+        506 to intArrayOf(213, 216),
+        507 to intArrayOf(68, 72),
+        508 to intArrayOf(50, 57),
+        509 to intArrayOf(71, 72),
+        510 to intArrayOf(55, 56),
+        511 to intArrayOf(236, 240),
+        512 to intArrayOf(52, 56),
+        513 to intArrayOf(240, 431),
+        514 to intArrayOf(55, 57),
+        515 to intArrayOf(75, 76),
+        516 to intArrayOf(52, 56),
+        517 to intArrayOf(50, 57),
+        518 to intArrayOf(212, 237),
+        519 to intArrayOf(149, 426),
+        520 to intArrayOf(224, 339),
+        521 to intArrayOf(329, 150),
+        522 to intArrayOf(114, 117),
+        523 to intArrayOf(68, 84),
+        524 to intArrayOf(275, 284)
     )
 
     private fun id(number: Int) = "he-" + number.toString().padStart(3, '0')
