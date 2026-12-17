@@ -38,14 +38,14 @@ class AppNavigationRegressionTest {
             compose.waitUntil(10_000) { compose.onAllNodesWithText("Категории слов").fetchSemanticsNodes().isNotEmpty() }
             compose.onNodeWithText("Категории слов").assertIsDisplayed()
             compose.onNodeWithText("Подробнее  ›").performScrollTo().performClick()
-            compose.waitUntil(30_000) { compose.onAllNodesWithText("1 из 500 слов").fetchSemanticsNodes().isNotEmpty() }
+            compose.waitUntil(30_000) { compose.onAllNodesWithText("1 из 524 слов").fetchSemanticsNodes().isNotEmpty() }
             compose.onNodeWithText("Мой прогресс").assertExists()
             compose.onNodeWithText("Открыть словарь  ›").performScrollTo().performClick()
             compose.onNodeWithText("Изученные (1)").assertExists()
-            compose.onNodeWithText("Все (500)").performClick()
-            compose.onNodeWithText("Все (500)").assertIsSelected()
+            compose.onNodeWithText("Все (524)").performClick()
+            compose.onNodeWithText("Все (524)").assertIsSelected()
             compose.onNode(hasSetTextAction()).performTextInput("дом")
-            compose.onNodeWithText("Все (500)").assertIsSelected()
+            compose.onNodeWithText("Все (524)").assertIsSelected()
             compose.onNodeWithText("Назад").performClick()
             compose.onNodeWithText("Мой прогресс").assertExists()
             compose.onNodeWithText("Настройки").performClick()
