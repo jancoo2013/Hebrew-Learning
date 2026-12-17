@@ -81,8 +81,13 @@ class ReferenceScreensCaptureTest {
             compose.onNodeWithContentDescription("Ручная регулировка сложности").assertIsDisplayed().performClick()
             compose.onNodeWithContentDescription("Повысить сложность на один уровень").assertIsDisplayed().performClick()
             compose.waitUntil(30_000) { prefs.getInt("difficulty_current", 0) == 3 }
-            compose.onNodeWithContentDescription("Сложность 3 из 6").assertExists()
-            compose.onNodeWithText("Готово").performClick()
+            // The home scale remains composed behind the dialog. Assert the
+            // wheel inside the dialog separately, then the updated home scale.
+            val dialogBand = hasContentDescription("Сложность 3 из 6") and hasAnyAncestor(isDialog())
+            compose.waitUntil(30_000) { compose.onAllNodes(dialogBand).fetchSemanticsNodes().size == 1 }
+            compose.onNode(dialogBand).assertIsDisplayed()
+            compose.onNodeWithText("Готово").assertIsEnabled().performClick()
+            compose.onNodeWithContentDescription("Сложность 3 из 6").assertIsDisplayed()
             compose.onNodeWithContentDescription("Слова — открыть категории").performScrollTo().performClick()
             waitFor("Категории слов")
             compose.onNodeWithText("Еда и напитки").performScrollTo().performClick()
