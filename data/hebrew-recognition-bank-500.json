@@ -4,9 +4,9 @@
   "language": "he",
   "translation_language": "ru",
   "source_commit": "2b80b218aa950bc595d4c68a7df2da5a39be6ff6",
-  "entry_count": 500,
+  "entry_count": 524,
   "question_type": "recognition_text_choice",
-  "notes": "Correct option stored first only for serialization. Shuffle at presentation. Preserve full dictionary translation. Editorial distractors, independent linguistic validation pending.",
+  "notes": "Correct option stored first only for serialization. Shuffle at presentation. Preserve full dictionary translation. Editorial distractors, independent linguistic validation pending. Story additions he-501–he-524 preserve existing mappings.",
   "entries": [
     {
       "id": "he-001",
@@ -10005,6 +10005,486 @@
         {
           "id": "he-498",
           "text": "необходимый"
+        }
+      ]
+    },
+    {
+      "id": "he-501",
+      "prompt": "ללכת לאיבוד",
+      "tier": 3,
+      "correct_option_index": 0,
+      "options": [
+        {
+          "id": "he-501",
+          "text": "потеряться; заблудиться"
+        },
+        {
+          "id": "he-066",
+          "text": "идти"
+        },
+        {
+          "id": "he-068",
+          "text": "возвращаться"
+        }
+      ]
+    },
+    {
+      "id": "he-502",
+      "prompt": "לאן",
+      "tier": 1,
+      "correct_option_index": 0,
+      "options": [
+        {
+          "id": "he-502",
+          "text": "куда"
+        },
+        {
+          "id": "he-019",
+          "text": "где"
+        },
+        {
+          "id": "he-020",
+          "text": "когда"
+        }
+      ]
+    },
+    {
+      "id": "he-503",
+      "prompt": "אבוד",
+      "tier": 3,
+      "correct_option_index": 0,
+      "options": [
+        {
+          "id": "he-503",
+          "text": "потерянный; затерянный"
+        },
+        {
+          "id": "he-276",
+          "text": "старый"
+        },
+        {
+          "id": "he-290",
+          "text": "чистый"
+        }
+      ]
+    },
+    {
+      "id": "he-504",
+      "prompt": "מפה",
+      "tier": 2,
+      "correct_option_index": 0,
+      "options": [
+        {
+          "id": "he-504",
+          "text": "карта (местности)"
+        },
+        {
+          "id": "he-168",
+          "text": "книга"
+        },
+        {
+          "id": "he-178",
+          "text": "бумага"
+        }
+      ]
+    },
+    {
+      "id": "he-505",
+      "prompt": "חלום",
+      "tier": 2,
+      "correct_option_index": 0,
+      "options": [
+        {
+          "id": "he-505",
+          "text": "сон; мечта"
+        },
+        {
+          "id": "he-228",
+          "text": "проблема"
+        },
+        {
+          "id": "he-475",
+          "text": "цель"
+        }
+      ]
+    },
+    {
+      "id": "he-506",
+      "prompt": "חורבה",
+      "tier": 4,
+      "correct_option_index": 0,
+      "options": [
+        {
+          "id": "he-506",
+          "text": "руина; развалина"
+        },
+        {
+          "id": "he-213",
+          "text": "страна; государство"
+        },
+        {
+          "id": "he-216",
+          "text": "магазин"
+        }
+      ]
+    },
+    {
+      "id": "he-507",
+      "prompt": "להוביל",
+      "tier": 4,
+      "correct_option_index": 0,
+      "options": [
+        {
+          "id": "he-507",
+          "text": "вести; направлять"
+        },
+        {
+          "id": "he-068",
+          "text": "возвращаться"
+        },
+        {
+          "id": "he-072",
+          "text": "слышать"
+        }
+      ]
+    },
+    {
+      "id": "he-508",
+      "prompt": "כאן",
+      "tier": 1,
+      "correct_option_index": 0,
+      "options": [
+        {
+          "id": "he-508",
+          "text": "здесь; тут"
+        },
+        {
+          "id": "he-050",
+          "text": "там"
+        },
+        {
+          "id": "he-057",
+          "text": "сейчас"
+        }
+      ]
+    },
+    {
+      "id": "he-509",
+      "prompt": "לומר",
+      "tier": 2,
+      "correct_option_index": 0,
+      "options": [
+        {
+          "id": "he-509",
+          "text": "сказать; говорить"
+        },
+        {
+          "id": "he-071",
+          "text": "видеть"
+        },
+        {
+          "id": "he-072",
+          "text": "слышать"
+        }
+      ]
+    },
+    {
+      "id": "he-510",
+      "prompt": "דווקא",
+      "tier": 4,
+      "correct_option_index": 0,
+      "options": [
+        {
+          "id": "he-510",
+          "text": "именно; как раз"
+        },
+        {
+          "id": "he-055",
+          "text": "всегда"
+        },
+        {
+          "id": "he-056",
+          "text": "иногда"
+        }
+      ]
+    },
+    {
+      "id": "he-511",
+      "prompt": "קול",
+      "tier": 2,
+      "correct_option_index": 0,
+      "options": [
+        {
+          "id": "he-511",
+          "text": "голос; звук"
+        },
+        {
+          "id": "he-236",
+          "text": "язык"
+        },
+        {
+          "id": "he-240",
+          "text": "вопрос"
+        }
+      ]
+    },
+    {
+      "id": "he-512",
+      "prompt": "כל",
+      "tier": 1,
+      "correct_option_index": 0,
+      "options": [
+        {
+          "id": "he-512",
+          "text": "весь; каждый"
+        },
+        {
+          "id": "he-052",
+          "text": "только"
+        },
+        {
+          "id": "he-056",
+          "text": "иногда"
+        }
+      ]
+    },
+    {
+      "id": "he-513",
+      "prompt": "סיפור",
+      "tier": 2,
+      "correct_option_index": 0,
+      "options": [
+        {
+          "id": "he-513",
+          "text": "рассказ; история"
+        },
+        {
+          "id": "he-240",
+          "text": "вопрос"
+        },
+        {
+          "id": "he-431",
+          "text": "сообщение; уведомление"
+        }
+      ]
+    },
+    {
+      "id": "he-514",
+      "prompt": "מעט",
+      "tier": 2,
+      "correct_option_index": 0,
+      "options": [
+        {
+          "id": "he-514",
+          "text": "немного; мало"
+        },
+        {
+          "id": "he-055",
+          "text": "всегда"
+        },
+        {
+          "id": "he-057",
+          "text": "сейчас"
+        }
+      ]
+    },
+    {
+      "id": "he-515",
+      "prompt": "לספר",
+      "tier": 2,
+      "correct_option_index": 0,
+      "options": [
+        {
+          "id": "he-515",
+          "text": "рассказывать"
+        },
+        {
+          "id": "he-075",
+          "text": "спрашивать"
+        },
+        {
+          "id": "he-076",
+          "text": "отвечать"
+        }
+      ]
+    },
+    {
+      "id": "he-516",
+      "prompt": "יותר",
+      "tier": 1,
+      "correct_option_index": 0,
+      "options": [
+        {
+          "id": "he-516",
+          "text": "больше; более"
+        },
+        {
+          "id": "he-052",
+          "text": "только"
+        },
+        {
+          "id": "he-056",
+          "text": "иногда"
+        }
+      ]
+    },
+    {
+      "id": "he-517",
+      "prompt": "לבד",
+      "tier": 2,
+      "correct_option_index": 0,
+      "options": [
+        {
+          "id": "he-517",
+          "text": "один; в одиночестве"
+        },
+        {
+          "id": "he-050",
+          "text": "там"
+        },
+        {
+          "id": "he-057",
+          "text": "сейчас"
+        }
+      ]
+    },
+    {
+      "id": "he-518",
+      "prompt": "מדבר",
+      "tier": 3,
+      "correct_option_index": 0,
+      "options": [
+        {
+          "id": "he-518",
+          "text": "пустыня"
+        },
+        {
+          "id": "he-212",
+          "text": "город"
+        },
+        {
+          "id": "he-237",
+          "text": "море"
+        }
+      ]
+    },
+    {
+      "id": "he-519",
+      "prompt": "סוחר",
+      "tier": 4,
+      "correct_option_index": 0,
+      "options": [
+        {
+          "id": "he-519",
+          "text": "торговец"
+        },
+        {
+          "id": "he-149",
+          "text": "врач"
+        },
+        {
+          "id": "he-426",
+          "text": "электрик"
+        }
+      ]
+    },
+    {
+      "id": "he-520",
+      "prompt": "שיירה",
+      "tier": 4,
+      "correct_option_index": 0,
+      "options": [
+        {
+          "id": "he-520",
+          "text": "караван; колонна"
+        },
+        {
+          "id": "he-224",
+          "text": "поезд"
+        },
+        {
+          "id": "he-339",
+          "text": "такси"
+        }
+      ]
+    },
+    {
+      "id": "he-521",
+      "prompt": "סופה",
+      "tier": 4,
+      "correct_option_index": 0,
+      "options": [
+        {
+          "id": "he-521",
+          "text": "буря; шторм"
+        },
+        {
+          "id": "he-329",
+          "text": "жар; повышенная температура"
+        },
+        {
+          "id": "he-150",
+          "text": "боль"
+        }
+      ]
+    },
+    {
+      "id": "he-522",
+      "prompt": "למות",
+      "tier": 3,
+      "correct_option_index": 0,
+      "options": [
+        {
+          "id": "he-522",
+          "text": "умирать; умереть"
+        },
+        {
+          "id": "he-114",
+          "text": "жить; быть живым"
+        },
+        {
+          "id": "he-117",
+          "text": "чувствовать"
+        }
+      ]
+    },
+    {
+      "id": "he-523",
+      "prompt": "להסתתר",
+      "tier": 4,
+      "correct_option_index": 0,
+      "options": [
+        {
+          "id": "he-523",
+          "text": "прятаться; укрываться"
+        },
+        {
+          "id": "he-068",
+          "text": "возвращаться"
+        },
+        {
+          "id": "he-084",
+          "text": "вставать"
+        }
+      ]
+    },
+    {
+      "id": "he-524",
+      "prompt": "ארוך",
+      "tier": 2,
+      "correct_option_index": 0,
+      "options": [
+        {
+          "id": "he-524",
+          "text": "длинный"
+        },
+        {
+          "id": "he-275",
+          "text": "новый"
+        },
+        {
+          "id": "he-284",
+          "text": "дорогой"
         }
       ]
     }
