@@ -124,7 +124,7 @@ class AppNavigationRegressionTest {
             compose.onNodeWithText("Мой путь в иврите").assertExists()
             compose.onNodeWithText("Сложность 2 из 6").assertExists()
             compose.onNodeWithContentDescription("Прогресс до следующей главы").assertExists()
-            compose.onNodeWithText("Продолжить обучение").assertExists()
+            compose.onNodeWithTag("journey-start").assertExists()
             compose.onNodeWithText("Самостоятельное обучение по категориям").performScrollTo().performClick()
             compose.waitUntil(10_000) { compose.onAllNodesWithText("Категории слов").fetchSemanticsNodes().isNotEmpty() }
             compose.onNodeWithText("Категории слов").assertIsDisplayed()
@@ -140,9 +140,11 @@ class AppNavigationRegressionTest {
             compose.onNodeWithText("Назад").performClick()
             compose.onNodeWithText("Мой прогресс").assertExists()
             compose.onNodeWithText("Настройки").performClick()
-            compose.onNodeWithText("Тёмная").performClick()
+            compose.onNodeWithText("Светлая").assertDoesNotExist()
+            compose.onNodeWithText("Тёмная").assertDoesNotExist()
+            compose.onNodeWithText("Системная").assertDoesNotExist()
             compose.runOnIdle { assertEquals(2, prefs.getInt("theme", 0)) }
-            compose.onNodeWithText("Обучение").performClick()
+            compose.onNode(hasText("Обучение") and isSelectable()).performClick()
             compose.waitUntil(30_000) { compose.onAllNodesWithText("Подробнее  ›").fetchSemanticsNodes().isNotEmpty() }
             assertEquals(2, store.read().size)
         }

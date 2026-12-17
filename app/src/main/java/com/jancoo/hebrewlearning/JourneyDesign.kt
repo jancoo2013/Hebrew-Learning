@@ -115,12 +115,12 @@ internal fun JourneyChapterScale(chapter: ChapterProgress?) {
  * Never overlay a scrim, retouch, or redraw the stone path or its lights.
  */
 @Composable
-internal fun JourneyScene(onWords: () -> Unit, startEnabled: Boolean = true) {
+internal fun JourneyScene(onWords: () -> Unit, startEnabled: Boolean = true, dictionaryAction: Boolean = false) {
     val dark = referenceDark()
     val fontScale = LocalDensity.current.fontScale
     BoxWithConstraints(Modifier.fillMaxWidth()) {
         if (!dark || fontScale > 1.15f || maxWidth < 280.dp) {
-            LegacyJourneyScene(onWords, startEnabled)
+            LegacyJourneyScene(onWords, startEnabled, dictionaryAction)
         } else {
             val w = maxWidth
             val h = w * (845f / 941f)
@@ -131,12 +131,12 @@ internal fun JourneyScene(onWords: () -> Unit, startEnabled: Boolean = true) {
                     Modifier.offset(x = w * .50f, y = h * .015f).width(w * .46f).height(h * .33f))
                 ArtworkStage("Фразы", "Скоро в следующих версиях",
                     Modifier.offset(x = w * .19f, y = h * .31f).width(w * .45f).height(h * .31f))
-                ArtworkStage("Слова", "Активный этап",
-                    Modifier.offset(x = w * .075f, y = h * .62f).width(w * .40f).height(h * .33f))
-                // The approved illustration is unchanged. The live control floats beside the
-                // word cards, above the blue bowl, without covering any stage labels.
-                JourneyStartButton(onWords, startEnabled,
-                    Modifier.offset(x = w * .43f, y = h * .645f).width(w * .53f))
+                ArtworkStage("Слова", if (dictionaryAction) "Открыть изученные слова" else "Активный этап",
+                    Modifier.offset(x = w * .075f, y = h * .62f).width(w * .40f).height(h * .33f),
+                    if (dictionaryAction) onWords else null)
+                // Preserve the approved art and place the compact control beside the cards.
+                if (!dictionaryAction) JourneyStartButton(onWords, startEnabled,
+                    Modifier.offset(x = w * .47f, y = h * .645f).width(w * .32f))
             }
         }
     }
@@ -145,7 +145,7 @@ internal fun JourneyScene(onWords: () -> Unit, startEnabled: Boolean = true) {
 /** Accessible fallback for the statistics route, never a lesson launch. */
 @Composable
 internal fun ProgressJourneyScene(onWords: () -> Unit) {
-    LegacyJourneyScene(onWords, startEnabled = false, dictionaryAction = true)
+    JourneyScene(onWords, startEnabled = false, dictionaryAction = true)
 }
 
 /** The only primary learning action, with the stage-one cyan accent and shared theme. */
@@ -164,7 +164,7 @@ private fun JourneyStartButton(onClick: () -> Unit, enabled: Boolean, modifier: 
         colors = if (dark && enabled) ButtonDefaults.buttonColors(containerColor = Color.Transparent, contentColor = Color.White)
             else ButtonDefaults.buttonColors(),
         contentPadding = PaddingValues(horizontal = 8.dp, vertical = 6.dp)) {
-        Text("Продолжить обучение", style = MaterialTheme.typography.labelLarge,
+        Text("Обучение", style = MaterialTheme.typography.labelLarge,
             textAlign = TextAlign.Center, fontWeight = FontWeight.Bold)
     }
 }
@@ -213,7 +213,7 @@ private fun LegacyJourneyScene(onWords: () -> Unit, startEnabled: Boolean, dicti
                 Modifier.align(Alignment.End).fillMaxWidth(0.77f), null)
             JourneyStage("Фразы", "משפטים", "Скоро в следующих версиях", Color(0xFF85B66A),
                 Modifier.align(Alignment.CenterHorizontally).fillMaxWidth(0.77f), null)
-            if (!dictionaryAction) JourneyStartButton(onWords, startEnabled, Modifier.align(Alignment.Start).fillMaxWidth(.77f))
+            if (!dictionaryAction) JourneyStartButton(onWords, startEnabled, Modifier.align(Alignment.Start).widthIn(min = 96.dp, max = 128.dp))
             JourneyStage("Слова", "מילים", "Активный этап", Color(0xFF63B9DF),
                 Modifier.align(Alignment.Start).fillMaxWidth(0.77f),
                 if (dictionaryAction) onWords else null,

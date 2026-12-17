@@ -12,3 +12,8 @@
 - The control remains disabled until the history is loaded. UI tests wait for an enabled control, then assert real navigation and persisted queue/cursor. Previously a test could click during the interval between preference persistence and UI readiness; the earlier log only establishes a timeout, not its definitive root cause.
 - Both themes: capture original ten application screens plus actual introduction, forward choice, reverse choice and lesson summary. Tests check semantics, bounds, locked stages, persisted answer outcomes and return navigation. Screenshot dimensions and uniqueness are checked in CI; aesthetic review is separate.
 - The capture flow seeds a known queue to isolate UI and persistence, while the planner and real-generated-queue resume have independent tests. No release or APK build.
+
+## Owner-approved minor UI adjustments
+- Compact stage-one button: «Обучение», same navigation and stage position.
+- Progress uses the unchanged ascending home route (without the learning CTA); words below phrases below dialogue. Dictionary action preserved.
+- Production is dark-only; prior theme preferences migrate to dark. No theme chooser. Existing non-production composable theme branches remain for compatibility, not user-selectable. Capture requirement: 14 dark screenshots; other learning tests unchanged.

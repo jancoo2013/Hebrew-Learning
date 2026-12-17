@@ -54,7 +54,6 @@ class ReferenceScreensCaptureTest {
     }
 
     @Test fun actualWelcomeAndPlacementScreens() = captureWelcome(2, "")
-    @Test fun actualLightWelcomeAndPlacementScreens() = captureWelcome(1, "light-")
 
     private fun captureWelcome(theme: Int, prefix: String) {
         val context = RuntimeEnvironment.getApplication()
@@ -73,7 +72,6 @@ class ReferenceScreensCaptureTest {
     }
 
     @Test fun actualHomeLearningProgressDictionarySettingsScreens() = captureMainScreens(2, "")
-    @Test fun actualLightHomeLearningProgressDictionarySettingsScreens() = captureMainScreens(1, "light-")
 
     private fun captureMainScreens(theme: Int, prefix: String) {
         val context = RuntimeEnvironment.getApplication()
@@ -86,7 +84,7 @@ class ReferenceScreensCaptureTest {
             compose.waitUntil(30_000) {
                 compose.onAllNodes(hasTestTag("journey-start") and isEnabled()).fetchSemanticsNodes().size == 1
             }
-            compose.onAllNodesWithText("Продолжить обучение").assertCountEquals(1)
+            compose.onAllNodes(hasTestTag("journey-start") and hasText("Обучение")).assertCountEquals(1)
             compose.onNodeWithTag("journey-start").assertIsEnabled()
             screenshot(scenario, prefix + "03-home")
             compose.onNodeWithContentDescription("Ручная регулировка сложности").assertIsDisplayed().performClick()
@@ -147,13 +145,13 @@ class ReferenceScreensCaptureTest {
             waitFor("Пример")
             screenshot(scenario, prefix + "08-word-detail")
             compose.onNode(hasText("Настройки") and isSelectable()).performClick()
-            waitFor("Тёмная")
+            waitFor("Звук и озвучка")
+            compose.onNodeWithText("Светлая").assertDoesNotExist()
             screenshot(scenario, prefix + "10-settings")
         }
     }
 
     @Test fun actualDarkPersonalLessonFlow() = capturePersonal(2, "")
-    @Test fun actualLightPersonalLessonFlow() = capturePersonal(1, "light-")
 
     private fun capturePersonal(theme: Int, prefix: String) {
         val context = RuntimeEnvironment.getApplication()
@@ -195,7 +193,7 @@ class ReferenceScreensCaptureTest {
             assertEquals(com.jancoo.hebrewlearning.adaptive.Prompt.REVERSE_CHOICE, evidence[1].prompt)
             assertEquals(3, prefs.getInt("personal_cursor_v1", 0))
             compose.onNodeWithText("Вернуться к обучению").performScrollTo().performClick()
-            waitFor("Продолжить обучение")
+            compose.waitUntil(30_000) { compose.onAllNodesWithTag("journey-start").fetchSemanticsNodes().size == 1 }
             assertFalse(prefs.contains("personal_queue_v1"))
         }
     }

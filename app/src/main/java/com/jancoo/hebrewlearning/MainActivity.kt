@@ -5,6 +5,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.activity.SystemBarStyle
 import androidx.compose.foundation.background
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.selection.selectable
@@ -12,7 +13,6 @@ import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.ui.draw.alpha
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -53,17 +53,16 @@ class MainActivity : ComponentActivity() {
     override fun onStop() { speech.setForeground(false); super.onStop() }
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
+        enableEdgeToEdge(
+            statusBarStyle = SystemBarStyle.dark(android.graphics.Color.TRANSPARENT),
+            navigationBarStyle = SystemBarStyle.dark(android.graphics.Color.TRANSPARENT)
+        )
+        // Migrate previous system/light preferences without touching learning history.
+        getSharedPreferences("heb_ui", MODE_PRIVATE).edit().putInt("theme", 2).apply()
         val repository = CatalogRepository(applicationContext.assets::open)
         setContent {
-            val preferences = remember { getSharedPreferences("heb_ui", MODE_PRIVATE) }
-            var theme by rememberSaveable { mutableIntStateOf(preferences.getInt("theme", 0).coerceIn(0, 2)) }
-            val dark = when (theme) { 1 -> false; 2 -> true; else -> isSystemInDarkTheme() }
-            val colors = appColorScheme(dark)
-            MaterialTheme(colorScheme = colors) {
-                HebrewLearningApp(repository, speech, { lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED) }, theme) {
-                    theme = it; preferences.edit().putInt("theme", it).apply()
-                }
+            MaterialTheme(colorScheme = appColorScheme(true)) {
+                HebrewLearningApp(repository, speech, { lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED) }, 2) {}
             }
         }
     }
@@ -249,7 +248,7 @@ internal fun HebrewLearningApp(repository: CatalogRepository, speech: SpeechAtte
             destinationState.SaveableStateProvider(destination.name) {
                 when {
                     diagnosticsOpen -> SpeechDiagnosticScreen(speech, canRecord) { back() }
-                    destination == Destination.Settings -> SettingsContent(theme, setTheme,
+                    destination == Destination.Settings -> SettingsContent(
                         openDiagnostics = { diagnosticsOpen = true },
                         onRetest = if (!prefs.getBoolean("placement_v2_complete", false)) ({
                             speech.cancel()
@@ -462,24 +461,8 @@ internal fun DictionaryList(catalog: Catalog, learnedIds: Set<String>, onOpen: (
 }
 
 @Composable
-private fun SettingsContent(theme: Int, setTheme: (Int) -> Unit, openDiagnostics: () -> Unit, onRetest: (() -> Unit)?) {
+private fun SettingsContent(openDiagnostics: () -> Unit, onRetest: (() -> Unit)?) {
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            Text("☾  Тема оформления", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
-            Text("Выбери удобную тему", color = MaterialTheme.colorScheme.onSurfaceVariant)
-            listOf("Системная", "Светлая", "Тёмная").forEachIndexed { index, label ->
-                val selected = theme == index
-                val shape = RoundedCornerShape(13.dp)
-                Row(Modifier.fillMaxWidth().heightIn(min = 52.dp).clip(shape)
-                    .background(if (selected) Brush.verticalGradient(listOf(MaterialTheme.colorScheme.primaryContainer, MaterialTheme.colorScheme.surface)) else referenceSurfaceBrush())
-                    .border(1.dp, if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline.copy(alpha = .5f), shape)
-                    .clickable(role = Role.RadioButton) { setTheme(index) }.padding(horizontal = 8.dp),
-                    verticalAlignment = Alignment.CenterVertically) {
-                    RadioButton(selected = selected, onClick = null, modifier = Modifier.padding(horizontal = 8.dp))
-                    Text(label, fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal)
-                }
-            }
-        }
         val placementPrefs = LocalContext.current.getSharedPreferences("heb_ui", android.content.Context.MODE_PRIVATE)
         if (placementPrefs.getBoolean("placement_v2_complete", false)) DesignPanel {
             Text("Начальная проверка словаря", fontWeight = FontWeight.Bold)

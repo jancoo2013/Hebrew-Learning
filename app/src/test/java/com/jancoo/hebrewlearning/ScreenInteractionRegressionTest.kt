@@ -117,13 +117,13 @@ class ScreenInteractionRegressionTest {
         compose.onNodeWithText("Живой диалог").assertHasNoClickAction()
         compose.onNodeWithText("Фразы").assertHasNoClickAction()
         compose.onNodeWithText("Слова").assertHasNoClickAction()
-        compose.onAllNodesWithText("Продолжить обучение").assertCountEquals(1)
+        compose.onAllNodes(hasTestTag("journey-start") and hasText("Обучение")).assertCountEquals(1)
         compose.onNodeWithTag("journey-start").assertIsEnabled().assertIsDisplayed().performClick()
         compose.runOnIdle { assertEquals(1, clicks); chapter = com.jancoo.hebrewlearning.adaptive.ChapterProgress(2, 64); dark = false }
         compose.onNodeWithText("64%").assertExists()
         compose.onNodeWithText("Фразы").assertHasNoClickAction()
         compose.onNodeWithText("Слова").assertHasNoClickAction()
-        compose.onAllNodesWithText("Продолжить обучение").assertCountEquals(1)
+        compose.onAllNodes(hasTestTag("journey-start") and hasText("Обучение")).assertCountEquals(1)
         compose.onNodeWithTag("journey-start").assertIsEnabled().performClick()
         compose.runOnIdle { assertEquals(2, clicks) }
     }
@@ -153,7 +153,8 @@ class ScreenInteractionRegressionTest {
             assertTrue("Button must remain in route bounds", button.left >= route.left - 1 &&
                 button.right <= route.right + 1 && button.top >= route.top && button.bottom <= route.bottom + 1)
             assertTrue("Button must sit above the active bowl", button.center.y < words.center.y)
-            compose.onAllNodesWithText("Продолжить обучение").assertCountEquals(1)
+            assertTrue("Button must be compact", button.width <= route.width * .49f)
+            compose.onAllNodes(hasTestTag("journey-start") and hasText("Обучение")).assertCountEquals(1)
             compose.onNodeWithText("Фразы").assertHasNoClickAction()
             compose.onNodeWithText("Живой диалог").assertHasNoClickAction()
             start.performClick()
@@ -172,8 +173,13 @@ class ScreenInteractionRegressionTest {
         for (theme in listOf(true, false)) {
             compose.runOnIdle { dark = theme }
             compose.onNodeWithTag("journey-start").assertDoesNotExist()
-            compose.onNodeWithText("Продолжить обучение").assertDoesNotExist()
-            compose.onNodeWithContentDescription("Открыть изученные слова").assertHasClickAction().performClick()
+            compose.onNodeWithText("Обучение").assertDoesNotExist()
+            val words = compose.onNodeWithContentDescription("Открыть изученные слова")
+            val phrases = compose.onNodeWithText("Фразы")
+            val dialogue = compose.onNodeWithText("Живой диалог")
+            assertTrue(words.fetchSemanticsNode().boundsInRoot.center.y > phrases.fetchSemanticsNode().boundsInRoot.center.y)
+            assertTrue(phrases.fetchSemanticsNode().boundsInRoot.center.y > dialogue.fetchSemanticsNode().boundsInRoot.center.y)
+            words.assertHasClickAction().performClick()
         }
         compose.runOnIdle { assertEquals(2, clicks) }
     }

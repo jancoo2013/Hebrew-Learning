@@ -190,22 +190,6 @@ internal fun WelcomeScreen(initialName: String, onContinue: (String) -> Unit) {
 
 @Composable
 internal fun ReferenceProgressRoute(onWords: () -> Unit) {
-    if (!referenceDark() || LocalDensity.current.fontScale > 1.15f) {
-        ProgressJourneyScene(onWords)
-        return
-    }
-    BoxWithConstraints(Modifier.fillMaxWidth()) {
-        val w = maxWidth
-        val h = w * (290f / 312f)
-        Box(Modifier.fillMaxWidth().height(h)) {
-            Image(painterResource(R.drawable.heb_r8_progress), null, Modifier.matchParentSize(),
-                contentScale = ContentScale.FillBounds)
-            ArtworkStage("Слова (א)", "Открыть изученные слова",
-                Modifier.offset(x = w * .16f, y = h * .045f).width(w * .78f).height(h * .24f), onWords)
-            ArtworkStage("Фразы", "Скоро",
-                Modifier.offset(x = w * .16f, y = h * .40f).width(w * .76f).height(h * .21f))
-            ArtworkStage("Диалог", "Скоро",
-                Modifier.offset(x = w * .16f, y = h * .73f).width(w * .78f).height(h * .24f))
-        }
-    }
+    // Same ascending route as Learning; the bottom stage opens the dictionary.
+    ProgressJourneyScene(onWords)
 }
