@@ -2,7 +2,7 @@ package com.jancoo.hebrewlearning
 
 import android.content.Context
 import android.graphics.Bitmap
-import androidx.compose.ui.graphics.asAndroidBitmap
+import android.graphics.Canvas
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createEmptyComposeRule
 import androidx.test.core.app.ActivityScenario
@@ -20,35 +20,49 @@ import org.robolectric.annotation.GraphicsMode
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34], qualifiers = "w393dp-h820dp-xxhdpi")
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@OptIn(ExperimentalTestApi::class)
 class ReferenceScreensCaptureTest {
     @get:Rule val compose = createEmptyComposeRule()
 
     private fun waitFor(text: String) {
-        compose.waitUntil(30_000) { compose.onAllNodesWithText(text).fetchSemanticsNodes().isNotEmpty() }
+        try {
+            compose.waitUntil(30_000) { compose.onAllNodesWithText(text).fetchSemanticsNodes().isNotEmpty() }
+        } catch (e: Exception) {
+            throw AssertionError("Expected actual screen containing: " + text + "\n" + compose.onRoot().printToString(), e)
+        }
     }
 
-    private fun screenshot(name: String) {
+    private fun screenshot(scenario: ActivityScenario<MainActivity>, name: String) {
         compose.waitForIdle()
-        val bitmap = compose.onRoot().captureToImage().asAndroidBitmap()
+        // PixelCopy-based Compose capture timed out under Robolectric in R7.
+        // Draw the actual measured activity view hierarchy on the UI thread.
+        var captured: Bitmap? = null
+        scenario.onActivity { activity ->
+            val view = activity.window.decorView
+            check(view.width > 0 && view.height > 0) { "Activity view is not laid out" }
+            val bitmap = Bitmap.createBitmap(view.width, view.height, Bitmap.Config.ARGB_8888)
+            view.draw(Canvas(bitmap))
+            captured = bitmap
+        }
+        val bitmap = checkNotNull(captured)
         assertTrue("Rendered screenshot is empty", bitmap.width > 0 && bitmap.height > 0)
         val directory = File(checkNotNull(System.getProperty("referenceScreensDir")))
         check(directory.mkdirs() || directory.isDirectory)
         val target = File(directory, name + ".png")
         target.outputStream().use { assertTrue(bitmap.compress(Bitmap.CompressFormat.PNG, 100, it)) }
         assertTrue(target.length() > 1024)
+        bitmap.recycle()
     }
 
     @Test fun actualWelcomeAndPlacementScreens() {
         val context = RuntimeEnvironment.getApplication()
         val prefs = context.getSharedPreferences("heb_ui", Context.MODE_PRIVATE)
         assertTrue(prefs.edit().clear().putInt("theme", 2).putString("learner_name", "Ученик").commit())
-        ActivityScenario.launch(MainActivity::class.java).use {
+        ActivityScenario.launch(MainActivity::class.java).use { scenario ->
             waitFor("Добро пожаловать!")
-            screenshot("01-welcome")
+            screenshot(scenario, "01-welcome")
             compose.onNodeWithText("Начать").performScrollTo().performClick()
             waitFor("Какой у тебя уровень иврита?")
-            screenshot("02-placement")
+            screenshot(scenario, "02-placement")
             assertTrue(prefs.getBoolean("welcome_complete", false))
             assertEquals("Ученик", prefs.getString("learner_name", null))
             assertFalse(prefs.getBoolean("placement_complete", false))
@@ -61,37 +75,55 @@ class ReferenceScreensCaptureTest {
         assertTrue(prefs.edit().clear().putBoolean("placement_complete", true).putInt("placement_band", 2)
             .putInt("theme", 2).putLong("viewed_he-196", 1L)
             .putString("study_queue_food_drink", "he-196").putInt("study_pos_food_drink", 0).commit())
-        ActivityScenario.launch(MainActivity::class.java).use {
+        ActivityScenario.launch(MainActivity::class.java).use { scenario ->
             waitFor("Подробнее  ›")
-            screenshot("03-home")
+            screenshot(scenario, "03-home")
             compose.onNodeWithContentDescription("Слова — открыть категории").performScrollTo().performClick()
             waitFor("Категории слов")
             compose.onNodeWithText("Еда и напитки").performScrollTo().performClick()
             waitFor("Показать перевод")
-            screenshot("04-learning")
+            screenshot(scenario, "04-learning")
             compose.onNodeWithText("Назад").performClick()
             waitFor("Подробнее  ›")
             compose.onNodeWithText("Проверка").performClick()
             waitFor("Автоматическая адаптация включена")
-            waitFor("Выбери перевод")
-            screenshot("05-assessment")
-            compose.onNodeWithText("Пропустить").performScrollTo().performClick()
-            waitFor("Скажи на иврите")
-            compose.onNodeWithText("Слово 2 из 10").performScrollTo()
-            screenshot("06-oral-recall")
+            var recognitionCaptured = false
+            var recallCaptured = false
+            // Actual adaptive planner decides order. Do not assume a fixed second question.
+            for (i in 1..10) {
+                waitFor("Слово " + i + " из 10")
+                compose.waitUntil(30_000) {
+                    compose.onAllNodesWithText("Выбери перевод").fetchSemanticsNodes().isNotEmpty() ||
+                        compose.onAllNodesWithText("Скажи на иврите").fetchSemanticsNodes().isNotEmpty()
+                }
+                compose.onNodeWithText("Слово " + i + " из 10").performScrollTo()
+                if (!recognitionCaptured &&
+                    compose.onAllNodesWithText("Выбери перевод").fetchSemanticsNodes().isNotEmpty()) {
+                    screenshot(scenario, "05-assessment")
+                    recognitionCaptured = true
+                }
+                if (!recallCaptured &&
+                    compose.onAllNodesWithText("Скажи на иврите").fetchSemanticsNodes().isNotEmpty()) {
+                    screenshot(scenario, "06-oral-recall")
+                    recallCaptured = true
+                }
+                if (recognitionCaptured && recallCaptured) break
+                compose.onNodeWithText("Пропустить").performScrollTo().performClick()
+            }
+            assertTrue("Both real assessment modes must be rendered", recognitionCaptured && recallCaptured)
             compose.onNode(hasText("Прогресс") and isSelectable()).performClick()
             waitFor("Мой прогресс")
-            screenshot("09-progress")
+            screenshot(scenario, "09-progress")
             compose.onNodeWithContentDescription("Открыть изученные слова").performScrollTo().performClick()
             waitFor("Словарь иврита")
             waitFor("яблоко")
-            screenshot("07-dictionary")
+            screenshot(scenario, "07-dictionary")
             compose.onNodeWithText("яблоко").performScrollTo().performClick()
             waitFor("Пример")
-            screenshot("08-word-detail")
+            screenshot(scenario, "08-word-detail")
             compose.onNode(hasText("Настройки") and isSelectable()).performClick()
             waitFor("Тёмная")
-            screenshot("10-settings")
+            screenshot(scenario, "10-settings")
         }
     }
 }
