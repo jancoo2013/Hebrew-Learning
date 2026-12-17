@@ -1,4 +1,4 @@
-name: HEB Placement V2 tests and verified APK
+name: HEB Placement V2 and story vocabulary — verified APK
 on:
   push:
     branches: [ci/heb-05c-build]
@@ -17,7 +17,7 @@ jobs:
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
-          ref: 3cf437edc5a3001c44005399b871706c669bb0ab
+          ref: a36aee8994705bd1d3428c11423f15906182d0e1
           persist-credentials: false
           path: source
       - name: Verify exact published source
@@ -25,8 +25,8 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          test "$(git -C source rev-parse HEAD)" = 3cf437edc5a3001c44005399b871706c669bb0ab
-          test "$(git -C source rev-parse 'HEAD^{tree}')" = fc76ab972daad60cbe4fa9a3a13729b37f7822ee
+          test "$(git -C source rev-parse HEAD)" = a36aee8994705bd1d3428c11423f15906182d0e1
+          test "$(git -C source rev-parse 'HEAD^{tree}')" = fe8f2c70e4e0e2f5047b7fed91d4757d7251cf37
           test -z "$(git -C source status --porcelain)"
           mkdir -p "$RUNNER_TEMP/heb-output"
           git -C source rev-parse HEAD > "$RUNNER_TEMP/heb-output/SOURCE-COMMIT.txt"
@@ -100,7 +100,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          apk="$RUNNER_TEMP/heb-output/HEB-Placement-V2-debug.apk"
+          apk="$RUNNER_TEMP/heb-output/HEB-Placement-V2-524-debug.apk"
           cp source/app/build/outputs/apk/debug/app-debug.apk "$apk"
           tools="$ANDROID_HOME/build-tools/35.0.0"
           "$tools/apksigner" verify --verbose "$apk"
@@ -116,23 +116,23 @@ jobs:
               names = z.namelist()
               import json
               difficulty = json.loads(z.read('assets/hebrew-word-difficulty-500.json'))
-              assert len(difficulty['entries']) == 500
+              assert len(difficulty['entries']) == 524
               vocabulary = json.loads(z.read('assets/hebrew-core-500.json'))
-              assert len(vocabulary['entries']) == 500
-              assert {e['id'] for e in vocabulary['entries']} == {f'he-{i:03d}' for i in range(1,501)}
-              assert {e['id'] for e in difficulty['entries']} == {f'he-{i:03d}' for i in range(1,501)}
+              assert len(vocabulary['entries']) == 524
+              assert {e['id'] for e in vocabulary['entries']} == {f'he-{i:03d}' for i in range(1,525)}
+              assert {e['id'] for e in difficulty['entries']} == {f'he-{i:03d}' for i in range(1,525)}
               assert all(type(e['band']) is int and 1 <= e['band'] <= 6 for e in difficulty['entries'])
               assert 'assets/models/zipformer/encoder.int8.onnx' in names
               assert 'lib/arm64-v8a/libheb_zipformer.so' in names
               assert not any(n.startswith('assets/models/whisper/') or n.endswith('libheb_whisper.so') for n in names)
           PY
           cd "$RUNNER_TEMP/heb-output"
-          sha256sum HEB-Placement-V2-debug.apk > SHA256SUMS.txt
+          sha256sum HEB-Placement-V2-524-debug.apk > SHA256SUMS.txt
       - name: Upload verified APK and source identity
         if: steps.source.outputs.ready == 'true'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: HEB-Placement-V2-apk
+          name: HEB-Placement-V2-524-apk
           path: ${{ runner.temp }}/heb-output/
           if-no-files-found: error
           retention-days: 7
@@ -141,7 +141,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: HEB-Placement-V2-reports
+          name: HEB-Placement-V2-524-reports
           path: |
             source/app/build/test-results/
             source/app/build/reports/
