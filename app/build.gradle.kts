@@ -188,6 +188,9 @@ androidComponents {
             test.systemProperty("robolectric.dependency.repo.url", "https://maven-central.storage-download.googleapis.com/maven2/")
             test.systemProperty("speechFixturesDir", speechFixtures.asFile.absolutePath)
             test.systemProperty("catalogAssetsDir", catalogDirectory.get().asFile.absolutePath)
+            val expandedVocabulary = rootProject.layout.projectDirectory.file("data/hebrew-core-500.json")
+            test.inputs.file(expandedVocabulary)
+            test.systemProperty("expandedVocabularyFile", expandedVocabulary.asFile.absolutePath)
             test.systemProperty("referenceScreensDir", layout.buildDirectory.dir("reports/reference-screens").get().asFile.absolutePath)
         }
     }
