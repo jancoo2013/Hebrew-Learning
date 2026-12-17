@@ -98,6 +98,7 @@ private fun HebrewLearningApp(repository: CatalogRepository, speech: SpeechAttem
     // Completion in SQLite is authoritative for new placements. Existing completed
     // installations retain their original level and history, without invented answers.
     var placed by rememberSaveable { mutableStateOf(prefs.getBoolean("placement_complete", false)) }
+    var welcomeDone by rememberSaveable { mutableStateOf(prefs.getBoolean("welcome_complete", false)) }
     val progressStore = remember(context.applicationContext) { ProgressStore(context.applicationContext) }
     var placementChecked by remember { mutableStateOf(false) }
     var placementError by remember { mutableStateOf(false) }
@@ -164,7 +165,9 @@ private fun HebrewLearningApp(repository: CatalogRepository, speech: SpeechAttem
                         Text(if (placementPending != null) "Сохраняем результаты…" else "Проверяем сохранённые данные…")
                     }
                     else -> when (val current = state) {
-                        is CatalogState.Ready -> PlacementScreen(current.catalog.entries, current.catalog.difficultyBands) { level, wordNumbers, results ->
+                        is CatalogState.Ready -> if (!welcomeDone) WelcomeScreen(prefs.getString("learner_name", "").orEmpty()) { name ->
+                            if (prefs.edit().putString("learner_name", name).putBoolean("welcome_complete", true).commit()) welcomeDone = true
+                        } else PlacementScreen(current.catalog.entries, current.catalog.difficultyBands) { level, wordNumbers, results ->
                             if (placementPending == null) {
                                 placementAt = System.currentTimeMillis()
                                 placementPending = intArrayOf(level) + wordNumbers + results
@@ -185,7 +188,11 @@ private fun HebrewLearningApp(repository: CatalogRepository, speech: SpeechAttem
             if (!learningHome) TopAppBar(title = {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                     Icon(painterResource(destination.icon), null, tint = Color.Unspecified, modifier = Modifier.size(30.dp))
-                    Text(if (destination == Destination.Dictionary && dictionaryOpen) "Словарь" else stringResource(destination.label), fontWeight = FontWeight.Bold)
+                    Text(when {
+                        diagnosticsOpen -> "Свободное распознавание речи"
+                        destination == Destination.Dictionary && dictionaryOpen -> "Словарь"
+                        else -> stringResource(destination.label)
+                    }, fontWeight = FontWeight.Bold)
                 }
             }, navigationIcon = {
                 if (categoryId != null || dictionaryOpen || dictionaryId != null || diagnosticsOpen) TextButton(onClick = { back() }) { Text("Назад") }
@@ -206,6 +213,7 @@ private fun HebrewLearningApp(repository: CatalogRepository, speech: SpeechAttem
     ) { padding ->
         Box(Modifier.fillMaxSize().padding(padding)) {
             if (!learningHome) JerusalemBackdrop(Modifier.matchParentSize())
+            else ReferenceFoliage(Modifier.align(Alignment.TopStart))
             destinationState.SaveableStateProvider(destination.name) {
                 when {
                     diagnosticsOpen -> SpeechDiagnosticScreen(speech, canRecord) { back() }
@@ -264,12 +272,12 @@ private fun SquareNavigation(destination: Destination, onSelect: (Destination) -
         shape = shape, color = colors.surface, tonalElevation = 0.dp,
     ) {
         Row(Modifier.fillMaxWidth().navigationBarsPadding().selectableGroup()
-            .padding(horizontal = 6.dp, vertical = 6.dp),
+            .padding(horizontal = 5.dp, vertical = if (dark) 3.dp else 6.dp),
             horizontalArrangement = Arrangement.spacedBy(3.dp)) {
             Destination.entries.forEach { tab ->
                 val selected = destination == tab
                 val accent = Color(tab.accent)
-                Column(Modifier.weight(1f).heightIn(min = 70.dp)
+                Column(Modifier.weight(1f).heightIn(min = if (dark) 60.dp else 70.dp)
                     .clip(RoundedCornerShape(15.dp))
                     .background(if (selected) lerp(colors.surface, accent, if (dark) 0.15f else 0.10f) else Color.Transparent)
                     .selectable(selected = selected, role = Role.Tab, onClick = { onSelect(tab) })
@@ -277,7 +285,7 @@ private fun SquareNavigation(destination: Destination, onSelect: (Destination) -
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     Icon(painterResource(tab.icon), null, tint = Color.Unspecified,
-                        modifier = Modifier.size(41.dp)
+                        modifier = Modifier.size(if (dark) 38.dp else 41.dp)
                             .shadow(if (selected) 6.dp else 2.dp, RoundedCornerShape(11.dp), clip = false,
                                 ambientColor = accent.copy(alpha = if (dark && selected) 0.60f else 0.20f),
                                 spotColor = accent.copy(alpha = if (dark && selected) 0.65f else 0.28f))
@@ -316,7 +324,7 @@ internal fun DictionaryList(catalog: Catalog, learnedIds: Set<String>, onOpen: (
             (selected.isEmpty() || it.categoryId == selected) &&
             (it.hebrew.contains(query.trim(), true) || it.hebrewWithNiqqud.orEmpty().contains(query.trim(), true) || it.translation.contains(query.trim(), true)) }
     }
-    Column(Modifier.fillMaxSize().padding(horizontal = 16.dp, vertical = 6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+    Column(Modifier.fillMaxSize().padding(horizontal = 10.dp, vertical = 5.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
         DesignPanel {
             Text("Словарь иврита", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -350,16 +358,16 @@ internal fun DictionaryList(catalog: Catalog, learnedIds: Set<String>, onOpen: (
             if (!allWords) TextButton(onClick = { allWords = true; query = ""; selected = "" }) { Text("Открыть все слова") }
             else TextButton(onClick = { query = ""; selected = "" }) { Text("Очистить поиск") }
         }
-        LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp), contentPadding = PaddingValues(top = 4.dp, bottom = 12.dp)) {
+        LazyColumn(verticalArrangement = Arrangement.spacedBy(4.dp), contentPadding = PaddingValues(top = 3.dp, bottom = 12.dp)) {
             items(filtered, key = VocabularyEntry::id) { entry ->
                 val category = catalog.categories.firstOrNull { it.id == entry.categoryId }
                 val shape = RoundedCornerShape(17.dp)
                 val accent = category?.let { Color(it.borderColor) } ?: MaterialTheme.colorScheme.primary
                 val dark = MaterialTheme.colorScheme.background.luminance() < 0.2f
-                Row(Modifier.fillMaxWidth().heightIn(min = 68.dp)
+                Row(Modifier.fillMaxWidth().heightIn(min = 58.dp)
                     .shadow(4.dp, shape, clip = false, spotColor = accent.copy(alpha = 0.34f), ambientColor = accent.copy(alpha = 0.22f))
                     .clip(shape)
-                    .background(Brush.verticalGradient(listOf(lerp(MaterialTheme.colorScheme.surface, accent, if (dark) 0.09f else 0.03f), MaterialTheme.colorScheme.surface)))
+                    .background(referenceSurfaceBrush(accent))
                     .border(1.dp, accent.copy(alpha = if (dark) 0.35f else 0.20f), shape)
                     .clickable(role = Role.Button) { onOpen(entry.id) }
                     .padding(horizontal = 12.dp, vertical = 10.dp),
@@ -380,16 +388,22 @@ internal fun DictionaryList(catalog: Catalog, learnedIds: Set<String>, onOpen: (
                                 "qualities_states" -> R.drawable.heb_cat_qualities_states
                                 else -> R.drawable.ic_dictionary
                             }
-                            Icon(painterResource(iconId), null, tint = Color(0xFF101820), modifier = Modifier.size(24.dp))
+                            val wordArt = cardReferences[entry.id]?.image
+                            if (wordArt != null) androidx.compose.foundation.Image(painterResource(wordArt), null,
+                                Modifier.fillMaxSize(), contentScale = androidx.compose.ui.layout.ContentScale.Crop)
+                            else Icon(painterResource(iconId), null, tint = Color(0xFF101820), modifier = Modifier.size(24.dp))
                         }
                     }
                     Column(Modifier.weight(1f)) {
+                        HebrewText(entry.hebrew, Modifier, 22)
                         Text(entry.translation, fontWeight = FontWeight.SemiBold)
-                        if (category != null) Text(category.title, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        Text(entry.pronunciation, style = MaterialTheme.typography.bodySmall)
                     }
-                    Column(Modifier.widthIn(max = 112.dp), horizontalAlignment = Alignment.End) {
-                        HebrewText(entry.hebrew, Modifier, 23)
-                        Text(entry.pronunciation, style = MaterialTheme.typography.bodySmall, textAlign = TextAlign.End)
+                    Box(Modifier.size(22.dp).clip(CircleShape)
+                        .background(if (entry.id in learnedIds) Color(0xFF4E9829) else Color.Transparent)
+                        .border(1.dp, if (entry.id in learnedIds) Color(0xFFA4E66A) else MaterialTheme.colorScheme.outline, CircleShape),
+                        contentAlignment = Alignment.Center) {
+                        if (entry.id in learnedIds) Text("✓", color = Color.White, fontWeight = FontWeight.Bold)
                     }
                 }
             }
@@ -401,13 +415,14 @@ internal fun DictionaryList(catalog: Catalog, learnedIds: Set<String>, onOpen: (
 private fun SettingsContent(theme: Int, setTheme: (Int) -> Unit, openDiagnostics: () -> Unit) {
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         DesignPanel {
-            Text("Оформление", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+            Text("☾  Оформление", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
             Text("Выбери удобную тему", color = MaterialTheme.colorScheme.onSurfaceVariant)
             listOf("Системная", "Светлая", "Тёмная").forEachIndexed { index, label ->
                 val selected = theme == index
                 val shape = RoundedCornerShape(13.dp)
                 Row(Modifier.fillMaxWidth().heightIn(min = 52.dp).clip(shape)
-                    .background(if (selected) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surfaceVariant)
+                    .background(if (selected) Brush.verticalGradient(listOf(MaterialTheme.colorScheme.primaryContainer, MaterialTheme.colorScheme.surface)) else referenceSurfaceBrush())
+                    .border(1.dp, if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline.copy(alpha = .5f), shape)
                     .clickable(role = Role.RadioButton) { setTheme(index) }.padding(horizontal = 8.dp),
                     verticalAlignment = Alignment.CenterVertically) {
                     RadioButton(selected = selected, onClick = null, modifier = Modifier.padding(horizontal = 8.dp))
@@ -416,7 +431,7 @@ private fun SettingsContent(theme: Int, setTheme: (Int) -> Unit, openDiagnostics
             }
         }
         DesignPanel {
-            Text("Речь", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+            Text("Звук и речь", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
             Row(Modifier.fillMaxWidth().heightIn(min = 56.dp).clip(RoundedCornerShape(13.dp))
                 .clickable(role = Role.Button, onClick = openDiagnostics).padding(vertical = 8.dp),
                 verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {

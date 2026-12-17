@@ -67,8 +67,10 @@ internal fun ProgressSection(catalog: Catalog, dictionaryOpen: Boolean, dictiona
     val ratio = if (total == 0) 0f else overview.tested.size.toFloat() / total
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Text("Мой прогресс", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
+        ReferenceProgressRoute(onDictionary)
         DesignPanel {
-            Text("Мой прогресс", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
+            Text("Статистика", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
             JourneyLevelScale(band)
             Text("Текущая сложность: " + band + " из 6", color = MaterialTheme.colorScheme.primary,
                 fontWeight = FontWeight.SemiBold)
@@ -85,7 +87,6 @@ internal fun ProgressSection(catalog: Catalog, dictionaryOpen: Boolean, dictiona
                 }
             }
         }
-        JourneyScene(onWords = onDictionary, wordsActionLabel = "Открыть изученные слова")
         DesignPanel {
             Text("История обучения", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
             ProgressMetric("Просмотрено в обучении", overview.viewed.size)

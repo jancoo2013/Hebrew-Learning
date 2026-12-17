@@ -106,7 +106,7 @@ internal fun SpeechDiagnosticScreen(speech: SpeechAttempt, canRecord: () -> Bool
             )
         }
         if (ready) {
-            Button(
+            ReferenceMic(label = stringResource(R.string.assessment_start),
                 enabled = !permissionPending,
                 onClick = {
                     permissionDenied = false
@@ -117,13 +117,11 @@ internal fun SpeechDiagnosticScreen(speech: SpeechAttempt, canRecord: () -> Bool
                         permission.launch(Manifest.permission.RECORD_AUDIO)
                     }
                 },
-            ) {
-                Text(stringResource(R.string.assessment_start))
-            }
+            )
         } else if (phase == Phase.RECORDING) {
-            Button(onClick = speech::stop) { Text(stringResource(R.string.assessment_stop)) }
+            ReferenceMic(stringResource(R.string.assessment_stop), recording = true, onClick = speech::stop)
         }
-        RecordingPlayback(speech, state)
+        RecordingPlayback(speech, state, alwaysVisible = true)
         val measurements = state?.measurements.orEmpty()
         if (measurements.isNotEmpty()) {
             TextButton(onClick = { showMeasurements = !showMeasurements }) {
@@ -141,7 +139,7 @@ internal fun RecordingPlayback(speech: SpeechAttempt, state: SpeechAttempt.State
     val available = state?.hasRecording == true
     val playing = state?.playing == true
     if (!available && !alwaysVisible) return
-    TextButton(enabled = available, onClick = if (playing) speech::stopPlayback else speech::play) {
+    ReferenceButton(enabled = available, onClick = if (playing) speech::stopPlayback else speech::play, modifier = Modifier.fillMaxWidth()) {
         Text(stringResource(if (playing) R.string.speech_playback_stop else R.string.speech_playback_start))
     }
     if (state?.playbackFailed == true) {

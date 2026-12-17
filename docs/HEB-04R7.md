@@ -1,0 +1,7 @@
+# HEB-04R7 — reference screens, visual pass 1
+
+Base b9faacef31d39db6c10f91f723dfae5f3975ac68, tree 7ee8eae5c3521bc56dab9df45cfb086e41505cd9; HEB-04R6 regression workflow passed. Local artwork from owner reference, no network runtime.
+
+Welcome with optional local name; level tiles and examples; existing home artwork and foliage; illustrated learning-card layout; continuous assessment scale, cream Hebrew prompt, green feedback; live microphone and playback controls; compact illustrated dictionary, detail with actual translation and examples; separate illustrated progress route, real statistics; metallic settings rows. Existing six internal bands, quiz, local progress, vocabulary IDs, speech engine, existing permissions and four destinations retained. No answer hints on recognition tasks. No fake buttons or placeholder audio. No APK assembly.
+
+Visual acceptance is pending actual rendered screenshots and owner review. The montage is small; cropped art is not original layered high-resolution artwork. Existing illustrations only; the 300-word art/audio task remains separate. The settings screen shows implemented functions, not unimplemented controls pictured in the reference. The reference's four displayed levels cannot replace six internal bands without changing placement logic. Microphone is functional; no simulated sound waveform or unsupported pronunciation score. Test-only CI should run pinned commit with no APK assembly.

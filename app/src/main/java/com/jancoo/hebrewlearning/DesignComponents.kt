@@ -43,21 +43,27 @@ internal fun DesignPanel(
             ambientColor = accent.copy(alpha = if (dark) 0.32f else 0.16f),
             spotColor = accent.copy(alpha = if (dark) 0.36f else 0.20f))
         .clip(shape)
-        .background(Brush.verticalGradient(listOf(top, colors.surface)))
+        .background(if (dark) referenceSurfaceBrush(accent) else Brush.verticalGradient(listOf(top, colors.surface)))
         .border(1.dp, if (dark) Color(0xFF65676A) else accent.copy(alpha = 0.13f), shape)
         .padding(14.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp), content = content)
 }
 
 @Composable
-internal fun LessonProgress(index: Int, total: Int, label: String = "Слово") {
+internal fun LessonProgress(index: Int, total: Int, label: String = "Слово", continuous: Boolean = false) {
     val colors = MaterialTheme.colorScheme
     val dark = colors.background.luminance() < 0.2f
     val shape = RoundedCornerShape(8.dp)
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Text(label + " " + (index + 1).coerceAtMost(total) + " из " + total,
             style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+        if (continuous) {
+            Box(Modifier.fillMaxWidth().height(10.dp).clip(shape).background(colors.surfaceVariant)
+                .border(1.dp, colors.outline, shape).padding(1.dp)) {
+                Box(Modifier.fillMaxHeight().fillMaxWidth(((index + 1).toFloat() / total.coerceAtLeast(1)).coerceIn(0f, 1f))
+                    .clip(shape).background(Brush.verticalGradient(listOf(if (dark) Color(0xFFA4F6FF) else colors.primary, if (dark) Color(0xFF00A4D5) else colors.primary))))
+            }
+        } else Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
             repeat(total.coerceIn(1, 10)) { i ->
                 val active = i <= index
                 Box(Modifier.weight(1f).height(7.dp)
@@ -85,14 +91,19 @@ internal fun DesignAnswer(
         failure -> if (dark) Color(0xFFFFA0A8) else Color(0xFFBA4156)
         else -> colors.primary
     }
-    val foreground = if (success || failure) accent else colors.onSurface
+    val foreground = if (dark && (success || failure)) Color.White else if (success || failure) accent else colors.onSurface
     val base = if (success || failure) lerp(colors.surface, accent, if (dark) 0.14f else 0.10f) else colors.surface
     val shape = RoundedCornerShape(17.dp)
     Row(Modifier.fillMaxWidth().heightIn(min = 52.dp)
         .shadow(if (dark && (success || failure)) 6.dp else 3.dp, shape, clip = false,
             ambientColor = accent.copy(alpha = 0.25f), spotColor = accent.copy(alpha = 0.32f))
         .clip(shape)
-        .background(Brush.verticalGradient(listOf(lerp(base, if (dark && !success && !failure) Color.White else accent, if (dark) 0.10f else 0.06f), base)))
+        .background(when {
+            dark && success -> Brush.verticalGradient(listOf(Color(0xFF568E19), Color(0xFF31660A), Color(0xFF244806)))
+            dark && failure -> Brush.verticalGradient(listOf(Color(0xFF914247), Color(0xFF54272B)))
+            dark -> referenceSurfaceBrush()
+            else -> Brush.verticalGradient(listOf(lerp(base, accent, .06f), base))
+        })
         .border(1.dp, if (dark && !success && !failure) Color(0xFF727477) else accent.copy(alpha = if (success || failure) 0.8f else 0.23f), shape)
         .selectable(selected = selected, enabled = !answered, role = Role.RadioButton, onClick = onClick)
         .padding(horizontal = 14.dp, vertical = 11.dp),

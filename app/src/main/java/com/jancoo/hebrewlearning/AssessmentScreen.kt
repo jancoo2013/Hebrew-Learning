@@ -245,7 +245,7 @@ internal fun AssessmentScreen(
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp),
             verticalAlignment = Alignment.Top) {
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                LessonProgress(index, keys.size)
+                LessonProgress(index, keys.size, continuous = true)
                 Text("Автоматическая адаптация включена", style = MaterialTheme.typography.bodySmall)
                 if (manualRequest != null) Text("Сохраняем уровень…", style = MaterialTheme.typography.bodySmall)
                 else if (plannedBand != shared!!.band) Text("Новый уровень применяется со следующего задания.", style = MaterialTheme.typography.bodySmall)
@@ -272,9 +272,7 @@ private fun RecognitionQuestion(entry: VocabularyEntry, question: PlacementQuest
     var selected by rememberSaveable { mutableStateOf<String?>(null) }
     Text("Выбери перевод", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
     // No illustration, transliteration or other answer clue before selection.
-    DesignPanel {
-        HebrewText(entry.hebrew, Modifier.fillMaxWidth().padding(vertical = 18.dp), 40)
-    }
+    ReferenceWordPrompt(entry.hebrew)
     options.forEach { option ->
         DesignAnswer(option, option == selected, option == correct, selected != null) {
             if (selected == null) selected = option
@@ -357,16 +355,16 @@ private fun RecallQuestion(entry: VocabularyEntry, speech: SpeechAttempt, canRec
         }
     }
     when {
-        phase == SpeechAttempt.Phase.RECORDING -> Button(onClick = speech::stop, modifier = Modifier.fillMaxWidth().heightIn(min = 54.dp)) { Text("Остановить запись") }
+        phase == SpeechAttempt.Phase.RECORDING -> ReferenceMic("Остановить запись", recording = true, onClick = speech::stop)
         busy -> CircularProgressIndicator()
         !matched && !revealed && attempts < AnswerAssessment.MAX_SPOKEN_ATTEMPTS ->
-            Button(modifier = Modifier.fillMaxWidth().heightIn(min = 54.dp),
+            ReferenceMic(label = if (attempts == 0) "Записать ответ" else "Повторить запись",
                 enabled = !pendingPermission && state?.playing != true, onClick = {
                 denied = false
                 if (context.checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) {
                     if (canRecord()) speech.startAssessment(!manualStop)
                 } else { pendingPermission = true; permission.launch(Manifest.permission.RECORD_AUDIO) }
-            }) { Text(if (attempts == 0) "Записать ответ" else "Повторить запись") }
+            })
     }
     RecordingPlayback(speech, state, alwaysVisible = true)
     if (phase == SpeechAttempt.Phase.FINISHED && state?.hasRecording != true) {

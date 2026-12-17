@@ -48,6 +48,7 @@ internal fun JerusalemBackdrop(modifier: Modifier = Modifier, route: Boolean = f
             else listOf(colors.background.copy(alpha = 0.97f), colors.background.copy(alpha = 0.85f), colors.background.copy(alpha = 0.68f)))))
         if (dark) Box(Modifier.matchParentSize().background(Brush.horizontalGradient(listOf(
             Color.Black.copy(alpha = 0.27f), Color.Transparent, Color.Black.copy(alpha = 0.27f)))))
+        ReferenceFoliage(Modifier.align(Alignment.TopStart))
     }
 }
 
@@ -55,7 +56,7 @@ internal fun JerusalemBackdrop(modifier: Modifier = Modifier, route: Boolean = f
 internal fun JourneyHeader(band: Int?, onSettings: () -> Unit) {
     Column(Modifier.fillMaxWidth().statusBarsPadding().padding(top = 8.dp),
         verticalArrangement = Arrangement.spacedBy(6.dp)) {
-        Text("Мой путь в иврите", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
+        Text("Мой путь в иврите", Modifier.fillMaxWidth(), style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
             Surface(shape = RoundedCornerShape(20.dp), color = MaterialTheme.colorScheme.surfaceVariant,
                 border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.outline)) {
