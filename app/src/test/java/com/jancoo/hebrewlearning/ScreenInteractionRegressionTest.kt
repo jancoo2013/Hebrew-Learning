@@ -134,7 +134,7 @@ class ScreenInteractionRegressionTest {
         var clicks = 0
         compose.setContent {
             MaterialTheme(colorScheme = if (dark) darkColorScheme() else lightColorScheme()) {
-                androidx.compose.foundation.layout.BoxWithConstraints(
+                androidx.compose.foundation.layout.Box(
                     androidx.compose.ui.Modifier.fillMaxSize()
                 ) {
                     JourneyScene(onWords = { clicks++ }, startEnabled = enabled)
