@@ -1,6 +1,7 @@
 package com.jancoo.hebrewlearning.data
 
 import java.io.IOException
+import com.jancoo.hebrewlearning.RootRuntime
 import java.io.InputStream
 import java.io.InputStreamReader
 import java.nio.charset.CharacterCodingException
@@ -33,7 +34,13 @@ data class Catalog(
     val categories: List<VocabularyCategory>,
     val entries: List<VocabularyEntry>,
     val difficultyBands: Map<String, Int> = emptyMap(),
-)
+    val rootBankJson: String? = null,
+    val rootFamiliesJson: String? = null,
+) {
+    internal val rootRuntime: RootRuntime? by lazy {
+        rootBankJson?.let { RootRuntime.parse(it, requireNotNull(rootFamiliesJson), entries, difficultyBands) }
+    }
+}
 
 sealed interface CatalogState {
     data object Loading : CatalogState
@@ -42,11 +49,17 @@ sealed interface CatalogState {
     data class Ready(val catalog: Catalog) : CatalogState
 }
 
-class CatalogRepository(private val openAsset: (String) -> InputStream) {
+class CatalogRepository(private val openAsset: (String) -> InputStream, private val expanded: Boolean) {
+    constructor(openAsset: (String) -> InputStream) : this(openAsset, false)
     fun load(): CatalogState = try {
-        val vocabulary = readObject("hebrew-core-500.json")
+        val vocabulary = readObject(if (expanded) "hebrew-core-root-expanded.json" else "hebrew-core-500.json")
         val palette = readObject("card-style.json").requiredObject("palette")
-        CatalogState.Ready(parseCatalog(vocabulary, palette))
+        val catalog = parseCatalog(vocabulary, palette)
+        val active = if (expanded) catalog.copy(
+            rootBankJson = readText("hebrew-recognition-bank-680.json"),
+            rootFamiliesJson = readText("hebrew-root-cards.json"),
+        ).also { requireNotNull(it.rootRuntime) } else catalog
+        CatalogState.Ready(active)
     } catch (_: CharacterCodingException) {
         CatalogState.Invalid
     } catch (_: IOException) {
@@ -55,15 +68,14 @@ class CatalogRepository(private val openAsset: (String) -> InputStream) {
         CatalogState.Invalid
     }
 
-    private fun readObject(fileName: String): JsonObject {
-        val text = InputStreamReader(openAsset(fileName), Charsets.UTF_8.newDecoder()).use {
-            it.readText()
-        }
-        return requireNotNull(Json.parseToJsonElement(text) as? JsonObject)
-    }
+    private fun readText(fileName: String): String =
+        InputStreamReader(openAsset(fileName), Charsets.UTF_8.newDecoder()).use { it.readText() }
+
+    private fun readObject(fileName: String): JsonObject =
+        requireNotNull(Json.parseToJsonElement(readText(fileName)) as? JsonObject)
 
     private fun loadDifficulty(entryIds: Set<String>): Map<String, Int> = try {
-        val metadata = readObject("hebrew-word-difficulty-500.json")
+        val metadata = readObject(if (expanded) "hebrew-root-difficulty-676.json" else "hebrew-word-difficulty-500.json")
         require(metadata["schema_version"] == JsonPrimitive(1))
         require(metadata.requiredText("language") == "he")
         val records = requireNotNull(metadata["entries"] as? JsonArray)

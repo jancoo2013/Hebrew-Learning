@@ -29,7 +29,7 @@ import com.jancoo.hebrewlearning.data.VocabularyEntry
 import com.jancoo.hebrewlearning.data.VocabularyCategory
 import kotlinx.serialization.json.*
 
-private data class FamilyWord(val he: String, val ru: String, val pronunciation: String, val indices: Set<Int>)
+private data class FamilyWord(val id: String, val he: String, val ru: String, val pronunciation: String, val indices: Set<Int>)
 private data class FamilyCard(val root: String, val words: List<FamilyWord>, val phrase: String, val pronunciation: String, val translation: String)
 
 private fun loadFamilies(text: String): Map<String, FamilyCard> {
@@ -42,7 +42,7 @@ private fun loadFamilies(text: String): Map<String, FamilyCard> {
             val he = w.str("he")
             val indices = w.getValue("indices").jsonArray.map { it.jsonPrimitive.int }.toSet()
             require(indices.all { it in he.indices })
-            FamilyWord(he, w.str("ru"), w.str("pronunciation"), indices)
+            FamilyWord(w.str("id"), he, w.str("ru"), w.str("pronunciation"), indices)
         }
         require(words.size in 1..4)
         val phrase = obj.getValue("phrase").jsonObject
@@ -51,7 +51,7 @@ private fun loadFamilies(text: String): Map<String, FamilyCard> {
 }
 
 @Composable
-internal fun LearningWordCard(entry: VocabularyEntry, category: VocabularyCategory, revealed: Boolean) {
+internal fun LearningWordCard(entry: VocabularyEntry, category: VocabularyCategory, revealed: Boolean, visibleIds: Set<String>? = null) {
     val context = LocalContext.current.applicationContext
     val families = remember(context) {
         runCatching { context.assets.open("root-card-presentation.json").bufferedReader(Charsets.UTF_8).use { loadFamilies(it.readText()) } }
@@ -74,7 +74,8 @@ internal fun LearningWordCard(entry: VocabularyEntry, category: VocabularyCatego
             Image(painterResource(ref.image), null, Modifier.fillMaxWidth().heightIn(max = 200.dp)
                 .aspectRatio(540f / 255f).clip(RoundedCornerShape(16.dp)), contentScale = ContentScale.Fit)
         }
-        family.words.forEachIndexed { index, word ->
+        if (cardReferences[entry.id] == null) Text("Иллюстрация ещё не подготовлена", color = gold, style = MaterialTheme.typography.bodySmall)
+        family.words.filter { visibleIds == null || it.id in visibleIds }.forEachIndexed { index, word ->
             if (index > 0) HorizontalDivider(color = gold.copy(alpha = .25f))
             val marked = buildAnnotatedString {
                 word.he.forEachIndexed { i, ch ->

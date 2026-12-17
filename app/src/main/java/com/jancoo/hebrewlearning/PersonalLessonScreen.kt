@@ -29,6 +29,16 @@ private const val SESSION = "personal_session_v1"
 /** A guided session across the entire catalog. The queue and cursor survive leaving the screen. */
 @Composable
 internal fun PersonalLessonScreen(catalog: Catalog, speech: SpeechAttempt, canRecord: () -> Boolean, onDone: () -> Unit) {
+    val context = LocalContext.current
+    val prefs = remember(context) { context.getSharedPreferences("heb_ui", Context.MODE_PRIVATE) }
+    val legacy = remember { prefs.contains(QUEUE) }
+    val runtime = catalog.rootRuntime
+    if (runtime == null || legacy) LegacyPersonalLessonScreen(catalog, speech, canRecord, onDone)
+    else RootPersonalLessonScreen(catalog, runtime, speech, canRecord, onDone)
+}
+
+@Composable
+private fun LegacyPersonalLessonScreen(catalog: Catalog, speech: SpeechAttempt, canRecord: () -> Boolean, onDone: () -> Unit) {
     val context = LocalContext.current.applicationContext
     val prefs = remember(context) { context.getSharedPreferences("heb_ui", Context.MODE_PRIVATE) }
     val store = remember(context) { ProgressStore(context) }

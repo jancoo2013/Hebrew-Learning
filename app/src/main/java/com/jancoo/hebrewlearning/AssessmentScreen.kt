@@ -41,6 +41,7 @@ internal fun AssessmentScreen(
     speech: SpeechAttempt,
     canRecord: () -> Boolean,
     difficultyBands: Map<String, Int>,
+    runtime: RootRuntime? = null,
 ) {
     if (entries.isEmpty()) { Text("Нет слов для проверки"); return }
     val context = LocalContext.current
@@ -48,8 +49,15 @@ internal fun AssessmentScreen(
     val byId = remember(entries) { entries.associateBy { it.id } }
     val catalogIds = remember(entries) { entries.map { it.id }.toSet() }
     // Full recognition bank is independent of the five-question placement test.
-    val bank = remember(entries) { RecognitionBank.questions(entries) }
-    val recallIds = remember(entries) { SpokenPromptEligibility.ids(entries) }
+    val legacyBank = remember(entries) { RecognitionBank.questions(entries) }
+    val choiceIds = remember(entries, runtime) { runtime?.bank?.items?.keys ?: legacyBank.keys }
+    val recallIds = remember(entries, runtime) {
+        runtime?.bank?.capabilities?.filterValues { it.recall }?.keys ?: SpokenPromptEligibility.ids(entries)
+    }
+    fun contextPrompt(id: String) = runtime?.bank?.items?.get(id)?.mode == RootExerciseMode.CONTEXT_RECOGNITION
+    fun safeHistory(history: List<Evidence>) = history.filter {
+        !contextPrompt(it.wordId) || (it.skill == Skill.RECOGNITION && it.prompt == Prompt.CONTEXT)
+    }
     val difficultyStore = remember(context.applicationContext) { SharedDifficultyStore(context.applicationContext) }
     var shared by remember { mutableStateOf<DifficultyState?>(null) }
     var manualRequest by rememberSaveable { mutableStateOf<Int?>(null) }
@@ -107,7 +115,7 @@ internal fun AssessmentScreen(
                     val now = System.currentTimeMillis()
                     val ready = StoryReadiness.refresh(context, catalogIds, history)
                     AssessmentPlanner.plan(
-                        entries.map { it.id }, bank.keys, history, difficultyBands.filterValues { it == level }.keys,
+                        entries.map { it.id }, choiceIds, safeHistory(history), difficultyBands.filterValues { it == level }.keys,
                         now, lastWord, difficultyFor(level), recallIds,
                         StoryPolicy.focus(catalogIds, history, ready, now),
                     )
@@ -125,7 +133,7 @@ internal fun AssessmentScreen(
     }
     val task = keys.getOrNull(index)?.let { ReviewTask.fromKey(it) }?.let { saved ->
         // Older saved queues may contain context-free prompts that are no longer eligible.
-        if (saved.skill == Skill.RECALL && saved.wordId !in recallIds && saved.wordId in bank &&
+        if (saved.skill == Skill.RECALL && saved.wordId !in recallIds && saved.wordId in choiceIds &&
             (pending == null || pending == Outcome.CORRECT.name || pending == Outcome.INCORRECT.name)) {
             saved.copy(skill = Skill.RECOGNITION)
         } else saved
@@ -138,7 +146,9 @@ internal fun AssessmentScreen(
         val current = task ?: return@LaunchedEffect
         val outcome = Outcome.valueOf(value)
         val event = Evidence(current.wordId, current.skill,
-            if (current.skill == Skill.RECOGNITION) Prompt.TEXT_CHOICE else Prompt.RUSSIAN_TO_HEBREW,
+            if (current.skill == Skill.RECOGNITION) {
+                if (contextPrompt(current.wordId)) Prompt.CONTEXT else Prompt.TEXT_CHOICE
+            } else Prompt.RUSSIAN_TO_HEBREW,
             pendingAt, outcome, if (outcome == Outcome.REVEALED) 2 else 0)
         val receipt = session + "-" + index
         val prefix = keys.take(index + 1)
@@ -154,7 +164,7 @@ internal fun AssessmentScreen(
                     val used = prefix.map { ReviewTask.fromKey(it).wordId }.toSet()
                     val available = entries.map { it.id }.filterNot { it in used }
                     val next = AssessmentPlanner.plan(
-                        available, bank.keys, history, difficultyBands.filterValues { it == level }.keys,
+                        available, choiceIds, safeHistory(history), difficultyBands.filterValues { it == level }.keys,
                         now, current.wordId, difficultyFor(level), recallIds,
                         StoryPolicy.focus(catalogIds, history, ready, now),
                     ).take(remaining)
@@ -264,10 +274,15 @@ internal fun AssessmentScreen(
                 onChange = { requested -> if (manualRequest == null) manualRequest = requested }, compact = true)
         }
         key(session, index) {
-            val question = bank[entry.id]
-            if (task.skill == Skill.RECOGNITION && question != null) {
+            val question = legacyBank[entry.id]
+            if (task.skill == Skill.RECOGNITION && runtime != null) {
+                val mode = if (contextPrompt(entry.id)) RootExerciseMode.CONTEXT_RECOGNITION else RootExerciseMode.FORWARD
+                val rootQuestion = runtime.bank.choice(entry.id, mode, session.hashCode().toLong() + index)
+                if (rootQuestion != null) RootChoiceContent(rootQuestion, finish)
+                else Text("Тип задания недоступен")
+            } else if (task.skill == Skill.RECOGNITION && question != null) {
                 RecognitionQuestion(entry, question, session.hashCode() + index, finish)
-            } else if (task.skill == Skill.RECALL) {
+            } else if (task.skill == Skill.RECALL && entry.id in recallIds) {
                 RecallQuestion(entry, speech, canRecord, finish)
             } else Text("Тип задания недоступен")
         }

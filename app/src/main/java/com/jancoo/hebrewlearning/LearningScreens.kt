@@ -58,6 +58,7 @@ internal fun HebrewText(text: String, modifier: Modifier = Modifier, size: Int =
 internal fun PlacementScreen(entries: List<VocabularyEntry>, difficultyBands: Map<String, Int>,
                              feedbackDelay: suspend (Long) -> Unit = { kotlinx.coroutines.delay(it) },
                              onCancel: (() -> Unit)? = null,
+                             runtime: RootRuntime? = null,
                              onComplete: (Int, IntArray, IntArray) -> Unit) {
     var level by rememberSaveable { mutableIntStateOf(0) }
     var exampleIndices by rememberSaveable { mutableStateOf(Placement.newExampleIndices()) }
@@ -72,9 +73,12 @@ internal fun PlacementScreen(entries: List<VocabularyEntry>, difficultyBands: Ma
     var unavailable by rememberSaveable { mutableStateOf(false) }
     val context = LocalContext.current
     val prefs = remember { context.getSharedPreferences("heb_ui", android.content.Context.MODE_PRIVATE) }
-    val bank = remember(entries) { RecognitionBank.questions(entries) }
+    val bank = remember(entries, runtime) { placementQuestions(entries, runtime) }
     val entriesById = remember(entries) { entries.associateBy { it.id } }
-    val questions = remember(quizIds, quizSeed, bank) { PlacementQuiz.restore(quizIds, bank, quizSeed) }
+    val legacyBank = remember(entries) { RecognitionBank.questions(entries) }
+    val questions = remember(quizIds, quizSeed, bank, legacyBank) {
+        PlacementQuiz.restore(quizIds, bank + legacyBank.filterKeys { it in quizIds && it !in bank }, quizSeed)
+    }
 
     fun reset() {
         testing = false; index = 0; answer = -1; unavailable = false
@@ -173,7 +177,7 @@ internal fun PlacementScreen(entries: List<VocabularyEntry>, difficultyBands: Ma
                             index++; answer = -1
                         } else {
                             val decision = runCatching {
-                                PlacementCalibration.replay(level, nextIds, nextResults, difficultyBands, bank.keys)
+                                PlacementCalibration.replay(level, nextIds, nextResults, difficultyBands, bank.keys + legacyBank.keys)
                             }.getOrNull()
                             when (decision) {
                                 is PlacementDecision.Done -> {
@@ -254,6 +258,7 @@ internal fun WordCard(entry: VocabularyEntry, category: VocabularyCategory, reve
         if (ref != null) Image(painterResource(ref.image), contentDescription = null,
             modifier = Modifier.fillMaxWidth().heightIn(max = 240.dp).aspectRatio(if (entry.id == "he-196") 1.12f else 540f / 255f)
                 .clip(RoundedCornerShape(18.dp)), contentScale = ContentScale.Fit)
+        else Text("Иллюстрация ещё не подготовлена", color = ink, style = MaterialTheme.typography.bodySmall)
         HebrewText(entry.hebrew, Modifier.fillMaxWidth(), 40, ink)
         Text(entry.pronunciation, color = ink, textAlign = TextAlign.Center, style = MaterialTheme.typography.titleMedium)
         if (revealed) {

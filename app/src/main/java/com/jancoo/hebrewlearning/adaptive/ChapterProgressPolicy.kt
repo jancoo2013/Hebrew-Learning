@@ -8,7 +8,7 @@ internal object ChapterProgressPolicy {
         val next = StoryPolicy.episodes.getOrNull(current) ?: return ChapterProgress(null, 100)
         val baseline = StoryPolicy.episodes.getOrNull(current - 1)?.threshold ?: 0
         val span = next.threshold - baseline
-        val known = confirmed.intersect(valid)
+        val known = confirmed.intersect(StoryPolicy.countingIds(valid))
         val missing = (StoryPolicy.cumulative(next.number) - known).size
         // One lost prerequisite costs at most one word of the current interval.
         val ordinary = (known.size - baseline).coerceIn(0, span)

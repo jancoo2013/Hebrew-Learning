@@ -63,13 +63,17 @@ abstract class PackageCatalog @Inject constructor(
     @get:PathSensitive(PathSensitivity.RELATIVE)
     abstract val palette: RegularFileProperty
 
+    @get:InputFiles
+    @get:PathSensitive(PathSensitivity.RELATIVE)
+    abstract val rootAssets: ConfigurableFileCollection
+
     @get:OutputDirectory
     abstract val outputDirectory: DirectoryProperty
 
     @TaskAction
     fun packageCatalog() {
         files.sync {
-            from(vocabulary, palette, difficulty)
+            from(vocabulary, palette, difficulty, rootAssets)
             into(outputDirectory)
         }
     }
@@ -163,6 +167,12 @@ androidComponents {
             vocabulary.set(rootProject.layout.projectDirectory.file("data/hebrew-core-500.json"))
             difficulty.set(rootProject.layout.projectDirectory.file("data/hebrew-word-difficulty-500.json"))
             palette.set(rootProject.layout.projectDirectory.file("design/card-style.json"))
+            rootAssets.from(
+                rootProject.layout.projectDirectory.file("data/linguistic-draft/hebrew-core-root-expanded.json"),
+                rootProject.layout.projectDirectory.file("data/linguistic-draft/hebrew-root-difficulty-676.json"),
+                rootProject.layout.projectDirectory.file("data/linguistic-draft/hebrew-root-cards.json"),
+                rootProject.layout.projectDirectory.file("data/hebrew-recognition-bank-680.json"),
+            )
             outputDirectory.set(layout.buildDirectory.dir("generated/catalog/${variant.name}"))
         }
 

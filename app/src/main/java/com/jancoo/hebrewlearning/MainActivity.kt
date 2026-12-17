@@ -59,7 +59,7 @@ class MainActivity : ComponentActivity() {
         )
         // Migrate previous system/light preferences without touching learning history.
         getSharedPreferences("heb_ui", MODE_PRIVATE).edit().putInt("theme", 2).apply()
-        val repository = CatalogRepository(applicationContext.assets::open)
+        val repository = CatalogRepository(applicationContext.assets::open, expanded = true)
         setContent {
             MaterialTheme(colorScheme = appColorScheme(true)) {
                 HebrewLearningApp(repository, speech, { lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED) }, 2) {}
@@ -128,7 +128,8 @@ internal fun HebrewLearningApp(repository: CatalogRepository, speech: SpeechAtte
                         AdaptivePlacementSubmission.calibrated(pending[0],
                             pending.copyOfRange(1, 1 + (pending.size - 1) / 2),
                             pending.copyOfRange(1 + (pending.size - 1) / 2, pending.size),
-                            catalog.difficultyBands, RecognitionBank.questions(catalog.entries).keys, placementAt))
+                            catalog.difficultyBands, (placementQuestions(catalog.entries, catalog.rootRuntime).keys +
+                                RecognitionBank.questions(catalog.entries).keys), placementAt))
                 }
                 if (result != null) {
                     val editor = prefs.edit().putInt("placement_level", result.selectedLevel)
@@ -220,6 +221,7 @@ internal fun HebrewLearningApp(repository: CatalogRepository, speech: SpeechAtte
                         is CatalogState.Ready -> if (!welcomeDone) WelcomeScreen(prefs.getString("learner_name", "").orEmpty()) { name ->
                             if (prefs.edit().putString("learner_name", name).putBoolean("welcome_complete", true).commit()) welcomeDone = true
                         } else PlacementScreen(current.catalog.entries, current.catalog.difficultyBands,
+                            runtime = current.catalog.rootRuntime,
                             onCancel = if (retakingPlacement) ({ cancelRetest() }) else null) { level, wordNumbers, results ->
                             if (placementPending == null) {
                                 placementAt = System.currentTimeMillis()
@@ -303,7 +305,9 @@ internal fun HebrewLearningApp(repository: CatalogRepository, speech: SpeechAtte
                                         ) { categoryId = null }
                                     }
                                 }
-                                Destination.Assessment -> AssessmentScreen(catalog.entries, speech, canRecord, catalog.difficultyBands)
+                                Destination.Assessment -> if (catalog.rootRuntime != null) key("expanded-assessment-v2") {
+                                    AssessmentScreen(catalog.entries, speech, canRecord, catalog.difficultyBands, catalog.rootRuntime)
+                                } else AssessmentScreen(catalog.entries, speech, canRecord, catalog.difficultyBands)
                                 Destination.Dictionary -> ProgressSection(
                                     catalog, dictionaryOpen || dictionaryId != null, dictionaryId,
                                     onDictionary = { dictionaryOpen = true },
