@@ -33,6 +33,23 @@ class RecognitionBankTest {
         assertEquals(RecognitionBank.questions(entries), RecognitionBank.questions(entries.reversed()))
     }
 
+    @Test fun all524ReversePromptsHaveOneExactAnswerAndStableDistinctOptions() {
+        val assets = File(checkNotNull(System.getProperty("catalogAssetsDir")))
+        val catalog = (CatalogRepository { File(assets, it).inputStream() }.load() as CatalogState.Ready).catalog
+        val forward = RecognitionBank.questions(catalog.entries)
+        val reverse = RecognitionBank.reverseQuestions(catalog.entries)
+        assertEquals(524, reverse.size)
+        assertEquals(forward.keys, reverse.keys)
+        assertEquals(reverse, RecognitionBank.reverseQuestions(catalog.entries.reversed()))
+        for (entry in catalog.entries) {
+            val q = reverse.getValue(entry.id)
+            assertEquals(3, q.options.distinct().size)
+            assertEquals(entry.hebrew, q.options[q.correct])
+            assertTrue(q.options.all { it.isNotBlank() })
+        }
+        assertTrue(RecognitionBank.reverseQuestions(catalog.entries.take(1)).isEmpty())
+    }
+
     @Test fun missingDistractorsDoNotCreateBrokenQuestions() {
         assertTrue(RecognitionBank.questions(entries.take(1)).isEmpty())
     }

@@ -32,6 +32,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.style.TextAlign
 
 import com.jancoo.hebrewlearning.adaptive.ChapterProgress
@@ -114,26 +115,51 @@ internal fun JourneyChapterScale(chapter: ChapterProgress?) {
  * Never overlay a scrim, retouch, or redraw the stone path or its lights.
  */
 @Composable
-internal fun JourneyScene(onWords: () -> Unit, wordsActionLabel: String = "Слова — открыть категории") {
+internal fun JourneyScene(onWords: () -> Unit, startEnabled: Boolean = true) {
     val dark = referenceDark()
     val fontScale = LocalDensity.current.fontScale
     BoxWithConstraints(Modifier.fillMaxWidth()) {
         if (!dark || fontScale > 1.15f || maxWidth < 280.dp) {
-            LegacyJourneyScene(onWords, wordsActionLabel)
+            LegacyJourneyScene(onWords, startEnabled)
         } else {
             val w = maxWidth
             val h = w * (845f / 941f)
-            Box(Modifier.fillMaxWidth().height(h)) {
+            Box(Modifier.fillMaxWidth().height(h).testTag("learning-route")) {
                 Image(painterResource(R.drawable.heb_r8_journey), null, Modifier.matchParentSize(),
                     contentScale = ContentScale.FillBounds)
                 ArtworkStage("Живой диалог", "Скоро в следующих версиях",
                     Modifier.offset(x = w * .50f, y = h * .015f).width(w * .46f).height(h * .33f))
                 ArtworkStage("Фразы", "Скоро в следующих версиях",
                     Modifier.offset(x = w * .19f, y = h * .31f).width(w * .45f).height(h * .31f))
-                ArtworkStage("Слова", wordsActionLabel,
-                    Modifier.offset(x = w * .075f, y = h * .62f).width(w * .40f).height(h * .33f), onWords)
+                ArtworkStage("Слова", "Активный этап",
+                    Modifier.offset(x = w * .075f, y = h * .62f).width(w * .40f).height(h * .33f))
+                // The approved illustration is unchanged. The live control floats beside the
+                // word cards, above the blue bowl, without covering any stage labels.
+                JourneyStartButton(onWords, startEnabled,
+                    Modifier.offset(x = w * .43f, y = h * .645f).width(w * .53f))
             }
         }
+    }
+}
+
+/** The only primary learning action, with the stage-one cyan accent and shared theme. */
+@Composable
+private fun JourneyStartButton(onClick: () -> Unit, enabled: Boolean, modifier: Modifier) {
+    val dark = referenceDark()
+    val shape = RoundedCornerShape(24.dp)
+    val accent = Color(0xFF63D9F7)
+    val base = modifier.testTag("journey-start").heightIn(min = 48.dp)
+    val styled = if (dark && enabled) base.referenceGlow(accent, 24.dp, .65f)
+        .shadow(5.dp, shape, clip = false, ambientColor = accent, spotColor = accent)
+        .clip(shape).background(Brush.verticalGradient(listOf(Color(0xFF185C86), Color(0xFF123C58))))
+        .border(1.3.dp, accent, shape)
+        else base
+    Button(onClick = onClick, enabled = enabled, modifier = styled, shape = shape,
+        colors = if (dark && enabled) ButtonDefaults.buttonColors(containerColor = Color.Transparent, contentColor = Color.White)
+            else ButtonDefaults.buttonColors(),
+        contentPadding = PaddingValues(horizontal = 8.dp, vertical = 6.dp)) {
+        Text("Продолжить обучение", style = MaterialTheme.typography.labelLarge,
+            textAlign = TextAlign.Center, fontWeight = FontWeight.Bold)
     }
 }
 
@@ -149,10 +175,10 @@ internal fun ArtworkStage(title: String, description: String, modifier: Modifier
 }
 
 @Composable
-private fun LegacyJourneyScene(onWords: () -> Unit, wordsActionLabel: String) {
+private fun LegacyJourneyScene(onWords: () -> Unit, startEnabled: Boolean) {
     val dark = MaterialTheme.colorScheme.background.luminance() < 0.2f
     val shape = RoundedCornerShape(22.dp)
-    Box(Modifier.fillMaxWidth().clip(shape).border(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.48f), shape)) {
+    Box(Modifier.fillMaxWidth().testTag("learning-route").clip(shape).border(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.48f), shape)) {
         JerusalemBackdrop(Modifier.matchParentSize(), route = true)
         Canvas(Modifier.matchParentSize()) {
             val w = size.width
@@ -181,18 +207,19 @@ private fun LegacyJourneyScene(onWords: () -> Unit, wordsActionLabel: String) {
                 Modifier.align(Alignment.End).fillMaxWidth(0.77f), null)
             JourneyStage("Фразы", "משפטים", "Скоро в следующих версиях", Color(0xFF85B66A),
                 Modifier.align(Alignment.CenterHorizontally).fillMaxWidth(0.77f), null)
+            JourneyStartButton(onWords, startEnabled, Modifier.align(Alignment.Start).fillMaxWidth(.77f))
             JourneyStage("Слова", "מילים", "Активный этап", Color(0xFF63B9DF),
-                Modifier.align(Alignment.Start).fillMaxWidth(0.77f), onWords, wordsActionLabel)
+                Modifier.align(Alignment.Start).fillMaxWidth(0.77f), null, activeStage = true)
         }
     }
 }
 
 @Composable
 private fun JourneyStage(title: String, hebrew: String, detail: String, accent: Color, modifier: Modifier,
-                         onClick: (() -> Unit)?, actionLabel: String = "") {
+                         onClick: (() -> Unit)?, actionLabel: String = "", activeStage: Boolean = onClick != null) {
     val shape = RoundedCornerShape(21.dp)
-    val active = onClick != null
-    val click = if (active) Modifier.semantics { contentDescription = actionLabel }.clickable(role = Role.Button) { onClick?.invoke() } else Modifier
+    val active = activeStage
+    val click = if (onClick != null) Modifier.semantics { contentDescription = actionLabel }.clickable(role = Role.Button) { onClick?.invoke() } else Modifier
     Column(modifier.shadow(7.dp, shape, clip = false, ambientColor = accent.copy(alpha = 0.4f), spotColor = accent.copy(alpha = 0.5f))
         .clip(shape).background(Brush.verticalGradient(if (active) listOf(Color(0xFF245D75), Color(0xFF173542))
             else listOf(Color(0xFF424344), Color(0xFF272829))))

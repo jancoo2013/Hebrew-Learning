@@ -1,6 +1,7 @@
 package com.jancoo.hebrewlearning
 
 import android.content.Context
+import android.util.Log
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -81,7 +82,7 @@ internal fun PersonalLessonScreen(catalog: Catalog, speech: SpeechAttempt, canRe
             }
         }
         loaded.onSuccess { (plan, id, position) -> steps = plan; session = id; index = position }
-            .onFailure { error = true }
+            .onFailure { Log.e("PersonalLesson", "Lesson load or summary failed", it); error = true }
     }
 
     val current = steps.getOrNull(index)
@@ -115,7 +116,8 @@ internal fun PersonalLessonScreen(catalog: Catalog, speech: SpeechAttempt, canRe
             }
         }
         busy = false
-        if (saved.isSuccess) { pending = null; pendingReceipt = null; index++ } else error = true
+        if (saved.isSuccess) { pending = null; pendingReceipt = null; index++ }
+        else { Log.e("PersonalLesson", "Lesson step save failed", saved.exceptionOrNull()); error = true }
     }
     LaunchedEffect(session, index, retry) {
         if (steps.isEmpty() || index < steps.size) return@LaunchedEffect
@@ -127,7 +129,7 @@ internal fun PersonalLessonScreen(catalog: Catalog, speech: SpeechAttempt, canRe
                 store.readSession(session)
             }
         }
-        summary.onSuccess { result = it }.onFailure { error = true }
+        summary.onSuccess { result = it }.onFailure { Log.e("PersonalLesson", "Lesson load or summary failed", it); error = true }
     }
 
     fun advance(outcome: String) {
@@ -143,7 +145,7 @@ internal fun PersonalLessonScreen(catalog: Catalog, speech: SpeechAttempt, canRe
         verticalArrangement = Arrangement.spacedBy(10.dp)) {
         if (error) {
             Text("Не удалось сохранить занятие. Учебная история сохранена.")
-            Button(onClick = { error = false; retry++ }) { Text("Повторить") }
+            ReferenceButton(onClick = { error = false; retry++ }, modifier = Modifier.fillMaxWidth()) { Text("Повторить") }
             return@Column
         }
         if (steps.isEmpty() || pending != null || busy) {
@@ -161,7 +163,7 @@ internal fun PersonalLessonScreen(catalog: Catalog, speech: SpeechAttempt, canRe
                 Text("Слова для повторения: " + history.filter { it.outcome in setOf(Outcome.INCORRECT, Outcome.REVEALED) }.map { it.wordId }.distinct().size)
                 Text("Устные совпадения: " + history.count { it.outcome == Outcome.ASR_MATCH })
             }
-            Button(enabled = !busy, onClick = {
+            ReferenceButton(enabled = !busy, gold = true, onClick = {
                 busy = true
                 scope.launch {
                     val cleared = withContext(Dispatchers.IO) {
@@ -181,7 +183,7 @@ internal fun PersonalLessonScreen(catalog: Catalog, speech: SpeechAttempt, canRe
                 LessonMode.INTRO -> {
                     Text("Новое слово", style = MaterialTheme.typography.titleLarge)
                     WordCard(entry, catalog.categories.first { it.id == entry.categoryId }, true)
-                    Button(onClick = { advance("INTRO") }, modifier = Modifier.fillMaxWidth()) { Text("Далее") }
+                    ReferenceButton(onClick = { advance("INTRO") }, modifier = Modifier.fillMaxWidth(), gold = true) { Text("Далее") }
                 }
                 LessonMode.FORWARD -> RecognitionQuestion(entry, bank.getValue(entry.id), session.hashCode() + index) { advance(it.name) }
                 LessonMode.REVERSE -> {

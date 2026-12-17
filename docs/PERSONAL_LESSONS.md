@@ -6,3 +6,9 @@
 - Story progress is chapter-relative and uses current confirmed IDs, with missing story vocabulary as a bounded gate. All five milestones remain 80/180/280/390/500.
 - Audio samples, story video assets and explicit teaching of inflections are not yet supplied. No pronunciation grading; no APK authorized.
 - Initial scheduling parameters are provisional and should be calibrated on device.
+
+## Route start and regression coverage
+- One live start button within the stage-one route: above the blue bowl, beside the illustration's cards. No duplicate external start. The owner-approved dark route asset is not modified. The responsive light/large-text route uses the same label and action above the active stage.
+- The control remains disabled until the history is loaded. UI tests wait for an enabled control, then assert real navigation and persisted queue/cursor. Previously a test could click during the interval between preference persistence and UI readiness; the earlier log only establishes a timeout, not its definitive root cause.
+- Both themes: capture original ten application screens plus actual introduction, forward choice, reverse choice and lesson summary. Tests check semantics, bounds, locked stages, persisted answer outcomes and return navigation. Screenshot dimensions and uniqueness are checked in CI; aesthetic review is separate.
+- The capture flow seeds a known queue to isolate UI and persistence, while the planner and real-generated-queue resume have independent tests. No release or APK build.

@@ -100,10 +100,7 @@ internal fun LearningHome(catalog: Catalog, onOpen: (String) -> Unit, onProgress
         Column(Modifier.fillMaxWidth().padding(horizontal = if (dark) 10.dp else 16.dp), verticalArrangement = Arrangement.spacedBy(if (dark) 7.dp else 12.dp)) {
             JourneyHeader(shownBand, onSettings, onDifficulty = { if (shownBand != null) difficultyOpen = true }, chapter = current?.chapter)
             if (manualError) Text("Не удалось сохранить сложность. Попробуй ещё раз.", color = MaterialTheme.colorScheme.error)
-            Button(onClick = onPersonal, enabled = current != null, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
-                Text("Продолжить обучение", fontWeight = FontWeight.Bold)
-            }
-            JourneyScene(onWords = onPersonal, wordsActionLabel = "Слова — персональное обучение")
+            JourneyScene(onWords = onPersonal, startEnabled = current != null)
             TextButton(onClick = { scope.launch { categoriesRequester.bringIntoView() } }, modifier = Modifier.fillMaxWidth()) {
                 Text("Самостоятельное обучение по категориям")
             }

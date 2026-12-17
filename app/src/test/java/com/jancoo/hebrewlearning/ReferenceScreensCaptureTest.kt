@@ -53,31 +53,42 @@ class ReferenceScreensCaptureTest {
         bitmap.recycle()
     }
 
-    @Test fun actualWelcomeAndPlacementScreens() {
+    @Test fun actualWelcomeAndPlacementScreens() = captureWelcome(2, "")
+    @Test fun actualLightWelcomeAndPlacementScreens() = captureWelcome(1, "light-")
+
+    private fun captureWelcome(theme: Int, prefix: String) {
         val context = RuntimeEnvironment.getApplication()
         val prefs = context.getSharedPreferences("heb_ui", Context.MODE_PRIVATE)
-        assertTrue(prefs.edit().clear().putInt("theme", 2).putString("learner_name", "Ученик").commit())
+        assertTrue(prefs.edit().clear().putInt("theme", theme).putString("learner_name", "Ученик").commit())
         ActivityScenario.launch(MainActivity::class.java).use { scenario ->
             waitFor("Добро пожаловать!")
-            screenshot(scenario, "01-welcome")
+            screenshot(scenario, prefix + "01-welcome")
             compose.onNodeWithText("Начать").performScrollTo().performClick()
             waitFor("Какой у тебя уровень иврита?")
-            screenshot(scenario, "02-placement")
+            screenshot(scenario, prefix + "02-placement")
             assertTrue(prefs.getBoolean("welcome_complete", false))
             assertEquals("Ученик", prefs.getString("learner_name", null))
             assertFalse(prefs.getBoolean("placement_complete", false))
         }
     }
 
-    @Test fun actualHomeLearningProgressDictionarySettingsScreens() {
+    @Test fun actualHomeLearningProgressDictionarySettingsScreens() = captureMainScreens(2, "")
+    @Test fun actualLightHomeLearningProgressDictionarySettingsScreens() = captureMainScreens(1, "light-")
+
+    private fun captureMainScreens(theme: Int, prefix: String) {
         val context = RuntimeEnvironment.getApplication()
         val prefs = context.getSharedPreferences("heb_ui", Context.MODE_PRIVATE)
         assertTrue(prefs.edit().clear().putBoolean("placement_complete", true).putInt("placement_band", 2).putInt("placement_level", 2)
-            .putInt("theme", 2).putLong("viewed_he-196", 1L)
+            .putInt("theme", theme).putLong("viewed_he-196", 1L)
             .putString("study_queue_food_drink", "he-196").putInt("study_pos_food_drink", 0).commit())
         ActivityScenario.launch(MainActivity::class.java).use { scenario ->
             waitFor("Подробнее  ›")
-            screenshot(scenario, "03-home")
+            compose.waitUntil(30_000) {
+                compose.onAllNodes(hasTestTag("journey-start") and isEnabled()).fetchSemanticsNodes().size == 1
+            }
+            compose.onAllNodesWithText("Продолжить обучение").assertCountEquals(1)
+            compose.onNodeWithTag("journey-start").assertIsEnabled()
+            screenshot(scenario, prefix + "03-home")
             compose.onNodeWithContentDescription("Ручная регулировка сложности").assertIsDisplayed().performClick()
             compose.onNodeWithContentDescription("Повысить сложность на один уровень").assertIsDisplayed().performClick()
             compose.waitUntil(30_000) { prefs.getInt("difficulty_current", 0) == 3 }
@@ -93,7 +104,7 @@ class ReferenceScreensCaptureTest {
             waitFor("Категории слов")
             compose.onNodeWithText("Еда и напитки").performScrollTo().performClick()
             waitFor("Показать перевод")
-            screenshot(scenario, "04-learning")
+            screenshot(scenario, prefix + "04-learning")
             compose.onNodeWithText("Назад").performClick()
             waitFor("Подробнее  ›")
             compose.onNodeWithText("Проверка").performClick()
@@ -113,12 +124,12 @@ class ReferenceScreensCaptureTest {
                 compose.onNodeWithText("Слово " + i + " из 10").performScrollTo()
                 if (!recognitionCaptured &&
                     compose.onAllNodesWithText("Выбери перевод").fetchSemanticsNodes().isNotEmpty()) {
-                    screenshot(scenario, "05-assessment")
+                    screenshot(scenario, prefix + "05-assessment")
                     recognitionCaptured = true
                 }
                 if (!recallCaptured &&
                     compose.onAllNodesWithText("Скажи на иврите").fetchSemanticsNodes().isNotEmpty()) {
-                    screenshot(scenario, "06-oral-recall")
+                    screenshot(scenario, prefix + "06-oral-recall")
                     recallCaptured = true
                 }
                 if (recognitionCaptured && recallCaptured) break
@@ -127,17 +138,65 @@ class ReferenceScreensCaptureTest {
             assertTrue("Both real assessment modes must be rendered", recognitionCaptured && recallCaptured)
             compose.onNode(hasText("Прогресс") and isSelectable()).performClick()
             waitFor("Мой прогресс")
-            screenshot(scenario, "09-progress")
+            screenshot(scenario, prefix + "09-progress")
             compose.onNodeWithContentDescription("Открыть изученные слова").performScrollTo().performClick()
             waitFor("Словарь иврита")
             waitFor("яблоко")
-            screenshot(scenario, "07-dictionary")
+            screenshot(scenario, prefix + "07-dictionary")
             compose.onNodeWithText("яблоко").performScrollTo().performClick()
             waitFor("Пример")
-            screenshot(scenario, "08-word-detail")
+            screenshot(scenario, prefix + "08-word-detail")
             compose.onNode(hasText("Настройки") and isSelectable()).performClick()
             waitFor("Тёмная")
-            screenshot(scenario, "10-settings")
+            screenshot(scenario, prefix + "10-settings")
+        }
+    }
+
+    @Test fun actualDarkPersonalLessonFlow() = capturePersonal(2, "")
+    @Test fun actualLightPersonalLessonFlow() = capturePersonal(1, "light-")
+
+    private fun capturePersonal(theme: Int, prefix: String) {
+        val context = RuntimeEnvironment.getApplication()
+        val prefs = context.getSharedPreferences("heb_ui", Context.MODE_PRIVATE)
+        val session = java.util.UUID.randomUUID().toString()
+        // Fixed persisted queue isolates UI and saving from planner randomness; the separate
+        // navigation regression starts a real generated lesson and checks resume.
+        assertTrue(prefs.edit().clear().putBoolean("placement_complete", true).putInt("placement_band", 1)
+            .putInt("theme", theme).putString("personal_queue_v1", "he-196:INTRO,he-196:FORWARD,he-196:REVERSE")
+            .putString("personal_session_v1", session).putInt("personal_cursor_v1", 0).commit())
+        val catalog = (com.jancoo.hebrewlearning.data.CatalogRepository {
+            context.assets.open(it)
+        }.load() as com.jancoo.hebrewlearning.data.CatalogState.Ready).catalog
+        val word = catalog.entries.first { it.id == "he-196" }
+        val forward = RecognitionBank.questions(catalog.entries).getValue(word.id)
+        val reverse = RecognitionBank.reverseQuestions(catalog.entries).getValue(word.id)
+        ActivityScenario.launch(MainActivity::class.java).use { scenario ->
+            compose.waitUntil(30_000) {
+                compose.onAllNodes(hasTestTag("journey-start") and isEnabled()).fetchSemanticsNodes().size == 1
+            }
+            compose.onNodeWithTag("journey-start").performScrollTo().performClick()
+            waitFor("Новое слово")
+            compose.onNodeWithText(word.translation).assertExists()
+            screenshot(scenario, prefix + "11-personal-intro")
+            compose.onNodeWithText("Далее").performScrollTo().performClick()
+            waitFor("Выбери перевод")
+            screenshot(scenario, prefix + "12-personal-forward")
+            compose.onNode(hasText(forward.options[forward.correct]) and isSelectable()).performScrollTo().performClick()
+            waitFor("Выбери слово на иврите")
+            screenshot(scenario, prefix + "13-personal-reverse")
+            compose.onNode(hasText(reverse.options[(reverse.correct + 1) % 3]) and isSelectable()).performScrollTo().performClick()
+            waitFor("Занятие завершено")
+            waitFor("Вернуться к обучению")
+            screenshot(scenario, prefix + "14-personal-summary")
+            val evidence = com.jancoo.hebrewlearning.adaptive.ProgressStore(context).readSession(session)
+            assertEquals(2, evidence.size)
+            assertEquals(com.jancoo.hebrewlearning.adaptive.Outcome.CORRECT, evidence[0].outcome)
+            assertEquals(com.jancoo.hebrewlearning.adaptive.Outcome.INCORRECT, evidence[1].outcome)
+            assertEquals(com.jancoo.hebrewlearning.adaptive.Prompt.REVERSE_CHOICE, evidence[1].prompt)
+            assertEquals(3, prefs.getInt("personal_cursor_v1", 0))
+            compose.onNodeWithText("Вернуться к обучению").performScrollTo().performClick()
+            waitFor("Продолжить обучение")
+            assertFalse(prefs.contains("personal_queue_v1"))
         }
     }
 }

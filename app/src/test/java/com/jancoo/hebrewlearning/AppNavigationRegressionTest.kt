@@ -21,27 +21,46 @@ import org.robolectric.annotation.GraphicsMode
 class AppNavigationRegressionTest {
     @get:Rule val compose = createEmptyComposeRule()
 
+    private fun waitForEnabledStart() {
+        try {
+            compose.waitUntil(30_000) {
+                compose.onAllNodes(hasTestTag("journey-start") and isEnabled()).fetchSemanticsNodes().size == 1
+            }
+        } catch (e: Exception) {
+            throw AssertionError("Personal learning action did not become ready\n" + compose.onRoot().printToString(), e)
+        }
+        compose.onNodeWithTag("journey-start").performScrollTo().assertIsEnabled()
+    }
+
+    private fun waitForIntro() {
+        try {
+            compose.waitUntil(30_000) { compose.onAllNodesWithText("Новое слово").fetchSemanticsNodes().isNotEmpty() }
+        } catch (e: Exception) {
+            throw AssertionError("Expected introduction after starting the real lesson\n" + compose.onRoot().printToString(), e)
+        }
+    }
+
     @Test fun personalLessonStartsWithoutCategoryAndResumesAfterBack() {
         val context = RuntimeEnvironment.getApplication()
         val prefs = context.getSharedPreferences("heb_ui", Context.MODE_PRIVATE)
         assertTrue(prefs.edit().clear().putBoolean("placement_complete", true)
             .putInt("placement_band", 1).putInt("theme", 1).commit())
         ActivityScenario.launch(MainActivity::class.java).use {
-            compose.waitUntil(30_000) { compose.onAllNodesWithText("Продолжить обучение").fetchSemanticsNodes().isNotEmpty() &&
-                prefs.contains("difficulty_current") }
-            compose.onNodeWithText("Продолжить обучение").performScrollTo().performClick()
-            compose.waitUntil(30_000) { compose.onAllNodesWithText("Новое слово").fetchSemanticsNodes().isNotEmpty() }
+            waitForEnabledStart()
+            compose.onNodeWithTag("journey-start").performClick()
+            waitForIntro()
             val queue = requireNotNull(prefs.getString("personal_queue_v1", null))
             val firstId = queue.substringBefore(':')
             compose.onNodeWithText("Далее").performScrollTo().performClick()
             compose.waitUntil(30_000) { prefs.getInt("personal_cursor_v1", 0) == 1 }
             assertTrue(prefs.contains("viewed_" + firstId))
             compose.onNodeWithText("Назад").performClick()
-            compose.waitUntil(30_000) { compose.onAllNodesWithText("Продолжить обучение").fetchSemanticsNodes().isNotEmpty() }
-            compose.onNodeWithText("Продолжить обучение").performScrollTo().performClick()
-            compose.waitUntil(30_000) { compose.onAllNodesWithText("Новое слово").fetchSemanticsNodes().isNotEmpty() }
+            waitForEnabledStart()
+            compose.onNodeWithTag("journey-start").performClick()
+            waitForIntro()
             assertEquals(queue, prefs.getString("personal_queue_v1", null))
             assertEquals(1, prefs.getInt("personal_cursor_v1", 0))
+            assertTrue(ProgressStore(context).read().none { it.wordId == firstId })
         }
     }
 

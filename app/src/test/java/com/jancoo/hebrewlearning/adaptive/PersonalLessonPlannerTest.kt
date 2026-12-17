@@ -45,6 +45,43 @@ class PersonalLessonPlannerTest {
         assertEquals(3, PersonalLessonPlanner.newBudget(List(20) { event(ids[0], it.toLong(), Outcome.CORRECT) }))
     }
 
+    @Test fun bothDirectionsCannotAccelerateSpacingAndTechnicalRetryNeverRemovesKnowledge() {
+        val id = ids.first()
+        val forward = event(id, 0, Outcome.CORRECT)
+        val reverse = Evidence(id, Skill.RECOGNITION, Prompt.REVERSE_CHOICE, 1, Outcome.CORRECT)
+        val retry = Evidence(id, Skill.RECALL, Prompt.RUSSIAN_TO_HEBREW, 2, Outcome.TECHNICAL_RETRY)
+        assertFalse(id in StoryPolicy.confirmed(valid, listOf(forward, reverse, retry)))
+        val learned = listOf(forward, reverse, event(id, 600_000, Outcome.CORRECT))
+        assertTrue(id in StoryPolicy.confirmed(valid, learned + retry.copy(atMs = 600_001)))
+        val lapse = learned + event(id, 600_001, Outcome.INCORRECT)
+        val recovery = lapse + event(id, 1_200_001, Outcome.CORRECT) + event(id, 1_800_001, Outcome.CORRECT)
+        assertFalse(id in StoryPolicy.confirmed(valid, lapse))
+        assertTrue(id in StoryPolicy.confirmed(valid, recovery))
+        assertEquals(LearningMilestone.CONSOLIDATED, PersonalLessonPlanner.milestones(valid, emptySet(), lapse)[id])
+    }
+
+    @Test fun completeCatalogAndAllBudgetBandsNeverScheduleIneligibleOrDuplicateSteps() {
+        val eligible = ids.take(500).toSet()
+        val reverse = ids.take(250).toSet()
+        val recall = ids.drop(250).take(250).toSet()
+        for (correct in listOf(0, 8, 14, 18, 20)) {
+            val history = ids.take(20).mapIndexed { i,id ->
+                event(id, i.toLong(), if (i < correct) Outcome.CORRECT else Outcome.INCORRECT)
+            }
+            val plan = PersonalLessonPlanner.plan(ids, eligible, reverse, recall, history, emptySet(),
+                ReviewPolicy.DAY, null, StoryPolicy.cumulative(1))
+            assertTrue(plan.isNotEmpty())
+            assertEquals(plan.size, plan.distinct().size)
+            assertTrue(plan.map { it.wordId }.distinct().size <= 10)
+            assertTrue(plan.count { it.mode == LessonMode.INTRO } <= PersonalLessonPlanner.newBudget(history))
+            assertTrue(plan.all { it.wordId in eligible })
+            assertTrue(plan.filter { it.mode == LessonMode.REVERSE }.all { it.wordId in reverse })
+            assertTrue(plan.filter { it.mode == LessonMode.RECALL }.all { it.wordId in recall })
+            assertTrue(plan.filter { it.mode == LessonMode.INTRO }.none { it.wordId in ids.take(20) })
+            assertTrue(plan.all { LessonStep.fromKey(it.key) == it })
+        }
+    }
+
     @Test fun mixKeepsDueWordsAndHidesPrerequisites() {
         val history = ids.take(20).mapIndexed { i,id -> event(id, i.toLong(), Outcome.INCORRECT) }
         val focus = StoryPolicy.cumulative(1)

@@ -1,6 +1,7 @@
 package com.jancoo.hebrewlearning
 
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
@@ -115,10 +116,49 @@ class ScreenInteractionRegressionTest {
         listOf("א", "ב", "ג", "ד").forEach { compose.onNodeWithText(it).assertDoesNotExist() }
         compose.onNodeWithText("Живой диалог").assertHasNoClickAction()
         compose.onNodeWithText("Фразы").assertHasNoClickAction()
-        compose.onNodeWithContentDescription("Слова — открыть категории").performClick()
+        compose.onNodeWithText("Слова").assertHasNoClickAction()
+        compose.onAllNodesWithText("Продолжить обучение").assertCountEquals(1)
+        compose.onNodeWithTag("journey-start").assertIsEnabled().assertIsDisplayed().performClick()
         compose.runOnIdle { assertEquals(1, clicks); chapter = com.jancoo.hebrewlearning.adaptive.ChapterProgress(2, 64); dark = false }
         compose.onNodeWithText("64%").assertExists()
         compose.onNodeWithText("Фразы").assertHasNoClickAction()
+        compose.onNodeWithText("Слова").assertHasNoClickAction()
+        compose.onAllNodesWithText("Продолжить обучение").assertCountEquals(1)
+        compose.onNodeWithTag("journey-start").assertIsEnabled().performClick()
+        compose.runOnIdle { assertEquals(2, clicks) }
+    }
+
+    @Test fun routeStartIsInsideTheRouteAboveTheWordsAndDisabledUntilReadyInBothThemes() {
+        var dark by mutableStateOf(true)
+        var enabled by mutableStateOf(false)
+        var clicks = 0
+        compose.setContent {
+            MaterialTheme(colorScheme = if (dark) darkColorScheme() else lightColorScheme()) {
+                androidx.compose.foundation.layout.BoxWithConstraints(
+                    androidx.compose.ui.Modifier.fillMaxSize()
+                ) {
+                    JourneyScene(onWords = { clicks++ }, startEnabled = enabled)
+                }
+            }
+        }
+        for (theme in listOf(true, false)) {
+            compose.runOnIdle { dark = theme; enabled = false }
+            val start = compose.onNodeWithTag("journey-start")
+            start.assertIsNotEnabled()
+            compose.runOnIdle { enabled = true }
+            start.assertIsEnabled()
+            val route = compose.onNodeWithTag("learning-route").fetchSemanticsNode().boundsInRoot
+            val button = start.fetchSemanticsNode().boundsInRoot
+            val words = compose.onNodeWithText("Слова").fetchSemanticsNode().boundsInRoot
+            assertTrue("Button must remain in route bounds", button.left >= route.left - 1 &&
+                button.right <= route.right + 1 && button.top >= route.top && button.bottom <= route.bottom + 1)
+            assertTrue("Button must sit above the active bowl", button.center.y < words.center.y)
+            compose.onAllNodesWithText("Продолжить обучение").assertCountEquals(1)
+            compose.onNodeWithText("Фразы").assertHasNoClickAction()
+            compose.onNodeWithText("Живой диалог").assertHasNoClickAction()
+            start.performClick()
+        }
+        compose.runOnIdle { assertEquals(2, clicks) }
     }
 
     @Test fun placementProbesHarderWordsBeforeAdvancingAndCommitsActualAnswers() {
