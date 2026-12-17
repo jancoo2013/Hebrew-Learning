@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "status": "editorial_candidate_not_runtime",
+  "status": "editorial_review_candidate_not_runtime",
   "source": {
     "commit": "c0fec3ab0c466d6c198418f701a229f2a0897f93",
     "blob": "61856f65ca24558e8171645a77b079cb0a78c272",
@@ -1754,19 +1754,27 @@
     "root_does_not_imply_direct_derivation": true,
     "semantic_subcards": true,
     "calibration_and_recognition_bank_required_before_runtime": true,
-    "new_word_review": "Preliminary editorial selection; confirm vocalization, usage, difficulty and sense-specific card grouping before activation. Related_for_editorial_review is not a verified root-membership assertion."
+    "new_word_review": "Preliminary editorial selection; confirm vocalization, usage, difficulty and sense-specific card grouping before activation. Related_for_editorial_review is not a verified root-membership assertion.",
+    "review": "Manual editorial review and selected Pealim checks, not exhaustive independent native-speaker verification. Same root may have distinct senses; cards are the separate presentation layer."
   },
   "sources": [
-    "https://www.pealim.com/dict/188-lehavi/",
+    "https://www.pealim.com/dict/3756-mesima/",
     "https://www.pealim.com/dict/45-lasim/",
-    "https://www.pealim.com/dict/454-lihyot/",
-    "https://www.pealim.com/dict/594-lechakot/",
+    "https://www.pealim.com/dict/2429-lehaniach/",
+    "https://www.pealim.com/dict/1343-lesayem/",
+    "https://www.pealim.com/dict/3727-makom/",
     "https://www.pealim.com/dict/4178-agada/",
-    "https://www.pealim.com/dict/6743-sheerit/",
+    "https://www.pealim.com/dict/1135-lehagid/",
+    "https://www.pealim.com/articles/word-of-the-day-to-begin/",
+    "https://www.pealim.com/dict/896-lehitkaven/",
+    "https://www.pealim.com/dict/893-lehachin/",
+    "https://www.pealim.com/dict/1141-lehagia/",
+    "https://www.pealim.com/dict/807-lehochiach/",
+    "https://www.pealim.com/dict/782-lehovil/",
+    "https://www.pealim.com/dict/9357-shichcha/",
+    "https://www.pealim.com/dict/8828-hekerut/",
     "https://www.pealim.com/dict/2629-lehasik/",
-    "https://www.pealim.com/dict/4209-halicha/",
-    "https://www.pealim.com/dict/3530-levush/",
-    "https://www.pealim.com/dict/3663-shmua/",
-    "https://www.pealim.com/articles/word-of-the-day-to-begin/"
+    "https://www.pealim.com/dict/4982-maskana/",
+    "https://www.pealim.com/dict/5410-shena/"
   ]
 }

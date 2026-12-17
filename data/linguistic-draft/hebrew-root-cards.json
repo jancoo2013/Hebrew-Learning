@@ -1,0 +1,2084 @@
+{
+  "schema_version": 1,
+  "status": "editorial_review_candidate_not_runtime",
+  "source_commit": "5622856ffe6c497d1719a79ad8dd76893087b85e",
+  "card_count": 116,
+  "policy": {
+    "one_anchor_per_card": true,
+    "max_primary_relatives": 3,
+    "extensions_deferred": true,
+    "individual_word_scoring": true,
+    "phrase_display_only": true,
+    "phrase_out_of_catalog_words": "Allowed in displayed examples; not counted as mastered and must not be used as test targets. Full phrase comprehension belongs to stage 2.",
+    "illustration": "One scene per card; text only as separate UI. Shared illustration briefs may be refined by art review.",
+    "root_highlighting": "Use editorial character spans, not automatic substring; weak radicals may disappear. Not generated yet.",
+    "primary_member_selection": "At most three immediate related words. Harder or semantically indirect relatives remain deferred; easier relatives are eligible even if the anchor is advanced. Runtime must count unknown words against the learning budget individually."
+  },
+  "cards": [
+    {
+      "card_id": "root-card-he-003",
+      "root": "אכל",
+      "anchor_id": "he-003",
+      "anchor_band": 1,
+      "primary_member_ids": [
+        "he-182",
+        "he-525",
+        "he-526"
+      ],
+      "extension_member_ids": [],
+      "phrase": {
+        "he": "הולך לאכול",
+        "pronunciation_ru": "hолэ́х леэхо́ль",
+        "ru": "иду есть"
+      },
+      "phrase_scoring": "display_only",
+      "illustration_brief_ru": "Одна сцена вокруг действия «есть; кушать» и контекста «иду есть». Основные связанные понятия: еда, блюдо; кушанье, съедобный. Без надписей; абстрактные значения передать ситуацией."
+    },
+    {
+      "card_id": "root-card-he-064",
+      "root": "היה",
+      "anchor_id": "he-064",
+      "anchor_band": 2,
+      "primary_member_ids": [],
+      "extension_member_ids": [],
+      "phrase": {
+        "he": "רוצה להיות כאן",
+        "pronunciation_ru": "роцэ́ лиhьо́т кан",
+        "ru": "хочу быть здесь"
+      },
+      "phrase_scoring": "display_only",
+      "illustration_brief_ru": "Одна сцена вокруг действия «быть» и контекста «хочу быть здесь». Основные связанные понятия: без дополнительных слов. Без надписей; абстрактные значения передать ситуацией."
+    },
+    {
+      "card_id": "root-card-he-065",
+      "root": "עשה",
+      "anchor_id": "he-065",
+      "anchor_band": 2,
+      "primary_member_ids": [
+        "he-527",
+        "he-528"
+      ],
+      "extension_member_ids": [],
+      "phrase": {
+        "he": "לעשות את זה",
+        "pronunciation_ru": "лаасо́т эт зэ",
+        "ru": "сделать это"
+      },
+      "phrase_scoring": "display_only",
+      "illustration_brief_ru": "Одна сцена вокруг действия «делать» и контекста «сделать это». Основные связанные понятия: поступок; дело, деятельность; созидание. Без надписей; абстрактные значения передать ситуацией."
+    },
+    {
+      "card_id": "root-card-he-066",
+      "root": "הלך",
+      "anchor_id": "he-066",
+      "anchor_band": 1,
+      "primary_member_ids": [
+        "he-529"
+      ],
+      "extension_member_ids": [],
+      "phrase": {
+        "he": "הולך הביתה",
+        "pronunciation_ru": "hолэ́х hаба́йта",
+        "ru": "иду домой"
+      },
+      "phrase_scoring": "display_only",
+      "illustration_brief_ru": "Одна сцена вокруг действия «идти» и контекста «иду домой». Основные связанные понятия: ходьба; ходьба пешком. Без надписей; абстрактные значения передать ситуацией."
+    },
+    {
+      "card_id": "root-card-he-067",
+      "root": "בוא",
+      "anchor_id": "he-067",
+      "anchor_band": 1,
+      "primary_member_ids": [],
+      "extension_member_ids": [
+        "he-530"
+      ],
+      "phrase": {
+        "he": "לבוא מחר",
+        "pronunciation_ru": "лаво́ маха́р",
+        "ru": "прийти завтра"
+      },
+      "phrase_scoring": "display_only",
+      "illustration_brief_ru": "Одна сцена вокруг действия «приходить» и контекста «прийти завтра». Основные связанные понятия: без дополнительных слов. Без надписей; абстрактные значения передать ситуацией."
+    },
+    {
+      "card_id": "root-card-he-068",
+      "root": "חזר",
+      "anchor_id": "he-068",
+      "anchor_band": 2,
+      "primary_member_ids": [
+        "he-532"
+      ],
+      "extension_member_ids": [],
+      "phrase": {
+        "he": "לחזור הביתה",
+        "pronunciation_ru": "лахзо́р hаба́йта",
+        "ru": "вернуться домой"
+      },
+      "phrase_scoring": "display_only",
+      "illustration_brief_ru": "Одна сцена вокруг действия «возвращаться» и контекста «вернуться домой». Основные связанные понятия: возвращение; повторение. Без надписей; абстрактные значения передать ситуацией."
+    },
+    {
+      "card_id": "root-card-he-069",
+      "root": "יצא",
+      "anchor_id": "he-069",
+      "anchor_band": 2,
+      "primary_member_ids": [
+        "he-334"
+      ],
+      "extension_member_ids": [
+        "he-476"
+      ],
+      "phrase": {
+        "he": "לצאת מהבית",
+        "pronunciation_ru": "лацэ́т мэhаба́йит",
+        "ru": "выйти из дома"
+      },
+      "phrase_scoring": "display_only",
+      "illustration_brief_ru": "Одна сцена вокруг действия «выходить» и контекста «выйти из дома». Основные связанные понятия: выход. Без надписей; абстрактные значения передать ситуацией."
+    },
+    {
+      "card_id": "root-card-he-070",
+      "root": "כנס",
+      "anchor_id": "he-070",
+      "anchor_band": 3,
+      "primary_member_ids": [
+        "he-333"
+      ],
+      "extension_member_ids": [
+        "he-534"
+      ],
+      "phrase": {
+        "he": "להיכנס לחדר",
+        "pronunciation_ru": "лэhиканэ́с лахэ́дэр",
+        "ru": "войти в комнату"
+      },
+      "phrase_scoring": "display_only",
+      "illustration_brief_ru": "Одна сцена вокруг действия «входить» и контекста «войти в комнату». Основные связанные понятия: вход. Без надписей; абстрактные значения передать ситуацией."
+    },
+    {
+      "card_id": "root-card-he-071",
+      "root": "ראה",
+      "anchor_id": "he-071",
+      "anchor_band": 2,
+      "primary_member_ids": [
+        "he-535",
+        "he-304"
+      ],
+      "extension_member_ids": [],
+      "phrase": {
+        "he": "רוצה לראות",
+        "pronunciation_ru": "роцэ́ лиръо́т",
+        "ru": "хочу увидеть"
+      },
+      "phrase_scoring": "display_only",
+      "illustration_brief_ru": "Одна сцена вокруг действия «видеть» и контекста «хочу увидеть». Основные связанные понятия: зрение, зеркало. Без надписей; абстрактные значения передать ситуацией."
+    },
+    {
+      "card_id": "root-card-he-072",
+      "root": "שׁמע",
+      "anchor_id": "he-072",
+      "anchor_band": 2,
+      "primary_member_ids": [
+        "he-536"
+      ],
+      "extension_member_ids": [
+        "he-485",
+        "he-537"
+      ],
+      "phrase": {
+        "he": "לשמוע מוזיקה",
+        "pronunciation_ru": "лишмо́а му́зика",
+        "ru": "слушать музыку"
+      },
+      "phrase_scoring": "display_only",
+      "illustration_brief_ru": "Одна сцена вокруг действия «слышать» и контекста «слушать музыку». Основные связанные понятия: слух (способность слышать). Без надписей; абстрактные значения передать ситуацией."
+    },
+    {
+      "card_id": "root-card-he-073",
+      "root": "דבר",
+      "anchor_id": "he-073",
+      "anchor_band": 1,
+      "primary_member_ids": [
+        "he-538",
+        "he-539"
+      ],
+      "extension_member_ids": [],
+      "phrase": {
+        "he": "לדבר עברית",
+        "pronunciation_ru": "лэдабэ́р иври́т",
+        "ru": "говорить на иврите"
+      },
+      "phrase_scoring": "display_only",
+      "illustration_brief_ru": "Одна сцена вокруг действия «говорить» и контекста «говорить на иврите». Основные связанные понятия: речь; говорение, официальный представитель; говорящий. Без надписей; абстрактные значения передать ситуацией."
+    },
+    {
+      "card_id": "root-card-he-074",
+      "root": "נגד",
+      "anchor_id": "he-074",
+      "anchor_band": 2,
+      "primary_member_ids": [],
+      "extension_member_ids": [
+        "he-540"
+      ],
+      "phrase": {
+        "he": "רוצה להגיד משהו",
+        "pronunciation_ru": "роцэ́ лэhаги́д ма́шэhу",
+        "ru": "хочу кое-что сказать"
+      },
+      "phrase_scoring": "display_only",
+      "illustration_brief_ru": "Одна сцена вокруг действия «сказать» и контекста «хочу кое-что сказать». Основные связанные понятия: без дополнительных слов. Без надписей; абстрактные значения передать ситуацией."
+    },
+    {
+      "card_id": "root-card-he-075",
+      "root": "שׁאל",
+      "anchor_id": "he-075",
+      "anchor_band": 2,
+      "primary_member_ids": [
+        "he-240"
+      ],
+      "extension_member_ids": [],
+      "phrase": {
+        "he": "לשאול שאלה",
+        "pronunciation_ru": "лишъо́ль шээла́",
+        "ru": "задать вопрос"
+      },
+      "phrase_scoring": "display_only",
+      "illustration_brief_ru": "Одна сцена вокруг действия «спрашивать» и контекста «задать вопрос». Основные связанные понятия: вопрос. Без надписей; абстрактные значения передать ситуацией."
+    },
+    {
+      "card_id": "root-card-he-076",
+      "root": "ענה",
+      "anchor_id": "he-076",
+      "anchor_band": 2,
+      "primary_member_ids": [
+        "he-541"
+      ],
+      "extension_member_ids": [],
+      "phrase": {
+        "he": "לענות על שאלה",
+        "pronunciation_ru": "лаано́т аль шээла́",
+        "ru": "ответить на вопрос"
+      },
+      "phrase_scoring": "display_only",
+      "illustration_brief_ru": "Одна сцена вокруг действия «отвечать» и контекста «ответить на вопрос». Основные связанные понятия: ответ; отклик. Без надписей; абстрактные значения передать ситуацией."
+    },
+    {
+      "card_id": "root-card-he-077",
+      "root": "ידע",
+      "anchor_id": "he-077",
+      "anchor_band": 2,
+      "primary_member_ids": [
+        "he-542"
+      ],
+      "extension_member_ids": [
+        "he-486"
+      ],
+      "phrase": {
+        "he": "רוצה לדעת",
+        "pronunciation_ru": "роцэ́ лада́ат",
+        "ru": "хочу знать"
+      },
+      "phrase_scoring": "display_only",
+      "illustration_brief_ru": "Одна сцена вокруг действия «знать» и контекста «хочу знать». Основные связанные понятия: знания. Без надписей; абстрактные значения передать ситуацией."
+    },
+    {
+      "card_id": "root-card-he-078",
+      "root": "בין",
+      "anchor_id": "he-078",
+      "anchor_band": 2,
+      "primary_member_ids": [
+        "he-543",
+        "he-544"
+      ],
+      "extension_member_ids": [],
+      "phrase": {
+        "he": "קשה להבין",
+        "pronunciation_ru": "кашэ́ лэhави́н",
+        "ru": "трудно понять"
+      },
+      "phrase_scoring": "display_only",
+      "illustration_brief_ru": "Одна сцена вокруг действия «понимать» и контекста «трудно понять». Основные связанные понятия: понимание, понятный; ясный. Без надписей; абстрактные значения передать ситуацией."
+    },
+    {
+      "card_id": "root-card-he-079",
+      "root": "חשב",
+      "anchor_id": "he-079",
+      "anchor_band": 2,
+      "primary_member_ids": [
+        "he-545",
+        "he-167",
+        "he-231"
+      ],
+      "extension_member_ids": [],
+      "phrase": {
+        "he": "לחשוב על זה",
+        "pronunciation_ru": "лахшо́в аль зэ",
+        "ru": "подумать об этом"
+      },
+      "phrase_scoring": "display_only",
+      "illustration_brief_ru": "Одна сцена вокруг действия «думать» и контекста «подумать об этом». Основные связанные понятия: мысль, компьютер, счёт. Без надписей; абстрактные значения передать ситуацией."
+    },
+    {
+      "card_id": "root-card-he-080",
+      "root": "רצה",
+      "anchor_id": "he-080",
+      "anchor_band": 1,
+      "primary_member_ids": [
+        "he-546",
+        "he-547"
+      ],
+      "extension_member_ids": [],
+      "phrase": {
+        "he": "רוצה לשתות",
+        "pronunciation_ru": "роцэ́ лишто́т",
+        "ru": "хочу пить"
+      },
+      "phrase_scoring": "display_only",
+      "illustration_brief_ru": "Одна сцена вокруг действия «хотеть» и контекста «хочу пить». Основные связанные понятия: желание; воля, желательный. Без надписей; абстрактные значения передать ситуацией."
+    },
+    {
+      "card_id": "root-card-he-081",
+      "root": "אהב",
+      "anchor_id": "he-081",
+      "anchor_band": 1,
+      "primary_member_ids": [
+        "he-548",
+        "he-549"
+      ],
+      "extension_member_ids": [],
+      "phrase": {
+        "he": "לאהוב את החיים",
+        "pronunciation_ru": "леэхо́в эт hахаи́м",
+        "ru": "любить жизнь"
+      },
+      "phrase_scoring": "display_only",
+      "illustration_brief_ru": "Одна сцена вокруг действия «любить» и контекста «любить жизнь». Основные связанные понятия: любовь, любимый. Без надписей; абстрактные значения передать ситуацией."
+    },
+    {
+      "card_id": "root-card-he-082",
+      "root": "שׁתה",
+      "anchor_id": "he-082",
+      "anchor_band": 1,
+      "primary_member_ids": [
+        "he-550"
+      ],
+      "extension_member_ids": [],
+      "phrase": {
+        "he": "לשתות מים",
+        "pronunciation_ru": "лишто́т ма́йим",
+        "ru": "пить воду"
+      },
+      "phrase_scoring": "display_only",
+      "illustration_brief_ru": "Одна сцена вокруг действия «пить» и контекста «пить воду». Основные связанные понятия: питьё; напитки. Без надписей; абстрактные значения передать ситуацией."
+    },
+    {
+      "card_id": "root-card-he-083",
+      "root": "ישׁן",
+      "anchor_id": "he-083",
+      "anchor_band": 1,
+      "primary_member_ids": [
+        "he-551",
+        "he-552"
+      ],
+      "extension_member_ids": [],
+      "phrase": {
+        "he": "הולך לישון",
+        "pronunciation_ru": "hолэ́х лишо́н",
+        "ru": "иду спать"
+      },
+      "phrase_scoring": "display_only",
+      "illustration_brief_ru": "Одна сцена вокруг действия «спать» и контекста «иду спать». Основные связанные понятия: сон, сонный. Без надписей; абстрактные значения передать ситуацией."
+    },
+    {
+      "card_id": "root-card-he-084",
+      "root": "קום",
+      "anchor_id": "he-084",
+      "anchor_band": 2,
+      "primary_member_ids": [
+        "he-553",
+        "he-215"
+      ],
+      "extension_member_ids": [],
+      "phrase": {
+        "he": "לקום מוקדם",
+        "pronunciation_ru": "лаку́м мукда́м",
+        "ru": "вставать рано"
+      },
+      "phrase_scoring": "display_only",
+      "illustration_brief_ru": "Одна сцена вокруг действия «вставать» и контекста «вставать рано». Основные связанные понятия: вставание; подъём с места, место. Без надписей; абстрактные значения передать ситуацией."
+    },
+    {
+      "card_id": "root-card-he-085",
+      "root": "ישׁב",
+      "anchor_id": "he-085",
+      "anchor_band": 2,
+      "primary_member_ids": [
+        "he-554",
+        "he-555"
+      ],
+      "extension_member_ids": [],
+      "phrase": {
+        "he": "לשבת כאן",
+        "pronunciation_ru": "лаше́вет кан",
+        "ru": "сидеть здесь"
+      },
+      "phrase_scoring": "display_only",
+      "illustration_brief_ru": "Одна сцена вокруг действия «сидеть» и контекста «сидеть здесь». Основные связанные понятия: сидение; заседание, сиденье; место для сидения. Без надписей; абстрактные значения передать ситуацией."
+    },
+    {
+      "card_id": "root-card-he-086",
+      "root": "עמד",
+      "anchor_id": "he-086",
+      "anchor_band": 2,
+      "primary_member_ids": [
+        "he-556"
+      ],
+      "extension_member_ids": [
+        "he-557"
+      ],
+      "phrase": {
+        "he": "לעמוד בתור",
+        "pronunciation_ru": "лаамо́д бато́р",
+        "ru": "стоять в очереди"
+      },
+      "phrase_scoring": "display_only",
+      "illustration_brief_ru": "Одна сцена вокруг действия «стоять» и контекста «стоять в очереди». Основные связанные понятия: стояние; стойка. Без надписей; абстрактные значения передать ситуацией."
+    },
+    {
+      "card_id": "root-card-he-087",
+      "root": "לקח",
+      "anchor_id": "he-087",
+      "anchor_band": 2,
+      "primary_member_ids": [
+        "he-558"
+      ],
+      "extension_member_ids": [],
+      "phrase": {
+        "he": "לקחת את התיק",
+        "pronunciation_ru": "лака́хат эт hати́к",
+        "ru": "взять сумку"
+      },
+      "phrase_scoring": "display_only",
+      "illustration_brief_ru": "Одна сцена вокруг действия «брать» и контекста «взять сумку». Основные связанные понятия: взятие. Без надписей; абстрактные значения передать ситуацией."
+    },
+    {
+      "card_id": "root-card-he-088",
+      "root": "נתן",
+      "anchor_id": "he-088",
+      "anchor_band": 2,
+      "primary_member_ids": [
+        "he-559",
+        "he-560"
+      ],
+      "extension_member_ids": [],
+      "phrase": {
+        "he": "לתת מתנה",
+        "pronunciation_ru": "латэ́т матана́",
+        "ru": "дать подарок"
+      },
+      "phrase_scoring": "display_only",
+      "illustration_brief_ru": "Одна сцена вокруг действия «давать» и контекста «дать подарок». Основные связанные понятия: подарок, давание; дарение. Без надписей; абстрактные значения передать ситуацией."
+    },
+    {
+      "card_id": "root-card-he-089",
+      "root": "בוא",
+      "anchor_id": "he-089",
+      "anchor_band": 3,
+      "primary_member_ids": [],
+      "extension_member_ids": [
+        "he-531"
+      ],
+      "phrase": {
+        "he": "להביא מים",
+        "pronunciation_ru": "лэhави́ ма́йим",
+        "ru": "принести воду"
+      },
+      "phrase_scoring": "display_only",
+      "illustration_brief_ru": "Одна сцена вокруг действия «приносить» и контекста «принести воду». Основные связанные понятия: без дополнительных слов. Без надписей; абстрактные значения передать ситуацией."
+    },
+    {
+      "card_id": "root-card-he-090",
+      "root": "שׂים",
+      "anchor_id": "he-090",
+      "anchor_band": 2,
+      "primary_member_ids": [],
+      "extension_member_ids": [
+        "he-561"
+      ],
+      "phrase": {
+        "he": "לשים על השולחן",
+        "pronunciation_ru": "ласи́м аль hашульха́н",
+        "ru": "положить на стол"
+      },
+      "phrase_scoring": "display_only",
+      "illustration_brief_ru": "Одна сцена вокруг действия «класть; ставить» и контекста «положить на стол». Основные связанные понятия: без дополнительных слов. Без надписей; абстрактные значения передать ситуацией."
+    },
+    {
+      "card_id": "root-card-he-091",
+      "root": "פתח",
+      "anchor_id": "he-091",
+      "anchor_band": 2,
+      "primary_member_ids": [
+        "he-163",
+        "he-286"
+      ],
+      "extension_member_ids": [],
+      "phrase": {
+        "he": "לפתוח את הדלת",
+        "pronunciation_ru": "лифто́ах эт hадэ́лет",
+        "ru": "открыть дверь"
+      },
+      "phrase_scoring": "display_only",
+      "illustration_brief_ru": "Одна сцена вокруг действия «открывать» и контекста «открыть дверь». Основные связанные понятия: ключ, открытый. Без надписей; абстрактные значения передать ситуацией."
+    },
+    {
+      "card_id": "root-card-he-092",
+      "root": "סגר",
+      "anchor_id": "he-092",
+      "anchor_band": 2,
+      "primary_member_ids": [
+        "he-287",
+        "he-562"
+      ],
+      "extension_member_ids": [],
+      "phrase": {
+        "he": "לסגור את החלון",
+        "pronunciation_ru": "лисго́р эт hахало́н",
+        "ru": "закрыть окно"
+      },
+      "phrase_scoring": "display_only",
+      "illustration_brief_ru": "Одна сцена вокруг действия «закрывать» и контекста «закрыть окно». Основные связанные понятия: закрытый, закрытие. Без надписей; абстрактные значения передать ситуацией."
+    },
+    {
+      "card_id": "root-card-he-093",
+      "root": "עבד",
+      "anchor_id": "he-093",
+      "anchor_band": 1,
+      "primary_member_ids": [
+        "he-219"
+      ],
+      "extension_member_ids": [
+        "he-372"
+      ],
+      "phrase": {
+        "he": "הולך לעבוד",
+        "pronunciation_ru": "hолэ́х лааво́д",
+        "ru": "иду работать"
+      },
+      "phrase_scoring": "display_only",
+      "illustration_brief_ru": "Одна сцена вокруг действия «работать» и контекста «иду работать». Основные связанные понятия: работа. Без надписей; абстрактные значения передать ситуацией."
+    },
+    {
+      "card_id": "root-card-he-094",
+      "root": "למד",
+      "anchor_id": "he-094",
+      "anchor_band": 1,
+      "primary_member_ids": [
+        "he-563",
+        "he-564"
+      ],
+      "extension_member_ids": [],
+      "phrase": {
+        "he": "ללמוד עברית",
+        "pronunciation_ru": "лильмо́д иври́т",
+        "ru": "учить иврит"
+      },
+      "phrase_scoring": "display_only",
+      "illustration_brief_ru": "Одна сцена вокруг действия «учиться; изучать» и контекста «учить иврит». Основные связанные понятия: изучение; обучение, ученик. Без надписей; абстрактные значения передать ситуацией."
+    },
+    {
+      "card_id": "root-card-he-095",
+      "root": "קרא",
+      "anchor_id": "he-095",
+      "anchor_band": 2,
+      "primary_member_ids": [
+        "he-565",
+        "he-566"
+      ],
+      "extension_member_ids": [],
+      "phrase": {
+        "he": "לקרוא ספר",
+        "pronunciation_ru": "ликро́ сэ́фэр",
+        "ru": "читать книгу"
+      },
+      "phrase_scoring": "display_only",
+      "illustration_brief_ru": "Одна сцена вокруг действия «читать; звать» и контекста «читать книгу». Основные связанные понятия: чтение; призыв, читатель. Без надписей; абстрактные значения передать ситуацией."
+    },
+    {
+      "card_id": "root-card-he-096",
+      "root": "כתב",
+      "anchor_id": "he-096",
+      "anchor_band": 2,
+      "primary_member_ids": [
+        "he-239"
+      ],
+      "extension_member_ids": [
+        "he-433"
+      ],
+      "phrase": {
+        "he": "לכתוב הודעה",
+        "pronunciation_ru": "лихто́в hодаа́",
+        "ru": "написать сообщение"
+      },
+      "phrase_scoring": "display_only",
+      "illustration_brief_ru": "Одна сцена вокруг действия «писать» и контекста «написать сообщение». Основные связанные понятия: адрес. Без надписей; абстрактные значения передать ситуацией."
+    },
+    {
+      "card_id": "root-card-he-097",
+      "root": "קנה",
+      "anchor_id": "he-097",
+      "anchor_band": 1,
+      "primary_member_ids": [
+        "he-567",
+        "he-568"
+      ],
+      "extension_member_ids": [],
+      "phrase": {
+        "he": "לקנות לחם",
+        "pronunciation_ru": "ликно́т лэ́хэм",
+        "ru": "купить хлеб"
+      },
+      "phrase_scoring": "display_only",
+      "illustration_brief_ru": "Одна сцена вокруг действия «покупать» и контекста «купить хлеб». Основные связанные понятия: покупка, покупатель. Без надписей; абстрактные значения передать ситуацией."
+    },
+    {
+      "card_id": "root-card-he-098",
+      "root": "מכר",
+      "anchor_id": "he-098",
+      "anchor_band": 3,
+      "primary_member_ids": [
+        "he-569",
+        "he-570"
+      ],
+      "extension_member_ids": [],
+      "phrase": {
+        "he": "למכור מכונית",
+        "pronunciation_ru": "лимко́р мэхони́т",
+        "ru": "продать автомобиль"
+      },
+      "phrase_scoring": "display_only",
+      "illustration_brief_ru": "Одна сцена вокруг действия «продавать» и контекста «продать автомобиль». Основные связанные понятия: продажа, продавец. Без надписей; абстрактные значения передать ситуацией."
+    },
+    {
+      "card_id": "root-card-he-099",
+      "root": "שׁלם",
+      "anchor_id": "he-099",
+      "anchor_band": 2,
+      "primary_member_ids": [],
+      "extension_member_ids": [
+        "he-430"
+      ],
+      "phrase": {
+        "he": "לשלם במזומן",
+        "pronunciation_ru": "лэшале́м бимзома́н",
+        "ru": "платить наличными"
+      },
+      "phrase_scoring": "display_only",
+      "illustration_brief_ru": "Одна сцена вокруг действия «платить» и контекста «платить наличными». Основные связанные понятия: без дополнительных слов. Без надписей; абстрактные значения передать ситуацией."
+    },
+    {
+      "card_id": "root-card-he-100",
+      "root": "קבל",
+      "anchor_id": "he-100",
+      "anchor_band": 3,
+      "primary_member_ids": [
+        "he-367"
+      ],
+      "extension_member_ids": [],
+      "phrase": {
+        "he": "לקבל קבלה",
+        "pronunciation_ru": "лэкабэ́ль кабала́",
+        "ru": "получить квитанцию"
+      },
+      "phrase_scoring": "display_only",
+      "illustration_brief_ru": "Одна сцена вокруг действия «получать» и контекста «получить квитанцию». Основные связанные понятия: квитанция; приём. Без надписей; абстрактные значения передать ситуацией."
+    },
+    {
+      "card_id": "root-card-he-101",
+      "root": "חכה",
+      "anchor_id": "he-101",
+      "anchor_band": 2,
+      "primary_member_ids": [],
+      "extension_member_ids": [],
+      "phrase": {
+        "he": "לחכות לאוטובוס",
+        "pronunciation_ru": "лэхако́т лэо́тобус",
+        "ru": "ждать автобус"
+      },
+      "phrase_scoring": "display_only",
+      "illustration_brief_ru": "Одна сцена вокруг действия «ждать» и контекста «ждать автобус». Основные связанные понятия: без дополнительных слов. Без надписей; абстрактные значения передать ситуацией."
+    },
+    {
+      "card_id": "root-card-he-102",
+      "root": "חפש",
+      "anchor_id": "he-102",
+      "anchor_band": 3,
+      "primary_member_ids": [
+        "he-571"
+      ],
+      "extension_member_ids": [],
+      "phrase": {
+        "he": "לחפש עבודה",
+        "pronunciation_ru": "лэхапэ́с авода́",
+        "ru": "искать работу"
+      },
+      "phrase_scoring": "display_only",
+      "illustration_brief_ru": "Одна сцена вокруг действия «искать» и контекста «искать работу». Основные связанные понятия: поиск. Без надписей; абстрактные значения передать ситуацией."
+    },
+    {
+      "card_id": "root-card-he-103",
+      "root": "מצא",
+      "anchor_id": "he-103",
+      "anchor_band": 3,
+      "primary_member_ids": [
+        "he-572"
+      ],
+      "extension_member_ids": [
+        "he-573"
+      ],
+      "phrase": {
+        "he": "למצוא את הדרך",
+        "pronunciation_ru": "лимцо́ эт hадэ́рэх",
+        "ru": "найти дорогу"
+      },
+      "phrase_scoring": "display_only",
+      "illustration_brief_ru": "Одна сцена вокруг действия «находить» и контекста «найти дорогу». Основные связанные понятия: находка; выгодная покупка. Без надписей; абстрактные значения передать ситуацией."
+    },
+    {
+      "card_id": "root-card-he-104",
+      "root": "תחל",
+      "anchor_id": "he-104",
+      "anchor_band": 3,
+      "primary_member_ids": [
+        "he-574",
+        "he-575"
+      ],
+      "extension_member_ids": [],
+      "phrase": {
+        "he": "להתחיל לעבוד",
+        "pronunciation_ru": "лэhатхи́ль лааво́д",
+        "ru": "начать работать"
+      },
+      "phrase_scoring": "display_only",
+      "illustration_brief_ru": "Одна сцена вокруг действия «начинать» и контекста «начать работать». Основные связанные понятия: начало, начальный; первоначальный. Без надписей; абстрактные значения передать ситуацией."
+    },
+    {
+      "card_id": "root-card-he-105",
+      "root": "סים",
+      "anchor_id": "he-105",
+      "anchor_band": 3,
+      "primary_member_ids": [
+        "he-576"
+      ],
+      "extension_member_ids": [],
+      "phrase": {
+        "he": "לסיים את העבודה",
+        "pronunciation_ru": "лэсайэ́м эт hаавода́",
+        "ru": "закончить работу"
+      },
+      "phrase_scoring": "display_only",
+      "illustration_brief_ru": "Одна сцена вокруг действия «заканчивать» и контекста «закончить работу». Основные связанные понятия: завершение; окончание. Без надписей; абстрактные значения передать ситуацией."
+    },
+    {
+      "card_id": "root-card-he-106",
+      "root": "עזר",
+      "anchor_id": "he-106",
+      "anchor_band": 3,
+      "primary_member_ids": [
+        "he-577",
+        "he-578"
+      ],
+      "extension_member_ids": [],
+      "phrase": {
+        "he": "לעזור לחבר",
+        "pronunciation_ru": "лаазо́р лэхавэ́р",
+        "ru": "помочь другу"
+      },
+      "phrase_scoring": "display_only",
+      "illustration_brief_ru": "Одна сцена вокруг действия «помогать» и контекста «помочь другу». Основные связанные понятия: помощь, помощник. Без надписей; абстрактные значения передать ситуацией."
+    },
+    {
+      "card_id": "root-card-he-107",
+      "root": "שׁמשׁ",
+      "anchor_id": "he-107",
+      "anchor_band": 4,
+      "primary_member_ids": [
+        "he-579",
+        "he-580"
+      ],
+      "extension_member_ids": [],
+      "phrase": {
+        "he": "להשתמש במחשב",
+        "pronunciation_ru": "лэhиштамэ́ш бэмахшэ́в",
+        "ru": "пользоваться компьютером"
+      },
+      "phrase_scoring": "display_only",
+      "illustration_brief_ru": "Одна сцена вокруг действия «использовать» и контекста «пользоваться компьютером». Основные связанные понятия: использование, практичный; полезный. Без надписей; абстрактные значения передать ситуацией."
+    },
+    {
+      "card_id": "root-card-he-108",
+      "root": "נסע",
+      "anchor_id": "he-108",
+      "anchor_band": 2,
+      "primary_member_ids": [
+        "he-581",
+        "he-582"
+      ],
+      "extension_member_ids": [],
+      "phrase": {
+        "he": "לנסוע ברכבת",
+        "pronunciation_ru": "линсо́а бэраке́вэт",
+        "ru": "ехать на поезде"
+      },
+      "phrase_scoring": "display_only",
+      "illustration_brief_ru": "Одна сцена вокруг действия «ехать» и контекста «ехать на поезде». Основные связанные понятия: поездка, пассажир. Без надписей; абстрактные значения передать ситуацией."
+    },
+    {
+      "card_id": "root-card-he-109",
+      "root": "נהג",
+      "anchor_id": "he-109",
+      "anchor_band": 4,
+      "primary_member_ids": [
+        "he-583",
+        "he-584"
+      ],
+      "extension_member_ids": [],
+      "phrase": {
+        "he": "לנהוג במכונית",
+        "pronunciation_ru": "линhо́г бимхони́т",
+        "ru": "водить автомобиль"
+      },
+      "phrase_scoring": "display_only",
+      "illustration_brief_ru": "Одна сцена вокруг действия «водить машину» и контекста «водить автомобиль». Основные связанные понятия: вождение, водитель. Без надписей; абстрактные значения передать ситуацией."
+    },
+    {
+      "card_id": "root-card-he-110",
+      "root": "נגע",
+      "anchor_id": "he-110",
+      "anchor_band": 3,
+      "primary_member_ids": [
+        "he-585"
+      ],
+      "extension_member_ids": [],
+      "phrase": {
+        "he": "להגיע בזמן",
+        "pronunciation_ru": "лэhаги́а бизма́н",
+        "ru": "прибыть вовремя"
+      },
+      "phrase_scoring": "display_only",
+      "illustration_brief_ru": "Одна сцена вокруг действия «прибывать; добираться» и контекста «прибыть вовремя». Основные связанные понятия: прибытие. Без надписей; абстрактные значения передать ситуацией."
+    },
+    {
+      "card_id": "root-card-he-111",
+      "root": "עבר",
+      "anchor_id": "he-111",
+      "anchor_band": 4,
+      "primary_member_ids": [
+        "he-586"
+      ],
+      "extension_member_ids": [],
+      "phrase": {
+        "he": "לעבור את הכביש",
+        "pronunciation_ru": "лааво́р эт hакви́ш",
+        "ru": "перейти дорогу"
+      },
+      "phrase_scoring": "display_only",
+      "illustration_brief_ru": "Одна сцена вокруг действия «проходить; переходить» и контекста «перейти дорогу». Основные связанные понятия: переход; проход. Без надписей; абстрактные значения передать ситуацией."
+    },
+    {
+      "card_id": "root-card-he-112",
+      "root": "שׁאר",
+      "anchor_id": "he-112",
+      "anchor_band": 4,
+      "primary_member_ids": [
+        "he-587"
+      ],
+      "extension_member_ids": [],
+      "phrase": {
+        "he": "להישאר בבית",
+        "pronunciation_ru": "лэhишаэ́р баба́йит",
+        "ru": "остаться дома"
+      },
+      "phrase_scoring": "display_only",
+      "illustration_brief_ru": "Одна сцена вокруг действия «оставаться» и контекста «остаться дома». Основные связанные понятия: остаток. Без надписей; абстрактные значения передать ситуацией."
+    },
+    {
+      "card_id": "root-card-he-113",
+      "root": "גור",
+      "anchor_id": "he-113",
+      "anchor_band": 1,
+      "primary_member_ids": [
+        "he-588"
+      ],
+      "extension_member_ids": [],
+      "phrase": {
+        "he": "לגור בעיר",
+        "pronunciation_ru": "лагу́р баи́р",
+        "ru": "жить в городе"
+      },
+      "phrase_scoring": "display_only",
+      "illustration_brief_ru": "Одна сцена вокруг действия «жить; проживать» и контекста «жить в городе». Основные связанные понятия: проживание; жильё. Без надписей; абстрактные значения передать ситуацией."
+    },
+    {
+      "card_id": "root-card-he-114",
+      "root": "חיה",
+      "anchor_id": "he-114",
+      "anchor_band": 4,
+      "primary_member_ids": [
+        "he-589",
+        "he-590"
+      ],
+      "extension_member_ids": [],
+      "phrase": {
+        "he": "לחיות בשקט",
+        "pronunciation_ru": "лихьо́т бэшэ́кэт",
+        "ru": "жить спокойно"
+      },
+      "phrase_scoring": "display_only",
+      "illustration_brief_ru": "Одна сцена вокруг действия «жить; быть живым» и контекста «жить спокойно». Основные связанные понятия: жизнь, живой. Без надписей; абстрактные значения передать ситуацией."
+    },
+    {
+      "card_id": "root-card-he-115",
+      "root": "זכר",
+      "anchor_id": "he-115",
+      "anchor_band": 3,
+      "primary_member_ids": [
+        "he-591",
+        "he-592"
+      ],
+      "extension_member_ids": [],
+      "phrase": {
+        "he": "לזכור את השם",
+        "pronunciation_ru": "лизко́р эт hашэ́м",
+        "ru": "помнить имя"
+      },
+      "phrase_scoring": "display_only",
+      "illustration_brief_ru": "Одна сцена вокруг действия «помнить» и контекста «помнить имя». Основные связанные понятия: память; воспоминание, сувенир; памятная вещь. Без надписей; абстрактные значения передать ситуацией."
+    },
+    {
+      "card_id": "root-card-he-116",
+      "root": "שׁכח",
+      "anchor_id": "he-116",
+      "anchor_band": 3,
+      "primary_member_ids": [
+        "he-593",
+        "he-594"
+      ],
+      "extension_member_ids": [],
+      "phrase": {
+        "he": "לא לשכוח",
+        "pronunciation_ru": "ло лишко́ах",
+        "ru": "не забыть"
+      },
+      "phrase_scoring": "display_only",
+      "illustration_brief_ru": "Одна сцена вокруг действия «забывать» и контекста «не забыть». Основные связанные понятия: забвение; потеря памяти, забытый. Без надписей; абстрактные значения передать ситуацией."
+    },
+    {
+      "card_id": "root-card-he-117",
+      "root": "רגש",
+      "anchor_id": "he-117",
+      "anchor_band": 4,
+      "primary_member_ids": [
+        "he-595",
+        "he-596",
+        "he-597"
+      ],
+      "extension_member_ids": [],
+      "phrase": {
+        "he": "להרגיש טוב",
+        "pronunciation_ru": "лэhарги́ш тов",
+        "ru": "чувствовать себя хорошо"
+      },
+      "phrase_scoring": "display_only",
+      "illustration_brief_ru": "Одна сцена вокруг действия «чувствовать» и контекста «чувствовать себя хорошо». Основные связанные понятия: ощущение; самочувствие, чувство; эмоция, чувствительный. Без надписей; абстрактные значения передать ситуацией."
+    },
+    {
+      "card_id": "root-card-he-118",
+      "root": "נכר",
+      "anchor_id": "he-118",
+      "anchor_band": 4,
+      "primary_member_ids": [
+        "he-598"
+      ],
+      "extension_member_ids": [
+        "he-599"
+      ],
+      "phrase": {
+        "he": "נעים להכיר",
+        "pronunciation_ru": "наи́м лэhаки́р",
+        "ru": "приятно познакомиться"
+      },
+      "phrase_scoring": "display_only",
+      "illustration_brief_ru": "Одна сцена вокруг действия «знать; быть знакомым» и контекста «приятно познакомиться». Основные связанные понятия: знакомство. Без надписей; абстрактные значения передать ситуацией."
+    },
+    {
+      "card_id": "root-card-he-119",
+      "root": "ראה",
+      "anchor_id": "he-119",
+      "anchor_band": 4,
+      "primary_member_ids": [
+        "he-304",
+        "he-535"
+      ],
+      "extension_member_ids": [],
+      "phrase": {
+        "he": "להראות את הדרך",
+        "pronunciation_ru": "лэhаръо́т эт hадэ́рэх",
+        "ru": "показать дорогу"
+      },
+      "phrase_scoring": "display_only",
+      "illustration_brief_ru": "Одна сцена вокруг действия «показывать» и контекста «показать дорогу». Основные связанные понятия: зеркало, зрение. Без надписей; абстрактные значения передать ситуацией."
+    },
+    {
+      "card_id": "root-card-he-120",
+      "root": "בחר",
+      "anchor_id": "he-120",
+      "anchor_band": 3,
+      "primary_member_ids": [
+        "he-600"
+      ],
+      "extension_member_ids": [],
+      "phrase": {
+        "he": "לבחור מקום",
+        "pronunciation_ru": "ливхо́р мако́м",
+        "ru": "выбрать место"
+      },
+      "phrase_scoring": "display_only",
+      "illustration_brief_ru": "Одна сцена вокруг действия «выбирать» и контекста «выбрать место». Основные связанные понятия: выбор. Без надписей; абстрактные значения передать ситуацией."
+    },
+    {
+      "card_id": "root-card-he-121",
+      "root": "שׂחק",
+      "anchor_id": "he-121",
+      "anchor_band": 2,
+      "primary_member_ids": [
+        "he-601",
+        "he-602"
+      ],
+      "extension_member_ids": [],
+      "phrase": {
+        "he": "לשחק עם חברים",
+        "pronunciation_ru": "лэсахэ́к им хавэри́м",
+        "ru": "играть с друзьями"
+      },
+      "phrase_scoring": "display_only",
+      "illustration_brief_ru": "Одна сцена вокруг действия «играть» и контекста «играть с друзьями». Основные связанные понятия: игра, игрок; актёр. Без надписей; абстрактные значения передать ситуацией."
+    },
+    {
+      "card_id": "root-card-he-122",
+      "root": "קשר",
+      "anchor_id": "he-122",
+      "anchor_band": 4,
+      "primary_member_ids": [
+        "he-603"
+      ],
+      "extension_member_ids": [
+        "he-604"
+      ],
+      "phrase": {
+        "he": "להתקשר לחבר",
+        "pronunciation_ru": "лэhиткашэ́р лэхавэ́р",
+        "ru": "позвонить другу"
+      },
+      "phrase_scoring": "display_only",
+      "illustration_brief_ru": "Одна сцена вокруг действия «звонить; связываться» и контекста «позвонить другу». Основные связанные понятия: связь; контакт. Без надписей; абстрактные значения передать ситуацией."
+    },
+    {
+      "card_id": "root-card-he-351",
+      "root": "רוץ",
+      "anchor_id": "he-351",
+      "anchor_band": 4,
+      "primary_member_ids": [
+        "he-605"
+      ],
+      "extension_member_ids": [],
+      "phrase": {
+        "he": "לרוץ בבוקר",
+        "pronunciation_ru": "лару́ц бабо́кэр",
+        "ru": "бегать утром"
+      },
+      "phrase_scoring": "display_only",
+      "illustration_brief_ru": "Одна сцена вокруг действия «бежать» и контекста «бегать утром». Основные связанные понятия: бег. Без надписей; абстрактные значения передать ситуацией."
+    },
+    {
+      "card_id": "root-card-he-352",
+      "root": "קפץ",
+      "anchor_id": "he-352",
+      "anchor_band": 4,
+      "primary_member_ids": [
+        "he-606"
+      ],
+      "extension_member_ids": [],
+      "phrase": {
+        "he": "לקפוץ למים",
+        "pronunciation_ru": "ликпо́ц лама́йим",
+        "ru": "прыгнуть в воду"
+      },
+      "phrase_scoring": "display_only",
+      "illustration_brief_ru": "Одна сцена вокруг действия «прыгать» и контекста «прыгнуть в воду». Основные связанные понятия: прыжок. Без надписей; абстрактные значения передать ситуацией."
+    },
+    {
+      "card_id": "root-card-he-353",
+      "root": "נפל",
+      "anchor_id": "he-353",
+      "anchor_band": 4,
+      "primary_member_ids": [
+        "he-607"
+      ],
+      "extension_member_ids": [],
+      "phrase": {
+        "he": "לא ליפול",
+        "pronunciation_ru": "ло липо́ль",
+        "ru": "не упасть"
+      },
+      "phrase_scoring": "display_only",
+      "illustration_brief_ru": "Одна сцена вокруг действия «падать» и контекста «не упасть». Основные связанные понятия: падение. Без надписей; абстрактные значения передать ситуацией."
+    },
+    {
+      "card_id": "root-card-he-354",
+      "root": "רום",
+      "anchor_id": "he-354",
+      "anchor_band": 4,
+      "primary_member_ids": [
+        "he-608"
+      ],
+      "extension_member_ids": [],
+      "phrase": {
+        "he": "להרים את היד",
+        "pronunciation_ru": "лэhари́м эт hая́д",
+        "ru": "поднять руку"
+      },
+      "phrase_scoring": "display_only",
+      "illustration_brief_ru": "Одна сцена вокруг действия «поднимать» и контекста «поднять руку». Основные связанные понятия: подъём; поднятие. Без надписей; абстрактные значения передать ситуацией."
+    },
+    {
+      "card_id": "root-card-he-355",
+      "root": "ירד",
+      "anchor_id": "he-355",
+      "anchor_band": 4,
+      "primary_member_ids": [
+        "he-609",
+        "he-610"
+      ],
+      "extension_member_ids": [],
+      "phrase": {
+        "he": "להוריד את הנעליים",
+        "pronunciation_ru": "лэhори́д эт hанаала́йим",
+        "ru": "снять обувь"
+      },
+      "phrase_scoring": "display_only",
+      "illustration_brief_ru": "Одна сцена вокруг действия «опускать; снимать» и контекста «снять обувь». Основные связанные понятия: снятие; опускание; скачивание, спуск; снижение. Без надписей; абстрактные значения передать ситуацией."
+    },
+    {
+      "card_id": "root-card-he-356",
+      "root": "שטף",
+      "anchor_id": "he-356",
+      "anchor_band": 4,
+      "primary_member_ids": [
+        "he-611"
+      ],
+      "extension_member_ids": [],
+      "phrase": {
+        "he": "לשטוף ידיים",
+        "pronunciation_ru": "лишто́ф яда́йим",
+        "ru": "мыть руки"
+      },
+      "phrase_scoring": "display_only",
+      "illustration_brief_ru": "Одна сцена вокруг действия «мыть; ополаскивать» и контекста «мыть руки». Основные связанные понятия: мытьё; ополаскивание. Без надписей; абстрактные значения передать ситуацией."
+    },
+    {
+      "card_id": "root-card-he-357",
+      "root": "נקה",
+      "anchor_id": "he-357",
+      "anchor_band": 4,
+      "primary_member_ids": [
+        "he-290",
+        "he-612"
+      ],
+      "extension_member_ids": [],
+      "phrase": {
+        "he": "לנקות את הבית",
+        "pronunciation_ru": "лэнако́т эт hаба́йит",
+        "ru": "убирать дом"
+      },
+      "phrase_scoring": "display_only",
+      "illustration_brief_ru": "Одна сцена вокруг действия «чистить; убирать» и контекста «убирать дом». Основные связанные понятия: чистый, чистота; уборка. Без надписей; абстрактные значения передать ситуацией."
+    },
+    {
+      "card_id": "root-card-he-358",
+      "root": "בשל",
+      "anchor_id": "he-358",
+      "anchor_band": 4,
+      "primary_member_ids": [
+        "he-613",
+        "he-614"
+      ],
+      "extension_member_ids": [],
+      "phrase": {
+        "he": "לבשל מרק",
+        "pronunciation_ru": "лэвашэ́ль мара́к",
+        "ru": "готовить суп"
+      },
+      "phrase_scoring": "display_only",
+      "illustration_brief_ru": "Одна сцена вокруг действия «готовить пищу» и контекста «готовить суп». Основные связанные понятия: приготовление пищи, варёный; приготовленный. Без надписей; абстрактные значения передать ситуацией."
+    },
+    {
+      "card_id": "root-card-he-359",
+      "root": "אפה",
+      "anchor_id": "he-359",
+      "anchor_band": 4,
+      "primary_member_ids": [
+        "he-615",
+        "he-616"
+      ],
+      "extension_member_ids": [],
+      "phrase": {
+        "he": "לאפות לחם",
+        "pronunciation_ru": "леэфо́т лэ́хэм",
+        "ru": "печь хлеб"
+      },
+      "phrase_scoring": "display_only",
+      "illustration_brief_ru": "Одна сцена вокруг действия «печь; выпекать» и контекста «печь хлеб». Основные связанные понятия: выпекание, печёное изделие. Без надписей; абстрактные значения передать ситуацией."
+    },
+    {
+      "card_id": "root-card-he-360",
+      "root": "חתך",
+      "anchor_id": "he-360",
+      "anchor_band": 4,
+      "primary_member_ids": [
+        "he-617",
+        "he-618"
+      ],
+      "extension_member_ids": [],
+      "phrase": {
+        "he": "לחתוך לחם",
+        "pronunciation_ru": "лахто́х лэ́хэм",
+        "ru": "резать хлеб"
+      },
+      "phrase_scoring": "display_only",
+      "illustration_brief_ru": "Одна сцена вокруг действия «резать» и контекста «резать хлеб». Основные связанные понятия: резка; разрезание, кусок. Без надписей; абстрактные значения передать ситуацией."
+    },
+    {
+      "card_id": "root-card-he-361",
+      "root": "לבש",
+      "anchor_id": "he-361",
+      "anchor_band": 4,
+      "primary_member_ids": [
+        "he-619"
+      ],
+      "extension_member_ids": [],
+      "phrase": {
+        "he": "ללבוש חולצה",
+        "pronunciation_ru": "лильбо́ш хульца́",
+        "ru": "надеть рубашку"
+      },
+      "phrase_scoring": "display_only",
+      "illustration_brief_ru": "Одна сцена вокруг действия «надевать одежду» и контекста «надеть рубашку». Основные связанные понятия: одежда; наряд. Без надписей; абстрактные значения передать ситуацией."
+    },
+    {
+      "card_id": "root-card-he-362",
+      "root": "נעל",
+      "anchor_id": "he-362",
+      "anchor_band": 4,
+      "primary_member_ids": [
+        "he-174",
+        "he-620"
+      ],
+      "extension_member_ids": [],
+      "phrase": {
+        "he": "לנעול נעליים",
+        "pronunciation_ru": "линъо́ль наала́йим",
+        "ru": "надеть обувь"
+      },
+      "phrase_scoring": "display_only",
+      "illustration_brief_ru": "Одна сцена вокруг действия «надевать обувь; запирать» и контекста «надеть обувь». Основные связанные понятия: обувь; туфли, замок. Без надписей; абстрактные значения передать ситуацией."
+    },
+    {
+      "card_id": "root-card-he-363",
+      "root": "דלק",
+      "anchor_id": "he-363",
+      "anchor_band": 4,
+      "primary_member_ids": [
+        "he-621",
+        "he-622"
+      ],
+      "extension_member_ids": [],
+      "phrase": {
+        "he": "להדליק את האור",
+        "pronunciation_ru": "лэhадли́к эт hао́р",
+        "ru": "включить свет"
+      },
+      "phrase_scoring": "display_only",
+      "illustration_brief_ru": "Одна сцена вокруг действия «включать; зажигать» и контекста «включить свет». Основные связанные понятия: включение; зажигание, включённый; горящий. Без надписей; абстрактные значения передать ситуацией."
+    },
+    {
+      "card_id": "root-card-he-364",
+      "root": "כבה",
+      "anchor_id": "he-364",
+      "anchor_band": 4,
+      "primary_member_ids": [
+        "he-623",
+        "he-624"
+      ],
+      "extension_member_ids": [],
+      "phrase": {
+        "he": "לכבות את האור",
+        "pronunciation_ru": "лэхабо́т эт hао́р",
+        "ru": "выключить свет"
+      },
+      "phrase_scoring": "display_only",
+      "illustration_brief_ru": "Одна сцена вокруг действия «выключать; гасить» и контекста «выключить свет». Основные связанные понятия: выключение; тушение, выключенный; погасший. Без надписей; абстрактные значения передать ситуацией."
+    },
+    {
+      "card_id": "root-card-he-365",
+      "root": "תקן",
+      "anchor_id": "he-365",
+      "anchor_band": 4,
+      "primary_member_ids": [
+        "he-438",
+        "he-625"
+      ],
+      "extension_member_ids": [],
+      "phrase": {
+        "he": "לתקן את המכונה",
+        "pronunciation_ru": "лэтакэ́н эт hамэхона́",
+        "ru": "починить станок"
+      },
+      "phrase_scoring": "display_only",
+      "illustration_brief_ru": "Одна сцена вокруг действия «ремонтировать; исправлять» и контекста «починить станок». Основные связанные понятия: ремонт; исправление, исправный; нормальный. Без надписей; абстрактные значения передать ситуацией."
+    },
+    {
+      "card_id": "root-card-he-401",
+      "root": "סבר",
+      "anchor_id": "he-401",
+      "anchor_band": 5,
+      "primary_member_ids": [
+        "he-626"
+      ],
+      "extension_member_ids": [],
+      "phrase": {
+        "he": "להסביר את הבעיה",
+        "pronunciation_ru": "лэhасби́р эт hабэая́",
+        "ru": "объяснить проблему"
+      },
+      "phrase_scoring": "display_only",
+      "illustration_brief_ru": "Одна сцена вокруг действия «объяснять» и контекста «объяснить проблему». Основные связанные понятия: объяснение. Без надписей; абстрактные значения передать ситуацией."
+    },
+    {
+      "card_id": "root-card-he-402",
+      "root": "חלט",
+      "anchor_id": "he-402",
+      "anchor_band": 5,
+      "primary_member_ids": [
+        "he-472"
+      ],
+      "extension_member_ids": [],
+      "phrase": {
+        "he": "צריך להחליט",
+        "pronunciation_ru": "цари́х лэhахли́т",
+        "ru": "нужно решить"
+      },
+      "phrase_scoring": "display_only",
+      "illustration_brief_ru": "Одна сцена вокруг действия «решать; принимать решение» и контекста «нужно решить». Основные связанные понятия: решение. Без надписей; абстрактные значения передать ситуацией."
+    },
+    {
+      "card_id": "root-card-he-403",
+      "root": "משך",
+      "anchor_id": "he-403",
+      "anchor_band": 5,
+      "primary_member_ids": [
+        "he-627"
+      ],
+      "extension_member_ids": [
+        "he-628"
+      ],
+      "phrase": {
+        "he": "להמשיך לעבוד",
+        "pronunciation_ru": "лэhамши́х лааво́д",
+        "ru": "продолжить работать"
+      },
+      "phrase_scoring": "display_only",
+      "illustration_brief_ru": "Одна сцена вокруг действия «продолжать» и контекста «продолжить работать». Основные связанные понятия: продолжение. Без надписей; абстрактные значения передать ситуацией."
+    },
+    {
+      "card_id": "root-card-he-404",
+      "root": "פסק",
+      "anchor_id": "he-404",
+      "anchor_band": 5,
+      "primary_member_ids": [
+        "he-629"
+      ],
+      "extension_member_ids": [],
+      "phrase": {
+        "he": "להפסיק לעבוד",
+        "pronunciation_ru": "лэhафси́к лааво́д",
+        "ru": "перестать работать"
+      },
+      "phrase_scoring": "display_only",
+      "illustration_brief_ru": "Одна сцена вокруг действия «прекращать» и контекста «перестать работать». Основные связанные понятия: перерыв; прекращение. Без надписей; абстрактные значения передать ситуацией."
+    },
+    {
+      "card_id": "root-card-he-405",
+      "root": "צלח",
+      "anchor_id": "he-405",
+      "anchor_band": 5,
+      "primary_member_ids": [
+        "he-630",
+        "he-631"
+      ],
+      "extension_member_ids": [],
+      "phrase": {
+        "he": "רוצה להצליח",
+        "pronunciation_ru": "роцэ́ лэhацли́ах",
+        "ru": "хочу добиться успеха"
+      },
+      "phrase_scoring": "display_only",
+      "illustration_brief_ru": "Одна сцена вокруг действия «добиваться успеха» и контекста «хочу добиться успеха». Основные связанные понятия: успех, удачный; успешный. Без надписей; абстрактные значения передать ситуацией."
+    },
+    {
+      "card_id": "root-card-he-406",
+      "root": "נסה",
+      "anchor_id": "he-406",
+      "anchor_band": 5,
+      "primary_member_ids": [
+        "he-480",
+        "he-632"
+      ],
+      "extension_member_ids": [],
+      "phrase": {
+        "he": "לנסות שוב",
+        "pronunciation_ru": "лэнасо́т шув",
+        "ru": "попробовать ещё раз"
+      },
+      "phrase_scoring": "display_only",
+      "illustration_brief_ru": "Одна сцена вокруг действия «пытаться; пробовать» и контекста «попробовать ещё раз». Основные связанные понятия: опыт; попытка, эксперимент. Без надписей; абстрактные значения передать ситуацией."
+    },
+    {
+      "card_id": "root-card-he-407",
+      "root": "יצע",
+      "anchor_id": "he-407",
+      "anchor_band": 5,
+      "primary_member_ids": [
+        "he-474"
+      ],
+      "extension_member_ids": [],
+      "phrase": {
+        "he": "להציע פתרון",
+        "pronunciation_ru": "лэhаци́а питро́н",
+        "ru": "предложить решение"
+      },
+      "phrase_scoring": "display_only",
+      "illustration_brief_ru": "Одна сцена вокруг действия «предлагать» и контекста «предложить решение». Основные связанные понятия: предложение. Без надписей; абстрактные значения передать ситуацией."
+    },
+    {
+      "card_id": "root-card-he-408",
+      "root": "סכם",
+      "anchor_id": "he-408",
+      "anchor_band": 5,
+      "primary_member_ids": [
+        "he-473",
+        "he-633"
+      ],
+      "extension_member_ids": [],
+      "phrase": {
+        "he": "להסכים עם זה",
+        "pronunciation_ru": "лэhаски́м им зэ",
+        "ru": "согласиться с этим"
+      },
+      "phrase_scoring": "display_only",
+      "illustration_brief_ru": "Одна сцена вокруг действия «соглашаться» и контекста «согласиться с этим». Основные связанные понятия: соглашение, согласие. Без надписей; абстрактные значения передать ситуацией."
+    },
+    {
+      "card_id": "root-card-he-409",
+      "root": "סרב",
+      "anchor_id": "he-409",
+      "anchor_band": 5,
+      "primary_member_ids": [
+        "he-634"
+      ],
+      "extension_member_ids": [],
+      "phrase": {
+        "he": "לסרב להצעה",
+        "pronunciation_ru": "лэсарэ́в лэhацаа́",
+        "ru": "отказаться от предложения"
+      },
+      "phrase_scoring": "display_only",
+      "illustration_brief_ru": "Одна сцена вокруг действия «отказываться» и контекста «отказаться от предложения». Основные связанные понятия: отказ. Без надписей; абстрактные значения передать ситуацией."
+    },
+    {
+      "card_id": "root-card-he-410",
+      "root": "בקש",
+      "anchor_id": "he-410",
+      "anchor_band": 5,
+      "primary_member_ids": [
+        "he-635"
+      ],
+      "extension_member_ids": [],
+      "phrase": {
+        "he": "לבקש עזרה",
+        "pronunciation_ru": "лэвакэ́ш эзра́",
+        "ru": "попросить помощи"
+      },
+      "phrase_scoring": "display_only",
+      "illustration_brief_ru": "Одна сцена вокруг действия «просить» и контекста «попросить помощи». Основные связанные понятия: просьба; заявление. Без надписей; абстрактные значения передать ситуацией."
+    },
+    {
+      "card_id": "root-card-he-411",
+      "root": "זמן",
+      "anchor_id": "he-411",
+      "anchor_band": 5,
+      "primary_member_ids": [
+        "he-437",
+        "he-636"
+      ],
+      "extension_member_ids": [],
+      "phrase": {
+        "he": "להזמין אוכל",
+        "pronunciation_ru": "лэhазми́н о́хэль",
+        "ru": "заказать еду"
+      },
+      "phrase_scoring": "display_only",
+      "illustration_brief_ru": "Одна сцена вокруг действия «заказывать; приглашать» и контекста «заказать еду». Основные связанные понятия: заказ; приглашение, приглашённый. Без надписей; абстрактные значения передать ситуацией."
+    },
+    {
+      "card_id": "root-card-he-412",
+      "root": "בטל",
+      "anchor_id": "he-412",
+      "anchor_band": 5,
+      "primary_member_ids": [
+        "he-637",
+        "he-638"
+      ],
+      "extension_member_ids": [],
+      "phrase": {
+        "he": "לבטל הזמנה",
+        "pronunciation_ru": "лэватэ́ль hазмана́",
+        "ru": "отменить заказ"
+      },
+      "phrase_scoring": "display_only",
+      "illustration_brief_ru": "Одна сцена вокруг действия «отменять» и контекста «отменить заказ». Основные связанные понятия: отмена, отменённый. Без надписей; абстрактные значения передать ситуацией."
+    },
+    {
+      "card_id": "root-card-he-413",
+      "root": "בדק",
+      "anchor_id": "he-413",
+      "anchor_band": 5,
+      "primary_member_ids": [
+        "he-388"
+      ],
+      "extension_member_ids": [],
+      "phrase": {
+        "he": "לבדוק את החשבון",
+        "pronunciation_ru": "ливдо́к эт hахэшбо́н",
+        "ru": "проверить счёт"
+      },
+      "phrase_scoring": "display_only",
+      "illustration_brief_ru": "Одна сцена вокруг действия «проверять» и контекста «проверить счёт». Основные связанные понятия: проверка; обследование. Без надписей; абстрактные значения передать ситуацией."
+    },
+    {
+      "card_id": "root-card-he-414",
+      "root": "חלף",
+      "anchor_id": "he-414",
+      "anchor_band": 5,
+      "primary_member_ids": [
+        "he-639",
+        "he-640"
+      ],
+      "extension_member_ids": [],
+      "phrase": {
+        "he": "להחליף בגדים",
+        "pronunciation_ru": "лэhахли́ф бгади́м",
+        "ru": "переодеться"
+      },
+      "phrase_scoring": "display_only",
+      "illustration_brief_ru": "Одна сцена вокруг действия «заменять; обменивать» и контекста «переодеться». Основные связанные понятия: замена; обмен, заменитель. Без надписей; абстрактные значения передать ситуацией."
+    },
+    {
+      "card_id": "root-card-he-415",
+      "root": "חזר",
+      "anchor_id": "he-415",
+      "anchor_band": 5,
+      "primary_member_ids": [
+        "he-533"
+      ],
+      "extension_member_ids": [],
+      "phrase": {
+        "he": "להחזיר את המפתח",
+        "pronunciation_ru": "лэhахзи́р эт hамафтэ́ах",
+        "ru": "вернуть ключ"
+      },
+      "phrase_scoring": "display_only",
+      "illustration_brief_ru": "Одна сцена вокруг действия «возвращать что-либо» и контекста «вернуть ключ». Основные связанные понятия: возврат чего-либо. Без надписей; абстрактные значения передать ситуацией."
+    },
+    {
+      "card_id": "root-card-he-416",
+      "root": "שׁלח",
+      "anchor_id": "he-416",
+      "anchor_band": 5,
+      "primary_member_ids": [
+        "he-432",
+        "he-641"
+      ],
+      "extension_member_ids": [],
+      "phrase": {
+        "he": "לשלוח הודעה",
+        "pronunciation_ru": "лишло́ах hодаа́",
+        "ru": "отправить сообщение"
+      },
+      "phrase_scoring": "display_only",
+      "illustration_brief_ru": "Одна сцена вокруг действия «отправлять» и контекста «отправить сообщение». Основные связанные понятия: доставка; отправление, курьер; посланник. Без надписей; абстрактные значения передать ситуацией."
+    },
+    {
+      "card_id": "root-card-he-417",
+      "root": "חתם",
+      "anchor_id": "he-417",
+      "anchor_band": 5,
+      "primary_member_ids": [
+        "he-423",
+        "he-642"
+      ],
+      "extension_member_ids": [],
+      "phrase": {
+        "he": "לחתום על חוזה",
+        "pronunciation_ru": "лахто́м аль хозэ́",
+        "ru": "подписать договор"
+      },
+      "phrase_scoring": "display_only",
+      "illustration_brief_ru": "Одна сцена вокруг действия «подписывать» и контекста «подписать договор». Основные связанные понятия: подпись, подписанный. Без надписей; абстрактные значения передать ситуацией."
+    },
+    {
+      "card_id": "root-card-he-418",
+      "root": "מלא",
+      "anchor_id": "he-418",
+      "anchor_band": 5,
+      "primary_member_ids": [
+        "he-643",
+        "he-288"
+      ],
+      "extension_member_ids": [],
+      "phrase": {
+        "he": "למלא טופס",
+        "pronunciation_ru": "лэмалэ́ то́фэс",
+        "ru": "заполнить бланк"
+      },
+      "phrase_scoring": "display_only",
+      "illustration_brief_ru": "Одна сцена вокруг действия «заполнять» и контекста «заполнить бланк». Основные связанные понятия: заполнение; наполнение, полный. Без надписей; абстрактные значения передать ситуацией."
+    },
+    {
+      "card_id": "root-card-he-419",
+      "root": "כון",
+      "anchor_id": "he-419",
+      "anchor_band": 5,
+      "primary_member_ids": [
+        "he-644",
+        "he-645"
+      ],
+      "extension_member_ids": [],
+      "phrase": {
+        "he": "להכין אוכל",
+        "pronunciation_ru": "лэhахи́н о́хэль",
+        "ru": "приготовить еду"
+      },
+      "phrase_scoring": "display_only",
+      "illustration_brief_ru": "Одна сцена вокруг действия «подготавливать» и контекста «приготовить еду». Основные связанные понятия: подготовка, готовый. Без надписей; абстрактные значения передать ситуацией."
+    },
+    {
+      "card_id": "root-card-he-420",
+      "root": "שמר",
+      "anchor_id": "he-420",
+      "anchor_band": 5,
+      "primary_member_ids": [
+        "he-646",
+        "he-647"
+      ],
+      "extension_member_ids": [],
+      "phrase": {
+        "he": "לשמור על הבית",
+        "pronunciation_ru": "лишмо́р аль hаба́йит",
+        "ru": "охранять дом"
+      },
+      "phrase_scoring": "display_only",
+      "illustration_brief_ru": "Одна сцена вокруг действия «хранить; охранять» и контекста «охранять дом». Основные связанные понятия: охрана; хранение, охранник; сторож. Без надписей; абстрактные значения передать ситуацией."
+    },
+    {
+      "card_id": "root-card-he-451",
+      "root": "שׁפע",
+      "anchor_id": "he-451",
+      "anchor_band": 6,
+      "primary_member_ids": [
+        "he-478"
+      ],
+      "extension_member_ids": [],
+      "phrase": {
+        "he": "להשפיע על התוצאה",
+        "pronunciation_ru": "лэhашпи́а аль hатоцаа́",
+        "ru": "повлиять на результат"
+      },
+      "phrase_scoring": "display_only",
+      "illustration_brief_ru": "Одна сцена вокруг действия «влиять» и контекста «повлиять на результат». Основные связанные понятия: влияние. Без надписей; абстрактные значения передать ситуацией."
+    },
+    {
+      "card_id": "root-card-he-452",
+      "root": "שׁוה",
+      "anchor_id": "he-452",
+      "anchor_band": 6,
+      "primary_member_ids": [
+        "he-648",
+        "he-649"
+      ],
+      "extension_member_ids": [],
+      "phrase": {
+        "he": "להשוות מחירים",
+        "pronunciation_ru": "лэhашво́т мэхири́м",
+        "ru": "сравнить цены"
+      },
+      "phrase_scoring": "display_only",
+      "illustration_brief_ru": "Одна сцена вокруг действия «сравнивать» и контекста «сравнить цены». Основные связанные понятия: сравнение, равный; равноценный. Без надписей; абстрактные значения передать ситуацией."
+    },
+    {
+      "card_id": "root-card-he-453",
+      "root": "מדד",
+      "anchor_id": "he-453",
+      "anchor_band": 6,
+      "primary_member_ids": [],
+      "extension_member_ids": [
+        "he-650",
+        "he-651"
+      ],
+      "phrase": {
+        "he": "להתמודד עם בעיה",
+        "pronunciation_ru": "лэhитмодэ́д им бэая́",
+        "ru": "справиться с проблемой"
+      },
+      "phrase_scoring": "display_only",
+      "illustration_brief_ru": "Одна сцена вокруг действия «справляться; противостоять» и контекста «справиться с проблемой». Основные связанные понятия: без дополнительных слов. Без надписей; абстрактные значения передать ситуацией."
+    },
+    {
+      "card_id": "root-card-he-454",
+      "root": "פתח",
+      "anchor_id": "he-454",
+      "anchor_band": 6,
+      "primary_member_ids": [
+        "he-481"
+      ],
+      "extension_member_ids": [],
+      "phrase": {
+        "he": "רוצה להתפתח",
+        "pronunciation_ru": "роцэ́ лэhитпатэ́ах",
+        "ru": "хочу развиваться"
+      },
+      "phrase_scoring": "display_only",
+      "illustration_brief_ru": "Одна сцена вокруг действия «развиваться» и контекста «хочу развиваться». Основные связанные понятия: развитие. Без надписей; абстрактные значения передать ситуацией."
+    },
+    {
+      "card_id": "root-card-he-455",
+      "root": "שׁפר",
+      "anchor_id": "he-455",
+      "anchor_band": 6,
+      "primary_member_ids": [
+        "he-652",
+        "he-653"
+      ],
+      "extension_member_ids": [],
+      "phrase": {
+        "he": "להשתפר בעברית",
+        "pronunciation_ru": "лэhиштапэ́р бэиври́т",
+        "ru": "улучшить свой иврит"
+      },
+      "phrase_scoring": "display_only",
+      "illustration_brief_ru": "Одна сцена вокруг действия «улучшаться» и контекста «улучшить свой иврит». Основные связанные понятия: улучшение, улучшенный. Без надписей; абстрактные значения передать ситуацией."
+    },
+    {
+      "card_id": "root-card-he-456",
+      "root": "כון",
+      "anchor_id": "he-456",
+      "anchor_band": 6,
+      "primary_member_ids": [
+        "he-380",
+        "he-654"
+      ],
+      "extension_member_ids": [],
+      "phrase": {
+        "he": "למה אתה מתכוון?",
+        "pronunciation_ru": "лэма́ ата́ миткавэ́н",
+        "ru": "что ты имеешь в виду"
+      },
+      "phrase_scoring": "display_only",
+      "illustration_brief_ru": "Одна сцена вокруг действия «намереваться; иметь в виду» и контекста «что ты имеешь в виду». Основные связанные понятия: направление, намерение. Без надписей; абстрактные значения передать ситуацией."
+    },
+    {
+      "card_id": "root-card-he-457",
+      "root": "חשב",
+      "anchor_id": "he-457",
+      "anchor_band": 6,
+      "primary_member_ids": [
+        "he-655",
+        "he-656"
+      ],
+      "extension_member_ids": [],
+      "phrase": {
+        "he": "להתחשב באחרים",
+        "pronunciation_ru": "лэhитхашэ́в баахэри́м",
+        "ru": "считаться с другими"
+      },
+      "phrase_scoring": "display_only",
+      "illustration_brief_ru": "Одна сцена вокруг действия «учитывать; считаться с» и контекста «считаться с другими». Основные связанные понятия: учёт чужих интересов; внимательность, внимательный к другим. Без надписей; абстрактные значения передать ситуацией."
+    },
+    {
+      "card_id": "root-card-he-458",
+      "root": "ערך",
+      "anchor_id": "he-458",
+      "anchor_band": 6,
+      "primary_member_ids": [
+        "he-657",
+        "he-658"
+      ],
+      "extension_member_ids": [],
+      "phrase": {
+        "he": "להעריך את העבודה",
+        "pronunciation_ru": "лэhаари́х эт hаавода́",
+        "ru": "ценить работу"
+      },
+      "phrase_scoring": "display_only",
+      "illustration_brief_ru": "Одна сцена вокруг действия «оценивать; ценить» и контекста «ценить работу». Основные связанные понятия: оценка; уважение, ценность; значение. Без надписей; абстрактные значения передать ситуацией."
+    },
+    {
+      "card_id": "root-card-he-459",
+      "root": "יכח",
+      "anchor_id": "he-459",
+      "anchor_band": 6,
+      "primary_member_ids": [
+        "he-659",
+        "he-660"
+      ],
+      "extension_member_ids": [],
+      "phrase": {
+        "he": "להוכיח את זה",
+        "pronunciation_ru": "лэhохи́ах эт зэ",
+        "ru": "доказать это"
+      },
+      "phrase_scoring": "display_only",
+      "illustration_brief_ru": "Одна сцена вокруг действия «доказывать» и контекста «доказать это». Основные связанные понятия: доказательство, доказанный. Без надписей; абстрактные значения передать ситуацией."
+    },
+    {
+      "card_id": "root-card-he-460",
+      "root": "נוח",
+      "anchor_id": "he-460",
+      "anchor_band": 6,
+      "primary_member_ids": [
+        "he-661",
+        "he-369"
+      ],
+      "extension_member_ids": [],
+      "phrase": {
+        "he": "להניח על השולחן",
+        "pronunciation_ru": "лэhани́ах аль hашульха́н",
+        "ru": "положить на стол"
+      },
+      "phrase_scoring": "display_only",
+      "illustration_brief_ru": "Одна сцена вокруг действия «предполагать; класть» и контекста «положить на стол». Основные связанные понятия: положенный; помещённый, скидка. Без надписей; абстрактные значения передать ситуацией."
+    },
+    {
+      "card_id": "root-card-he-461",
+      "root": "נסק",
+      "anchor_id": "he-461",
+      "anchor_band": 6,
+      "primary_member_ids": [
+        "he-489"
+      ],
+      "extension_member_ids": [],
+      "phrase": {
+        "he": "להסיק מסקנה",
+        "pronunciation_ru": "лэhаси́к маскана́",
+        "ru": "сделать вывод"
+      },
+      "phrase_scoring": "display_only",
+      "illustration_brief_ru": "Одна сцена вокруг действия «делать вывод» и контекста «сделать вывод». Основные связанные понятия: вывод. Без надписей; абстрактные значения передать ситуацией."
+    },
+    {
+      "card_id": "root-card-he-462",
+      "root": "בחן",
+      "anchor_id": "he-462",
+      "anchor_band": 6,
+      "primary_member_ids": [
+        "he-662"
+      ],
+      "extension_member_ids": [
+        "he-663"
+      ],
+      "phrase": {
+        "he": "להבחין בהבדל",
+        "pronunciation_ru": "лэhавхи́н бэhэвдэ́ль",
+        "ru": "заметить различие"
+      },
+      "phrase_scoring": "display_only",
+      "illustration_brief_ru": "Одна сцена вокруг действия «различать; замечать» и контекста «заметить различие». Основные связанные понятия: различение; распознавание. Без надписей; абстрактные значения передать ситуацией."
+    },
+    {
+      "card_id": "root-card-he-463",
+      "root": "נגד",
+      "anchor_id": "he-463",
+      "anchor_band": 6,
+      "primary_member_ids": [
+        "he-664"
+      ],
+      "extension_member_ids": [
+        "he-665"
+      ],
+      "phrase": {
+        "he": "להתנגד להחלטה",
+        "pronunciation_ru": "лэhитнагэ́д лэhахлата́",
+        "ru": "возражать против решения"
+      },
+      "phrase_scoring": "display_only",
+      "illustration_brief_ru": "Одна сцена вокруг действия «возражать; противостоять» и контекста «возражать против решения». Основные связанные понятия: сопротивление; возражение. Без надписей; абстрактные значения передать ситуацией."
+    },
+    {
+      "card_id": "root-card-he-464",
+      "root": "שׁכנע",
+      "anchor_id": "he-464",
+      "anchor_band": 6,
+      "primary_member_ids": [
+        "he-666",
+        "he-667"
+      ],
+      "extension_member_ids": [],
+      "phrase": {
+        "he": "קשה לשכנע",
+        "pronunciation_ru": "кашэ́ лэшахнэ́а",
+        "ru": "трудно убедить"
+      },
+      "phrase_scoring": "display_only",
+      "illustration_brief_ru": "Одна сцена вокруг действия «убеждать» и контекста «трудно убедить». Основные связанные понятия: убеждение; уговоры, убедительный. Без надписей; абстрактные значения передать ситуацией."
+    },
+    {
+      "card_id": "root-card-he-465",
+      "root": "חוב",
+      "anchor_id": "he-465",
+      "anchor_band": 6,
+      "primary_member_ids": [
+        "he-429",
+        "he-468",
+        "he-469"
+      ],
+      "extension_member_ids": [],
+      "phrase": {
+        "he": "לא רוצה להתחייב",
+        "pronunciation_ru": "ло роцэ́ лэhитхае́в",
+        "ru": "не хочу брать обязательства"
+      },
+      "phrase_scoring": "display_only",
+      "illustration_brief_ru": "Одна сцена вокруг действия «обязаться» и контекста «не хочу брать обязательства». Основные связанные понятия: долг, обязанность, обязательство. Без надписей; абстрактные значения передать ситуацией."
+    },
+    {
+      "card_id": "root-card-he-501",
+      "root": "אבד",
+      "anchor_id": "he-501",
+      "anchor_band": 3,
+      "primary_member_ids": [
+        "he-503",
+        "he-668"
+      ],
+      "extension_member_ids": [],
+      "phrase": {
+        "he": "לא רוצה ללכת לאיבוד",
+        "pronunciation_ru": "ло роцэ́ лале́хет леибу́д",
+        "ru": "не хочу заблудиться"
+      },
+      "phrase_scoring": "display_only",
+      "illustration_brief_ru": "Одна сцена вокруг действия «потеряться; заблудиться» и контекста «не хочу заблудиться». Основные связанные понятия: потерянный; затерянный, потеря; утрата. Без надписей; абстрактные значения передать ситуацией."
+    },
+    {
+      "card_id": "root-card-he-507",
+      "root": "יבל",
+      "anchor_id": "he-507",
+      "anchor_band": 4,
+      "primary_member_ids": [
+        "he-669",
+        "he-670"
+      ],
+      "extension_member_ids": [],
+      "phrase": {
+        "he": "להוביל את הקבוצה",
+        "pronunciation_ru": "лэhови́ль эт hаквуца́",
+        "ru": "вести группу"
+      },
+      "phrase_scoring": "display_only",
+      "illustration_brief_ru": "Одна сцена вокруг действия «вести; направлять» и контекста «вести группу». Основные связанные понятия: перевозка; ведение, ведущий; перевозчик. Без надписей; абстрактные значения передать ситуацией."
+    },
+    {
+      "card_id": "root-card-he-509",
+      "root": "אמר",
+      "anchor_id": "he-509",
+      "anchor_band": 2,
+      "primary_member_ids": [
+        "he-671"
+      ],
+      "extension_member_ids": [
+        "he-672"
+      ],
+      "phrase": {
+        "he": "רוצה לומר משהו",
+        "pronunciation_ru": "роцэ́ лома́р ма́шэhу",
+        "ru": "хочу кое-что сказать"
+      },
+      "phrase_scoring": "display_only",
+      "illustration_brief_ru": "Одна сцена вокруг действия «сказать; говорить» и контекста «хочу кое-что сказать». Основные связанные понятия: высказывание. Без надписей; абстрактные значения передать ситуацией."
+    },
+    {
+      "card_id": "root-card-he-515",
+      "root": "ספר",
+      "anchor_id": "he-515",
+      "anchor_band": 2,
+      "primary_member_ids": [
+        "he-513",
+        "he-168"
+      ],
+      "extension_member_ids": [],
+      "phrase": {
+        "he": "לספר סיפור",
+        "pronunciation_ru": "лэсапэ́р сипу́р",
+        "ru": "рассказать историю"
+      },
+      "phrase_scoring": "display_only",
+      "illustration_brief_ru": "Одна сцена вокруг действия «рассказывать» и контекста «рассказать историю». Основные связанные понятия: рассказ; история, книга. Без надписей; абстрактные значения передать ситуацией."
+    },
+    {
+      "card_id": "root-card-he-522",
+      "root": "מות",
+      "anchor_id": "he-522",
+      "anchor_band": 3,
+      "primary_member_ids": [
+        "he-673",
+        "he-674"
+      ],
+      "extension_member_ids": [],
+      "phrase": {
+        "he": "לא רוצה למות",
+        "pronunciation_ru": "ло роцэ́ ламу́т",
+        "ru": "не хочу умереть"
+      },
+      "phrase_scoring": "display_only",
+      "illustration_brief_ru": "Одна сцена вокруг действия «умирать; умереть» и контекста «не хочу умереть». Основные связанные понятия: смерть, мёртвый. Без надписей; абстрактные значения передать ситуацией."
+    },
+    {
+      "card_id": "root-card-he-523",
+      "root": "סתר",
+      "anchor_id": "he-523",
+      "anchor_band": 4,
+      "primary_member_ids": [
+        "he-675",
+        "he-676"
+      ],
+      "extension_member_ids": [],
+      "phrase": {
+        "he": "להסתתר מהסופה",
+        "pronunciation_ru": "лэhистатэ́р мэhасуфа́",
+        "ru": "укрыться от бури"
+      },
+      "phrase_scoring": "display_only",
+      "illustration_brief_ru": "Одна сцена вокруг действия «прятаться; укрываться» и контекста «укрыться от бури». Основные связанные понятия: укрытие, скрытый. Без надписей; абстрактные значения передать ситуацией."
+    }
+  ]
+}
