@@ -254,7 +254,7 @@ internal fun WordCard(entry: VocabularyEntry, category: VocabularyCategory, reve
         if (ref != null) Image(painterResource(ref.image), contentDescription = null,
             modifier = Modifier.fillMaxWidth().heightIn(max = 240.dp).aspectRatio(if (entry.id == "he-196") 1.12f else 540f / 255f)
                 .clip(RoundedCornerShape(18.dp)), contentScale = ContentScale.Fit)
-        HebrewText(ref?.niqqud ?: entry.hebrewWithNiqqud ?: entry.hebrew, Modifier.fillMaxWidth(), 40, ink)
+        HebrewText(entry.hebrew, Modifier.fillMaxWidth(), 40, ink)
         Text(entry.pronunciation, color = ink, textAlign = TextAlign.Center, style = MaterialTheme.typography.titleMedium)
         if (revealed) {
             Text(entry.translation, color = ink, style = MaterialTheme.typography.headlineSmall,
@@ -262,7 +262,7 @@ internal fun WordCard(entry: VocabularyEntry, category: VocabularyCategory, reve
             if (ref != null) Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp))
                 .background(pale).padding(12.dp),
                 horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                HebrewText(ref.example, Modifier.fillMaxWidth(), 20, ink)
+                HebrewText(ref.plainExample, Modifier.fillMaxWidth(), 20, ink)
                 Text(ref.pronunciation, color = ink, textAlign = TextAlign.Center, fontSize = 13.sp)
                 Text(ref.russian, color = ink, textAlign = TextAlign.Center)
             }
