@@ -100,7 +100,7 @@ internal fun PlacementScreen(entries: List<VocabularyEntry>, difficultyBands: Ma
         previousIds = ArrayList(prefs.getString("placement_v2_last_quiz_" + level, null)
             ?.split(',')?.filter { it.isNotBlank() }.orEmpty())
         testing = true
-        loadRound(AdaptivePlacement.decide(level) as PlacementDecision.Probe, IntArray(0))
+        loadRound(PlacementCalibration.start(level) as PlacementDecision.Probe, IntArray(0))
     }
     BackHandler(enabled = testing) { reset() }
     val placementScroll = rememberScrollState()
@@ -110,7 +110,7 @@ internal fun PlacementScreen(entries: List<VocabularyEntry>, difficultyBands: Ma
             if (onCancel != null) TextButton(onClick = onCancel) { Text("Отменить проверку") }
             DesignPanel {
                 Text("Какой у тебя уровень иврита?", Modifier.fillMaxWidth(), style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
-                Text("Выбери свой примерный уровень. Проверка подберёт сложность слов, но не присвоит уровень ульпана.", color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text("Выбери свой примерный уровень. Затем проверим слова от простых к сложным и подберём стартовую сложность. Это не экзамен ульпана.", color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             OutlinedButton(onClick = { exampleIndices = Placement.newExampleIndices(exampleIndices) }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) { Text("Перезагрузить тест") }
             AdaptivePlacement.labels.forEachIndexed { n, label ->
@@ -141,7 +141,7 @@ internal fun PlacementScreen(entries: List<VocabularyEntry>, difficultyBands: Ma
             val entry = question?.let { entriesById[it.id] }
             TextButton(onClick = { reset() }) { Text("Выбор уровня") }
             Text("Начальная проверка", style = MaterialTheme.typography.headlineSmall)
-            Text("Раунд " + (completedIds.size / 5 + 1) + " · " + if (level == 5) "до 10 вопросов" else "до 15 вопросов",
+            Text("Сложность " + (completedIds.size / 5 + 1) + " из 6 · до 30 вопросов",
                 style = MaterialTheme.typography.bodySmall)
             LessonProgress(index, 5, continuous = true)
             if (unavailable || questions.size != 5 || question == null || entry == null) {
@@ -150,23 +150,30 @@ internal fun PlacementScreen(entries: List<VocabularyEntry>, difficultyBands: Ma
             } else {
                 Text("Выбери перевод")
                 ReferenceWordPrompt(entry.hebrew)
-                question.options.forEachIndexed { n, label ->
-                    DesignAnswer(label, answer == n, n == question.correct, answer >= 0, showFeedback = false) {
+                (question.options + "Не знаю").forEachIndexed { n, label ->
+                    DesignAnswer(label, answer == n, n == question.correct, answer >= 0) {
                         if (answer < 0) answer = n
                     }
                 }
                 if (answer >= 0) {
-                    Text("Ответ принят")
+                    val correct = answer == question.correct
+                    Text(if (correct) "Правильно" else if (answer == question.options.size) "Правильный ответ: " + question.options[question.correct]
+                        else "Неверно. Правильный ответ: " + question.options[question.correct],
+                        color = if (correct) Color(0xFFA4D66B) else MaterialTheme.colorScheme.onSurface)
                     LaunchedEffect(level, quizIds, index, answer) {
-                        feedbackDelay(300L)
+                        feedbackDelay(PlacementCalibration.feedbackMs(correct))
                         val nextIds = completedIds + question.id.removePrefix("he-").toInt()
-                        val nextResults = completedResults + if (answer == question.correct) 1 else 0
+                        val nextResults = completedResults + when {
+                            correct -> 1
+                            answer == question.options.size -> PlacementCalibration.UNKNOWN
+                            else -> 0
+                        }
                         if (index < 4) {
                             completedIds = nextIds; completedResults = nextResults
                             index++; answer = -1
                         } else {
                             val decision = runCatching {
-                                AdaptivePlacement.replay(level, nextIds, nextResults, difficultyBands, bank.keys)
+                                PlacementCalibration.replay(level, nextIds, nextResults, difficultyBands, bank.keys)
                             }.getOrNull()
                             when (decision) {
                                 is PlacementDecision.Done -> {
@@ -184,6 +191,40 @@ internal fun PlacementScreen(entries: List<VocabularyEntry>, difficultyBands: Ma
                     }
                 }
             }
+        }
+    }
+}
+
+@Composable
+internal fun PlacementResultScreen(result: AdaptivePlacementResult, onContinue: () -> Unit) {
+    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        DesignPanel {
+            Text("Результат начальной проверки", style = MaterialTheme.typography.headlineSmall,
+                fontWeight = FontWeight.Bold)
+            Text("Рекомендуемая стартовая сложность", style = MaterialTheme.typography.titleMedium)
+            Text(result.suggestedBand.toString() + " из 6", color = MaterialTheme.colorScheme.primary,
+                fontWeight = FontWeight.Bold, style = MaterialTheme.typography.headlineLarge)
+            Text(when {
+                result.answered == 0 -> "Проверка пропущена. Начнём с самых простых слов."
+                result.confirmedBand == null -> "Первый диапазон пока не подтверждён. Начнём с основных слов."
+                result.suggestedBand == 6 -> "Все шесть диапазонов пройдены в короткой проверке."
+                else -> "Диапазоны с 1 по " + result.confirmedBand + " пройдены. Следующий диапазон пока не подтверждён."
+            })
+        }
+        if (result.answered > 0) DesignPanel {
+            Text("Правильных ответов: " + result.correct + " из " + result.answered)
+            Text("Неверных ответов: " + (result.answered - result.correct - result.unknown))
+            Text("Ответов «Не знаю»: " + result.unknown)
+            Text("Для перехода к следующему диапазону нужно не менее 4 правильных ответов из 5.",
+                style = MaterialTheme.typography.bodySmall)
+        }
+        DesignPanel {
+            Text("Что это значит", fontWeight = FontWeight.Bold)
+            Text("Это оценка стартовой сложности слов, а не официальный уровень иврита. Приложение будет уточнять её по результатам обучения.")
+        }
+        ReferenceButton(onClick = onContinue, modifier = Modifier.fillMaxWidth(), gold = true) {
+            Text("Начать обучение")
         }
     }
 }

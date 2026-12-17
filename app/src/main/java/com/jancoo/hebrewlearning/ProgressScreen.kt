@@ -73,6 +73,7 @@ internal fun ProgressSection(catalog: Catalog, dictionaryOpen: Boolean, dictiona
         ReferenceProgressRoute(onDictionary)
         DesignPanel {
             Text("Статистика", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+            Text("Текущий этап: Слова", fontWeight = FontWeight.SemiBold)
             Text("Самооценка: " + (selfAssessment?.let { AdaptivePlacement.labels[it] } ?: "не указана"),
                 style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             Text("Текущая сложность: " + band + " из 6", color = MaterialTheme.colorScheme.primary,

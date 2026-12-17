@@ -114,4 +114,32 @@ class AdaptivePlacementTest {
         val next = AdaptivePlacement.replay(2, ids, intArrayOf(1,1,1,0,0,1,1,1,1,1), bands, bank.keys)
         assertEquals(PlacementDecision.Probe(List(5) { 5 }), next)
     }
+
+    @Test fun calibratedPlacementNeverSkipsLowerBandsOrPromotesOnFailure() {
+        val rng = Random(91)
+        for (self in 1..5) {
+            for (passed in 0..6) {
+                var ids = IntArray(0)
+                var answers = IntArray(0)
+                var decision = PlacementCalibration.start(self)
+                repeat(if (passed == 6) 6 else passed + 1) { round ->
+                    val plan = decision as PlacementDecision.Probe
+                    assertEquals(List(5) { round + 1 }, plan.tiers)
+                    val words = AdaptivePlacement.pick(plan, catalog.entries, bands, bank.keys,
+                        ids.map(AdaptivePlacement::wordId).toSet(), emptySet(), rng)
+                    ids += words.map { it.removePrefix("he-").toInt() }.toIntArray()
+                    answers += if (round < passed) intArrayOf(1,1,1,1,0) else intArrayOf(1,1,1,0,2)
+                    decision = PlacementCalibration.replay(self, ids, answers, bands, bank.keys)
+                }
+                val result = (decision as PlacementDecision.Done).result
+                assertEquals(passed.coerceAtLeast(1), result.suggestedBand)
+                assertEquals(passed.takeIf { it > 0 }, result.confirmedBand)
+                assertEquals(if (passed < 6) 1 else 0, result.unknown)
+                assertEquals(answers.count { it == 1 }, result.correct)
+                val submission = AdaptivePlacementSubmission.calibrated(self, ids, answers, bands, bank.keys, 100)
+                assertEquals(result, submission.result)
+                assertEquals(answers.size, submission.evidence.size)
+            }
+        }
+    }
 }

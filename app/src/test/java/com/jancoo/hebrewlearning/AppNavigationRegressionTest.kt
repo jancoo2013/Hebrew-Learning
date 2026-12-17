@@ -120,7 +120,7 @@ class AppNavigationRegressionTest {
         store.appendOnce("nav-test-1", Evidence("he-001", Skill.RECOGNITION, Prompt.TEXT_CHOICE, 1, Outcome.CORRECT))
         store.appendOnce("nav-test-2", Evidence("he-001", Skill.RECOGNITION, Prompt.TEXT_CHOICE, 600001, Outcome.CORRECT))
         ActivityScenario.launch(MainActivity::class.java).use { scenario ->
-            compose.waitUntil(30_000) { compose.onAllNodesWithText("Подробнее  ›").fetchSemanticsNodes().isNotEmpty() }
+            compose.waitUntil(30_000) { compose.onAllNodes(hasTestTag("journey-start") and isEnabled()).fetchSemanticsNodes().size == 1 }
             compose.onNodeWithText("Мой путь в иврите").assertExists()
             compose.onNodeWithText("Сложность 2 из 6").assertExists()
             compose.onNodeWithContentDescription("Прогресс до следующей главы").assertExists()
@@ -128,7 +128,8 @@ class AppNavigationRegressionTest {
             compose.onNodeWithText("Самостоятельное обучение по категориям").performScrollTo().performClick()
             compose.waitUntil(10_000) { compose.onAllNodesWithText("Категории слов").fetchSemanticsNodes().isNotEmpty() }
             compose.onNodeWithText("Категории слов").assertIsDisplayed()
-            compose.onNodeWithText("Подробнее  ›").performScrollTo().performClick()
+            compose.onNodeWithText("Текущий этап: Слова").assertDoesNotExist()
+            compose.onNode(hasText("Прогресс") and isSelectable()).performClick()
             compose.waitUntil(30_000) { compose.onAllNodesWithText("1 из 524 слов").fetchSemanticsNodes().isNotEmpty() }
             compose.onNodeWithText("Мой прогресс").assertExists()
             compose.onNodeWithText("Открыть словарь  ›").performScrollTo().performClick()
@@ -145,7 +146,7 @@ class AppNavigationRegressionTest {
             compose.onNodeWithText("Системная").assertDoesNotExist()
             compose.runOnIdle { assertEquals(2, prefs.getInt("theme", 0)) }
             compose.onNode(hasText("Обучение") and isSelectable()).performClick()
-            compose.waitUntil(30_000) { compose.onAllNodesWithText("Подробнее  ›").fetchSemanticsNodes().isNotEmpty() }
+            compose.waitUntil(30_000) { compose.onAllNodes(hasTestTag("journey-start") and isEnabled()).fetchSemanticsNodes().size == 1 }
             assertEquals(2, store.read().size)
         }
     }

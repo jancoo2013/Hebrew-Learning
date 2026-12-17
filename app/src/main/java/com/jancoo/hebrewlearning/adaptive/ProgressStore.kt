@@ -130,22 +130,57 @@ internal class ProgressStore(context: Context) {
         } finally { db.endTransaction() }
     }
 
-    private class Database(context: Context) : SQLiteOpenHelper(context, "heb_progress.db", null, 3) {
+    /** v3 is independent of v2; old assessment and learning evidence are retained. */
+    fun readCalibratedPlacement(): AdaptivePlacementResult? = readCalibratedPlacement(helper.readableDatabase)
+
+    private fun readCalibratedPlacement(db: SQLiteDatabase): AdaptivePlacementResult? =
+        db.query("placement_v3", arrayOf("level", "score", "band", "confirmed", "answered", "unknown"),
+            "id = 1", null, null, null, null).use { cursor ->
+            if (cursor.moveToFirst()) AdaptivePlacementResult(cursor.getInt(0), cursor.getInt(1),
+                cursor.getInt(2), if (cursor.isNull(3)) null else cursor.getInt(3), cursor.getInt(4), cursor.getInt(5))
+            else null
+        }
+
+    fun completeCalibratedPlacement(submission: AdaptivePlacementSubmission): AdaptivePlacementResult {
+        val db = helper.writableDatabase
+        db.beginTransaction()
+        try {
+            val previous = readCalibratedPlacement(db)
+            if (previous != null) { db.setTransactionSuccessful(); return previous }
+            submission.evidence.forEachIndexed { index, event -> insertOnce(db, "placement-v3-" + index, event) }
+            val r = submission.result
+            val values = ContentValues().apply {
+                put("id", 1); put("level", r.selectedLevel); put("score", r.correct); put("band", r.suggestedBand)
+                if (r.confirmedBand == null) putNull("confirmed") else put("confirmed", r.confirmedBand)
+                put("answered", r.answered); put("unknown", r.unknown)
+            }
+            db.insertOrThrow("placement_v3", null, values)
+            db.setTransactionSuccessful()
+            return r
+        } finally { db.endTransaction() }
+    }
+
+    private class Database(context: Context) : SQLiteOpenHelper(context, "heb_progress.db", null, 4) {
         private fun createPlacementTable(db: SQLiteDatabase) {
             db.execSQL("CREATE TABLE placement_completion (id INTEGER PRIMARY KEY CHECK(id = 1), level INTEGER NOT NULL CHECK(level BETWEEN 0 AND 6), score INTEGER NOT NULL CHECK(score BETWEEN 0 AND 5), band INTEGER NOT NULL CHECK(band BETWEEN 0 AND 6))")
         }
         private fun createAdaptivePlacementTable(db: SQLiteDatabase) {
             db.execSQL("CREATE TABLE placement_v2 (id INTEGER PRIMARY KEY CHECK(id = 1), level INTEGER NOT NULL CHECK(level BETWEEN 0 AND 5), score INTEGER NOT NULL CHECK(score BETWEEN 0 AND answered), band INTEGER NOT NULL CHECK(band BETWEEN 1 AND 6), confirmed INTEGER CHECK(confirmed IS NULL OR confirmed = band), answered INTEGER NOT NULL CHECK(answered IN (0,5,10,15)))")
         }
+        private fun createCalibratedPlacementTable(db: SQLiteDatabase) {
+            db.execSQL("CREATE TABLE placement_v3 (id INTEGER PRIMARY KEY CHECK(id = 1), level INTEGER NOT NULL CHECK(level BETWEEN 0 AND 5), score INTEGER NOT NULL CHECK(score BETWEEN 0 AND answered), band INTEGER NOT NULL CHECK(band BETWEEN 1 AND 6), confirmed INTEGER CHECK(confirmed IS NULL OR confirmed = band), answered INTEGER NOT NULL CHECK(answered IN (0,5,10,15,20,25,30)), unknown INTEGER NOT NULL CHECK(unknown BETWEEN 0 AND answered - score))")
+        }
         override fun onCreate(db: SQLiteDatabase) {
             db.execSQL("CREATE TABLE evidence (_id INTEGER PRIMARY KEY, receipt TEXT NOT NULL UNIQUE, event TEXT NOT NULL)")
             createPlacementTable(db)
             createAdaptivePlacementTable(db)
+            createCalibratedPlacementTable(db)
         }
         override fun onUpgrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) {
-            require(oldVersion in 1..2 && newVersion == 3) { "Unsupported progress migration" }
+            require(oldVersion in 1..3 && newVersion == 4) { "Unsupported progress migration" }
             if (oldVersion == 1) createPlacementTable(db)
-            createAdaptivePlacementTable(db)
+            if (oldVersion < 3) createAdaptivePlacementTable(db)
+            createCalibratedPlacementTable(db)
         }
     }
 

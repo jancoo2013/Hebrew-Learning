@@ -80,7 +80,9 @@ class ReferenceScreensCaptureTest {
             .putInt("theme", theme).putLong("viewed_he-196", 1L)
             .putString("study_queue_food_drink", "he-196").putInt("study_pos_food_drink", 0).commit())
         ActivityScenario.launch(MainActivity::class.java).use { scenario ->
-            waitFor("Подробнее  ›")
+            compose.waitUntil(30_000) {
+                compose.onAllNodes(hasTestTag("journey-start") and isEnabled()).fetchSemanticsNodes().size == 1
+            }
             compose.waitUntil(30_000) {
                 compose.onAllNodes(hasTestTag("journey-start") and isEnabled()).fetchSemanticsNodes().size == 1
             }
@@ -104,7 +106,9 @@ class ReferenceScreensCaptureTest {
             waitFor("Показать перевод")
             screenshot(scenario, prefix + "04-learning")
             compose.onNodeWithText("Назад").performClick()
-            waitFor("Подробнее  ›")
+            compose.waitUntil(30_000) {
+                compose.onAllNodes(hasTestTag("journey-start") and isEnabled()).fetchSemanticsNodes().size == 1
+            }
             compose.onNodeWithText("Проверка").performClick()
             waitFor("Автоматическая адаптация включена")
             compose.onNodeWithContentDescription("Повысить сложность на один уровень").assertIsDisplayed()

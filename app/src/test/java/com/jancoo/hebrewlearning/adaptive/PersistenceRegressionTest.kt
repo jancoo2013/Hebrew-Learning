@@ -66,7 +66,7 @@ class PersistenceRegressionTest {
         val before = store.read()
         assertNull(store.readAdaptivePlacement())
         context.openOrCreateDatabase("heb_progress.db", Context.MODE_PRIVATE, null).use { db ->
-            assertEquals(3, db.version)
+            assertEquals(4, db.version)
             db.execSQL("CREATE TRIGGER fail_placement_v2 BEFORE INSERT ON placement_v2 BEGIN SELECT RAISE(ABORT,'injected failure'); END")
         }
         assertTrue(runCatching { store.completeAdaptivePlacement(v2) }.isFailure)
@@ -81,5 +81,24 @@ class PersistenceRegressionTest {
         assertEquals(submission.result, store.readPlacementResult())
         assertEquals(before + v2.evidence, store.read())
         assertEquals(17, store.read().size)
+        val calibratedIds = (21..25).toList().toIntArray()
+        val calibratedBands = calibratedIds.associate { AdaptivePlacement.wordId(it) to 1 }
+        val calibrated = AdaptivePlacementSubmission.calibrated(2, calibratedIds, intArrayOf(1,0,2,0,1),
+            calibratedBands, calibratedBands.keys, 400)
+        assertNull(store.readCalibratedPlacement())
+        val oldHistory = store.read()
+        context.openOrCreateDatabase("heb_progress.db", Context.MODE_PRIVATE, null).use { db ->
+            db.execSQL("CREATE TRIGGER fail_placement_v3 BEFORE INSERT ON placement_v3 BEGIN SELECT RAISE(ABORT,'injected failure'); END")
+        }
+        assertTrue(runCatching { store.completeCalibratedPlacement(calibrated) }.isFailure)
+        assertNull(store.readCalibratedPlacement())
+        assertEquals(oldHistory, store.read())
+        context.openOrCreateDatabase("heb_progress.db", Context.MODE_PRIVATE, null).use { db ->
+            db.execSQL("DROP TRIGGER fail_placement_v3")
+        }
+        repeat(2) { assertEquals(calibrated.result, store.completeCalibratedPlacement(calibrated)) }
+        assertEquals(calibrated.result, store.readCalibratedPlacement())
+        assertEquals(oldHistory + calibrated.evidence, store.read())
+        assertEquals(v2.result, store.readAdaptivePlacement())
     }
 }

@@ -208,7 +208,7 @@ class ScreenInteractionRegressionTest {
         for (i in 0..9) {
             val position = i % 5 + 1
             compose.onNodeWithText("Слово " + position + " из 5").assertIsDisplayed()
-            compose.onAllNodes(isSelectable()).assertCountEquals(3)
+            compose.onAllNodes(isSelectable()).assertCountEquals(4)
             val visibleTexts = compose.onAllNodes(hasText("", substring = true), useUnmergedTree = true)
                 .fetchSemanticsNodes().flatMap { node ->
                     node.config.getOrNull(androidx.compose.ui.semantics.SemanticsProperties.Text).orEmpty().map { it.text }
@@ -217,20 +217,26 @@ class ScreenInteractionRegressionTest {
                 bank.getValue(it.id).options.all { option -> option in visibleTexts } }
             assertEquals("Expected one matching visible prompt", 1, words.size)
             val word = words.single()
-            assertEquals(if (i < 5) 4 else 5, catalog.difficultyBands.getValue(word.id))
+            assertEquals(if (i < 5) 1 else 2, catalog.difficultyBands.getValue(word.id))
             assertFalse(word.id in chosen)
             chosen.add(word.id)
             val question = bank.getValue(word.id)
             val expectedCorrect = i < 5
-            val answer = question.options[if (expectedCorrect) question.correct else (question.correct + 1) % 3]
+            val answer = if (i == 9) "Не знаю" else question.options[if (expectedCorrect) question.correct else (question.correct + 1) % 3]
             val option = compose.onNode(hasText(answer) and isSelectable())
             option.performScrollTo().performClick()
             compose.waitForIdle()
-            compose.onNodeWithText("Ответ принят").assertExists()
-            compose.onNodeWithText("Правильно").assertDoesNotExist()
+            compose.onNodeWithText("✓").assertExists()
+            if (expectedCorrect) {
+                compose.onNodeWithText("Правильно").assertExists()
+                compose.onNodeWithText("×").assertDoesNotExist()
+            } else {
+                compose.onNodeWithText("×").assertExists()
+                compose.onNodeWithText("Правильный ответ: " + question.options[question.correct], substring = true).assertExists()
+            }
             option.assertIsSelected().assertIsNotEnabled()
             compose.runOnIdle {
-                assertEquals(List(i + 1) { 300L }, requestedDelays)
+                assertEquals(List(i + 1) { if (it < 5) 2000L else 3000L }, requestedDelays)
                 assertNull(result)
                 assertTrue(feedbackGates[i].complete(Unit))
             }
@@ -246,11 +252,12 @@ class ScreenInteractionRegressionTest {
             val submitted = requireNotNull(result)
             assertEquals(2, submitted.first)
             assertEquals(chosen, submitted.second.map(AdaptivePlacement::wordId))
-            assertArrayEquals(IntArray(10) { if (it < 5) 1 else 0 }, submitted.third)
-            val evaluated = AdaptivePlacementSubmission.fromResults(submitted.first, submitted.second,
+            assertArrayEquals(IntArray(10) { if (it < 5) 1 else if (it == 9) PlacementCalibration.UNKNOWN else 0 }, submitted.third)
+            val evaluated = AdaptivePlacementSubmission.calibrated(submitted.first, submitted.second,
                 submitted.third, catalog.difficultyBands, bank.keys, 100)
-            assertEquals(4, evaluated.result.suggestedBand)
-            assertEquals(4, evaluated.result.confirmedBand)
+            assertEquals(1, evaluated.result.suggestedBand)
+            assertEquals(1, evaluated.result.confirmedBand)
+            assertEquals(1, evaluated.result.unknown)
             assertEquals(10, evaluated.result.answered)
         }
     }

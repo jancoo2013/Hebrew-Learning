@@ -10,14 +10,14 @@ import kotlin.random.Random
 /** Lexical starting difficulty only; never a certified language level. */
 internal data class AdaptivePlacementResult(
     val selectedLevel: Int, val correct: Int, val suggestedBand: Int,
-    val confirmedBand: Int?, val answered: Int,
+    val confirmedBand: Int?, val answered: Int, val unknown: Int = 0,
 ) {
     init {
         require(selectedLevel in 0..5 && suggestedBand in 1..6)
-        require(answered in 0..15 && answered % 5 == 0 && correct in 0..answered)
+        require(answered in 0..30 && answered % 5 == 0 && correct in 0..answered)
+        require(unknown in 0..(answered - correct))
         require(confirmedBand == null || confirmedBand == suggestedBand)
         require(if (selectedLevel == 0) answered == 0 && confirmedBand == null && suggestedBand == 1 else answered >= 5)
-        require(selectedLevel != 5 || answered == 10)
     }
 }
 
@@ -125,6 +125,20 @@ internal data class AdaptivePlacementSubmission private constructor(
     val result: AdaptivePlacementResult, val evidence: List<Evidence>,
 ) {
     companion object {
+        fun calibrated(level: Int, ids: IntArray, results: IntArray, bands: Map<String, Int>,
+                       eligible: Set<String>, atMs: Long): AdaptivePlacementSubmission {
+            require(atMs >= 0)
+            val decision = PlacementCalibration.replay(level, ids, results, bands, eligible)
+                as? PlacementDecision.Done ?: error("Placement is not complete")
+            // Explicit "I don't know" is evidence of not knowing this translation;
+            // it counts as incorrect for learning, but is separately reported in the result.
+            val evidence = ids.indices.map { i ->
+                Evidence(AdaptivePlacement.wordId(ids[i]), Skill.RECOGNITION, Prompt.TEXT_CHOICE, atMs,
+                    if (results[i] == 1) Outcome.CORRECT else Outcome.INCORRECT)
+            }
+            return AdaptivePlacementSubmission(decision.result, evidence)
+        }
+
         fun fromResults(level: Int, ids: IntArray, results: IntArray, bands: Map<String, Int>,
                         eligible: Set<String>, atMs: Long): AdaptivePlacementSubmission {
             require(atMs >= 0)
@@ -137,4 +151,51 @@ internal data class AdaptivePlacementSubmission private constructor(
             return AdaptivePlacementSubmission(result.result, evidence)
         }
     }
+}
+
+/** Calibrated v3: self-report never bypasses easier vocabulary. Five independent
+ * translations per tier, at least four correct, stop at the first failed tier.
+ * The result is a starting recommendation, not an ulpan certificate. */
+internal object PlacementCalibration {
+    const val MAX_QUESTIONS = 30
+    const val UNKNOWN = 2
+    fun feedbackMs(correct: Boolean): Long = if (correct) 2000L else 3000L
+
+    fun replay(level: Int, ids: IntArray, results: IntArray, bands: Map<String, Int>,
+               eligible: Set<String>): PlacementDecision {
+        require(level in AdaptivePlacement.labels.indices)
+        require(ids.size == results.size && ids.size <= MAX_QUESTIONS && ids.size % 5 == 0)
+        require(ids.toSet().size == ids.size && ids.all { it in 1..999 })
+        require(results.all { it in 0..UNKNOWN })
+        if (level == 0) {
+            require(ids.isEmpty())
+            return PlacementDecision.Done(AdaptivePlacementResult(0, 0, 1, null, 0))
+        }
+        var passed = 0
+        var totalCorrect = 0
+        var totalUnknown = 0
+        val rounds = ids.indices.chunked(5)
+        for ((index, positions) in rounds.withIndex()) {
+            val band = index + 1
+            require(passed == index) { "Answers after completion" }
+            positions.forEach { i ->
+                val id = AdaptivePlacement.wordId(ids[i])
+                require(id in eligible && bands[id] == band) { "Unknown or out-of-order placement word: " + id }
+            }
+            val correct = positions.count { results[it] == 1 }
+            totalCorrect += correct
+            totalUnknown += positions.count { results[it] == UNKNOWN }
+            if (correct < 4) {
+                require(index == rounds.lastIndex) { "Answers after failed band" }
+                return PlacementDecision.Done(AdaptivePlacementResult(level, totalCorrect,
+                    passed.coerceAtLeast(1), passed.takeIf { it > 0 }, ids.size, totalUnknown))
+            }
+            passed++
+        }
+        return if (passed == 6) PlacementDecision.Done(AdaptivePlacementResult(level,
+            totalCorrect, 6, 6, ids.size, totalUnknown))
+        else PlacementDecision.Probe(List(5) { passed + 1 })
+    }
+
+    fun start(level: Int): PlacementDecision = replay(level, IntArray(0), IntArray(0), emptyMap(), emptySet())
 }

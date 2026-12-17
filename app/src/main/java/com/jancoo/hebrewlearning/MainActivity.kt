@@ -103,6 +103,7 @@ internal fun HebrewLearningApp(repository: CatalogRepository, speech: SpeechAtte
     var placed by rememberSaveable { mutableStateOf(prefs.getBoolean("placement_complete", false)) }
     var welcomeDone by rememberSaveable { mutableStateOf(prefs.getBoolean("welcome_complete", false)) }
     val progressStore = remember(context.applicationContext) { ProgressStore(context.applicationContext) }
+    var placementSummaryPending by rememberSaveable { mutableStateOf(prefs.getBoolean("placement_summary_pending_v3", false)) }
     var placementChecked by remember { mutableStateOf(false) }
     var placementError by remember { mutableStateOf(false) }
     var placementRetry by rememberSaveable { mutableIntStateOf(0) }
@@ -120,11 +121,11 @@ internal fun HebrewLearningApp(repository: CatalogRepository, speech: SpeechAtte
         if (pending != null && currentCatalog == null) return@LaunchedEffect
         val saved = withContext(Dispatchers.IO) {
             runCatching {
-                val result = if (pending == null) progressStore.readAdaptivePlacement()
+                val result = if (pending == null) progressStore.readCalibratedPlacement()
                 else {
                     val catalog = requireNotNull(currentCatalog)
-                    progressStore.completeAdaptivePlacement(
-                        AdaptivePlacementSubmission.fromResults(pending[0],
+                    progressStore.completeCalibratedPlacement(
+                        AdaptivePlacementSubmission.calibrated(pending[0],
                             pending.copyOfRange(1, 1 + (pending.size - 1) / 2),
                             pending.copyOfRange(1 + (pending.size - 1) / 2, pending.size),
                             catalog.difficultyBands, RecognitionBank.questions(catalog.entries).keys, placementAt))
@@ -135,12 +136,13 @@ internal fun HebrewLearningApp(repository: CatalogRepository, speech: SpeechAtte
                         .putInt("placement_band", result.suggestedBand)
                         .putInt("placement_confirmed_band", result.confirmedBand ?: 0)
                         .putInt("placement_answered", result.answered)
+                        .putInt("placement_unknown", result.unknown)
                         .putBoolean("placement_v2_complete", true)
+                        .putBoolean("placement_v3_complete", true)
                         .putBoolean("placement_complete", true)
-                    // A previously saved setting may have been chosen manually; do not overwrite it.
-                    if (!prefs.contains("difficulty_current")) {
-                        editor.putInt("difficulty_current", result.suggestedBand)
-                    }
+                        .putBoolean("placement_summary_pending_v3", true)
+                        .putInt("difficulty_current", result.suggestedBand)
+                    // An explicit new assessment replaces the starting difficulty, not the learning history.
                     editor.putInt("difficulty_since", progressStore.read().size).putInt("difficulty_catalog_version", 2)
                     check(editor.commit()) { "Placement cache write failed" }
                 }
@@ -148,7 +150,10 @@ internal fun HebrewLearningApp(repository: CatalogRepository, speech: SpeechAtte
             }
         }
         if (saved.isSuccess) {
-            if (saved.getOrNull() != null) { placementPending = null; retakingPlacement = false; placed = true }
+            if (saved.getOrNull() != null) {
+                placementPending = null; retakingPlacement = false
+                placementSummaryPending = true; placed = true
+            }
             else placementChecked = true
         } else placementError = true
     }
@@ -180,6 +185,24 @@ internal fun HebrewLearningApp(repository: CatalogRepository, speech: SpeechAtte
         }
     }
     BackHandler(enabled = !placed && retakingPlacement && placementPending == null) { cancelRetest() }
+    if (placementSummaryPending && placed) {
+        val result = AdaptivePlacementResult(
+            prefs.getInt("placement_level", 0), prefs.getInt("placement_score", 0),
+            prefs.getInt("placement_band", 1), prefs.getInt("placement_confirmed_band", 0).takeIf { it != 0 },
+            prefs.getInt("placement_answered", 0), prefs.getInt("placement_unknown", 0))
+        Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
+            Box(Modifier.fillMaxSize().safeDrawingPadding()) {
+                JerusalemBackdrop(Modifier.matchParentSize())
+                PlacementResultScreen(result) {
+                    if (prefs.edit().putBoolean("placement_summary_pending_v3", false).commit()) {
+                        placementSummaryPending = false
+                        destination = Destination.Study
+                    }
+                }
+            }
+        }
+        return
+    }
     if (!placed) {
         Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
             Box(Modifier.fillMaxSize().safeDrawingPadding()) {
@@ -250,7 +273,7 @@ internal fun HebrewLearningApp(repository: CatalogRepository, speech: SpeechAtte
                     diagnosticsOpen -> SpeechDiagnosticScreen(speech, canRecord) { back() }
                     destination == Destination.Settings -> SettingsContent(
                         openDiagnostics = { diagnosticsOpen = true },
-                        onRetest = if (!prefs.getBoolean("placement_v2_complete", false)) ({
+                        onRetest = if (!prefs.getBoolean("placement_v3_complete", false)) ({
                             speech.cancel()
                             placementPending = null; placementError = false; placementChecked = false
                             welcomeDone = true; categoryId = null; dictionaryId = null; dictionaryOpen = false
@@ -270,12 +293,6 @@ internal fun HebrewLearningApp(repository: CatalogRepository, speech: SpeechAtte
                                     else if (category == null) LearningHome(
                                         catalog = catalog,
                                         onOpen = { categoryId = it },
-                                        onProgress = {
-                                            speech.cancel()
-                                            dictionaryOpen = false
-                                            dictionaryId = null
-                                            destination = Destination.Dictionary
-                                        },
                                         onSettings = { speech.cancel(); destination = Destination.Settings },
                                         onPersonal = { personalOpen = true },
                                     )
@@ -464,19 +481,21 @@ internal fun DictionaryList(catalog: Catalog, learnedIds: Set<String>, onOpen: (
 private fun SettingsContent(openDiagnostics: () -> Unit, onRetest: (() -> Unit)?) {
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         val placementPrefs = LocalContext.current.getSharedPreferences("heb_ui", android.content.Context.MODE_PRIVATE)
-        if (placementPrefs.getBoolean("placement_v2_complete", false)) DesignPanel {
+        if (placementPrefs.getBoolean("placement_v3_complete", false)) DesignPanel {
             Text("Начальная проверка словаря", fontWeight = FontWeight.Bold)
             val recommended = placementPrefs.getInt("placement_band", 1).coerceIn(1, 6)
             val confirmed = placementPrefs.getInt("placement_confirmed_band", 0)
             Text("Рекомендуемая стартовая сложность: " + recommended + " из 6")
-            Text(if (confirmed == recommended) "Подтверждена короткой проверкой слов."
-                else "Предварительная рекомендация, не подтверждённый уровень.",
+            Text("Правильных ответов: " + placementPrefs.getInt("placement_score", 0) + " из " +
+                placementPrefs.getInt("placement_answered", 0))
+            Text(if (confirmed == recommended) "Подтверждена короткой проверкой слов от простых к сложным."
+                else "Предварительная рекомендация, не подтверждённый диапазон.",
                 style = MaterialTheme.typography.bodySmall)
             Text("Текущую сложность можно выбрать на главной странице.", style = MaterialTheme.typography.bodySmall)
         }
         if (onRetest != null) DesignPanel {
             Text("Начальная проверка", fontWeight = FontWeight.Bold)
-            Text("Новая проверка словаря. История и сохранённая ручная сложность не сбрасываются.", style = MaterialTheme.typography.bodySmall)
+            Text("Новая проверка уточнит стартовую сложность. История обучения сохранится.", style = MaterialTheme.typography.bodySmall)
             Button(onClick = onRetest, modifier = Modifier.fillMaxWidth()) { Text("Пройти проверку") }
         }
         Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
