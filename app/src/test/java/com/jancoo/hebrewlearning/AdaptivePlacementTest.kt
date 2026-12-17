@@ -82,6 +82,31 @@ class AdaptivePlacementTest {
             bank.keys.filter { bands[it] != 6 }.toSet(), emptySet(), emptySet()) }.isFailure)
     }
 
+    @Test fun expandedStoryIdsAreAcceptedOnlyWhenPresentAndEligible() {
+        val newIds = catalog.entries.filter {
+            it.id.removePrefix("he-").toInt() > 500 && bands[it.id] == 4
+        }.take(5).map { it.id.removePrefix("he-").toInt() }.toIntArray()
+        assertEquals(5, newIds.size)
+        val passed = IntArray(5) { 1 }
+        assertEquals(PlacementDecision.Probe(List(5) { 5 }),
+            AdaptivePlacement.replay(2, newIds, passed, bands, bank.keys))
+        val next = AdaptivePlacement.pick(PlacementDecision.Probe(List(5) { 5 }),
+            catalog.entries, bands, bank.keys, newIds.map(AdaptivePlacement::wordId).toSet(),
+            emptySet(), Random(42)).map { it.removePrefix("he-").toInt() }.toIntArray()
+        val submission = AdaptivePlacementSubmission.fromResults(2, newIds + next,
+            passed + IntArray(5), bands, bank.keys, 100)
+        assertEquals(4, submission.result.confirmedBand)
+        assertEquals((newIds + next).map(AdaptivePlacement::wordId), submission.evidence.map { it.wordId })
+        val excluded = bank.keys - AdaptivePlacement.wordId(newIds.first())
+        assertTrue(runCatching { AdaptivePlacement.replay(2, newIds, passed, bands, excluded) }.isFailure)
+        assertTrue(runCatching { AdaptivePlacement.replay(2, newIds, passed,
+            bands - AdaptivePlacement.wordId(newIds.first()), bank.keys) }.isFailure)
+        val unknown = newIds.copyOf().apply { this[0] = 999 }
+        assertTrue(runCatching { AdaptivePlacement.replay(2, unknown, passed, bands, bank.keys) }.isFailure)
+        val invalid = newIds.copyOf().apply { this[0] = 1000 }
+        assertTrue(runCatching { AdaptivePlacement.replay(2, invalid, passed, bands, bank.keys) }.isFailure)
+    }
+
     @Test fun borderlineRoundRequiresEightCorrectAcrossTenDifferentWords() {
         val ids = (351..360).toList().toIntArray()
         val first = AdaptivePlacement.replay(2, ids.take(5).toIntArray(), intArrayOf(1,1,1,0,0), bands, bank.keys)

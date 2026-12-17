@@ -84,12 +84,13 @@ internal object AdaptivePlacement {
     fun replay(level: Int, ids: IntArray, results: IntArray, bands: Map<String, Int>,
                eligible: Set<String>): PlacementDecision {
         require(ids.size == results.size && ids.size <= 15 && ids.size % 5 == 0)
-        require(ids.toSet().size == ids.size && ids.all { it in 1..500 })
+        // Evidence uses a three-digit stable ID; actual membership is checked below.
+        require(ids.toSet().size == ids.size && ids.all { it in 1..999 })
         require(results.all { it == 0 || it == 1 })
         val rounds = ids.indices.chunked(5).map { indices ->
             PlacementRound(indices.map {
                 val id = wordId(ids[it])
-                require(id in eligible)
+                require(id in eligible && id in bands) { "Unknown or ineligible placement word: " + id }
                 bands.getValue(id)
             }, indices.map { results[it] == 1 })
         }
