@@ -29,7 +29,7 @@ import com.jancoo.hebrewlearning.data.VocabularyEntry
 import com.jancoo.hebrewlearning.data.VocabularyCategory
 import kotlinx.serialization.json.*
 
-private data class FamilyWord(val he: String, val ru: String, val pronunciation: String, val indices: Set<Int>)
+private data class FamilyWord(val he: String, val ru: String, val pronunciation: String, val indices: Set<Int>, val niqqud: String?)
 private data class FamilyCard(val root: String, val words: List<FamilyWord>, val phrase: String, val pronunciation: String, val translation: String)
 
 private fun loadFamilies(text: String): Map<String, FamilyCard> {
@@ -42,7 +42,8 @@ private fun loadFamilies(text: String): Map<String, FamilyCard> {
             val he = w.str("he")
             val indices = w.getValue("indices").jsonArray.map { it.jsonPrimitive.int }.toSet()
             require(indices.all { it in he.indices })
-            FamilyWord(he, w.str("ru"), w.str("pronunciation"), indices)
+            FamilyWord(he, w.str("ru"), w.str("pronunciation"), indices,
+                (w["he_niqqud"] as? JsonPrimitive)?.contentOrNull?.takeIf { it.isNotBlank() })
         }
         require(words.size in 1..4)
         val phrase = obj.getValue("phrase").jsonObject
@@ -85,6 +86,10 @@ internal fun LearningWordCard(entry: VocabularyEntry, category: VocabularyCatego
             }
             Text(marked, Modifier.fillMaxWidth(), fontSize = (if (index == 0) 38 else 27).sp,
                 textAlign = TextAlign.Center, style = MaterialTheme.typography.titleLarge.copy(textDirection = TextDirection.Rtl))
+            // Keep editorial root indices on unpointed spelling; niqqud can change the letter count.
+            word.niqqud?.let { pointed ->
+                HebrewText(pointed, Modifier.fillMaxWidth(), if (index == 0) 26 else 21, Color(0xFFD9DDE3))
+            }
             Text(word.pronunciation, color = Color(0xFFD9DDE3), textAlign = TextAlign.Center)
             Text(word.ru, color = Color(0xFFF4F1EA), textAlign = TextAlign.Center,
                 style = if (index == 0) MaterialTheme.typography.titleLarge else MaterialTheme.typography.bodyLarge)
