@@ -10,6 +10,7 @@ import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.junit4.createComposeRule
 import com.jancoo.hebrewlearning.data.*
 import java.io.File
+import kotlinx.coroutines.CompletableDeferred
 import org.junit.Assert.*
 import org.junit.Rule
 import org.junit.Test
@@ -99,25 +100,28 @@ class ScreenInteractionRegressionTest {
 
     @Test fun realPlacementAutomaticallyAdvancesAndCommitsActualDisplayedAnswers() {
         var result: Triple<Int, IntArray, IntArray>? = null
+        val feedbackGates = List(5) { CompletableDeferred<Unit>() }
+        val requestedDelays = mutableListOf<Long>()
         compose.setContent {
             MaterialTheme {
-                PlacementScreen(catalog.entries, catalog.difficultyBands) { level, words, answers ->
+                PlacementScreen(catalog.entries, catalog.difficultyBands, feedbackDelay = { millis ->
+                    val gate = feedbackGates[requestedDelays.size]
+                    requestedDelays.add(millis)
+                    gate.await()
+                }) { level, words, answers ->
                     result = Triple(level, words, answers)
                 }
             }
         }
         compose.onNodeWithText(Placement.labels[2]).performScrollTo().performClick()
         compose.onNodeWithText("К пяти вопросам").performScrollTo().performClick()
-        // Let the transition from level selection to the quiz compose and settle
-        // before freezing its clock to test the 2-second feedback window.
+        // Keep the Compose clock running; only the feedback delay is controlled.
         compose.waitForIdle()
         compose.onNodeWithText("Начальная проверка").assertExists()
         compose.onNodeWithText("Слово 1 из 5").assertIsDisplayed()
         val bank = RecognitionBank.questions(catalog.entries)
         val chosen = mutableListOf<String>()
-        compose.mainClock.autoAdvance = false
-        try {
-            for (i in 0..4) {
+        for (i in 0..4) {
                 compose.onNodeWithText("Слово ${i + 1} из 5").assertIsDisplayed()
                 val options = compose.onAllNodes(isSelectable())
                 options.assertCountEquals(3)
@@ -134,28 +138,27 @@ class ScreenInteractionRegressionTest {
                 val question = bank.getValue(word.id)
                 chosen.add(word.id)
                 val correct = question.options[question.correct]
-                // This test controls the Compose clock to verify the feedback duration.
-                // Invoke the real selectable semantics action instead of injecting a touch
-                // event into a scrolling layout while its frame clock is stopped.
                 val correctOption = compose.onNode(hasText(correct) and isSelectable())
-                correctOption.performScrollTo()
-                correctOption.performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.OnClick) { action ->
-                    assertTrue("Displayed answer must accept the click", action())
-                }
-                compose.mainClock.advanceTimeBy(100)
+                correctOption.performScrollTo().performClick()
                 compose.waitForIdle()
                 compose.onNodeWithText("Правильно").assertExists()
-                compose.onNodeWithText(correct).assertIsNotEnabled()
-                compose.mainClock.advanceTimeBy(1000)
+                correctOption.assertIsSelected().assertIsNotEnabled()
+                compose.onAllNodes(isSelectable()).assertCountEquals(3)
                 compose.onNodeWithText("Слово ${i + 1} из 5").assertExists()
-                compose.mainClock.advanceTimeBy(1200)
-                compose.mainClock.advanceTimeByFrame()
+                compose.runOnIdle {
+                    assertEquals(List(i + 1) { 2000L }, requestedDelays)
+                    assertNull("Must not submit before feedback has ended", result)
+                    assertTrue(feedbackGates[i].complete(Unit))
+                }
                 compose.waitForIdle()
-            }
-        } finally {
-            compose.mainClock.autoAdvance = true
+                if (i < 4) {
+                    compose.waitUntil(5_000) {
+                        compose.onAllNodesWithText("Слово ${i + 2} из 5").fetchSemanticsNodes().size == 1
+                    }
+                }
         }
         compose.runOnIdle {
+            assertEquals(List(5) { 2000L }, requestedDelays)
             val submitted = requireNotNull(result)
             assertEquals(2, submitted.first)
             assertEquals(chosen, submitted.second.map { "he-" + it.toString().padStart(3, '0') })

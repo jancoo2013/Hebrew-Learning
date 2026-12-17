@@ -56,6 +56,7 @@ internal fun HebrewText(text: String, modifier: Modifier = Modifier, size: Int =
 
 @Composable
 internal fun PlacementScreen(entries: List<VocabularyEntry>, difficultyBands: Map<String, Int>,
+                             feedbackDelay: suspend (Long) -> Unit = { kotlinx.coroutines.delay(it) },
                              onComplete: (Int, IntArray, IntArray) -> Unit) {
     var level by rememberSaveable { mutableIntStateOf(0) }
     var exampleIndices by rememberSaveable { mutableStateOf(Placement.newExampleIndices()) }
@@ -125,7 +126,7 @@ internal fun PlacementScreen(entries: List<VocabularyEntry>, difficultyBands: Ma
                 if (answer >= 0) {
                     Text(if (answer == question.correct) "Правильно" else "Правильный ответ: " + question.options[question.correct])
                     LaunchedEffect(level, index, answer) {
-                        kotlinx.coroutines.delay(2000L)
+                        feedbackDelay(2000L)
                         val next = answers.copyOf().apply { this[index] = answer }
                         answers = next
                         if (index == questions.lastIndex) {
