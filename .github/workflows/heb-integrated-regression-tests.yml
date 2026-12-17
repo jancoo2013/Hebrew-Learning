@@ -17,7 +17,7 @@ jobs:
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
-          ref: 3cf437edc5a3001c44005399b871706c669bb0ab
+          ref: 43f4b9d1f74be7bfebaa6a2c65589845ef133bec
           persist-credentials: false
           path: source
       - name: Verify exact published source
@@ -25,8 +25,8 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          test "$(git -C source rev-parse HEAD)" = 3cf437edc5a3001c44005399b871706c669bb0ab
-          test "$(git -C source rev-parse 'HEAD^{tree}')" = fc76ab972daad60cbe4fa9a3a13729b37f7822ee
+          test "$(git -C source rev-parse HEAD)" = 43f4b9d1f74be7bfebaa6a2c65589845ef133bec
+          test "$(git -C source rev-parse 'HEAD^{tree}')" = f28a6d4d95a3151029367a4c35a1a0e6278e0702
           test -z "$(git -C source status --porcelain)"
           mkdir -p "$RUNNER_TEMP/heb-output"
           git -C source rev-parse HEAD > "$RUNNER_TEMP/heb-output/SOURCE-COMMIT.txt"
@@ -112,6 +112,54 @@ jobs:
           test ! -e "$d/heb_journey_reference.webp"
           test ! -e "$d/heb_ref_progress.webp"
           if grep -R -nE 'R.drawable.(heb_journey_reference|heb_ref_progress|heb_jerusalem_reference|heb_ref_welcome_city|heb_ref_welcome_path)\b' app/src/main/java; then exit 1; fi
+      - name: Validate 524-word dictionary and story requirements
+        working-directory: source
+        run: |
+          python3 - <<'PY'
+          import json, re
+          from pathlib import Path
+          def read(name):
+              return json.loads(Path('data',name).read_text(encoding='utf-8'))
+          v=read('hebrew-core-500.json')
+          d=read('hebrew-word-difficulty-500.json')
+          b=read('hebrew-recognition-bank-500.json')
+          c=read('hebrew-word-calibration-500.json')
+          s=read('hebrew-story-alef-coverage.json')
+          ids={f'he-{i:03d}' for i in range(1,525)}
+          for obj in (v,d,b,c):
+              assert len(obj['entries']) == 524
+              assert {e['id'] for e in obj['entries']} == ids
+          assert v['entry_count']==524
+          assert all(type(e['band']) is int and 1<=e['band']<=6 for e in d['entries'])
+          words={e['id']:e for e in v['entries']}
+          bands={e['id']:e['band'] for e in d['entries']}
+          for q in b['entries']:
+              assert q['prompt']==words[q['id']]['he']
+              assert q['tier']==bands[q['id']]
+              assert len(q['options'])==3 and q['options'][q['correct_option_index']]['id']==q['id']
+              assert all(o['text']==words[o['id']]['ru'] for o in q['options'])
+              parts=[p.strip().lower().replace('ё','е') for o in q['options'] for p in o['text'].split(';')]
+              assert len(set(parts))==len(parts)
+          base=Path('app/src/main/java/com/jancoo/hebrewlearning')
+          source=(base/'RecognitionBank.kt').read_text()
+          mappings={int(k):(int(a),int(z)) for k,a,z in re.findall(r'(\d+) to intArrayOf\((\d+), (\d+)\)',source)}
+          assert len(mappings)==524
+          for q in b['entries']:
+              assert mappings[int(q['id'][3:])]==tuple(int(o['id'][3:]) for o in q['options'][1:])
+          source=(base/'adaptive/StoryPolicy.kt').read_text()
+          rows=re.findall(r'Episode\((\d+), (\d+), ids\(([^)]+)\)\)',source)
+          assert len(rows)==5
+          cumulative=set()
+          for idx,(row,ep) in enumerate(zip(rows,s['episodes'])):
+              num,threshold,keys=row
+              assert int(num)==ep['episode']==idx+1
+              assert int(threshold)==ep['min_confirmed_words']==[80,180,280,390,500][idx]
+              assert [f'he-{int(n):03d}' for n in keys.split(', ')]==ep['required_vocabulary_ids']
+              cumulative.update(ep['required_vocabulary_ids'])
+              assert cumulative<=ids
+              assert len(cumulative)==[16,33,39,60,78][idx]
+          print('PASS: catalog, calibration, question bank and stage-one story mapping')
+          PY
       - name: Run host unit and Android interaction tests only
         working-directory: source
         shell: bash
