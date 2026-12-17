@@ -17,7 +17,7 @@ jobs:
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
-          ref: b9faacef31d39db6c10f91f723dfae5f3975ac68
+          ref: 6581d78accb9a89c0a98cd71f168db5ac9b1861a
           persist-credentials: false
           path: source
       - name: Verify exact published source
@@ -25,8 +25,8 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          test "$(git -C source rev-parse HEAD)" = b9faacef31d39db6c10f91f723dfae5f3975ac68
-          test "$(git -C source rev-parse 'HEAD^{tree}')" = 7ee8eae5c3521bc56dab9df45cfb086e41505cd9
+          test "$(git -C source rev-parse HEAD)" = 6581d78accb9a89c0a98cd71f168db5ac9b1861a
+          test "$(git -C source rev-parse 'HEAD^{tree}')" = f37e68a077e8e7ff0b6ba7cd203996c58aadcfba
           test -z "$(git -C source status --porcelain)"
           mkdir -p "$RUNNER_TEMP/heb-output"
           git -C source rev-parse HEAD > "$RUNNER_TEMP/heb-output/SOURCE-COMMIT.txt"
@@ -107,6 +107,22 @@ jobs:
         run: |
           set -euo pipefail
           bash ./gradlew --no-daemon --max-workers=2 --stacktrace -PhebModelBundle="$RUNNER_TEMP/heb-build/zipformer" :app:testDebugUnitTest
+      - name: Require ten rendered screen PNGs
+        working-directory: source
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import struct
+          directory = Path('app/build/reports/reference-screens')
+          expected = ['01-welcome','02-placement','03-home','04-learning','05-assessment','06-oral-recall','07-dictionary','08-word-detail','09-progress','10-settings']
+          for name in expected:
+              p = directory / (name + '.png')
+              data = p.read_bytes()
+              assert data[:8] == b'\x89PNG\r\n\x1a\n', name
+              width, height = struct.unpack('>II', data[16:24])
+              assert width >= 280 and height >= 500, (name, width, height)
+              print(name, width, height, len(data))
+          PY
       - name: Summarize actual test results
         if: always() && steps.source.outputs.ready == 'true'
         shell: bash
@@ -141,6 +157,7 @@ jobs:
           path: |
             source/app/build/test-results/
             source/app/build/reports/tests/
+            source/app/build/reports/reference-screens/
             ${{ runner.temp }}/heb-output/SOURCE-COMMIT.txt
             ${{ runner.temp }}/heb-output/SOURCE-TREE.txt
           if-no-files-found: warn
