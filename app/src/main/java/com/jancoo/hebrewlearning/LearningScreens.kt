@@ -126,7 +126,7 @@ internal fun PlacementScreen(entries: List<VocabularyEntry>, difficultyBands: Ma
                         Box(Modifier.size(44.dp).clip(RoundedCornerShape(12.dp))
                             .background(Brush.verticalGradient(listOf(lerp(badgeColor, Color.White, .24f), badgeColor)))
                             .border(1.dp, badgeColor, RoundedCornerShape(12.dp)), contentAlignment = Alignment.Center) {
-                            Text(when (n) { 0 -> "✦"; 5 -> "?"; else -> journeyLetters[n-1] }, color = Color.White, fontSize = 25.sp, fontWeight = FontWeight.Bold)
+                            Text(when (n) { 0 -> "✦"; 5 -> "?"; else -> listOf("א", "ב", "ג", "ד")[n-1] }, color = Color.White, fontSize = 25.sp, fontWeight = FontWeight.Bold)
                         }
                         Spacer(Modifier.width(10.dp))
                         Column(Modifier.weight(1f)) { Text(label, fontWeight = if (n == level) FontWeight.Bold else FontWeight.Medium); if (n in 1..4) HebrewText("(${Placement.examplePools[n][exampleIndices[n]]})", Modifier.fillMaxWidth(), 17) }
