@@ -1,0 +1,735 @@
+{
+  "schema_version": 1,
+  "status": "editorial_candidate_not_runtime",
+  "language": "he",
+  "translation_language": "ru",
+  "notes": "Pre-teach all story vocabulary, including contextual non-core words; grammar and comprehension belong to stage 2. No automatic official Alef claim. Word forms mapped manually; names and grammatical forms are not separate recognition questions. Bands are independent of story sequencing. The phrase ללכת לאיבוד is lexicalized.",
+  "episode_count": 5,
+  "utterance_count": 26,
+  "token_count": 152,
+  "distinct_surface_forms": 109,
+  "episodes": [
+    {
+      "episode": 1,
+      "required_vocabulary_ids": [
+        "he-017",
+        "he-005",
+        "he-004",
+        "he-066",
+        "he-501",
+        "he-080",
+        "he-003",
+        "he-082",
+        "he-024",
+        "he-087",
+        "he-061",
+        "he-025",
+        "he-077",
+        "he-502",
+        "he-067",
+        "he-035"
+      ],
+      "forms": [
+        {
+          "he": "מי",
+          "id": "he-017"
+        },
+        {
+          "he": "אתה",
+          "id": "he-005"
+        },
+        {
+          "he": "אני",
+          "id": "he-004"
+        },
+        {
+          "he": "ארי",
+          "grammar": "proper name; not vocabulary"
+        },
+        {
+          "he": "הלכתי",
+          "id": "he-066"
+        },
+        {
+          "he": "לאיבוד",
+          "id": "he-501"
+        },
+        {
+          "he": "רוצה",
+          "id": "he-080"
+        },
+        {
+          "he": "לאכול",
+          "id": "he-003"
+        },
+        {
+          "he": "לשתות",
+          "id": "he-082"
+        },
+        {
+          "he": "כן",
+          "id": "he-024"
+        },
+        {
+          "he": "קח",
+          "id": "he-087"
+        },
+        {
+          "he": "אם",
+          "id": "he-061"
+        },
+        {
+          "he": "לא",
+          "id": "he-025"
+        },
+        {
+          "he": "יודע",
+          "id": "he-077"
+        },
+        {
+          "he": "לאן",
+          "id": "he-502"
+        },
+        {
+          "he": "ללכת",
+          "id": "he-066"
+        },
+        {
+          "he": "בוא",
+          "id": "he-067"
+        },
+        {
+          "he": "איתי",
+          "id": "he-035"
+        }
+      ]
+    },
+    {
+      "episode": 2,
+      "required_vocabulary_ids": [
+        "he-502",
+        "he-009",
+        "he-066",
+        "he-212",
+        "he-503",
+        "he-018",
+        "he-014",
+        "he-015",
+        "he-504",
+        "he-034",
+        "he-130",
+        "he-008",
+        "he-119",
+        "he-226",
+        "he-005",
+        "he-077",
+        "he-044",
+        "he-023",
+        "he-260",
+        "he-064",
+        "he-505"
+      ],
+      "forms": [
+        {
+          "he": "לאן",
+          "id": "he-502"
+        },
+        {
+          "he": "אנחנו",
+          "id": "he-009"
+        },
+        {
+          "he": "הולכים",
+          "id": "he-066"
+        },
+        {
+          "he": "לעיר",
+          "id": "he-212"
+        },
+        {
+          "he": "אבודה",
+          "id": "he-503"
+        },
+        {
+          "he": "מה",
+          "id": "he-018"
+        },
+        {
+          "he": "זה",
+          "id": "he-014"
+        },
+        {
+          "he": "זו",
+          "id": "he-015"
+        },
+        {
+          "he": "מפה",
+          "id": "he-504"
+        },
+        {
+          "he": "של",
+          "id": "he-034"
+        },
+        {
+          "he": "אבא",
+          "id": "he-130"
+        },
+        {
+          "he": "שלי",
+          "id": "he-034"
+        },
+        {
+          "he": "היא",
+          "id": "he-008"
+        },
+        {
+          "he": "תראה",
+          "id": "he-119"
+        },
+        {
+          "he": "לנו",
+          "grammar": "inflected ל־ preposition plural"
+        },
+        {
+          "he": "את",
+          "grammar": "direct-object marker, not feminine pronoun he-006"
+        },
+        {
+          "he": "הדרך",
+          "id": "he-226"
+        },
+        {
+          "he": "אתה",
+          "id": "he-005"
+        },
+        {
+          "he": "יודע",
+          "id": "he-077"
+        },
+        {
+          "he": "לפני",
+          "id": "he-044"
+        },
+        {
+          "he": "כמה",
+          "id": "he-023"
+        },
+        {
+          "he": "חודשים",
+          "id": "he-260"
+        },
+        {
+          "he": "היה",
+          "id": "he-064"
+        },
+        {
+          "he": "לי",
+          "grammar": "inflected ל־ preposition"
+        },
+        {
+          "he": "חלום",
+          "id": "he-505"
+        }
+      ]
+    },
+    {
+      "episode": 3,
+      "required_vocabulary_ids": [
+        "he-018",
+        "he-014",
+        "he-049",
+        "he-506",
+        "he-504",
+        "he-507",
+        "he-508",
+        "he-071",
+        "he-215",
+        "he-505",
+        "he-025",
+        "he-067",
+        "he-066"
+      ],
+      "forms": [
+        {
+          "he": "מה",
+          "id": "he-018"
+        },
+        {
+          "he": "זה",
+          "id": "he-014"
+        },
+        {
+          "he": "פה",
+          "id": "he-049"
+        },
+        {
+          "he": "חורבות",
+          "id": "he-506"
+        },
+        {
+          "he": "המפה",
+          "id": "he-504"
+        },
+        {
+          "he": "מובילה",
+          "id": "he-507"
+        },
+        {
+          "he": "אותנו",
+          "grammar": "inflected direct-object pronoun plural"
+        },
+        {
+          "he": "לכאן",
+          "id": "he-508"
+        },
+        {
+          "he": "ראית",
+          "id": "he-071"
+        },
+        {
+          "he": "את",
+          "grammar": "direct-object marker, not feminine pronoun he-006"
+        },
+        {
+          "he": "המקום",
+          "id": "he-215"
+        },
+        {
+          "he": "הזה",
+          "id": "he-014"
+        },
+        {
+          "he": "בחלום",
+          "id": "he-505"
+        },
+        {
+          "he": "לא",
+          "id": "he-025"
+        },
+        {
+          "he": "ראיתי",
+          "id": "he-071"
+        },
+        {
+          "he": "אותך",
+          "grammar": "inflected direct-object pronoun masculine"
+        },
+        {
+          "he": "בוא",
+          "id": "he-067"
+        },
+        {
+          "he": "נלך",
+          "id": "he-066"
+        }
+      ]
+    },
+    {
+      "episode": 4,
+      "required_vocabulary_ids": [
+        "he-021",
+        "he-069",
+        "he-052",
+        "he-057",
+        "he-060",
+        "he-505",
+        "he-509",
+        "he-087",
+        "he-035",
+        "he-442",
+        "he-066",
+        "he-501",
+        "he-025",
+        "he-071",
+        "he-510",
+        "he-511",
+        "he-005",
+        "he-297",
+        "he-067",
+        "he-004",
+        "he-053",
+        "he-077",
+        "he-512",
+        "he-513",
+        "he-059",
+        "he-294",
+        "he-514",
+        "he-254",
+        "he-083",
+        "he-264",
+        "he-515",
+        "he-516"
+      ],
+      "forms": [
+        {
+          "he": "למה",
+          "id": "he-021"
+        },
+        {
+          "he": "יצאת",
+          "id": "he-069"
+        },
+        {
+          "he": "רק",
+          "id": "he-052"
+        },
+        {
+          "he": "עכשיו",
+          "id": "he-057"
+        },
+        {
+          "he": "כי",
+          "id": "he-060"
+        },
+        {
+          "he": "החלום",
+          "id": "he-505"
+        },
+        {
+          "he": "אמר",
+          "id": "he-509"
+        },
+        {
+          "he": "לי",
+          "grammar": "inflected ל־ preposition"
+        },
+        {
+          "he": "לצאת",
+          "id": "he-069"
+        },
+        {
+          "he": "לקחת",
+          "id": "he-087"
+        },
+        {
+          "he": "אותי",
+          "grammar": "inflected direct-object pronoun"
+        },
+        {
+          "he": "איתך",
+          "id": "he-035"
+        },
+        {
+          "he": "בגלל",
+          "id": "he-442"
+        },
+        {
+          "he": "שהלכתי",
+          "id": "he-066"
+        },
+        {
+          "he": "לאיבוד",
+          "id": "he-501"
+        },
+        {
+          "he": "לא",
+          "id": "he-025"
+        },
+        {
+          "he": "ראיתי",
+          "id": "he-071"
+        },
+        {
+          "he": "בחלום",
+          "id": "he-505"
+        },
+        {
+          "he": "דווקא",
+          "id": "he-510"
+        },
+        {
+          "he": "אותך",
+          "grammar": "inflected direct-object pronoun masculine"
+        },
+        {
+          "he": "קול",
+          "id": "he-511"
+        },
+        {
+          "he": "שאתה",
+          "grammar": "subordinator ש־ + he-005"
+        },
+        {
+          "he": "צריך",
+          "id": "he-297"
+        },
+        {
+          "he": "לבוא",
+          "id": "he-067"
+        },
+        {
+          "he": "איתי",
+          "id": "he-035"
+        },
+        {
+          "he": "אני",
+          "id": "he-004"
+        },
+        {
+          "he": "עוד",
+          "id": "he-053"
+        },
+        {
+          "he": "יודע",
+          "id": "he-077"
+        },
+        {
+          "he": "את",
+          "grammar": "direct-object marker, not feminine pronoun he-006"
+        },
+        {
+          "he": "כל",
+          "id": "he-512"
+        },
+        {
+          "he": "הסיפור",
+          "id": "he-513"
+        },
+        {
+          "he": "אבל",
+          "id": "he-059"
+        },
+        {
+          "he": "עייף",
+          "id": "he-294"
+        },
+        {
+          "he": "ועוד",
+          "id": "he-053"
+        },
+        {
+          "he": "מעט",
+          "id": "he-514"
+        },
+        {
+          "he": "בוקר",
+          "id": "he-254"
+        },
+        {
+          "he": "בוא",
+          "id": "he-067"
+        },
+        {
+          "he": "נלך",
+          "id": "he-066"
+        },
+        {
+          "he": "לישון",
+          "id": "he-083"
+        },
+        {
+          "he": "מחר",
+          "id": "he-264"
+        },
+        {
+          "he": "אספר",
+          "id": "he-515"
+        },
+        {
+          "he": "לך",
+          "grammar": "inflected ל־ preposition masculine"
+        },
+        {
+          "he": "יותר",
+          "id": "he-516"
+        }
+      ]
+    },
+    {
+      "episode": 5,
+      "required_vocabulary_ids": [
+        "he-022",
+        "he-112",
+        "he-517",
+        "he-253",
+        "he-518",
+        "he-004",
+        "he-130",
+        "he-034",
+        "he-519",
+        "he-066",
+        "he-520",
+        "he-104",
+        "he-521",
+        "he-522",
+        "he-051",
+        "he-064",
+        "he-015",
+        "he-059",
+        "he-504",
+        "he-119",
+        "he-215",
+        "he-523",
+        "he-058",
+        "he-033",
+        "he-420",
+        "he-037",
+        "he-067",
+        "he-413",
+        "he-226",
+        "he-053",
+        "he-524"
+      ],
+      "forms": [
+        {
+          "he": "איך",
+          "id": "he-022"
+        },
+        {
+          "he": "נשארת",
+          "id": "he-112"
+        },
+        {
+          "he": "לבד",
+          "id": "he-517"
+        },
+        {
+          "he": "בלילה",
+          "id": "he-253"
+        },
+        {
+          "he": "במדבר",
+          "id": "he-518"
+        },
+        {
+          "he": "אני",
+          "id": "he-004"
+        },
+        {
+          "he": "ואבא",
+          "id": "he-130"
+        },
+        {
+          "he": "שלי",
+          "id": "he-034"
+        },
+        {
+          "he": "סוחר",
+          "id": "he-519"
+        },
+        {
+          "he": "הלכנו",
+          "id": "he-066"
+        },
+        {
+          "he": "בשיירה",
+          "id": "he-520"
+        },
+        {
+          "he": "התחילה",
+          "id": "he-104"
+        },
+        {
+          "he": "סופה",
+          "id": "he-521"
+        },
+        {
+          "he": "מת",
+          "id": "he-522"
+        },
+        {
+          "he": "בסופה",
+          "id": "he-521"
+        },
+        {
+          "he": "גם",
+          "id": "he-051"
+        },
+        {
+          "he": "הייתי",
+          "id": "he-064"
+        },
+        {
+          "he": "הזאת",
+          "id": "he-015"
+        },
+        {
+          "he": "אבל",
+          "id": "he-059"
+        },
+        {
+          "he": "המפה",
+          "id": "he-504"
+        },
+        {
+          "he": "הראתה",
+          "id": "he-119"
+        },
+        {
+          "he": "לי",
+          "grammar": "inflected ל־ preposition"
+        },
+        {
+          "he": "מקום",
+          "id": "he-215"
+        },
+        {
+          "he": "להסתתר",
+          "id": "he-523"
+        },
+        {
+          "he": "אז",
+          "id": "he-058"
+        },
+        {
+          "he": "באמת",
+          "id": "he-033"
+        },
+        {
+          "he": "שומרת",
+          "id": "he-420"
+        },
+        {
+          "he": "עלינו",
+          "id": "he-037"
+        },
+        {
+          "he": "בוא",
+          "id": "he-067"
+        },
+        {
+          "he": "נבדוק",
+          "id": "he-413"
+        },
+        {
+          "he": "הדרך",
+          "id": "he-226"
+        },
+        {
+          "he": "עוד",
+          "id": "he-053"
+        },
+        {
+          "he": "ארוכה",
+          "id": "he-524"
+        }
+      ]
+    }
+  ],
+  "new_ids": [
+    "he-501",
+    "he-502",
+    "he-503",
+    "he-504",
+    "he-505",
+    "he-506",
+    "he-507",
+    "he-508",
+    "he-509",
+    "he-510",
+    "he-511",
+    "he-512",
+    "he-513",
+    "he-514",
+    "he-515",
+    "he-516",
+    "he-517",
+    "he-518",
+    "he-519",
+    "he-520",
+    "he-521",
+    "he-522",
+    "he-523",
+    "he-524"
+  ]
+}
