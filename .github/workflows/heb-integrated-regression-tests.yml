@@ -17,7 +17,7 @@ jobs:
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
-          ref: 9d73cc7be9b34df4482940b90e118e37e2d391b2
+          ref: 5b0d52d95bb2279f0ff86fec82ef9b7660841e8a
           persist-credentials: false
           path: source
       - name: Verify exact published source
@@ -25,8 +25,8 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          test "$(git -C source rev-parse HEAD)" = 9d73cc7be9b34df4482940b90e118e37e2d391b2
-          test "$(git -C source rev-parse 'HEAD^{tree}')" = 7d577cd1aecba7510bd60409aa1433f3bf3b49d7
+          test "$(git -C source rev-parse HEAD)" = 5b0d52d95bb2279f0ff86fec82ef9b7660841e8a
+          test "$(git -C source rev-parse 'HEAD^{tree}')" = 7e620e995f2b23e45fd290db6b4c474891d35037
           test -z "$(git -C source status --porcelain)"
           mkdir -p "$RUNNER_TEMP/heb-output"
           git -C source rev-parse HEAD > "$RUNNER_TEMP/heb-output/SOURCE-COMMIT.txt"
@@ -207,6 +207,8 @@ jobs:
                       error = case.find(tag)
                       if error is not None:
                           rows.append((case.get('classname'), case.get('name'), error.get('message','')[:500]))
+                          print(case.get('classname'), case.get('name'), error.get('message',''))
+                          print((error.text or '')[:12000])
           with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as out:
               out.write('## Regression results\n')
               out.write(str(totals) + '\n\n' if files else 'No JUnit XML results: compilation or environment failed before tests.\n')
