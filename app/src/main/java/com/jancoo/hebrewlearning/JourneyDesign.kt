@@ -142,6 +142,12 @@ internal fun JourneyScene(onWords: () -> Unit, startEnabled: Boolean = true) {
     }
 }
 
+/** Accessible fallback for the statistics route, never a lesson launch. */
+@Composable
+internal fun ProgressJourneyScene(onWords: () -> Unit) {
+    LegacyJourneyScene(onWords, startEnabled = false, dictionaryAction = true)
+}
+
 /** The only primary learning action, with the stage-one cyan accent and shared theme. */
 @Composable
 private fun JourneyStartButton(onClick: () -> Unit, enabled: Boolean, modifier: Modifier) {
@@ -175,7 +181,7 @@ internal fun ArtworkStage(title: String, description: String, modifier: Modifier
 }
 
 @Composable
-private fun LegacyJourneyScene(onWords: () -> Unit, startEnabled: Boolean) {
+private fun LegacyJourneyScene(onWords: () -> Unit, startEnabled: Boolean, dictionaryAction: Boolean = false) {
     val dark = MaterialTheme.colorScheme.background.luminance() < 0.2f
     val shape = RoundedCornerShape(22.dp)
     Box(Modifier.fillMaxWidth().testTag("learning-route").clip(shape).border(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.48f), shape)) {
@@ -207,9 +213,11 @@ private fun LegacyJourneyScene(onWords: () -> Unit, startEnabled: Boolean) {
                 Modifier.align(Alignment.End).fillMaxWidth(0.77f), null)
             JourneyStage("Фразы", "משפטים", "Скоро в следующих версиях", Color(0xFF85B66A),
                 Modifier.align(Alignment.CenterHorizontally).fillMaxWidth(0.77f), null)
-            JourneyStartButton(onWords, startEnabled, Modifier.align(Alignment.Start).fillMaxWidth(.77f))
+            if (!dictionaryAction) JourneyStartButton(onWords, startEnabled, Modifier.align(Alignment.Start).fillMaxWidth(.77f))
             JourneyStage("Слова", "מילים", "Активный этап", Color(0xFF63B9DF),
-                Modifier.align(Alignment.Start).fillMaxWidth(0.77f), null, activeStage = true)
+                Modifier.align(Alignment.Start).fillMaxWidth(0.77f),
+                if (dictionaryAction) onWords else null,
+                actionLabel = if (dictionaryAction) "Открыть изученные слова" else "", activeStage = true)
         }
     }
 }

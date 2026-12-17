@@ -191,7 +191,7 @@ internal fun WelcomeScreen(initialName: String, onContinue: (String) -> Unit) {
 @Composable
 internal fun ReferenceProgressRoute(onWords: () -> Unit) {
     if (!referenceDark() || LocalDensity.current.fontScale > 1.15f) {
-        JourneyScene(onWords, "Открыть изученные слова")
+        ProgressJourneyScene(onWords)
         return
     }
     BoxWithConstraints(Modifier.fillMaxWidth()) {

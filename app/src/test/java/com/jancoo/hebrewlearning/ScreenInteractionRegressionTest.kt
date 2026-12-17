@@ -161,6 +161,23 @@ class ScreenInteractionRegressionTest {
         compose.runOnIdle { assertEquals(2, clicks) }
     }
 
+    @Test fun progressRouteOpensDictionaryNotLessonInBothThemes() {
+        var dark by mutableStateOf(true)
+        var clicks = 0
+        compose.setContent {
+            MaterialTheme(colorScheme = if (dark) darkColorScheme() else lightColorScheme()) {
+                ReferenceProgressRoute { clicks++ }
+            }
+        }
+        for (theme in listOf(true, false)) {
+            compose.runOnIdle { dark = theme }
+            compose.onNodeWithTag("journey-start").assertDoesNotExist()
+            compose.onNodeWithText("Продолжить обучение").assertDoesNotExist()
+            compose.onNodeWithContentDescription("Открыть изученные слова").assertHasClickAction().performClick()
+        }
+        compose.runOnIdle { assertEquals(2, clicks) }
+    }
+
     @Test fun placementProbesHarderWordsBeforeAdvancingAndCommitsActualAnswers() {
         var result: Triple<Int, IntArray, IntArray>? = null
         val feedbackGates = List(10) { CompletableDeferred<Unit>() }
