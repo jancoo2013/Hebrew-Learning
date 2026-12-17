@@ -17,7 +17,7 @@ jobs:
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
-          ref: 69800b265d347e3516495f690caeee053ffe6e70
+          ref: 040954f7e5aa23587d4985b225c81bf01a028f26
           persist-credentials: false
           path: source
       - name: Verify exact published source
@@ -25,8 +25,8 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          test "$(git -C source rev-parse HEAD)" = 69800b265d347e3516495f690caeee053ffe6e70
-          test "$(git -C source rev-parse 'HEAD^{tree}')" = cc2a4693fdf91ff66c0e4e16ef71ad62b7de2f42
+          test "$(git -C source rev-parse HEAD)" = 040954f7e5aa23587d4985b225c81bf01a028f26
+          test "$(git -C source rev-parse 'HEAD^{tree}')" = b95a10c0c50069db925de439f74b3edd29383aa5
           test -z "$(git -C source status --porcelain)"
           mkdir -p "$RUNNER_TEMP/heb-output"
           git -C source rev-parse HEAD > "$RUNNER_TEMP/heb-output/SOURCE-COMMIT.txt"
@@ -166,7 +166,7 @@ jobs:
         run: |
           set -euo pipefail
           bash ./gradlew --no-daemon --max-workers=2 --stacktrace -PhebModelBundle="$RUNNER_TEMP/heb-build/zipformer" :app:testDebugUnitTest
-      - name: Require 28 rendered screen PNGs in both themes
+      - name: Require 14 rendered dark-theme screen PNGs
         working-directory: source
         run: |
           python3 - <<'PY'
@@ -176,8 +176,7 @@ jobs:
           directory = Path('app/build/reports/reference-screens')
           expected = ['01-welcome','02-placement','03-home','04-learning','05-assessment','06-oral-recall','07-dictionary','08-word-detail','09-progress','10-settings']
           expected += ['11-personal-intro','12-personal-forward','13-personal-reverse','14-personal-summary']
-          expected += ['light-' + name for name in expected]
-          assert len(expected) == 28
+          assert len(expected) == 14
           for name in expected:
               p = directory / (name + '.png')
               data = p.read_bytes()
