@@ -1,6 +1,6 @@
 # Hebrew Learning — Development roadmap
 
-Updated: 2026-12-17. Planning document only; not authorization to implement future stages. Preserve accepted task identifiers and existing vocabulary IDs. Sequence below is proposed and may be refined after device testing.
+Updated: 2026-12-18. Planning document only; not authorization to implement future stages. Preserve accepted task identifiers and existing vocabulary IDs. Sequence below is proposed and may be refined after device testing.
 
 ## Product principles
 - Fully autonomous Android learning application: no required internet, accounts, advertisements, analytics, remote servers or paid APIs. For version 1.0, optional external AI practice is initiated and performed by the user outside the application. Optional in-app online AI practice is a separate post-1.0 proposal, subject to explicit approval.
@@ -41,6 +41,9 @@ Scope freeze: any new nonessential feature goes into the future backlog. Only de
 | HEB-07B | Offline speech recognition integration, Hebrew pronunciation playback and listening exercises | Scope after HEB-07A and Galaxy A55 offline tests; validate playback independently |
 | HEB-08 | Complete illustrated core vocabulary; validate image-only prompts | After reference approval; may run in parallel with implementation |
 | HEB-09 | Integration, accessibility, regression and offline device tests; first APK/release | After core features meet acceptance criteria |
+| HEB-10A (planned) | Hebrew TTS feasibility, 20–30 pilot clips, voice and format selection | After current card work; separate audio workstream |
+| HEB-10B (planned) | Resumable mass pronunciation production, linguistic/technical QA and approved local assets | After HEB-10A acceptance |
+| HEB-10C (planned) | Offline playback, audio hints and listening exercise integration | After HEB-10B acceptance; audio release gate |
 | HEB-10 (proposed) | Expand curriculum from words to contextual word combinations | Future; build on local skill tracking and stable vocabulary IDs |
 | HEB-11 (proposed) | Complete sentences, contextual grammar and adaptive progression | Future; after phrase exercises and content validation |
 | HEB-12 (proposed) | Optional external AI conversation handoff via clipboard | Future; can precede internal dialogues once meaningful lesson context exists |
@@ -137,6 +140,40 @@ Use authentic Hebrew audio as optional learning material rather than relying exc
 - Reuse the app infrastructure for navigation, learning cards, exercises, local progress and review scheduling, and microphone capture. Supply the target language through build configuration. Keep the vocabulary, lessons, grammar examples, accepted answers, writing direction, answer normalization, and offline speech assets and model configuration specific to each language.
 - Validate the design with a separate Spanish pilot APK containing one short lesson. Acceptance: the same shared code displays the cards, runs an exercise, and saves and restores its result. Verify that the Spanish APK contains only its own course assets and that Hebrew behavior and existing vocabulary IDs are preserved.
 - Validate Spanish offline speech recognition on the target device separately from the first pilot. The pilot is a planning milestone and does not commit to a full Spanish course or a release.
+
+## HEB-10A–C — Offline dictionary pronunciation (owner direction, 2026-12-18)
+
+Planned audio workstream after the current HEB-09 card/illustration work; documentation only, not implementation authorization. These audio task IDs are distinct from the earlier proposed HEB-10 contextual-word-combination curriculum stage, whose scope and identifier remain unchanged. Audio playback is an existing v1.0 acceptance requirement, not a new online feature.
+
+The current HEB-09A development branch contains 680 vocabulary entries and 116 root-family presentations. Prepare pronunciation for every current vocabulary ID, including independently reachable relatives. Reconcile against the latest accepted catalog before implementation; do not expand the vocabulary or silently change the historical release boundary in this planning edit. The existing HEB-08A recording plan covers 300 words and must be updated; its approval registry is initially empty. Reuse its stable IDs and review/checksum policy.
+
+### HEB-10A — Voice selection and feasibility (planned)
+
+- Compare suitable Modern Hebrew TTS engines, prioritizing local/open options without per-request fees; check actual Hebrew support, availability, output quality, and redistribution rights for generated clips before choosing a provider. Do not assume any candidate is available or licensed.
+- Generate 20–30 representative pilot clips, including common words, weak roots, multisyllabic words, ambiguous unpointed spellings, and different intended lexical readings. Use verified vocalized/phonetic inputs and meaning context as appropriate; retain unpointed Hebrew on learning cards.
+- Compare intelligibility, naturalness, stress, pronunciation, silence, and consistency. Obtain fluent Hebrew linguistic review and owner acceptance of a voice/style from the pilot, not approval of hundreds of clips individually.
+- Compare Android-compatible compressed formats (Opus in an appropriate container preferred for evaluation, MP3/AAC as alternatives), quality, size and playback compatibility on Galaxy A55. Preserve WAV masters if practical. Choose the format only after verification.
+- Deliver a reproducible synthesis and review plan, selected engine/voice, pilot clips, rights evidence, estimated storage and any blockers. Do not start full production without acceptance.
+
+### HEB-10B — Resumable mass audio production (planned; after accepted HEB-10A)
+
+- Refresh `data/hebrew-word-audio-plan.json` from the accepted catalog (currently 680 IDs). Resolve intended pronunciation for every lexical sense using verified vocalization/stress; do not synthesize ambiguous bare spelling blindly. Coordinate with the HEB-09B linguistic review.
+- Generate separate clips automatically by stable word ID in configurable batches, with deterministic filenames, checkpoints, retries, duplicate detection and resumable progress. Reuse each approved word clip in standalone and root-family cards rather than generating family-specific duplicates; distinct pronunciations require distinct validated mappings.
+- Normalize volume without clipping, trim excess silence, encode using the accepted settings and validate file format, duration, decodability, completeness and SHA-256. Automated ASR/technical checks alone cannot certify pronunciation. Review every clip linguistically, prioritizing ambiguous and low-confidence items for fluent human review; never mark unreviewed clips approved. Do not require the owner to review each small batch.
+- Maintain `data/hebrew-audio/approved.json` with checksums, review and rights confirmation; update `tools/validate_word_audio.py` and tests for the accepted catalog and format. Keep unapproved candidates separate. Record coverage, rejects, unresolved readings, final asset size and license evidence.
+- No runtime integration, paid API dependency or vocabulary expansion in this task.
+
+### HEB-10C — Offline playback and listening integration (planned; after accepted HEB-10B)
+
+- Package validated local audio only and load by stable vocabulary ID. Add accessible pronunciation playback on standalone and root-family words; each family member uses its existing word clip.
+- Implement lifecycle-safe playback, interruption/cancellation, appropriate audio focus, error and missing-clip handling, and offline listening exercises/audio hints only when the approved clip and assessment policy allow them.
+- Preserve existing ASR recording/playback, progress, adaptive behavior, recall/reveal, two-hint limit and no mandatory keyboard input. An audio hint is assisted evidence, not unaided mastery. Distinguish recognition errors from pronunciation assessment.
+- Verify complete approved coverage against the accepted catalog, playback on Galaxy A55 including airplane mode, navigation and interruption handling, regression tests, accessibility and asset size. Keep the app fully offline with no INTERNET permission, accounts, advertising, analytics or paid runtime services.
+- Audio acceptance is required before claiming complete release readiness. No APK assembly, GitHub Actions or merge without separate authorization.
+
+### Delivery and interruption policy
+
+Each audio task uses a separate verified base and working branch, `[skip ci]` commits, local tests and explicit remote verification. If GitHub access fails, retain work locally and export a downloadable ZIP of changed files (including audio binaries where applicable), a complete Git binary patch, a machine-readable manifest with base/final revisions and tree SHAs, file operations and SHA-256 checksums, validation results and import instructions. If attachments are unavailable, provide complete transferable textual source/patch data and explicitly identify any binaries that cannot be transferred; never claim successful synchronization or complete audio coverage without evidence.
 
 ## Coordination and acceptance
 - Keep HEB-07A and design work isolated; review/accept before merging. The design branch design/heb-04-adaptive-assessment contains detailed assessment rules and preliminary image eligibility, not a completed visual test.
