@@ -23,23 +23,10 @@ class AppNavigationRegressionTest {
     @get:Rule val compose = createEmptyComposeRule()
 
     @Before fun isolateLearningHistory() {
-        // Robolectric's application database is separate from preferences. Clearing
-        // preferences alone is not a fresh learner fixture. Only test data is reset.
+        // Each Robolectric application owns its own database helper and history.
+        // Do not open a second database or delete tables to manufacture an empty fixture.
         val context = RuntimeEnvironment.getApplication()
-        val store = ProgressStore(context)
-        store.read() // Ensure schema exists before opening the same test database.
-        context.openOrCreateDatabase("heb_progress.db", Context.MODE_PRIVATE, null).use { db ->
-            db.beginTransaction()
-            try {
-                listOf("evidence", "placement_completion", "placement_v2", "placement_v3").forEach {
-                    db.delete(it, null, null)
-                }
-                db.setTransactionSuccessful()
-            } finally {
-                db.endTransaction()
-            }
-        }
-        assertTrue("Expected isolated test history", store.read().isEmpty())
+        assertTrue("Expected isolated application history", ProgressStore(context).read().isEmpty())
     }
 
     private fun waitForEnabledStart() {

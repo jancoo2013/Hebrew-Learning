@@ -212,6 +212,12 @@ androidComponents {
                 rootBankFixtureDir.file("linguistic-draft/hebrew-root-difficulty-676.json").asFile,
             )
             test.systemProperty("rootBankFixtureDir", rootBankFixtureDir.asFile.absolutePath)
+            test.testLogging {
+                events("failed", "skipped")
+                exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL
+                showCauses = true
+                showStackTraces = true
+            }
             test.systemProperty("referenceScreensDir", layout.buildDirectory.dir("reports/reference-screens").get().asFile.absolutePath)
         }
     }

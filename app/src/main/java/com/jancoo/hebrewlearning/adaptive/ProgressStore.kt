@@ -186,7 +186,17 @@ internal class ProgressStore(context: Context) {
 
     private companion object {
         private var instance: Database? = null
-        @Synchronized fun database(context: Context): Database =
-            instance ?: Database(context).also { instance = it }
+        private var owner: Context? = null
+
+        // A helper belongs to its application context. Robolectric can replace that
+        // context in the same JVM; do not reuse an unrelated application's history.
+        @Synchronized fun database(context: Context): Database {
+            val current = instance
+            if (current != null && owner === context) return current
+            return Database(context).also {
+                owner = context
+                instance = it
+            }
+        }
     }
 }
