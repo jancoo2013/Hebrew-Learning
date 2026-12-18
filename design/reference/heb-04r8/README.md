@@ -5,3 +5,5 @@ Owner approved the new full-screen dark home mockup on 2026-12-17. This is a des
 Preserve the complete continuous illuminated stone path and the three illustrated stages. Shade the scenic background only with a translucent overlay; do not shade, blur, erase or retouch the path, stations, labels or controls. Use independent artwork layers and live Compose controls for eventual integration. Reference counts, clock, and displayed level are examples; never hardcode them into the working app. Retain current learning behavior and offline operation.
 
 The other nine screen designs require the same treatment and separate visual approval. No APK assembly or tests for this design-only commit.
+
+Update 2026-12-18: this full-interface reference is retained for the home, navigation and other approved screens. For learning-card appearance and content, use the newer [approved learning-card reference](../learning-cards-approved/README.md); it supersedes the earlier yellow/cream learning cards.

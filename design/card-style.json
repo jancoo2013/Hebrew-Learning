@@ -56,24 +56,30 @@
     }
   },
   "card_design": {
-    "aspect_ratio": "4:5",
+    "aspect_ratio": "adaptive portrait; height follows content",
     "text_color": "#101820",
-    "illustration_style": "Modern, clean, expressive 2D illustration; natural object colors; visually clear action or object; no generated lettering.",
-    "background": "Use the assigned category color, with an optional subtle same-hue gradient; preserve the approved hue.",
-    "border": "Use the assigned border color.",
-    "example_panel": "Lighter shade of the assigned background.",
-    "layout": "Hebrew with niqqud; pronunciation with stress; Russian and English translations; illustration; short Hebrew usage example with pronunciation and translations.",
-    "text_rendering": "Render text and category backgrounds separately from illustration assets for accurate Hebrew, RTL support, accessibility and interactive recall.",
-    "interactive_modes": "Allow translation, pronunciation and example to be hidden; support image-only prompts where meaningful.",
+    "illustration_style": "Clean expressive softly volumetric 2D illustration, natural object colors, vivid greens and blues where appropriate, soft shadows, controlled detail, sufficient space around essential subjects. No vocabulary labels or decorative lettering in image assets.",
+    "illustration_aspect_ratio": "4:3 landscape target; preserve approved existing artwork without destructive cropping; exact sizing to be verified on phone",
+    "background": "Neutral light gray with subtle gradient; no yellow or cream cast. Both standalone and root-family learning cards use this surface in the dark application.",
+    "border": "Soft neutral light outline, rounded corners and restrained depth/shadow. Keep existing category palette for category/navigation identification, not large tinted learning-card backgrounds.",
+    "layout": "Category label; illustration; large unpointed Hebrew word; Russian pronunciation with stress; Russian translation. A root-family card adds a compact block of related nouns/adjectives or other approved primary family members below the anchor translation.",
+    "family_layout": "Use one illustration, no separate root heading; highlight only the actual root letters inside each word using audited indices. A compact two-column layout is preferred for two relatives when legible; adapt for narrow screens and longer translations.",
+    "example_panel": "No additional sentence/example panel on learning cards, including root-family cards. Preserve the source phrases for other explicitly authorized learning uses.",
+    "text_rendering": "Render Hebrew RTL, Russian text and backgrounds independently of illustration assets; no niqqud on learning cards. Use verified vocabulary and linguistic metadata, never copy generated typography as source data.",
+    "interactive_modes": "Preserve existing learning, reveal and assessment behavior; do not add visual clutter. Continue using real Compose controls, not a rasterized screen.",
     "avoid": [
-      "orange, pink and purple category backgrounds",
-      "muddy or desaturated hues",
-      "unnecessary decorative detail"
-    ]
+      "yellow or cream card surfaces",
+      "large saturated category-color card fills",
+      "unnecessary decorative detail",
+      "unnecessary example sentences on learning cards",
+      "cropped essential subjects",
+      "incorrect root highlighting"
+    ],
+    "reference": "design/reference/learning-cards-approved/README.md"
   },
   "pending_validation": [
-    "Exact typography, spacing, image dimensions and contrast in a rendered pilot",
-    "Linguistic review of vocabulary, niqqud, pronunciation, translations and examples",
-    "Pilot illustrations and interactive behavior before batch production"
+    "Exact typography, spacing, image dimensions and contrast on Galaxy A55; keep controls reachable.",
+    "Independent linguistic validation of pronunciation, translations and root annotations.",
+    "Production UI implementation and tests before release."
   ]
 }
