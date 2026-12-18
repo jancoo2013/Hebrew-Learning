@@ -155,6 +155,38 @@ class ReferenceScreensCaptureTest {
         }
     }
 
+    @Test fun actualCategoryStudyRevealsFamilyAndKeepsControlsReachable() {
+        val context = RuntimeEnvironment.getApplication()
+        val prefs = context.getSharedPreferences("heb_ui", Context.MODE_PRIVATE)
+        assertTrue(prefs.edit().clear().putBoolean("placement_complete", true).putInt("placement_band", 2)
+            .putString("study_queue_verbs_daily", "he-094,he-093").commit())
+        ActivityScenario.launch(MainActivity::class.java).use { scenario ->
+            waitFor("Самостоятельное обучение по категориям")
+            compose.onNodeWithText("Самостоятельное обучение по категориям").performScrollTo().performClick()
+            waitFor("Категории слов")
+            val catalog = (com.jancoo.hebrewlearning.data.CatalogRepository(context.assets::open, true)
+                .load() as com.jancoo.hebrewlearning.data.CatalogState.Ready).catalog
+            val title = catalog.categories.single { it.id == "verbs_daily" }.title
+            compose.onNodeWithText(title).performScrollTo().performClick()
+            waitFor("Показать перевод")
+            compose.onNodeWithTag("standalone-learning-card").assertExists()
+            compose.onNodeWithText("учиться; изучать").assertDoesNotExist()
+            compose.onNodeWithText("Показать перевод").performScrollTo().assertIsDisplayed()
+            screenshot(scenario, "HEB-09A-category-hidden")
+            compose.onNodeWithText("Показать перевод").performClick()
+            waitFor("учиться; изучать")
+            compose.onNodeWithTag("root-family-card").assertExists()
+            assertTrue(prefs.getBoolean("study_reveal_verbs_daily", false))
+            compose.onNodeWithText("Слово 1 из 2").performScrollTo()
+            screenshot(scenario, "HEB-09A-category-revealed")
+            compose.onNodeWithText("Следующее слово").performScrollTo().assertIsDisplayed().performClick()
+            waitFor("Слово 2 из 2")
+            compose.onNodeWithText("работать").assertDoesNotExist()
+            assertFalse(prefs.getBoolean("study_reveal_verbs_daily", true))
+            compose.onNodeWithText("Назад").assertIsDisplayed()
+        }
+    }
+
     @Test fun actualDarkPersonalLessonFlow() = capturePersonal(2, "")
 
     private fun capturePersonal(theme: Int, prefix: String) {

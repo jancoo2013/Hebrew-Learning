@@ -458,7 +458,7 @@ internal fun DictionaryList(catalog: Catalog, learnedIds: Set<String>, onOpen: (
                                 "qualities_states" -> R.drawable.heb_cat_qualities_states
                                 else -> R.drawable.ic_dictionary
                             }
-                            val wordArt = cardReferences[entry.id]?.image
+                            val wordArt = learningCardArt(entry.id)
                             if (wordArt != null) androidx.compose.foundation.Image(painterResource(wordArt), null,
                                 Modifier.fillMaxSize(), contentScale = androidx.compose.ui.layout.ContentScale.Crop)
                             else Icon(painterResource(iconId), null, tint = Color(0xFF101820), modifier = Modifier.size(24.dp))

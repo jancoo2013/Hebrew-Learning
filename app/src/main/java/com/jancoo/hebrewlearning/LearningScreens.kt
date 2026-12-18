@@ -8,10 +8,8 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.lerp
-import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -234,58 +232,17 @@ internal fun PlacementResultScreen(result: AdaptivePlacementResult, onContinue: 
 }
 
 @Composable
-internal fun WordCard(entry: VocabularyEntry, category: VocabularyCategory, revealed: Boolean) {
-    val ref = cardReferences[entry.id]
-    val ink = Color(0xFF101820)
-    val raw = Color(category.backgroundColor)
-    val edge = Color(category.borderColor)
-    val bg = if (referenceDark()) lerp(raw, Color(0xFFFFD18B), if (entry.id == "he-196") .96f else .48f) else raw
-    val pale = lerp(bg, Color.White, 0.78f)
-    val shape = RoundedCornerShape(24.dp)
-    val dark = MaterialTheme.colorScheme.background.luminance() < 0.2f
-    Column(Modifier.fillMaxWidth()
-        .then(if (dark) Modifier.referenceGlow(if (entry.id == "he-196") Color(0xFFFFC36B) else edge, 24.dp, .78f) else Modifier)
-        .shadow(if (dark) 10.dp else 7.dp, shape, clip = false,
-            ambientColor = edge.copy(alpha = 0.34f), spotColor = edge.copy(alpha = 0.48f))
-        .clip(shape)
-        .background(Brush.verticalGradient(listOf(lerp(bg, Color.White, if (dark) 0.42f else 0.24f), bg)))
-        .border(1.5.dp, if (dark) Color(0xFFFFD691) else edge.copy(alpha = 0.70f), shape)
-        .padding(16.dp),
-        horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(9.dp)) {
-        Text(category.title, color = ink, style = MaterialTheme.typography.labelMedium,
-            textAlign = TextAlign.Center, fontWeight = FontWeight.SemiBold,
-            modifier = Modifier.clip(RoundedCornerShape(9.dp)).background(pale).padding(horizontal = 10.dp, vertical = 5.dp))
-        if (ref != null) Image(painterResource(ref.image), contentDescription = null,
-            modifier = Modifier.fillMaxWidth().heightIn(max = 240.dp).aspectRatio(if (entry.id == "he-196") 1.12f else 540f / 255f)
-                .clip(RoundedCornerShape(18.dp)), contentScale = ContentScale.Fit)
-        else Text("Иллюстрация ещё не подготовлена", color = ink, style = MaterialTheme.typography.bodySmall)
-        HebrewText(entry.hebrew, Modifier.fillMaxWidth(), 40, ink)
-        Text(entry.pronunciation, color = ink, textAlign = TextAlign.Center, style = MaterialTheme.typography.titleMedium)
-        if (revealed) {
-            Text(entry.translation, color = ink, style = MaterialTheme.typography.headlineSmall,
-                fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
-            if (ref != null) Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp))
-                .background(pale).padding(12.dp),
-                horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                HebrewText(ref.plainExample, Modifier.fillMaxWidth(), 20, ink)
-                Text(ref.pronunciation, color = ink, textAlign = TextAlign.Center, fontSize = 13.sp)
-                Text(ref.russian, color = ink, textAlign = TextAlign.Center)
-            }
-        }
-    }
-}
-
-@Composable
 internal fun DictionaryDetail(entry: VocabularyEntry, category: VocabularyCategory) {
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         val ref = cardReferences[entry.id]
+        val art = learningCardArt(entry.id)
         val shape = RoundedCornerShape(24.dp)
         val ink = Color(0xFF202627)
         Row(Modifier.fillMaxWidth().then(if (referenceDark()) Modifier.referenceGlow(Color(0xFFFFC36B), 24.dp, .65f) else Modifier).clip(shape)
             .background(Brush.verticalGradient(listOf(Color(0xFFFFE8C6), lerp(Color(category.backgroundColor), Color(0xFFF8D19E), if (entry.id == "he-196") .95f else .65f))))
             .border(1.5.dp, Color(0xFFFFD28A), shape).padding(12.dp),
             verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            if (ref != null) Image(painterResource(ref.image), null,
+            if (art != null) Image(painterResource(art), null,
                 Modifier.weight(1f).aspectRatio(1f).clip(RoundedCornerShape(15.dp)), contentScale = ContentScale.Crop)
             Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
                 HebrewText(ref?.niqqud ?: entry.hebrewWithNiqqud ?: entry.hebrew, Modifier.fillMaxWidth(), 30, ink)

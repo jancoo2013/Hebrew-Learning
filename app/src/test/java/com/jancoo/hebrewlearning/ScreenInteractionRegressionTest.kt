@@ -91,7 +91,10 @@ class ScreenInteractionRegressionTest {
         compose.onNodeWithText(reference.english).assertDoesNotExist()
         compose.runOnIdle { revealed = true }
         compose.onNodeWithText(entry.translation).assertExists()
-        compose.onNodeWithText(reference.russian).assertExists()
+        compose.onNodeWithText(reference.russian).assertDoesNotExist()
+        compose.onNodeWithText(reference.niqqud).assertDoesNotExist()
+        compose.onNodeWithText(entry.hebrew).assertExists()
+        compose.onNodeWithText(entry.pronunciation).assertExists()
         compose.onNodeWithText(reference.english).assertDoesNotExist()
         compose.onNodeWithText(reference.englishExample).assertDoesNotExist()
         compose.runOnIdle { dark = true }

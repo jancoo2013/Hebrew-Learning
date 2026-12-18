@@ -1,99 +1,104 @@
 package com.jancoo.hebrewlearning
 
-import androidx.compose.foundation.Image
-import androidx.compose.foundation.background
-import androidx.compose.foundation.border
-import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.*
-import androidx.compose.runtime.*
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.lerp
-import androidx.compose.ui.layout.ContentScale
+import android.util.Log
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.text.SpanStyle
-import androidx.compose.ui.text.buildAnnotatedString
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextDirection
-import androidx.compose.ui.text.withStyle
-import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
-import com.jancoo.hebrewlearning.data.VocabularyEntry
 import com.jancoo.hebrewlearning.data.VocabularyCategory
-import kotlinx.serialization.json.*
+import com.jancoo.hebrewlearning.data.VocabularyEntry
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.int
+import kotlinx.serialization.json.jsonArray
+import kotlinx.serialization.json.jsonObject
+import kotlinx.serialization.json.jsonPrimitive
 
-private data class FamilyWord(val id: String, val he: String, val ru: String, val pronunciation: String, val indices: Set<Int>)
-private data class FamilyCard(val root: String, val words: List<FamilyWord>, val phrase: String, val pronunciation: String, val translation: String)
+internal data class LearningCardWord(
+    val id: String,
+    val hebrew: String,
+    val pronunciation: String,
+    val translation: String,
+    // Logical zero-based UTF-16 offsets in unpointed Hebrew. Hebrew letters occupy one code unit.
+    val rootIndices: List<Int> = emptyList(),
+) {
+    companion object {
+        fun from(entry: VocabularyEntry) =
+            LearningCardWord(entry.id, entry.hebrew, entry.pronunciation, entry.translation)
+    }
+}
 
-private fun loadFamilies(text: String): Map<String, FamilyCard> {
-    val records = Json.parseToJsonElement(text).jsonArray
-    return records.associate { record ->
+internal data class LearningCardFamily(
+    val root: String,
+    val anchor: LearningCardWord,
+    val primary: List<LearningCardWord>,
+) {
+    fun visiblePrimary(visibleIds: Set<String>?): List<LearningCardWord> =
+        if (visibleIds == null) primary else primary.filter { it.id in visibleIds }
+}
+
+private fun Char.radical(): Char = when (this) {
+    'ך' -> 'כ'
+    'ם' -> 'מ'
+    'ן' -> 'נ'
+    'ף' -> 'פ'
+    'ץ' -> 'צ'
+    else -> this
+}
+
+/** Validates supplied positions as an ordered subset of the radicals, allowing absent weak radicals. */
+internal fun validRootIndices(hebrew: String, root: String, indices: List<Int>): Boolean {
+    if (indices.zipWithNext().any { (a, b) -> a >= b }) return false
+    val radicals = root.filter { it in 'א'..'ת' }.map { it.radical() }.iterator()
+    return indices.all { index ->
+        val letter = hebrew.getOrNull(index)?.takeIf { it in 'א'..'ת' }?.radical()
+        letter != null && radicals.asSequence().any { it == letter }
+    }
+}
+
+internal fun loadLearningCardFamilies(text: String): Map<String, LearningCardFamily> = buildMap {
+    for (record in Json.parseToJsonElement(text).jsonArray) {
         val obj = record.jsonObject
-        fun JsonObject.str(key: String) = getValue(key).jsonPrimitive.content
+        fun JsonObject.string(key: String) = getValue(key).jsonPrimitive.content
+        val anchorId = obj.string("anchor_id")
+        val root = obj.string("root")
         val words = obj.getValue("words").jsonArray.map { item ->
-            val w = item.jsonObject
-            val he = w.str("he")
-            val indices = w.getValue("indices").jsonArray.map { it.jsonPrimitive.int }.toSet()
-            require(indices.all { it in he.indices })
-            FamilyWord(w.str("id"), he, w.str("ru"), w.str("pronunciation"), indices)
+            val word = item.jsonObject
+            val id = word.string("id")
+            val hebrew = word.string("he")
+            val indices = word.getValue("indices").jsonArray.map { it.jsonPrimitive.int }
+            val verifiedIndices = if (validRootIndices(hebrew, root, indices)) indices else {
+                Log.w("LearningCards", "Invalid stored root positions for $anchorId/$id")
+                emptyList()
+            }
+            LearningCardWord(id, hebrew, word.string("pronunciation"), word.string("ru"), verifiedIndices)
         }
-        require(words.size in 1..4)
-        val phrase = obj.getValue("phrase").jsonObject
-        obj.str("anchor_id") to FamilyCard(obj.str("root"), words, phrase.str("he"), phrase.str("pronunciation_ru"), phrase.str("ru"))
-    }.also { require(it.size == 116) }
+        require(words.size in 1..4 && words.first().id == anchorId && words.distinctBy { it.id }.size == words.size)
+        require(put(anchorId, LearningCardFamily(root, words.first(), words.drop(1))) == null)
+    }
+    require(size == 116)
 }
 
 @Composable
-internal fun LearningWordCard(entry: VocabularyEntry, category: VocabularyCategory, revealed: Boolean, visibleIds: Set<String>? = null) {
+internal fun LearningWordCard(
+    entry: VocabularyEntry,
+    category: VocabularyCategory,
+    revealed: Boolean,
+    visibleIds: Set<String>? = null,
+) {
     val context = LocalContext.current.applicationContext
     val families = remember(context) {
-        runCatching { context.assets.open("root-card-presentation.json").bufferedReader(Charsets.UTF_8).use { loadFamilies(it.readText()) } }
-            .getOrElse { android.util.Log.e("RootCards", "Family catalog unavailable", it); emptyMap() }
-    }
-    val family = families[entry.id]
-    if (family == null || !revealed) {
-        WordCard(entry, category, revealed)
-        return
-    }
-    val gold = Color(0xFFFFD28A)
-    val edge = Color(category.borderColor)
-    val shape = RoundedCornerShape(24.dp)
-    Column(Modifier.fillMaxWidth().testTag("root-family-card").referenceGlow(edge, 24.dp, .65f)
-        .clip(shape).background(Brush.verticalGradient(listOf(lerp(Color(0xFF172331), edge, .20f), Color(0xFF101923))))
-        .border(1.5.dp, gold, shape).padding(16.dp),
-        horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(9.dp)) {
-        Text(category.title, color = gold, style = MaterialTheme.typography.labelMedium)
-        cardReferences[entry.id]?.let { ref ->
-            Image(painterResource(ref.image), null, Modifier.fillMaxWidth().heightIn(max = 200.dp)
-                .aspectRatio(540f / 255f).clip(RoundedCornerShape(16.dp)), contentScale = ContentScale.Fit)
-        }
-        if (cardReferences[entry.id] == null) Text("Иллюстрация ещё не подготовлена", color = gold, style = MaterialTheme.typography.bodySmall)
-        family.words.filter { visibleIds == null || it.id in visibleIds }.forEachIndexed { index, word ->
-            if (index > 0) HorizontalDivider(color = gold.copy(alpha = .25f))
-            val marked = buildAnnotatedString {
-                word.he.forEachIndexed { i, ch ->
-                    withStyle(SpanStyle(color = if (i in word.indices) gold else Color(0xFFF4F1EA),
-                        fontWeight = if (i in word.indices) FontWeight.Bold else FontWeight.Normal)) { append(ch) }
-                }
-            }
-            Text(marked, Modifier.fillMaxWidth(), fontSize = (if (index == 0) 38 else 27).sp,
-                textAlign = TextAlign.Center, style = MaterialTheme.typography.titleLarge.copy(textDirection = TextDirection.Rtl))
-            Text(word.pronunciation, color = Color(0xFFD9DDE3), textAlign = TextAlign.Center)
-            Text(word.ru, color = Color(0xFFF4F1EA), textAlign = TextAlign.Center,
-                style = if (index == 0) MaterialTheme.typography.titleLarge else MaterialTheme.typography.bodyLarge)
-        }
-        Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(Color(0xFF263545)).padding(12.dp),
-            horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            HebrewText(family.phrase, Modifier.fillMaxWidth(), 23, gold)
-            Text(family.pronunciation, color = Color(0xFFD9DDE3), textAlign = TextAlign.Center)
-            Text(family.translation, color = Color(0xFFF4F1EA), textAlign = TextAlign.Center)
+        // This packaged snapshot already contains the audited primary members and logical offsets.
+        runCatching {
+            context.assets.open("root-card-presentation.json").bufferedReader(Charsets.UTF_8)
+                .use { loadLearningCardFamilies(it.readText()) }
+        }.getOrElse {
+            Log.e("LearningCards", "Family catalog unavailable", it)
+            emptyMap()
         }
     }
+    val family = families[entry.id]?.takeIf { revealed }
+    LearningCard(
+        category, family?.anchor ?: LearningCardWord.from(entry), revealed,
+        primary = family?.visiblePrimary(visibleIds).orEmpty(), family = family != null,
+    )
 }

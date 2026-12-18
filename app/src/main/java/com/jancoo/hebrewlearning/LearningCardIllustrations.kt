@@ -1,0 +1,106 @@
+package com.jancoo.hebrewlearning
+
+import android.content.res.Resources
+import android.graphics.BitmapFactory
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+
+// One local PNG or WebP resource may be explicitly assigned to multiple approved vocabulary IDs.
+// Families currently use the anchor assignment. Candidate groups in the editorial inventory are not mappings.
+private val cardArtById = mapOf(
+    "he-028" to R.drawable.heb_028,
+    "he-042" to R.drawable.heb_042,
+    "he-082" to R.drawable.heb_082,
+    "he-096" to R.drawable.heb_096,
+    "he-148" to R.drawable.heb_148,
+    "he-163" to R.drawable.heb_163,
+    "he-196" to R.drawable.heb_r8_apple,
+    "he-223" to R.drawable.heb_223,
+    "he-253" to R.drawable.heb_253,
+    "he-289" to R.drawable.heb_289,
+)
+
+internal fun learningCardArt(wordId: String): Int? = cardArtById[wordId]
+
+@Composable
+internal fun LearningCardIllustration(wordId: String) {
+    BoxWithConstraints(
+        Modifier.widthIn(max = 304.dp).fillMaxWidth().aspectRatio(4f / 3f)
+            .clip(RoundedCornerShape(14.dp)).background(Color(0xFFE1E7ED)),
+        contentAlignment = Alignment.Center,
+    ) {
+        val resource = learningCardArt(wordId)
+        val resources = LocalContext.current.resources
+        val width = constraints.maxWidth
+        val height = constraints.maxHeight
+        var artwork by remember(resources, resource, width, height) { mutableStateOf<ImageBitmap?>(null) }
+        var loading by remember(resources, resource, width, height) { mutableStateOf(resource != null) }
+        if (resource != null) {
+            LaunchedEffect(resources, resource, width, height) {
+                artwork = withContext(Dispatchers.IO) { decodeCardArt(resources, resource, width, height) }
+                loading = false
+            }
+        }
+        val image = artwork
+        if (image != null) {
+            Image(image, contentDescription = null, Modifier.fillMaxSize().testTag("learning-card-art"),
+                contentScale = ContentScale.Fit)
+        } else {
+            Text(
+                if (loading) "Загрузка иллюстрации…" else "Иллюстрация ещё не подготовлена",
+                Modifier.padding(12.dp).testTag(if (loading) "learning-card-art-loading" else "learning-card-art-missing"),
+                color = Color(0xFF455669), textAlign = TextAlign.Center, style = MaterialTheme.typography.bodySmall,
+            )
+        }
+    }
+}
+
+private fun decodeCardArt(resources: Resources, resource: Int, width: Int, height: Int): ImageBitmap? {
+    if (width <= 0 || height <= 0) return null
+    return try {
+        val options = BitmapFactory.Options().apply {
+            inJustDecodeBounds = true
+            inScaled = false
+            inSampleSize = 1
+        }
+        BitmapFactory.decodeResource(resources, resource, options)
+        if (options.outWidth <= 0 || options.outHeight <= 0) return null
+        // Fit needs the smaller scale factor. Keep the sampled image at or above the target size.
+        while (options.outWidth / (2 * options.inSampleSize) >= width ||
+            options.outHeight / (2 * options.inSampleSize) >= height) {
+            options.inSampleSize *= 2
+        }
+        options.inJustDecodeBounds = false
+        BitmapFactory.decodeResource(resources, resource, options)?.asImageBitmap()
+    } catch (_: Resources.NotFoundException) {
+        null
+    }
+}
