@@ -221,6 +221,8 @@ internal fun RootPersonalLessonScreen(catalog: Catalog, runtime: RootRuntime, sp
         val step = current ?: return@Column
         LessonProgress(index, lesson.steps.size, continuous = true)
         key(session, index) {
+            Column(Modifier.fillMaxWidth().testTag("personal-root-step-" + index),
+                verticalArrangement = Arrangement.spacedBy(10.dp)) {
             when (step) {
                 is RootLessonStep.Introduction -> {
                     val entry = byId.getValue(step.visibleIds.first())
@@ -250,6 +252,7 @@ internal fun RootPersonalLessonScreen(catalog: Catalog, runtime: RootRuntime, sp
                         else Text("Задание недоступно")
                     }
                 }
+            }
             }
         }
     }

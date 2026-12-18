@@ -53,7 +53,7 @@ class AppNavigationRegressionTest {
         return LessonStep.fromKey(key)
     }
 
-    @Test fun personalLessonStartsWithoutCategoryAndResumesAfterBack() {
+    @Test fun legacyPersonalLessonResumesAfterUpgradeAndBack() {
         val context = RuntimeEnvironment.getApplication()
         val prefs = context.getSharedPreferences("heb_ui", Context.MODE_PRIVATE)
         assertTrue(prefs.edit().clear().putBoolean("placement_complete", true)
@@ -63,7 +63,11 @@ class AppNavigationRegressionTest {
             .load() as com.jancoo.hebrewlearning.data.CatalogState.Ready).catalog
         val bank = RecognitionBank.questions(catalog.entries)
         val reverse = RecognitionBank.reverseQuestions(catalog.entries)
-        assertFalse(prefs.contains("personal_queue_v1"))
+        val legacyPlan = listOf(LessonStep("he-001", LessonMode.INTRO),
+            LessonStep("he-001", LessonMode.FORWARD))
+        val legacySession = java.util.UUID.randomUUID().toString()
+        assertTrue(prefs.edit().putString("personal_queue_v1", legacyPlan.joinToString(",") { it.key })
+            .putString("personal_session_v1", legacySession).putInt("personal_cursor_v1", 0).commit())
         ActivityScenario.launch(MainActivity::class.java).use {
             waitForEnabledStart()
             compose.onNodeWithTag("journey-start").performClick()
@@ -108,6 +112,95 @@ class AppNavigationRegressionTest {
             assertEquals(session, prefs.getString("personal_session_v1", null))
             assertEquals(1, prefs.getInt("personal_cursor_v1", 0))
             assertEquals(evidence, store.readSession(session))
+            assertEquals(legacySession, session)
+            assertFalse(prefs.contains("personal_queue_v2"))
+        }
+    }
+
+    private fun waitForRootStep(prefs: android.content.SharedPreferences, runtime: RootRuntime,
+                                position: Int): RootLessonStep {
+        try {
+            compose.waitUntil(30_000) {
+                compose.onAllNodesWithTag("personal-lesson-error").fetchSemanticsNodes().isNotEmpty() ||
+                    (prefs.getInt("personal_cursor_v2", -1) == position &&
+                        compose.onAllNodesWithTag("personal-root-step-" + position).fetchSemanticsNodes().size == 1)
+            }
+        } catch (e: Exception) {
+            val tree = runCatching { compose.onRoot().printToString() }.getOrDefault("No composition")
+            throw AssertionError("V2 step " + position + " missing; queue=" +
+                prefs.getString("personal_queue_v2", null) + "; cursor=" +
+                prefs.getInt("personal_cursor_v2", -1) + "\n" + tree, e)
+        }
+        compose.onNodeWithTag("personal-lesson-error").assertDoesNotExist()
+        compose.onNodeWithTag("personal-lesson-screen").assertExists()
+        compose.onNodeWithTag("personal-root-step-" + position).assertExists()
+        val encoded = requireNotNull(prefs.getString("personal_queue_v2", null))
+        return requireNotNull(RootLessonQueueCodec.decode(encoded, runtime.curriculum)).steps[position]
+    }
+
+    @Test fun personalLessonStartsWithoutCategoryAndResumesAfterBack() {
+        val context = RuntimeEnvironment.getApplication()
+        val prefs = context.getSharedPreferences("heb_ui", Context.MODE_PRIVATE)
+        assertTrue(prefs.edit().clear().putBoolean("placement_complete", true)
+            .putInt("placement_band", 1).putInt("theme", 1).commit())
+        val store = ProgressStore(context)
+        val catalog = (com.jancoo.hebrewlearning.data.CatalogRepository({ context.assets.open(it) }, true)
+            .load() as com.jancoo.hebrewlearning.data.CatalogState.Ready).catalog
+        val runtime = requireNotNull(catalog.rootRuntime)
+        assertFalse(prefs.contains("personal_queue_v1"))
+        assertFalse(prefs.contains("personal_queue_v2"))
+        ActivityScenario.launch(MainActivity::class.java).use {
+            waitForEnabledStart()
+            compose.onNodeWithTag("journey-start").performClick()
+            val first = waitForRootStep(prefs, runtime, 0)
+            val queue = requireNotNull(prefs.getString("personal_queue_v2", null))
+            val session = requireNotNull(prefs.getString("personal_session_v2", null))
+            val plan = requireNotNull(RootLessonQueueCodec.decode(queue, runtime.curriculum))
+            assertTrue(plan.validFor(runtime.curriculum))
+            assertTrue(plan.steps.size > 1)
+            assertTrue(plan.targetIds.size <= 10)
+            assertTrue(plan.newIds.size in 1..5)
+            assertTrue(store.readSession(session).isEmpty())
+            assertTrue(first is RootLessonStep.Introduction)
+            val intro = first as RootLessonStep.Introduction
+            val viewedBefore = catalog.entries.filter { prefs.contains("viewed_" + it.id) }.map { it.id }.toSet()
+            compose.onNodeWithText(if (intro.targetIds.size == 1) "Новое слово" else "Новые слова").assertExists()
+            compose.onNodeWithText("Далее").performScrollTo().performClick()
+            val next = waitForRootStep(prefs, runtime, 1)
+            assertEquals(plan.steps[1], next)
+            val viewedAfter = catalog.entries.filter { prefs.contains("viewed_" + it.id) }.map { it.id }.toSet()
+            assertEquals(viewedBefore + intro.targetIds, viewedAfter)
+            assertTrue(store.readSession(session).isEmpty())
+            compose.onNodeWithText("Назад").performClick()
+            waitForEnabledStart()
+            compose.onNodeWithTag("journey-start").performClick()
+            assertEquals(next, waitForRootStep(prefs, runtime, 1))
+            assertEquals(queue, prefs.getString("personal_queue_v2", null))
+            assertEquals(session, prefs.getString("personal_session_v2", null))
+            assertEquals(1, prefs.getInt("personal_cursor_v2", -1))
+            assertFalse(prefs.contains("personal_queue_v1"))
+
+            var position = 1
+            var current = next
+            while (current is RootLessonStep.Introduction) {
+                val taught = current.targetIds
+                compose.onNodeWithText("Далее").performScrollTo().performClick()
+                position++
+                current = waitForRootStep(prefs, runtime, position)
+                assertTrue(taught.all { prefs.contains("viewed_" + it) })
+                assertTrue(store.readSession(session).isEmpty())
+            }
+            val exercise = current as RootLessonStep.Exercise
+            assertTrue(exercise.mode == RootExerciseMode.FORWARD || exercise.mode == RootExerciseMode.CONTEXT_RECOGNITION)
+            val question = requireNotNull(runtime.bank.choice(exercise.wordId, exercise.mode, session.hashCode().toLong() + position))
+            compose.onNode(hasText(question.options[question.correctIndex].text) and isSelectable())
+                .performScrollTo().performClick()
+            waitForRootStep(prefs, runtime, position + 1)
+            val evidence = store.readSession(session).single()
+            assertEquals(exercise.wordId, evidence.wordId)
+            assertEquals(Outcome.CORRECT, evidence.outcome)
+            assertEquals(Skill.RECOGNITION, evidence.skill)
+            assertEquals(if (exercise.mode == RootExerciseMode.CONTEXT_RECOGNITION) Prompt.CONTEXT else Prompt.TEXT_CHOICE, evidence.prompt)
         }
     }
 
@@ -130,14 +223,14 @@ class AppNavigationRegressionTest {
             compose.onNodeWithText("Категории слов").assertIsDisplayed()
             compose.onNodeWithText("Текущий этап: Слова").assertDoesNotExist()
             compose.onNode(hasText("Прогресс") and isSelectable()).performClick()
-            compose.waitUntil(30_000) { compose.onAllNodesWithText("1 из 524 слов").fetchSemanticsNodes().isNotEmpty() }
+            compose.waitUntil(30_000) { compose.onAllNodesWithText("1 из 680 слов").fetchSemanticsNodes().isNotEmpty() }
             compose.onNodeWithText("Мой прогресс").assertExists()
             compose.onNodeWithText("Открыть словарь  ›").performScrollTo().performClick()
             compose.onNodeWithText("Изученные (1)").assertExists()
-            compose.onNodeWithText("Все (524)").performClick()
-            compose.onNodeWithText("Все (524)").assertIsSelected()
+            compose.onNodeWithText("Все (680)").performClick()
+            compose.onNodeWithText("Все (680)").assertIsSelected()
             compose.onNode(hasSetTextAction()).performTextInput("дом")
-            compose.onNodeWithText("Все (524)").assertIsSelected()
+            compose.onNodeWithText("Все (680)").assertIsSelected()
             compose.onNodeWithText("Назад").performClick()
             compose.onNodeWithText("Мой прогресс").assertExists()
             compose.onNodeWithText("Настройки").performClick()
