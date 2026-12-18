@@ -7,6 +7,7 @@ import androidx.compose.ui.test.junit4.createEmptyComposeRule
 import androidx.test.core.app.ActivityScenario
 import com.jancoo.hebrewlearning.adaptive.*
 import org.junit.Assert.*
+import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -20,6 +21,26 @@ import org.robolectric.annotation.GraphicsMode
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 class AppNavigationRegressionTest {
     @get:Rule val compose = createEmptyComposeRule()
+
+    @Before fun isolateLearningHistory() {
+        // Robolectric's application database is separate from preferences. Clearing
+        // preferences alone is not a fresh learner fixture. Only test data is reset.
+        val context = RuntimeEnvironment.getApplication()
+        val store = ProgressStore(context)
+        store.read() // Ensure schema exists before opening the same test database.
+        context.openOrCreateDatabase("heb_progress.db", Context.MODE_PRIVATE, null).use { db ->
+            db.beginTransaction()
+            try {
+                listOf("evidence", "placement_completion", "placement_v2", "placement_v3").forEach {
+                    db.delete(it, null, null)
+                }
+                db.setTransactionSuccessful()
+            } finally {
+                db.endTransaction()
+            }
+        }
+        assertTrue("Expected isolated test history", store.read().isEmpty())
+    }
 
     private fun waitForEnabledStart() {
         try {
@@ -201,6 +222,41 @@ class AppNavigationRegressionTest {
             assertEquals(Outcome.CORRECT, evidence.outcome)
             assertEquals(Skill.RECOGNITION, evidence.skill)
             assertEquals(if (exercise.mode == RootExerciseMode.CONTEXT_RECOGNITION) Prompt.CONTEXT else Prompt.TEXT_CHOICE, evidence.prompt)
+        }
+    }
+
+    @Test fun overdueRecognitionStartsBeforeNewWordsAndResumesAfterBack() {
+        val context = RuntimeEnvironment.getApplication()
+        val prefs = context.getSharedPreferences("heb_ui", Context.MODE_PRIVATE)
+        assertTrue(prefs.edit().clear().putBoolean("placement_complete", true)
+            .putInt("placement_band", 1).putLong("viewed_he-001", 0L).commit())
+        val store = ProgressStore(context)
+        val catalog = (com.jancoo.hebrewlearning.data.CatalogRepository({ context.assets.open(it) }, true)
+            .load() as com.jancoo.hebrewlearning.data.CatalogState.Ready).catalog
+        val runtime = requireNotNull(catalog.rootRuntime)
+        ActivityScenario.launch(MainActivity::class.java).use {
+            waitForEnabledStart()
+            compose.onNodeWithTag("journey-start").performClick()
+            val first = waitForRootStep(prefs, runtime, 0)
+            assertEquals(RootLessonStep.Exercise("he-001", RootExerciseMode.FORWARD), first)
+            val queue = requireNotNull(prefs.getString("personal_queue_v2", null))
+            val session = requireNotNull(prefs.getString("personal_session_v2", null))
+            val plan = requireNotNull(RootLessonQueueCodec.decode(queue, runtime.curriculum))
+            assertTrue(plan.newIds.isNotEmpty())
+            val question = requireNotNull(runtime.bank.choice("he-001", RootExerciseMode.FORWARD, session.hashCode().toLong()))
+            compose.onNode(hasText(question.options[question.correctIndex].text) and isSelectable())
+                .performScrollTo().performClick()
+            val next = waitForRootStep(prefs, runtime, 1)
+            val evidence = store.readSession(session).single()
+            assertEquals("he-001", evidence.wordId)
+            assertEquals(Outcome.CORRECT, evidence.outcome)
+            compose.onNodeWithText("Назад").performClick()
+            waitForEnabledStart()
+            compose.onNodeWithTag("journey-start").performClick()
+            assertEquals(next, waitForRootStep(prefs, runtime, 1))
+            assertEquals(queue, prefs.getString("personal_queue_v2", null))
+            assertEquals(session, prefs.getString("personal_session_v2", null))
+            assertEquals(listOf(evidence), store.readSession(session))
         }
     }
 
