@@ -160,4 +160,35 @@ class RootLessonPlannerTest {
             assertTrue(plan.validFor(c))
         }
     }
+
+    @Test fun repeatedAsrMatchesDoNotConsumeAllNewWordSlots() {
+        val ids = (101..115).map(::id)
+        val c = curriculum(ids.associateWith { 1 }, caps = ids.associateWith {
+            RootCapabilities(forward = true, recall = true)
+        })
+        val t = ReviewPolicy.DAY
+        val history = ids.take(10).flatMap {
+            listOf(answer(it, 0), answer(it, 600_000),
+                Evidence(it, Skill.RECALL, Prompt.RUSSIAN_TO_HEBREW, 1, Outcome.ASR_MATCH),
+                Evidence(it, Skill.RECALL, Prompt.RUSSIAN_TO_HEBREW, t + 2, Outcome.ASR_MATCH),
+                answer(it, t + 2))
+        }
+        val plan = RootLessonPlanner.plan(c, 1, history, emptyMap(), t + 3)
+        assertTrue(plan.newIds.isNotEmpty())
+        assertEquals(0, ReviewPolicy.states(history).getValue(ids.first() to Skill.RECALL).streak)
+    }
+
+    @Test fun technicalRetryDefersRecallWithoutPenalizingKnowledge() {
+        val ids = (101..115).map(::id)
+        val c = curriculum(ids.associateWith { 1 }, caps = ids.associateWith {
+            RootCapabilities(forward = true, recall = true)
+        })
+        val history = ids.take(10).flatMap {
+            listOf(answer(it, 0), answer(it, 600_000),
+                Evidence(it, Skill.RECALL, Prompt.RUSSIAN_TO_HEBREW, 600_001, Outcome.TECHNICAL_RETRY))
+        }
+        val plan = RootLessonPlanner.plan(c, 1, history, emptyMap(), 600_002)
+        assertTrue(plan.newIds.isNotEmpty())
+        assertTrue(ids.take(10).all { it to Skill.RECALL !in ReviewPolicy.states(history) })
+    }
 }

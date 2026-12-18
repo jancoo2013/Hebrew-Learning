@@ -136,8 +136,21 @@ internal data class RootLessonPlan(val steps: List<RootLessonStep>, val earlyPra
 internal object RootLessonPlanner {
     private val assessmentOutcomes = setOf(Outcome.CORRECT, Outcome.INCORRECT, Outcome.HINTED, Outcome.REVEALED)
     private val exposureOutcomes = assessmentOutcomes + setOf(Outcome.ASR_MATCH, Outcome.SELF_REPORT)
-    private data class Review(val id: String, val recognitionDue: Long, val recallDue: Long, val weak: Int) {
+    private data class Review(val id: String, val recognitionDue: Long, val recallDue: Long, val weak: Int,
+                              val recallCooldown: Long) {
         val due get() = minOf(recognitionDue, recallDue)
+    }
+
+    // Scheduling cooldown is not mastery evidence. In particular, a successful
+    // ASR match or microphone failure cannot keep an overdue recall slot forever.
+    private fun retryNotBefore(event: Evidence?): Long {
+        val delay = when (event?.outcome) {
+            Outcome.ASR_MATCH -> ReviewPolicy.DAY
+            Outcome.SKIPPED -> ReviewPolicy.HOUR
+            Outcome.TECHNICAL_RETRY -> 10 * 60_000L
+            else -> return 0L
+        }
+        return event.atMs + delay.coerceAtMost(Long.MAX_VALUE - event.atMs)
     }
 
     fun plan(
@@ -159,6 +172,7 @@ internal object RootLessonPlanner {
                     (event.skill == Skill.RECOGNITION && event.prompt == Prompt.CONTEXT))
         }
         val states = ReviewPolicy.states(safeHistory)
+        val latest = safeHistory.sortedBy { it.atMs }.associateBy { it.wordId to it.skill }
         val exposedAt = viewedAt.filterKeys { it in curriculum.bands }.toMutableMap()
         safeHistory.filter { it.outcome in exposureOutcomes }.forEach { e ->
             exposedAt[e.wordId] = minOf(exposedAt[e.wordId] ?: e.atMs, e.atMs)
@@ -175,12 +189,13 @@ internal object RootLessonPlanner {
             val recall = states[id to Skill.RECALL]
             // A never-assessed exposure gets its own review slot. Age is preserved,
             // so repeatedly failing one new word cannot permanently starve older debt.
-            val recognitionDue = if (id !in assessed) minOf(exposure, recognition?.dueMs ?: exposure)
-                else recognition?.dueMs ?: exposure
-            val recallDue = if (curriculum.supports(id, RootExerciseMode.RECALL)) recall?.dueMs ?: exposure
-                else Long.MAX_VALUE
+            val recognitionDue = maxOf(if (id !in assessed) minOf(exposure, recognition?.dueMs ?: exposure)
+                else recognition?.dueMs ?: exposure, retryNotBefore(latest[id to Skill.RECOGNITION]))
+            val recallCooldown = retryNotBefore(latest[id to Skill.RECALL])
+            val recallDue = if (curriculum.supports(id, RootExerciseMode.RECALL))
+                maxOf(recall?.dueMs ?: exposure, recallCooldown) else Long.MAX_VALUE
             Review(id, recognitionDue, recallDue, minOf(recognition?.streak ?: 0,
-                if (recallDue == Long.MAX_VALUE) Int.MAX_VALUE else recall?.streak ?: 0))
+                if (recallDue == Long.MAX_VALUE) Int.MAX_VALUE else recall?.streak ?: 0), recallCooldown)
         }.sortedWith(compareBy<Review> { it.due }.thenBy { it.weak }.thenBy { it.id })
         val due = review.filter { it.due <= now }
         // Oldest deadline wins admission; focus may reorder only admitted reviews.
@@ -192,8 +207,10 @@ internal object RootLessonPlanner {
         val introductions = pack(curriculum, selectedNew, exposedAt.keys, band)
         val reviewModes = old.associate { item ->
             val modes = mutableListOf<RootExerciseMode>()
-            val recognitionDue = if (early) item.recognitionDue == item.due else item.recognitionDue <= now
-            val recallDue = if (early) item.recallDue == item.due else item.recallDue <= now
+            val recognitionDue = if (early) item.recognitionDue == item.due || item.recallCooldown > now
+                else item.recognitionDue <= now
+            val recallDue = if (early) item.recallDue == item.due && item.recallCooldown <= now
+                else item.recallDue <= now
             if (recognitionDue) modes += requireNotNull(curriculum.primaryMode(item.id))
             if (recallDue && curriculum.supports(item.id, RootExerciseMode.RECALL)) modes += RootExerciseMode.RECALL
             if (!early && recognitionDue && item.weak == 0 && curriculum.supports(item.id, RootExerciseMode.REVERSE))

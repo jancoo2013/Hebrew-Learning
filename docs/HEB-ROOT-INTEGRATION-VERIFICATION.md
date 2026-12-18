@@ -1,0 +1,8 @@
+# HEB expanded integration verification
+
+Base: 1aff8fb0b483dfbdc4e14872f75ec5b4d2e0ce3c.
+
+- 21 direct structural checks on committed assets passed: 680 stable IDs, exact difficulty coverage and preservation, question coverage and bands, valid three-choice options, dictionary glosses, disjoint normalized answers, exact target spans and boundaries, unpointed Hebrew, context-only homographs, reverse/recall eligibility, declared counts, 116 root families, presentation coverage and root spans, absence of INTERNET permission, and at least five isolated placement questions per band.
+- Standalone JVM harness using Kotlin 1.9.0: byte-identical RootLessonPlanner.kt and ReviewPolicy.kt verified by Git blob IDs before compilation. The harness used the exact extracted newBudget function as its only PersonalLessonPlanner dependency. 14 scenarios passed and two reproduced starvation in recall scheduling, including repeated successful ASR matches and technical retries.
+- Fixed scheduling-only cooldown (successful ASR match: one day; skipped: one hour; technical retry: ten minutes). Existing evidence, streak calculation, ASR and pronunciation claims unchanged. Early practice avoids immediately retrying cooled-down recall; recognition is available instead.
+- Recompiled with fix: 16/16 standalone scenarios passed. Added two matching JUnit regressions to repository. Android/Compose, full Gradle/JUnit integration, device tests, artwork, and independent linguistic validation remain outstanding. No Gradle/Android SDK in local environment; GitHub clone unavailable. No APK, CI or release executed. Existing diagnostic workflows assemble APKs and were not run.
