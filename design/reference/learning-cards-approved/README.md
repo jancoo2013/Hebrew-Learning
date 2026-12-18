@@ -25,3 +25,7 @@
 ## Implementation status
 
 Visual design approved. This commit changes documentation and adds the reference preview only; it does not change Kotlin, runtime illustration assets, the category palette, learning algorithms, tests or APK. Exact color/size values beyond the visual approval are implementation choices to be verified in rendered phone screens. Existing general interface references are retained, but their older learning-card designs are superseded.
+
+## Supplemental ten-card reference — 2026-12-18
+
+The first five approved examples and five further examples are archived as a [ten-card visual contact sheet](ten-card-reference.svg) with [exact verified dictionary data, root-letter indices and batch QA policy](ten-card-reference.json). The SVG embeds a reduced WebP preview; full-resolution PNG sheets are retained in the project conversation attachments and identified by SHA-256 in the manifest. The preview is for visual direction, not a runtime asset or independent linguistic approval. All ten target IDs and all four root families were compared with the current 680-word source and stored root presentation. Preserve this reference and use deterministic text rendering for future batches. Track standalone and family presentations separately; no runtime changes or APK build.
