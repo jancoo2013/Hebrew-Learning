@@ -1,5 +1,5 @@
 {
-  "source_commit": "14460dc802df9f43b62a348e0ef7399888168cf5",
+  "source_commit": "f94a25d7f80dfb396689b499628f1b1393bbb021",
   "assets": {
     "art-he-001": {
       "file": "assets/art_he_001.webp",
@@ -658,6 +658,38 @@
       ],
       "sha256": "0fcf47a2aa8d7ee29714f19b6d58179961617bd093e108e96de921305835f143",
       "git_blob": "e960a7d6487ddb6324a07ed1115ded3b0a273be3"
+    },
+    "art-he-274": {
+      "file": "assets/art_he_274.webp",
+      "vocabulary_ids": [
+        "he-274"
+      ],
+      "sha256": "3292bcc384fb41023bfb6aab2263a1bbcaff6b65afe036a91dca331191dd9c3e",
+      "git_blob": "5bce7a2820c97b53deda64782196fc34eb50799b"
+    },
+    "art-he-275": {
+      "file": "assets/art_he_275.webp",
+      "vocabulary_ids": [
+        "he-275"
+      ],
+      "sha256": "57539aa107d379f081108acc246035162f88add1d7b4a6e06b76251134a3f658",
+      "git_blob": "ddbc59eb862eb562eb9d0083c1a8ac5f10c04f9a"
+    },
+    "art-he-277": {
+      "file": "assets/art_he_277.webp",
+      "vocabulary_ids": [
+        "he-277"
+      ],
+      "sha256": "ea742413f84696b734d4f42a0087c0a27ee71dfe6af5b4a180faed014ca10095",
+      "git_blob": "cf7dd8082c25fa62ec2c454e9238bead1de6db3d"
+    },
+    "art-he-278": {
+      "file": "assets/art_he_278.webp",
+      "vocabulary_ids": [
+        "he-278"
+      ],
+      "sha256": "0e805ffed230a12d5a66f8f4b936182bc3734ab36c8f4d7e9701d6551f725eab",
+      "git_blob": "3cf41ae7b75983df7c9a4847b99d6ba0a5fb2b30"
     }
   },
   "replaced": [
