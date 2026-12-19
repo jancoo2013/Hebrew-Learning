@@ -14,13 +14,19 @@
 
 - Existing dark application theme, Jerusalem background, top bar, progress indicator and four-tab navigation remain unchanged.
 - Portrait learning card, neutral light-gray surface without yellow/cream tint, rounded corners, thin neutral outline, soft restrained shadow and subtle depth. The illustration is a separate asset; category tag is a small rounded pale label.
-- Illustration: clean, expressive softly volumetric 2D, natural colors, controlled details, soft shadows, visible central subject and breathing room; preserve the original approved apple art style. Landscape 4:3 is the working target from the discussion; do not distort/crop legacy art or treat the approximate mockup geometry as exact measurements.
+- Illustration: clean, expressive softly volumetric 2D, natural colors, controlled details, soft shadows, visible central subject and breathing room; preserve the original approved apple art style. Every newly generated illustration must be landscape **4:3 (width:height)**, for example 1200 × 900 px. Verify the dimensions of each individual asset, including assets generated on a batch sheet. Preserve the original geometry of legacy artwork.
 - Standalone card: category, illustration, large Hebrew word **without niqqud**, Russian pronunciation with stress, Russian translation. No extra phrase panel (including “У меня есть яблоко”).
 - Root-family card: same surface and hierarchy, one shared illustration, anchor word and translation followed by compact related-word blocks with their own unpointed Hebrew, Russian transcription and translation. For two relatives, use the side-by-side compact layout if legible; allow responsive wrapping/stacking if needed. No separate root heading or example sentence.
 - Use audited root letter indices from data. Highlight only the shared root letters with a blue accent; the generated reference has imperfect highlighting. For the learning-family example, logical zero-based indices are ללמוד [1,2,4], לימוד [0,2,4], תלמיד [1,2,4]. Do not copy the highlighted pixels or use the prefix as a root letter.
 - Preserve the ten approved category colors in the palette for categorization and other UI; do not use them as full saturated learning-card surfaces.
 - Keep controls live and accessible, preserve recall/reveal behavior, progress, word IDs, root data, phrase data, offline operation and the dark-only UI. Do not delete language data merely because example phrases are no longer shown on these cards.
-- All learning cards must have semantically appropriate local illustrations; no placeholder artwork in the release. No embedded word labels. Keep the artwork and typography separate.
+- Use semantically appropriate local illustrations for words that pass the workflow below. Use a text-only card when a word has no direct visual representation. Keep word labels and card typography separate from the artwork.
+
+## Illustration generation and review — 2026-12-19
+
+1. **Analyse the word before generating.** Decide whether its intended dictionary meaning has a direct visual representation that a learner can recognise at first glance. If it has none, skip illustration generation and use a text-only card with the Hebrew word as the main focus.
+2. **Generate the illustration.** Depict the chosen object or action clearly in a single landscape 4:3 image. For an action, make the action itself apparent. For example, show a boy riding a horse for לרכוב when the displayed Russian translation is «ехать верхом».
+3. **Review the generated image with the caption hidden.** Ask in order: What exactly is depicted? What is the first thing that comes to mind on seeing it? Does that first impression match the word and the meaning being taught? Accept the illustration if it does. If it does not, revise the scene when a clearer direct image is possible, or use the text-only card.
 
 ## Implementation status
 
