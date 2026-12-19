@@ -3,6 +3,14 @@
 Source: `ad36ff6b54fc251f8a5a043e5b41287aea6d70fb` (successful Android unit-test revision).
 This is an editorial inventory, not an application integration or release approval.
 
+## Правило для следующих партий: карточки без иллюстрации
+
+Если значение слова нельзя понятно и однозначно показать одной сценой без подписи, выбираем текстовую карточку. Это относится, например, к «ещё», «только» и похожим словам, смысл которых раскрывается в контексте. Для них не заказываем иллюстрацию и не ставим заглушку.
+
+На текстовой карточке показываем крупное слово на иврите. Ниже идут транскрипция, русский перевод и до двух однокоренных слов, если они есть и их родство подтверждено. При отсутствии однокоренных слов этот блок опускаем.
+
+Применяем правило к следующим партиям. Существующие иллюстрации, карточки и код этим решением не меняем.
+
 ## Coverage
 
 - 680 independently reachable word cards + 116 revealed family card variants = 796 presentations. Category study uses the individual word before revealing a family; personal lessons can introduce a primary relative independently. Do not remove standalone coverage just because a word belongs to a family.
