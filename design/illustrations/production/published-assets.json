@@ -1,0 +1,696 @@
+{
+  "source_commit": "14460dc802df9f43b62a348e0ef7399888168cf5",
+  "assets": {
+    "art-he-001": {
+      "file": "assets/art_he_001.webp",
+      "vocabulary_ids": [
+        "he-001"
+      ],
+      "sha256": "837826064756c35335597c2fd45c92aa924aa1b2b734fb4ff518d30c0a46b576",
+      "git_blob": "1e8b80814559eb8d299072f467f4cfe2e320080d"
+    },
+    "art-he-002": {
+      "file": "assets/art_he_002.webp",
+      "vocabulary_ids": [
+        "he-002"
+      ],
+      "sha256": "fedb211ec7bdf1786a4b7ba334399b8c7cc2873f78d99f1b08d9a25e01a5dd31",
+      "git_blob": "7756e10b8397e87f5d3a833a259def1c786bcdb5"
+    },
+    "art-he-003": {
+      "file": "assets/art_he_003.webp",
+      "vocabulary_ids": [
+        "he-003"
+      ],
+      "sha256": "91f58eeee84e9467699c17604eb93ed8f3f9f100b84a68d87e39d8845415f276",
+      "git_blob": "5f04451a1020d5f55d42b6e5ec6f69b3e6f83356"
+    },
+    "art-he-004": {
+      "file": "assets/art_he_004.webp",
+      "vocabulary_ids": [
+        "he-004"
+      ],
+      "sha256": "133804936b418a244e7c87d7e11a0de2ea9745b55c6caa01ae61ff5b7b093d34",
+      "git_blob": "02f0d2b5dd34b4c5552801f437347cbfe3216064"
+    },
+    "art-he-009": {
+      "file": "assets/art_he_009.webp",
+      "vocabulary_ids": [
+        "he-009"
+      ],
+      "sha256": "6e33f757f0407544546a8e8a9d24f772af3c134da51527379ed7091b7634a911",
+      "git_blob": "e1fdce5ac200fe9add454c93b64332db44ed99c0"
+    },
+    "art-he-012": {
+      "file": "assets/art_he_012.webp",
+      "vocabulary_ids": [
+        "he-012"
+      ],
+      "sha256": "6df824e05c423046476ab70f1e83fbb27f28cfbd5882c22897db161ff9c8911c",
+      "git_blob": "09d3a1e5f3179476c82321ba3d5bc518c991a997"
+    },
+    "art-he-014": {
+      "file": "assets/art_he_014.webp",
+      "vocabulary_ids": [
+        "he-014"
+      ],
+      "sha256": "bd22ed3764f6b69d3db8f00be4306894b29910b6a2656330a7dbf93d9aeec9ac",
+      "git_blob": "cab6c3fdacf1745f03484f68d5d2669554273e24"
+    },
+    "art-he-015": {
+      "file": "assets/art_he_015.webp",
+      "vocabulary_ids": [
+        "he-015"
+      ],
+      "sha256": "20786f1f0781386aa017f36d961514329f2887f0b8d3e145714a45ef8baa6466",
+      "git_blob": "ff0a87532183e0ee5b17dccdc065b936a2876961"
+    },
+    "art-he-019": {
+      "file": "assets/art_he_019.webp",
+      "vocabulary_ids": [
+        "he-019"
+      ],
+      "sha256": "4c777989848811698a1606beb196aa59623c3b34dbaf18ad8133e0a88106f505",
+      "git_blob": "2e4efa59ad096fda147542912cc8921812b29c8f"
+    },
+    "art-he-020": {
+      "file": "assets/art_he_020.webp",
+      "vocabulary_ids": [
+        "he-020"
+      ],
+      "sha256": "a547b37665c4061dfc5275f3cea08c95e59b1ca8d656a19edf5904a11d29a9c1",
+      "git_blob": "0b6433895be6195a966d658b71d1b20120d28c0d"
+    },
+    "art-he-023": {
+      "file": "assets/art_he_023.webp",
+      "vocabulary_ids": [
+        "he-023"
+      ],
+      "sha256": "ee258930a47a032724d6f7a037620a2a5c890864cb9fde812a8c22c34f8b7dd8",
+      "git_blob": "dc1a6ecf050b1ef4bbad601aea4692915c11a79e"
+    },
+    "art-he-025": {
+      "file": "assets/art_he_025.webp",
+      "vocabulary_ids": [
+        "he-025"
+      ],
+      "sha256": "9419f50ab0ae6bc7fb4ce4b11f6af5c1dfe66941fa97700c05785d70b00d4053",
+      "git_blob": "eb838728a1a333020fd88d6a95a7d2f6ee83e5fe"
+    },
+    "art-he-027": {
+      "file": "assets/art_he_027.webp",
+      "vocabulary_ids": [
+        "he-027"
+      ],
+      "sha256": "7b53d8a2f8c5823744d7e25870c354b1a8b9737a7a04e137bd84fe6d32ff6bab",
+      "git_blob": "67766f6bb6c36afdbfc97dc4cf3a3179258a2e80"
+    },
+    "art-he-029": {
+      "file": "assets/art_he_029.webp",
+      "vocabulary_ids": [
+        "he-029"
+      ],
+      "sha256": "ceba7ef3c548cca891d209922e55c53e340fd76720213746c373350031c7177f",
+      "git_blob": "0569e09ced12792394c40a37f6f428d5a03d2cde"
+    },
+    "art-he-049": {
+      "file": "assets/art_he_049.webp",
+      "vocabulary_ids": [
+        "he-049"
+      ],
+      "sha256": "d4c483edb9d3ce5ea0485c915e797d5c24833ba36a5ef68942011831bf20bb6a",
+      "git_blob": "b4429562b92b3758f9b679a895d721fede18abaa"
+    },
+    "art-he-050": {
+      "file": "assets/art_he_050.webp",
+      "vocabulary_ids": [
+        "he-050"
+      ],
+      "sha256": "f5145fb611f4a8631b984a9d2007b5b64adbde70e28f3c006de23b6836335edb",
+      "git_blob": "a7ef701243b7eb1e1123a41dcb390dd9efd3d7a6"
+    },
+    "art-he-066": {
+      "file": "assets/art_he_066.webp",
+      "vocabulary_ids": [
+        "he-066",
+        "he-529"
+      ],
+      "sha256": "84a118cdcc9b3fabf72c63a31842cf1f7d919675aa30c3f4e1f811a9b1c8b569",
+      "git_blob": "42cf1c15e7eec7bf9189c6c444cdf867b6bab800"
+    },
+    "art-he-067": {
+      "file": "assets/art_he_067.webp",
+      "vocabulary_ids": [
+        "he-067"
+      ],
+      "sha256": "714a1f5820c0d5ecceff25b2da9111b6ee1e1c4e9e75e999b862d632b0e91b14",
+      "git_blob": "715b7f90b9346e37e7fb560364f527d56c76f070"
+    },
+    "art-he-073": {
+      "file": "assets/art_he_073.webp",
+      "vocabulary_ids": [
+        "he-073",
+        "he-538"
+      ],
+      "sha256": "f5f7038177739c1108850beb4387a544ad75508eb1ce14567d69ef13a8b7944d",
+      "git_blob": "46ea7c4f06c21f429ad4269c52295b441b6dc3cc"
+    },
+    "art-he-080": {
+      "file": "assets/art_he_080.webp",
+      "vocabulary_ids": [
+        "he-080"
+      ],
+      "sha256": "d98883fb545775f5d42ec934e2755f18f5afbc642b2a2192de464329e6779bd5",
+      "git_blob": "60c0de7562d7c9c08fd3d7832f29248b9a7489ec"
+    },
+    "art-he-081": {
+      "file": "assets/art_he_081.webp",
+      "vocabulary_ids": [
+        "he-081"
+      ],
+      "sha256": "c4fc711d84628dd7812a5c393f7467ef4ec5b25338686611050645fad520ab42",
+      "git_blob": "c1630ad1097bb64e383eb5e7cb862623cd2ea620"
+    },
+    "art-he-083": {
+      "file": "assets/art_he_083.webp",
+      "vocabulary_ids": [
+        "he-083",
+        "he-551"
+      ],
+      "sha256": "af3cefc64d16f3d397ac6706179156209a5d94356059e458ae9b17908f2deb20",
+      "git_blob": "fa19d44de56330e200e0145e7cc65ef8b8062883"
+    },
+    "art-he-087": {
+      "file": "assets/art_he_087.webp",
+      "vocabulary_ids": [
+        "he-087",
+        "he-558"
+      ],
+      "sha256": "13c694e58c17a2397d4ac02a275621d20f2b08ca9e4931781df5c0e37d9c59d7",
+      "git_blob": "3c0f8aaf13cdce562e5807c22066558033af37c4"
+    },
+    "art-he-091": {
+      "file": "assets/art_he_091.webp",
+      "vocabulary_ids": [
+        "he-091"
+      ],
+      "sha256": "5b0bdbe4b6bf0ebc15cb6ccfcec3ac08f1550be4a49ebfbf82694aaf16135ed1",
+      "git_blob": "13e392e68bfd9bd2f0f6f2ba6565f6306b47d75f"
+    },
+    "art-he-093": {
+      "file": "assets/art_he_093.webp",
+      "vocabulary_ids": [
+        "he-093",
+        "he-219"
+      ],
+      "sha256": "0326032d6dd2fd4d83def70dbfe2424f46d9ebd14d6a5d3cba496f8760d9c08c",
+      "git_blob": "effd8db7bc1371fba555a37186ddc2f6b9a2427d"
+    },
+    "art-he-094": {
+      "file": "assets/art_he_094.webp",
+      "vocabulary_ids": [
+        "he-094",
+        "he-563",
+        "he-564"
+      ],
+      "sha256": "7703f1997d9464d798982f9b8be4cf7a17a29cc663d2e4480b9fe0d5febee0dd",
+      "git_blob": "5ca4ee3441b7cf9e6c97f43b3366f9fa8df6c2d6"
+    },
+    "art-he-097": {
+      "file": "assets/art_he_097.webp",
+      "vocabulary_ids": [
+        "he-097",
+        "he-567",
+        "he-568"
+      ],
+      "sha256": "38ac0980b069703498e9e9b4751ba512ff439c6be6e2a39ffb861206c47248fe",
+      "git_blob": "dcca130681bb7493aafad1c8ce6fa991286472fc"
+    },
+    "art-he-106": {
+      "file": "assets/art_he_106.webp",
+      "vocabulary_ids": [
+        "he-106",
+        "he-577"
+      ],
+      "sha256": "7c8515748c251f3f58651f759d14b04b73fb7ebef1f5c7c1b809feb5303d1d1f",
+      "git_blob": "eafee7c4606a288a52c60f387f256929e2fac257"
+    },
+    "art-he-124": {
+      "file": "assets/art_he_124.webp",
+      "vocabulary_ids": [
+        "he-124"
+      ],
+      "sha256": "914a1ab3dedd54ca2f0ccdccff9e5f5e6b9b0a8904876b3dfbba05e8b092af08",
+      "git_blob": "ca548693d34d443c5b18795f4358c91f30ffb76e"
+    },
+    "art-he-125": {
+      "file": "assets/art_he_125.webp",
+      "vocabulary_ids": [
+        "he-125"
+      ],
+      "sha256": "012861bb8bedb9d1ead31110cd16a0f6ecd865e918796d5674ce002a953ba4c4",
+      "git_blob": "aaa0f9c7bfdb7bada086941c4c6abb27a05e6d9a"
+    },
+    "art-he-126": {
+      "file": "assets/art_he_126.webp",
+      "vocabulary_ids": [
+        "he-126"
+      ],
+      "sha256": "e92b863cc5f06c408fd00848b8c7cc76f7adc0428f095c06932fbe58ee939017",
+      "git_blob": "e89f6a74c013d2cae16f320752bfb94b62606a2e"
+    },
+    "art-he-127": {
+      "file": "assets/art_he_127.webp",
+      "vocabulary_ids": [
+        "he-127"
+      ],
+      "sha256": "98b8402b95c575635a6fe847af9d653a556f35806afa94165eb05c36060ac5a1",
+      "git_blob": "000c76178608d75fb0d5e98a00149425c4a7be54"
+    },
+    "art-he-128": {
+      "file": "assets/art_he_128.webp",
+      "vocabulary_ids": [
+        "he-128"
+      ],
+      "sha256": "4304b44266dd26908c17d369d3009a09b5d92b06a8c9fee7c60eda267771c082",
+      "git_blob": "e4594284e33e836da7d224d1c68328902550b8b4"
+    },
+    "art-he-129": {
+      "file": "assets/art_he_129.webp",
+      "vocabulary_ids": [
+        "he-129"
+      ],
+      "sha256": "a904d0a11b8a7244395f831008d27d54481f693b5efbef425e1fd04dc144bb30",
+      "git_blob": "3238aee5f9a460e352e2af9378abb038969c20a3"
+    },
+    "art-he-130": {
+      "file": "assets/art_he_130.webp",
+      "vocabulary_ids": [
+        "he-130"
+      ],
+      "sha256": "fa777cce102c1bb4af7f1e0796172902aee0be9cc72a3dcae696d771ea20fef8",
+      "git_blob": "0f0749f7efb9acf635cb22109d622b60bba30c4d"
+    },
+    "art-he-133": {
+      "file": "assets/art_he_133.webp",
+      "vocabulary_ids": [
+        "he-133"
+      ],
+      "sha256": "e09768ebd49e20697599bcbe9dc3d637c8d40cd5e2021dbfcbc1aec94d0df364",
+      "git_blob": "e20f657e782477782471e6e52eb13cfb0a65ab7b"
+    },
+    "art-he-134": {
+      "file": "assets/art_he_134.webp",
+      "vocabulary_ids": [
+        "he-134"
+      ],
+      "sha256": "af3bc124836e122b893f8bf458668a1a019188bf002557196bfe62b5c236430a",
+      "git_blob": "6604e856ad4f7551c37058e5223f02f786c876c4"
+    },
+    "art-he-135": {
+      "file": "assets/art_he_135.webp",
+      "vocabulary_ids": [
+        "he-135"
+      ],
+      "sha256": "2e194fe7030a4fa675444f596a8461285ee7b759e8589b84d3c2fb9351cb2684",
+      "git_blob": "961df7005990218840cfe191dddc3d77387f606b"
+    },
+    "art-he-143": {
+      "file": "assets/art_he_143.webp",
+      "vocabulary_ids": [
+        "he-143"
+      ],
+      "sha256": "e09345e7de709665401eb829477fa1cbd31d23226382da15c5a4b5fbf87099e4",
+      "git_blob": "d588ab35452c555d98a4bb3329137b6e8d9e484b"
+    },
+    "art-he-149": {
+      "file": "assets/art_he_149.webp",
+      "vocabulary_ids": [
+        "he-149"
+      ],
+      "sha256": "e6bf11346dd07f4b92e02990cad76eaee0caededde38961813c91aa87c72606e",
+      "git_blob": "a00cfc70e56eb70763420cadd027138bc31bc3c4"
+    },
+    "art-he-154": {
+      "file": "assets/art_he_154.webp",
+      "vocabulary_ids": [
+        "he-154"
+      ],
+      "sha256": "eb4fd2172abd11f3eea44ce68e537f1e263f3586148ec6d3de74679dcf43cf2c",
+      "git_blob": "88e45d330a4f2a1f0d54f499db04ba4349747154"
+    },
+    "art-he-155": {
+      "file": "assets/art_he_155.webp",
+      "vocabulary_ids": [
+        "he-155"
+      ],
+      "sha256": "6c05632aacb12671c605f791610112c6a49d2db9c3b1cda899c3c7973c57b5df",
+      "git_blob": "673807aef8a7c4be1602238f85ecb76623f1daab"
+    },
+    "art-he-166": {
+      "file": "assets/art_he_166.webp",
+      "vocabulary_ids": [
+        "he-166"
+      ],
+      "sha256": "4afe4ff5c6fc40749d338a99b3d24c4764a9589554880c3fc364147b2d2923ef",
+      "git_blob": "718aa6d4584ddcbd84383d878c431f90b054a308"
+    },
+    "art-he-168": {
+      "file": "assets/art_he_168.webp",
+      "vocabulary_ids": [
+        "he-168"
+      ],
+      "sha256": "449eed083f24a3d932d6778eb06573af6dfac4a74e642f415e372ba71c882025",
+      "git_blob": "dff4658f7465ffd5c7b64661d1642f64276d1eb3"
+    },
+    "art-he-170": {
+      "file": "assets/art_he_170.webp",
+      "vocabulary_ids": [
+        "he-170"
+      ],
+      "sha256": "46fc5b6cfd3c7d536dc978bdd4b1c3da121354eddcff72f958914d7c090c9c73",
+      "git_blob": "162e4bbb5ca70eab95b5b0ee7412be711d923ab5"
+    },
+    "art-he-182": {
+      "file": "assets/art_he_182.webp",
+      "vocabulary_ids": [
+        "he-182"
+      ],
+      "sha256": "cc5b14dc9acd8ca87914c8aad0d006fadf89d7a608ed9682ca2665957cb018db",
+      "git_blob": "72ed985b10179628407f13c2720a3b27678ecc5f"
+    },
+    "art-he-183": {
+      "file": "assets/art_he_183.webp",
+      "vocabulary_ids": [
+        "he-183"
+      ],
+      "sha256": "0a376e12fc3955a70f9fdd1704d2ba794e70339a7d11bb6e5f11081b77c0f8e8",
+      "git_blob": "504e9b94b3f482161154dc77448e05b7d0108d5f"
+    },
+    "art-he-184": {
+      "file": "assets/art_he_184.webp",
+      "vocabulary_ids": [
+        "he-184"
+      ],
+      "sha256": "855388188dd7c0c444e44b338fd00d524cf77a71eae7bf3161a6059fda3b446f",
+      "git_blob": "d3b4a400a48020c7bac4c4423315c1b49e2ed5ed"
+    },
+    "art-he-185": {
+      "file": "assets/art_he_185.webp",
+      "vocabulary_ids": [
+        "he-185"
+      ],
+      "sha256": "058161c954b06830926abee875c4949a89bc0fd825a1bb681dcfc71c10ef9616",
+      "git_blob": "d225c550b6809f0662b4ccf389c1589a9b52e5a4"
+    },
+    "art-he-186": {
+      "file": "assets/art_he_186.webp",
+      "vocabulary_ids": [
+        "he-186"
+      ],
+      "sha256": "ff448de566d1cb76fa1628422a57b8a3fbdbe64cf4bfbcfd90814c767a15b31e",
+      "git_blob": "606880c7b907def9e6044f91f3ffa78a9063e112"
+    },
+    "art-he-211": {
+      "file": "assets/art_he_211.webp",
+      "vocabulary_ids": [
+        "he-211"
+      ],
+      "sha256": "7b8f6161c24930c19d717631c264de2507e66f7f2560de7758720036c1dd19c3",
+      "git_blob": "7e0b3ea84a70167da4e20c056c3484d1e18128b5"
+    },
+    "art-he-212": {
+      "file": "assets/art_he_212.webp",
+      "vocabulary_ids": [
+        "he-212"
+      ],
+      "sha256": "c9c4d8cf5ade0012cc4d15bb6f829d884b2afd76018fe88be40980f22cedaa3a",
+      "git_blob": "f4e1411814c7de8f0dcb1b409e44af4e408d04f1"
+    },
+    "art-he-216": {
+      "file": "assets/art_he_216.webp",
+      "vocabulary_ids": [
+        "he-216"
+      ],
+      "sha256": "9d05ec8d66f0ed38f34a72838e910ff1c67f88130d350162cfd01aaf1da3cee7",
+      "git_blob": "5b92db9eea78cdbcbcf5c22b8a523e1b9f534271"
+    },
+    "art-he-225": {
+      "file": "assets/art_he_225.webp",
+      "vocabulary_ids": [
+        "he-225"
+      ],
+      "sha256": "d7e96cd61c971a5af13923c11ed7e786d45cded4aab05510a4244bf93f61c2ac",
+      "git_blob": "b46b6e45472e8b5b1328bef2dbe31a1e824230af"
+    },
+    "art-he-237": {
+      "file": "assets/art_he_237.webp",
+      "vocabulary_ids": [
+        "he-237"
+      ],
+      "sha256": "b9695c49cf8d8857378cf1a313036106a54b1dfdcb665a5c8d7d9abca8dbcad3",
+      "git_blob": "8b71c1fed63254419d2c88b5b3853023fb4b4739"
+    },
+    "art-he-242": {
+      "file": "assets/art_he_242.webp",
+      "vocabulary_ids": [
+        "he-242"
+      ],
+      "sha256": "37557f00515918dedff5c4e27d227a45efa7abbd15f9f2a8d5c5958334ecc7d2",
+      "git_blob": "0c2bca93a57f46b02faca7c4dc30f3a14700a371"
+    },
+    "art-he-243": {
+      "file": "assets/art_he_243.webp",
+      "vocabulary_ids": [
+        "he-243"
+      ],
+      "sha256": "887d3766088116513fdff38e86a47dbada57bff33075f17e5ccb485604a4a156",
+      "git_blob": "a98660977fea8b0b5d926ad7d832541ab8c65489"
+    },
+    "art-he-244": {
+      "file": "assets/art_he_244.webp",
+      "vocabulary_ids": [
+        "he-244"
+      ],
+      "sha256": "f2267e9a2e254586cb134ad1e40a514440cb9a7c5b0bc1e8dd8de1aab8ae6b27",
+      "git_blob": "4e9a1b5c1f8948b1c8c21fdfd7321675a51f372e"
+    },
+    "art-he-245": {
+      "file": "assets/art_he_245.webp",
+      "vocabulary_ids": [
+        "he-245"
+      ],
+      "sha256": "42a8272b85124b77357fd177cf613025314927d43b50d718cebc5308e6b58dda",
+      "git_blob": "360fa7b24dde81c9b6012c6045e944ba308a1fce"
+    },
+    "art-he-246": {
+      "file": "assets/art_he_246.webp",
+      "vocabulary_ids": [
+        "he-246"
+      ],
+      "sha256": "8ab867a5facdcc3f78532898b22b56a8ccc48ab6cf1dd90ff861a3f4a344fa5e",
+      "git_blob": "bcdb6447c2e5797b1559f368819c874891a39134"
+    },
+    "art-he-247": {
+      "file": "assets/art_he_247.webp",
+      "vocabulary_ids": [
+        "he-247"
+      ],
+      "sha256": "2914cf4e2fb0e354033ef34ab0249b2ae3fd6985b19dfce25601390b78760323",
+      "git_blob": "39594d667cc5feec1c65be1ab8d1dcb029530dfb"
+    },
+    "art-he-248": {
+      "file": "assets/art_he_248.webp",
+      "vocabulary_ids": [
+        "he-248"
+      ],
+      "sha256": "d29bd1744fcbb8c5055805c7eb4648bd7a25e657df68f96b36a67382c5bbfe2d",
+      "git_blob": "b4d46537ca06ad569184aafcbd916a7d358f1240"
+    },
+    "art-he-249": {
+      "file": "assets/art_he_249.webp",
+      "vocabulary_ids": [
+        "he-249"
+      ],
+      "sha256": "93f5a71c5b1d93c3b2d0b737a701c6d747f7a224be350f0257be2b76a24e7cef",
+      "git_blob": "fa909329cc75bdb2f547fd52f1d157f651ca69af"
+    },
+    "art-he-250": {
+      "file": "assets/art_he_250.webp",
+      "vocabulary_ids": [
+        "he-250"
+      ],
+      "sha256": "d6e7145013fdb67038f5ee26500c9a686ffb5baee4602703d1f5dcf56364bada",
+      "git_blob": "43b577921ed871c741cca587b7137a44bbd6071a"
+    },
+    "art-he-251": {
+      "file": "assets/art_he_251.webp",
+      "vocabulary_ids": [
+        "he-251"
+      ],
+      "sha256": "588656736bb8de8d10031b81c14beadb6dcf351782ba7ef52b56172b2b30bb6b",
+      "git_blob": "59572974fa5afd92227190418e2de39e27bb2582"
+    },
+    "art-he-252": {
+      "file": "assets/art_he_252.webp",
+      "vocabulary_ids": [
+        "he-252"
+      ],
+      "sha256": "6a8bfb1d1d1dac7c80cec997a55e65a012dcf81e5af742bf5c2fd7b312633a33",
+      "git_blob": "3572e934199f90a8c20bd4c21228b9b7ad09bcc5"
+    },
+    "art-he-254": {
+      "file": "assets/art_he_254.webp",
+      "vocabulary_ids": [
+        "he-254"
+      ],
+      "sha256": "9a3990dda4e542004a8429526e3105ae92fb74270c65c65bedcc2a423adb09ea",
+      "git_blob": "088d402e3a97bd82f8e660e65cda24f552343be7"
+    },
+    "art-he-255": {
+      "file": "assets/art_he_255.webp",
+      "vocabulary_ids": [
+        "he-255"
+      ],
+      "sha256": "4a3a147f2ae9e861212aa417cf37093215d4ce695ed723ff5b0b644d2da94598",
+      "git_blob": "1f409302421472aaddb9c5149215520c2dbdfe72"
+    },
+    "art-he-257": {
+      "file": "assets/art_he_257.webp",
+      "vocabulary_ids": [
+        "he-257"
+      ],
+      "sha256": "cbcd3956e127109a3b1f2dd84d46fb22ce16b31d55993269bb4d7350f226a6a5",
+      "git_blob": "d43c168c43b77ce04f93acac461ca7a2f119f8cd"
+    },
+    "art-he-258": {
+      "file": "assets/art_he_258.webp",
+      "vocabulary_ids": [
+        "he-258"
+      ],
+      "sha256": "a6f3e35a813f10d8be14a2a1877412aee17b08140786e894c728c909ffe0fa28",
+      "git_blob": "93d83b6e7882a3ad8f9d4e8f0b2c1a01f122b1d8"
+    },
+    "art-he-259": {
+      "file": "assets/art_he_259.webp",
+      "vocabulary_ids": [
+        "he-259"
+      ],
+      "sha256": "56872bbd51b4c2d486fa715ad40aa9c383e02649721158dc7a344cc4e8c8d563",
+      "git_blob": "b71b9f3490a4e9f4a75f9bd5f6103c57a2cd8fb7"
+    },
+    "art-he-261": {
+      "file": "assets/art_he_261.webp",
+      "vocabulary_ids": [
+        "he-261"
+      ],
+      "sha256": "2c0398db9672dcd180a8a502fb7ea7e77ce5afbd4eeea07ca6c770d08848357f",
+      "git_blob": "0b2546d93606e20c64195c6c6412f9d0ce6aa3ae"
+    },
+    "art-he-262": {
+      "file": "assets/art_he_262.webp",
+      "vocabulary_ids": [
+        "he-262"
+      ],
+      "sha256": "9ddd4c3b2ca59357ae7f174510eae193baa20419d566c85d600388517bdf8104",
+      "git_blob": "b5d2bc83cd70819b8dfacae3118db76372daf6db"
+    },
+    "art-he-263": {
+      "file": "assets/art_he_263.webp",
+      "vocabulary_ids": [
+        "he-263"
+      ],
+      "sha256": "c70daeb20b0abb4dfd163f906ca3b537391e3035c55e69cc2aa481037299d0ba",
+      "git_blob": "7ac171defdafeac9acf5a3fa768840c9f7893bc0"
+    },
+    "art-he-264": {
+      "file": "assets/art_he_264.webp",
+      "vocabulary_ids": [
+        "he-264"
+      ],
+      "sha256": "90a9bc964efd6dc722123882e620496e68c1c5d034752231cda74b9dc0906a00",
+      "git_blob": "95d81824ad7c17c116de1e07bf52df45185d5947"
+    },
+    "art-he-265": {
+      "file": "assets/art_he_265.webp",
+      "vocabulary_ids": [
+        "he-265"
+      ],
+      "sha256": "7acdc90b57f7b6e2428c0074aa19d664dea3bc325f975aa83d34579fb0ff26cf",
+      "git_blob": "35d1372edb22d7d142efbc52b356baa543787c1f"
+    },
+    "art-he-271": {
+      "file": "assets/art_he_271.webp",
+      "vocabulary_ids": [
+        "he-271"
+      ],
+      "sha256": "cfd621287b7f57d47d6f70ae05965267abffebfb179ec4568f3bc55ae61b6de4",
+      "git_blob": "70b05b509cbadcf3b7c3fb6765c39be575c079a3"
+    },
+    "art-he-272": {
+      "file": "assets/art_he_272.webp",
+      "vocabulary_ids": [
+        "he-272"
+      ],
+      "sha256": "8d4a9e83ff70b452c37539cbfeb7536817e0beb69eaab429edc1f800c7b04250",
+      "git_blob": "02b0f3f78a91e6c4bfe4187aef343ecc7f0bfffc"
+    },
+    "art-he-273": {
+      "file": "assets/art_he_273.webp",
+      "vocabulary_ids": [
+        "he-273"
+      ],
+      "sha256": "096c845b66816ace26ed07eba6beca73b0d785b7773d0aedf0a9972e9e2299e8",
+      "git_blob": "1fb10bf42de500d077a1c2a337d59cf43703612b"
+    },
+    "art-he-550": {
+      "file": "assets/art_he_550.webp",
+      "vocabulary_ids": [
+        "he-550"
+      ],
+      "sha256": "5bf397f9af1572f6fb894210c0adad5d3a0e2504bffb4793673bf3499adedd3d",
+      "git_blob": "fe3a9b2822ba1d32f6448da4c2b83e72a3429ccf"
+    },
+    "art-he-559": {
+      "file": "assets/art_he_559.webp",
+      "vocabulary_ids": [
+        "he-559"
+      ],
+      "sha256": "0fcf47a2aa8d7ee29714f19b6d58179961617bd093e108e96de921305835f143",
+      "git_blob": "e960a7d6487ddb6324a07ed1115ded3b0a273be3"
+    }
+  },
+  "replaced": [
+    "art-he-258",
+    "art-he-259",
+    "art-he-261",
+    "art-he-262",
+    "art-he-263",
+    "art-he-264"
+  ],
+  "excluded_after_review": [
+    "art-he-005",
+    "art-he-006",
+    "art-he-007",
+    "art-he-008",
+    "art-he-010",
+    "art-he-016",
+    "art-he-017",
+    "art-he-018",
+    "art-he-021",
+    "art-he-022",
+    "art-he-024",
+    "art-he-026",
+    "art-he-030",
+    "art-he-031",
+    "art-he-051",
+    "art-he-057",
+    "art-he-113",
+    "art-he-131",
+    "art-he-215",
+    "art-he-238",
+    "art-he-241"
+  ],
+  "review_folder": "review-needed/",
+  "audit": "qa01/clarity-audit.json"
+}
