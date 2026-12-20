@@ -34,3 +34,10 @@
 
 Исправленный автономный пакет и задания: `design/illustrations/production/prepared-batches/HEB-production-prep.zip`. Листы 41–44 уже созданы: повторная генерация не разрешена автоматически. Регрессии: `python3 design/illustrations/card-sheet-template/test_split_sheet.py`. Подробности: [docs/HEB-09C-SPLIT-FIX.md](docs/HEB-09C-SPLIT-FIX.md).
 
+
+## Готовые карточки и тест 45–54
+
+Каталог уже сохранённых рисунков листов 31–44: `design/illustrations/production/ready-word-cards-31-44.json`. Перед новым отбором учитывай ID и пути из него; существующее изображение не копируй под новым именем. Файлы в review-needed тоже уже созданы: замечания к ним не разрешают автоматическую повторную генерацию.
+
+Следующий подготовленный производственный тест — десять новых листов 45–54, 40 слов. Автономный пакет: `design/illustrations/production/prepared-batches/HEB-production-test-45-54.zip`; стартовый файл внутри — `RUN-10-SHEETS.md`. Листы 41–44 не входят в новую очередь. Не путай новую генерацию с повторной сборкой старых исходников.
+

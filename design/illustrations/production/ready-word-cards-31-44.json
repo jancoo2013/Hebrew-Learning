@@ -1,0 +1,962 @@
+{
+  "schema_version": 1,
+  "source_commit": "0a8bd81e615d9f609d8769fd3a1472e696bda5b4",
+  "scope": "Saved existing finished drawings, not application integration or new image generation.",
+  "added_unique_files": 48,
+  "existing_ids_reused": 8,
+  "new_generation_calls": 0,
+  "entries": [
+    {
+      "id": "he-301",
+      "he": "מקרר",
+      "ru": "холодильник",
+      "sheet": 31,
+      "asset": "assets/word-cards/refrigerator-he-301.webp",
+      "git_blob": "82d65e31b8171afb033d8535ff6836d4ee5614ec",
+      "sha256": "b8732a32d9134222a4453fcf2dd1bd54ca94719f5375eeaaca03909feb424ed3",
+      "pixel_sha256": "9e792c414a244e12703284285eb91ba669f9acf28c44d5a109add1ecb95ebb76",
+      "dimensions": [
+        840,
+        630
+      ],
+      "action": "add_missing_asset",
+      "status": "saved_from_finished_sheet",
+      "source": "HEB-word-cards-31.png",
+      "lossless_pixel_check": true
+    },
+    {
+      "id": "he-302",
+      "he": "תנור",
+      "ru": "духовка; печь",
+      "sheet": 31,
+      "asset": "assets/word-cards/oven-he-302.webp",
+      "git_blob": "2b2d2cbfe6d285b97c85a62b77bc37e8efb48576",
+      "sha256": "215660cdf6ea5f8ad72990ed46f532711c1e718815561ab5e99b5274ef897918",
+      "pixel_sha256": "dda0153e47cdc3423b8bab2d41ac1648f0c64ce795f50703c70596fd9855fafa",
+      "dimensions": [
+        840,
+        630
+      ],
+      "action": "add_missing_asset",
+      "status": "saved_from_finished_sheet",
+      "source": "HEB-word-cards-31.png",
+      "lossless_pixel_check": true
+    },
+    {
+      "id": "he-303",
+      "he": "ארון",
+      "ru": "шкаф",
+      "sheet": 31,
+      "asset": "assets/word-cards/wardrobe-he-303.webp",
+      "git_blob": "e1c1db24da1e9f64ff69058533a0c6605cc00370",
+      "sha256": "c584b677503e3dc4cd03df4058d84c058934cb868e040470e1c1857866e04119",
+      "pixel_sha256": "fe0be91c96b1bebf39f7a571dd5b825865cb953125eb08347f968059e6a2f0e8",
+      "dimensions": [
+        840,
+        630
+      ],
+      "action": "add_missing_asset",
+      "status": "saved_from_finished_sheet",
+      "source": "HEB-word-cards-31.png",
+      "lossless_pixel_check": true
+    },
+    {
+      "id": "he-304",
+      "he": "מראה",
+      "ru": "зеркало",
+      "sheet": 31,
+      "asset": "assets/word-cards/mirror-he-304.webp",
+      "git_blob": "a0982e9225fba3d234c974d2d0e0ecb6fa40aee4",
+      "sha256": "3710cb914f242ad0bde6e3139fe52628430d8b0210cdf5d328f545b5336a0b93",
+      "pixel_sha256": "42fc7ed5ac37b902fb2ccffe2fd1dcdd3a6818116fb63fb840e0cac733ff683b",
+      "dimensions": [
+        840,
+        630
+      ],
+      "action": "add_missing_asset",
+      "status": "saved_from_finished_sheet",
+      "source": "HEB-word-cards-31.png",
+      "lossless_pixel_check": true
+    },
+    {
+      "id": "he-305",
+      "he": "שמיכה",
+      "ru": "одеяло",
+      "sheet": 32,
+      "asset": "assets/word-cards/blanket-he-305.webp",
+      "git_blob": "134dd51fd3f6677fcd0acdb7369514d4c1854982",
+      "sha256": "82f48accba581e7e3f18556076b845c7529460c14517d88c953cadc66799cf3c",
+      "pixel_sha256": "83037079d5f14166f67c6d4ccf1712065babbfc7213e3183a103b6a374751125",
+      "dimensions": [
+        840,
+        630
+      ],
+      "action": "add_missing_asset",
+      "status": "saved_from_finished_sheet",
+      "source": "HEB-word-cards-32.png",
+      "lossless_pixel_check": true
+    },
+    {
+      "id": "he-306",
+      "he": "כרית",
+      "ru": "подушка",
+      "sheet": 32,
+      "asset": "assets/word-cards/pillow-he-306.webp",
+      "git_blob": "32f70db6070816e1766141a4571e35bc69088309",
+      "sha256": "db360eb0ea3c231d12a07aa5cc47939765b1ee4eff93ad19d044b4a7b7663418",
+      "pixel_sha256": "a9829b24dc802bf16a76e79ff2d0f9fe8e9068b9280aa8fa52cf8ae994e7155b",
+      "dimensions": [
+        840,
+        630
+      ],
+      "action": "add_missing_asset",
+      "status": "saved_from_finished_sheet",
+      "source": "HEB-word-cards-32.png",
+      "lossless_pixel_check": true
+    },
+    {
+      "id": "he-307",
+      "he": "ספה",
+      "ru": "диван",
+      "sheet": 32,
+      "asset": "assets/word-cards/sofa-he-307.webp",
+      "git_blob": "4a0fe47bc2ddeb7ac9f5cb4f675ee1d74d4a31e1",
+      "sha256": "373301593ade4999831cf63569d262cf4c355fdc47221e2848480f40066fb2e4",
+      "pixel_sha256": "7e484245535d43a6690f173556d2d987c4280c1359772babad37cfa1bec203c7",
+      "dimensions": [
+        840,
+        630
+      ],
+      "action": "add_missing_asset",
+      "status": "saved_from_finished_sheet",
+      "source": "HEB-word-cards-32.png",
+      "lossless_pixel_check": true
+    },
+    {
+      "id": "he-308",
+      "he": "רצפה",
+      "ru": "пол",
+      "sheet": 32,
+      "asset": "assets/word-cards/floor-he-308.webp",
+      "git_blob": "a4f581ca6657c5cb556eef14b7300e9dc26816c4",
+      "sha256": "bf63948c0c626aa5b39898131efdb79c2982ec287201a8a757ac9e6a3bbc862e",
+      "pixel_sha256": "57a2e69cddd8ae0fe4f1c46ce0f743061c83478a26807d11b3c73e6b8a8eb5a2",
+      "dimensions": [
+        840,
+        630
+      ],
+      "action": "add_missing_asset",
+      "status": "saved_from_finished_sheet",
+      "source": "HEB-word-cards-32.png",
+      "lossless_pixel_check": true
+    },
+    {
+      "id": "he-309",
+      "he": "קיר",
+      "ru": "стена",
+      "sheet": 33,
+      "asset": "assets/word-cards/wall-he-309.webp",
+      "git_blob": "f39bd909af3f78b5d5d016b4bb1ad3e597059871",
+      "sha256": "e347388978296c3628c636d27d474c8a1c7a7ba4c98696239db8137170424354",
+      "pixel_sha256": "dfdc6f8bbd753009e9bb94507c2be7914474bb29f8fe2ee42cd38a291dc332af",
+      "dimensions": [
+        840,
+        630
+      ],
+      "action": "add_missing_asset",
+      "status": "saved_from_finished_sheet",
+      "source": "HEB-word-cards-33.png",
+      "lossless_pixel_check": true
+    },
+    {
+      "id": "he-310",
+      "he": "תקרה",
+      "ru": "потолок",
+      "sheet": 33,
+      "asset": "assets/word-cards/ceiling-he-310.webp",
+      "git_blob": "1c74c2839ca8b427611271c340ef31902806d119",
+      "sha256": "8f1d7fd977f98872773c148a3708a1d7de00bb3e302a96976b438dd144fa34e6",
+      "pixel_sha256": "467d87bae860646224e0befd6f57dd66e607f83953d7d3a0890de2c2203a44cf",
+      "dimensions": [
+        840,
+        630
+      ],
+      "action": "add_missing_asset",
+      "status": "saved_from_finished_sheet",
+      "source": "HEB-word-cards-33.png",
+      "lossless_pixel_check": true
+    },
+    {
+      "id": "he-376",
+      "he": "מכונה",
+      "ru": "машина; станок",
+      "sheet": 33,
+      "asset": "assets/word-cards/machine-he-376.webp",
+      "git_blob": "045d3c5e493fd7b9607ff78ba54114523e815125",
+      "sha256": "81c384a904b167b2c636ffecdf6420ef40b80dfa1e44f99672c53f09551212dc",
+      "pixel_sha256": "b083b4adba38b601c3f1f2dd68cd39f96e92e69df4e04b338f93fc57e2da5330",
+      "dimensions": [
+        840,
+        630
+      ],
+      "action": "add_missing_asset",
+      "status": "saved_from_finished_sheet",
+      "source": "HEB-word-cards-33.png",
+      "lossless_pixel_check": true
+    },
+    {
+      "id": "he-332",
+      "he": "מדרגות",
+      "ru": "ступени; лестница",
+      "sheet": 33,
+      "asset": "assets/word-cards/stairs-he-332.webp",
+      "git_blob": "5c243095e6ee93ea14131426bb4b4617185b361a",
+      "sha256": "455b85bc31eb19bc79ee4eba34881ba64108dfc53719412da87f3dcecf96e547",
+      "pixel_sha256": "a8df39d629c250fc0c1b402cf319b62af7862a607bacd570482cb8485d429aad",
+      "dimensions": [
+        840,
+        630
+      ],
+      "action": "add_missing_asset",
+      "status": "saved_from_finished_sheet",
+      "source": "HEB-word-cards-33.png",
+      "lossless_pixel_check": true
+    },
+    {
+      "id": "he-311",
+      "he": "תפוז",
+      "ru": "апельсин",
+      "sheet": 34,
+      "asset": "assets/word-cards/orange-he-311.webp",
+      "git_blob": "b6d151a5365a3d6987af912d45304092afc6af54",
+      "sha256": "90ba52b53ba71311527a4db8315c48f16bcbcaaaf8f5dda368e0b08cd6657b4b",
+      "pixel_sha256": "457608b18d1a1754c1a6b673102c0f0fbd9dc8f4ffc7a732d8d61925dc9f26c2",
+      "dimensions": [
+        840,
+        630
+      ],
+      "action": "add_missing_asset",
+      "status": "saved_from_finished_sheet",
+      "source": "HEB-word-cards-34.png",
+      "lossless_pixel_check": true
+    },
+    {
+      "id": "he-312",
+      "he": "לימון",
+      "ru": "лимон",
+      "sheet": 34,
+      "asset": "assets/word-cards/lemon-he-312.webp",
+      "git_blob": "f94f148ddb66e74f1098d9a46a61fd2d72084028",
+      "sha256": "4f7a8dadaca6c319a927491b845dd89219efeb621bf480cd771bef6ea0e6e7f6",
+      "pixel_sha256": "798eb21319c19906d85a423524e4e323498adf4c6d9b95069220b9ecc7f0366b",
+      "dimensions": [
+        840,
+        630
+      ],
+      "action": "add_missing_asset",
+      "status": "saved_from_finished_sheet",
+      "source": "HEB-word-cards-34.png",
+      "lossless_pixel_check": true
+    },
+    {
+      "id": "he-313",
+      "he": "ענבים",
+      "ru": "виноград",
+      "sheet": 34,
+      "asset": "assets/word-cards/grapes-he-313.webp",
+      "git_blob": "a0118e682886d0f96732f31abf24d72d5469ddb3",
+      "sha256": "747c5c9aef5a5804ea136e1bdd0423486cce45aa3991be79fdb666d6d1d7b839",
+      "pixel_sha256": "e07164c97b629b4564cb558e5f524f1c6d951dc32fb91029bade5acba35f56f4",
+      "dimensions": [
+        840,
+        630
+      ],
+      "action": "add_missing_asset",
+      "status": "saved_from_finished_sheet",
+      "source": "HEB-word-cards-34.png",
+      "lossless_pixel_check": true
+    },
+    {
+      "id": "he-314",
+      "he": "בצל",
+      "ru": "лук репчатый",
+      "sheet": 34,
+      "asset": "assets/word-cards/onion-he-314.webp",
+      "git_blob": "5caab43e278547bef5bb7f9a7dedc56057a167d5",
+      "sha256": "187c8548000a6f0c7c6a17831bf070a7b11875c72406380b8882d4fcec1f1f5e",
+      "pixel_sha256": "79cda8a483148f2c2ea1db944de5ca451e46a4fc1a07969a3f204b65077cf180",
+      "dimensions": [
+        840,
+        630
+      ],
+      "action": "add_missing_asset",
+      "status": "saved_from_finished_sheet",
+      "source": "HEB-word-cards-34.png",
+      "lossless_pixel_check": true
+    },
+    {
+      "id": "he-315",
+      "he": "גזר",
+      "ru": "морковь",
+      "sheet": 35,
+      "asset": "assets/word-cards/carrot-he-315.webp",
+      "git_blob": "ae3c062df019f623e5723a7f1f8f339656742967",
+      "sha256": "1ea80a27b67d0ac2f023323ca101ca4caa08fc4dbb8dcb5ccd131989c1b7cf74",
+      "pixel_sha256": "a9b5272cadd6a88a89186a921101795fe6312f0d17c215360c0ea2262a42b932",
+      "dimensions": [
+        840,
+        630
+      ],
+      "action": "add_missing_asset",
+      "status": "saved_from_finished_sheet",
+      "source": "HEB-word-cards-35.png",
+      "lossless_pixel_check": true
+    },
+    {
+      "id": "he-316",
+      "he": "אגס",
+      "ru": "груша",
+      "sheet": 35,
+      "asset": "assets/word-cards/pear-he-316.webp",
+      "git_blob": "003b752e025d905d8b880f75c013e5bda5767145",
+      "sha256": "c751c333f34fb752168866875e06b6539178efc32a0b82baaa7cd4666367719b",
+      "pixel_sha256": "3316e549b7d4921ee38e4db7e14845eb7c6f8195cf027de6e3105016d2397eeb",
+      "dimensions": [
+        840,
+        630
+      ],
+      "action": "add_missing_asset",
+      "status": "saved_from_finished_sheet",
+      "source": "HEB-word-cards-35.png",
+      "lossless_pixel_check": true
+    },
+    {
+      "id": "he-317",
+      "he": "קמח",
+      "ru": "мука",
+      "sheet": 35,
+      "asset": "assets/word-cards/flour-he-317.webp",
+      "git_blob": "cf1b33307a2fd6749672263011f5536e3b6e3505",
+      "sha256": "1fc1dd51f89132c5f1cffe00f0ca54e7137363c99566d9b9d260b1284918845f",
+      "pixel_sha256": "5a23e66df1bacd7c68110631b2cf42e33373107021cd061e7ec9d53372f98a8b",
+      "dimensions": [
+        840,
+        630
+      ],
+      "action": "add_missing_asset",
+      "status": "saved_from_finished_sheet",
+      "source": "HEB-word-cards-35.png",
+      "lossless_pixel_check": true
+    },
+    {
+      "id": "he-318",
+      "he": "דבש",
+      "ru": "мёд",
+      "sheet": 35,
+      "asset": "assets/word-cards/honey-he-318.webp",
+      "git_blob": "a1a1c362407debbcf7dc2e15ade3d15040d28de7",
+      "sha256": "2e4c7a8c6c010f11be2176a7d42d1764681161255b1de86a45eb88c4b74fd73f",
+      "pixel_sha256": "267259a21ab7316ab16933caa239df1149a5d4fd840ff5d4a25118bf527ade6d",
+      "dimensions": [
+        840,
+        630
+      ],
+      "action": "add_missing_asset",
+      "status": "saved_from_finished_sheet",
+      "source": "HEB-word-cards-35.png",
+      "lossless_pixel_check": true
+    },
+    {
+      "id": "he-319",
+      "he": "עוגה",
+      "ru": "торт; пирог",
+      "sheet": 36,
+      "asset": "assets/word-cards/cake-he-319.webp",
+      "git_blob": "6cdc19e5dde5f6eae82be721496b66a68f318039",
+      "sha256": "4f44e2827cc8342f51f28e14adea99206330d8b71aff018e6dec8c0bcfb1864a",
+      "pixel_sha256": "8edee3f6fd87ec1c1232fa3d93b4203fc5572d651c650d08c4d86551200f4d8b",
+      "dimensions": [
+        840,
+        630
+      ],
+      "action": "add_missing_asset",
+      "status": "saved_from_finished_sheet",
+      "source": "HEB-word-cards-36.png",
+      "lossless_pixel_check": true
+    },
+    {
+      "id": "he-320",
+      "he": "מיץ",
+      "ru": "сок",
+      "sheet": 36,
+      "asset": "assets/word-cards/juice-he-320.webp",
+      "git_blob": "37519f1772330290c7dbb8eec802560021bfc11b",
+      "sha256": "5013ecddfd23c719d5d7c51756e3a513d8fe4384adc8d2865a4dc0bcd0f091f9",
+      "pixel_sha256": "b361aee46670d8bc335957f1610b8c7735937ec7d4b901e0182ed55ebedd896a",
+      "dimensions": [
+        840,
+        630
+      ],
+      "action": "add_missing_asset",
+      "status": "saved_from_finished_sheet",
+      "source": "HEB-word-cards-36.png",
+      "lossless_pixel_check": true
+    },
+    {
+      "id": "he-339",
+      "he": "מונית",
+      "ru": "такси",
+      "sheet": 36,
+      "asset": "assets/word-cards/taxi-he-339.webp",
+      "git_blob": "41dc87f8c8db0dd249b3738cf8a8ff17789f45b8",
+      "sha256": "bf06b9a82d7ae4ef65ca8ffc5494d549deed210314b7f83b26ebdc41c2936db9",
+      "pixel_sha256": "36bce4af340f1876159d22cd6884987f6afc04e9fc53285219b9089a0a1408bb",
+      "dimensions": [
+        840,
+        630
+      ],
+      "action": "add_missing_asset",
+      "status": "saved_from_finished_sheet",
+      "source": "HEB-word-cards-36.png",
+      "lossless_pixel_check": true
+    },
+    {
+      "id": "he-379",
+      "he": "חניה",
+      "ru": "парковка",
+      "sheet": 36,
+      "asset": "assets/word-cards/parking-he-379.webp",
+      "git_blob": "c86b494bb57744c50cb50793d494559513b3598e",
+      "sha256": "9a227c5208d6bd101b92a43946230748fce124478d681bb9f57829a48e8e1e9f",
+      "pixel_sha256": "12481bad6db178e8b952959481b1f9a3dea4af366f96306b0787d3913680e975",
+      "dimensions": [
+        840,
+        630
+      ],
+      "action": "add_missing_asset",
+      "status": "saved_from_finished_sheet",
+      "source": "HEB-word-cards-36.png",
+      "lossless_pixel_check": true
+    },
+    {
+      "id": "he-321",
+      "he": "סבא",
+      "ru": "дедушка",
+      "sheet": 37,
+      "asset": "assets/word-cards/grandfather-he-321.webp",
+      "git_blob": "a6e43e81309507171551fcaea6b5a064942060d4",
+      "sha256": "7c1a3558f6e3fbe40bb8a37a6fabdb1fb353c842447371755c1162be25ca0090",
+      "pixel_sha256": "bcb651d3fcf85a84ed255a747969f938eff1d4fd3eaa098ea605872a65f89286",
+      "dimensions": [
+        840,
+        630
+      ],
+      "action": "add_missing_asset",
+      "status": "saved_from_finished_sheet",
+      "source": "HEB-word-cards-37.png",
+      "lossless_pixel_check": true
+    },
+    {
+      "id": "he-322",
+      "he": "סבתא",
+      "ru": "бабушка",
+      "sheet": 37,
+      "asset": "assets/word-cards/grandmother-he-322.webp",
+      "git_blob": "27dfea1b6334d6640055f78f9a996fbdd1caf0f5",
+      "sha256": "272723ad51a6dd908c2b8ed9f9e48cc8fedba5de51dd7108f0a6f5d3584e6a0f",
+      "pixel_sha256": "b0aa87ee5f9167a1f0ddd930a7ad03c0e7d9a5ea0c6aa58c5550802e0812f63a",
+      "dimensions": [
+        840,
+        630
+      ],
+      "action": "add_missing_asset",
+      "status": "saved_from_finished_sheet",
+      "source": "HEB-word-cards-37.png",
+      "lossless_pixel_check": true
+    },
+    {
+      "id": "he-383",
+      "he": "תינוק",
+      "ru": "младенец",
+      "sheet": 37,
+      "asset": "assets/word-cards/baby-he-383.webp",
+      "git_blob": "4fbf21b5b655596371e1b95daf094862e3b192bc",
+      "sha256": "3ef5f458dd9895040bc455cbed3f0cc7b2ae08b4d1489a44e46be859c98b66c0",
+      "pixel_sha256": "7a84cfda91d250e808e816ddc9ce96cf55efa7cd6a5077695e8f88d3f2db88c2",
+      "dimensions": [
+        840,
+        630
+      ],
+      "action": "add_missing_asset",
+      "status": "saved_from_finished_sheet",
+      "source": "HEB-word-cards-37.png",
+      "lossless_pixel_check": true
+    },
+    {
+      "id": "he-387",
+      "he": "שיעול",
+      "ru": "кашель",
+      "sheet": 37,
+      "asset": "assets/word-cards/cough-he-387.webp",
+      "git_blob": "4dad07e4bc8683efc8ca0ec52963aeaa451b0439",
+      "sha256": "bfae80e6f3349b204f20c0828777936a9b0e6a50ee8e42a237bd45c8f2b8ec1f",
+      "pixel_sha256": "fa8bdb0f2a0143780537f27c3786de1bcd514a89dc91524cb54b8a3f899c7cad",
+      "dimensions": [
+        840,
+        630
+      ],
+      "action": "add_missing_asset",
+      "status": "saved_from_finished_sheet",
+      "source": "HEB-word-cards-37.png",
+      "lossless_pixel_check": true
+    },
+    {
+      "id": "he-325",
+      "he": "כתף",
+      "ru": "плечо",
+      "sheet": 38,
+      "asset": "assets/word-cards/shoulder-he-325.webp",
+      "git_blob": "e56e0a0dbbfd1b1b8a1affaa10077e77379e1155",
+      "sha256": "32a78eda69fbd78f08a6f27b60d4a7f24de3b5d6a6a137f497530c9a6da71b1e",
+      "pixel_sha256": "342c7bb29823b244c73d5924aa140e012b3eda0f0c96854c19853beaec66a0fa",
+      "dimensions": [
+        840,
+        630
+      ],
+      "action": "add_missing_asset",
+      "status": "saved_from_finished_sheet",
+      "source": "HEB-word-cards-38.png",
+      "lossless_pixel_check": true
+    },
+    {
+      "id": "he-326",
+      "he": "אצבע",
+      "ru": "палец",
+      "sheet": 38,
+      "asset": "assets/word-cards/finger-he-326.webp",
+      "git_blob": "0066a2a846e092a8627ded76c5d43d98db13189b",
+      "sha256": "4f54214b15010654342ef64fd85bf30334a212d7c206ffdee0e7da44406704fd",
+      "pixel_sha256": "d51cbc0a6a6bb2f056fa8af75425923953677672d2209771c74370d63d049f27",
+      "dimensions": [
+        840,
+        630
+      ],
+      "action": "add_missing_asset",
+      "status": "saved_from_finished_sheet",
+      "source": "HEB-word-cards-38.png",
+      "lossless_pixel_check": true
+    },
+    {
+      "id": "he-327",
+      "he": "צוואר",
+      "ru": "шея",
+      "sheet": 38,
+      "asset": "assets/word-cards/neck-he-327.webp",
+      "git_blob": "a93d229a71ae982431ccddd3afd459d2e5a82317",
+      "sha256": "d94a2def3dc31158113702c3e9cb0d4d5399aea0a0709953babda1275827ad86",
+      "pixel_sha256": "7dab48f0f4ec6dfa9cd626e56c86bff9a3f17042ce3ef2e7474ce9498a6a7cd0",
+      "dimensions": [
+        840,
+        630
+      ],
+      "action": "add_missing_asset",
+      "status": "saved_from_finished_sheet",
+      "source": "HEB-word-cards-38.png",
+      "lossless_pixel_check": true
+    },
+    {
+      "id": "he-328",
+      "he": "שיער",
+      "ru": "волосы",
+      "sheet": 38,
+      "asset": "assets/word-cards/hair-he-328.webp",
+      "git_blob": "3ca6176e53e15f0474c331d40893d6e8996cffe9",
+      "sha256": "48bc0b2bc0534b5816dd1a6b918d845563c8ebce37c3d919f060c27c024d9651",
+      "pixel_sha256": "d39c75d5361e0806d3a8d7fcd1a30001663b0dc75a500244af767e8233114bbe",
+      "dimensions": [
+        840,
+        630
+      ],
+      "action": "add_missing_asset",
+      "status": "saved_from_finished_sheet",
+      "source": "HEB-word-cards-38.png",
+      "lossless_pixel_check": true
+    },
+    {
+      "id": "he-335",
+      "he": "חוף",
+      "ru": "берег; пляж",
+      "sheet": 39,
+      "asset": "assets/word-cards/beach-he-335.webp",
+      "git_blob": "1a553b366b6f7ac37771baf6d888669643a8bfac",
+      "sha256": "0374bd7d280df28879597b6ca2c91f5568f61204a91ea36e6b9365bb85ef383d",
+      "pixel_sha256": "b50af3d76300ab1a032474e62090ad0c43f2ed6e04915f4406b2911bbf5cc82b",
+      "dimensions": [
+        840,
+        630
+      ],
+      "action": "add_missing_asset",
+      "status": "saved_from_finished_sheet",
+      "source": "HEB-word-cards-39.png",
+      "lossless_pixel_check": true
+    },
+    {
+      "id": "he-336",
+      "he": "פארק",
+      "ru": "парк",
+      "sheet": 39,
+      "asset": "assets/word-cards/park-he-336.webp",
+      "git_blob": "320c7eabff5f2f725df9b6b9b7ca21ebb94c8e00",
+      "sha256": "b45a102296366db742e6edc53ded55cdb9d3c17f4e236b9db19820afa99d9380",
+      "pixel_sha256": "d20330938f42c15a25ab9fddcd2a242d1b4d0f97301aaa083242f6a5d55984b4",
+      "dimensions": [
+        840,
+        630
+      ],
+      "action": "add_missing_asset",
+      "status": "saved_from_finished_sheet",
+      "source": "HEB-word-cards-39.png",
+      "lossless_pixel_check": true
+    },
+    {
+      "id": "he-337",
+      "he": "גן",
+      "ru": "сад",
+      "sheet": 39,
+      "asset": "assets/word-cards/garden-he-337.webp",
+      "git_blob": "8ebd44f713689b05a2c3e261fb6a92bf6ea6bb2d",
+      "sha256": "3c5d64c465c5ac3e10890216ca59f3f57214d2fffd77ec3c0eb96777941219ee",
+      "pixel_sha256": "ad57a6b446056338f234b2307b23202027f541e331ceee51267e349be8359858",
+      "dimensions": [
+        840,
+        630
+      ],
+      "action": "add_missing_asset",
+      "status": "saved_from_finished_sheet",
+      "source": "HEB-word-cards-39.png",
+      "lossless_pixel_check": true
+    },
+    {
+      "id": "he-338",
+      "he": "כיתה",
+      "ru": "класс; учебная комната",
+      "sheet": 39,
+      "asset": "assets/word-cards/classroom-he-338.webp",
+      "git_blob": "4de14e5aea2154f8670577eaac39eda5546418c2",
+      "sha256": "3eeb8524616fc25b726bc06f2c2c9fa5677fc89dd8c975632c311b9340e11364",
+      "pixel_sha256": "7e70a0295fb2597961eec593a85b527a92281f6e394d86b24e299047f3d2d8e4",
+      "dimensions": [
+        840,
+        630
+      ],
+      "action": "add_missing_asset",
+      "status": "saved_from_finished_sheet",
+      "source": "HEB-word-cards-39.png",
+      "lossless_pixel_check": true
+    },
+    {
+      "id": "he-356",
+      "he": "לשטוף",
+      "ru": "мыть; ополаскивать",
+      "sheet": 40,
+      "asset": "assets/word-cards/rinse-he-356.webp",
+      "git_blob": "6bbe586cff29089896302f1448cee6489e7140e6",
+      "sha256": "c91a26ec4c96b2f27bb8e2fd4f3156bb6822dcd4bfa217df1e63981b01e28811",
+      "pixel_sha256": "c12ae372d935df70db907a61622ad0ed92342cbf31a0724f96de21d39af7b20e",
+      "dimensions": [
+        840,
+        630
+      ],
+      "action": "add_missing_asset",
+      "status": "saved_from_finished_sheet",
+      "source": "HEB-word-cards-40.png",
+      "lossless_pixel_check": true
+    },
+    {
+      "id": "he-352",
+      "he": "לקפוץ",
+      "ru": "прыгать",
+      "sheet": 40,
+      "asset": "assets/word-cards/jump-he-352.webp",
+      "git_blob": "b4fe8e9d5a9cf23bc6007e0f5ca66990d9d11f51",
+      "sha256": "e61be084bdfe6720ce2e94788ec2db3a347619341ea4e5b1ec8ea10de7003ec8",
+      "pixel_sha256": "0e25d879ea9e83925e76dac6de5127cb7076e01822de8959a1587f4b7ab4d8c0",
+      "dimensions": [
+        840,
+        630
+      ],
+      "action": "add_missing_asset",
+      "status": "saved_from_finished_sheet",
+      "source": "HEB-word-cards-40.png",
+      "lossless_pixel_check": true
+    },
+    {
+      "id": "he-353",
+      "he": "ליפול",
+      "ru": "падать",
+      "sheet": 40,
+      "asset": "assets/word-cards/fall-he-353.webp",
+      "git_blob": "1fc2c698991bc5dfa4e17692a48ad8226320bb50",
+      "sha256": "216a7b57292d08eefff26936a909b85ff92ed983334470b5e3fda1531dd0ddd8",
+      "pixel_sha256": "a46d01bbe195523d175f848c4d0fec5cf0363e4238cb0a8164f697a2cc137e2e",
+      "dimensions": [
+        840,
+        630
+      ],
+      "action": "add_missing_asset",
+      "status": "saved_from_finished_sheet",
+      "source": "HEB-word-cards-40.png",
+      "lossless_pixel_check": true
+    },
+    {
+      "id": "he-354",
+      "he": "להרים",
+      "ru": "поднимать",
+      "sheet": 40,
+      "asset": "assets/word-cards/lift-he-354.webp",
+      "git_blob": "d0f5a9f22b6640c7a62d188e6b5421d458b9e3b7",
+      "sha256": "7e4475a1eb1bb0dabf2428d112eb0f9dfeb35c8539f98655616ae7b33a668c86",
+      "pixel_sha256": "98399e1c0c376eead658f16bc82b6fac344801dec4b89b906daa1dca9ece5793",
+      "dimensions": [
+        840,
+        630
+      ],
+      "action": "add_missing_asset",
+      "status": "saved_from_finished_sheet",
+      "source": "HEB-word-cards-40.png",
+      "lossless_pixel_check": true
+    },
+    {
+      "id": "he-620",
+      "he": "מנעול",
+      "ru": "замок",
+      "sheet": 41,
+      "asset": "assets/word-cards/padlock-he-620.webp",
+      "git_blob": "ce0466086899a2f41041cc46e503d2b976f63a29",
+      "sha256": "c45cd71b0a1b81100b8add525e5318b43d1a4115b1461199fe0815c7c532839a",
+      "pixel_sha256": "18f1f4bf943ba20aa377946cfc9d58de4bfdc937278de1f881d1af83b433a022",
+      "dimensions": [
+        724,
+        543
+      ],
+      "action": "add_missing_asset",
+      "status": "saved_from_finished_sheet",
+      "source": "approved review 41/art/he-620.png",
+      "lossless_pixel_check": true
+    },
+    {
+      "id": "he-358",
+      "he": "לבשל",
+      "ru": "готовить пищу",
+      "sheet": 41,
+      "asset": "assets/word-cards/cook-he-358.webp",
+      "git_blob": "1362326df9a71b92ac4dfb2cbb60346a4af06a92",
+      "sha256": "0719691f1be603dbf59106e9d20861842a07f1c17f7bf4cdfe274110c794bfb1",
+      "pixel_sha256": "e0739f1005b3f319b42420f507aea5e85815ba1068d63cabc86eb8be398d1065",
+      "dimensions": [
+        724,
+        543
+      ],
+      "action": "add_missing_asset",
+      "status": "saved_from_finished_sheet",
+      "source": "approved review 41/art/he-358.png",
+      "lossless_pixel_check": true
+    },
+    {
+      "id": "he-518",
+      "he": "מדבר",
+      "ru": "пустыня",
+      "sheet": 41,
+      "asset": "assets/word-cards/desert-he-518.webp",
+      "git_blob": "00e6506362628d895cf61634633dbed0b502b6cd",
+      "sha256": "192a5415c273cd270c676635e7c1db312d7611737faf0cd04beb2a72a145c590",
+      "pixel_sha256": "9a88e322d2b52c54e4cba62cb4762a1f58931d55ff271ae85dc2967945d8a2c1",
+      "dimensions": [
+        724,
+        543
+      ],
+      "action": "add_missing_asset",
+      "status": "saved_from_finished_sheet",
+      "source": "approved review 41/art/he-518.png",
+      "lossless_pixel_check": true
+    },
+    {
+      "id": "he-293",
+      "he": "עצוב",
+      "ru": "грустный",
+      "sheet": 41,
+      "asset": "assets/word-cards/sad-he-293.webp",
+      "git_blob": "eb3e85b295fe86114530d45f9e6f36ddc6d45ce1",
+      "sha256": "fbf1a2a9ac5ef2b5ebf4148e21162dc0cfc56bb52b318bd8e6d9c69bffe64b91",
+      "pixel_sha256": "db8a3b4fec1b9535c4a20a5545b30fbfb6c3d478772c39f2d3ecf2e0bb6116cd",
+      "dimensions": [
+        724,
+        543
+      ],
+      "action": "add_missing_asset",
+      "status": "saved_from_finished_sheet",
+      "source": "approved review 41/art/he-293.png",
+      "lossless_pixel_check": true
+    },
+    {
+      "id": "he-357",
+      "he": "לנקות",
+      "ru": "чистить; убирать",
+      "sheet": 42,
+      "asset": "assets/word-cards/clean-he-357.webp",
+      "git_blob": "598a4f4bb0221a4e652ca1e3763db15a95ed3de3",
+      "sha256": "fb5f25e7d0a60425862261c9770f8716761f3005826ff71cc15827dc2c8882c6",
+      "pixel_sha256": "c3ee92f6894b2f91ee441f3c2084e1ff4d710a1d6d81f1f2799f4d0de7ed5b1e",
+      "dimensions": [
+        724,
+        543
+      ],
+      "action": "add_missing_asset",
+      "status": "saved_from_finished_sheet",
+      "source": "approved review 42/art/he-357.png",
+      "lossless_pixel_check": true
+    },
+    {
+      "id": "he-359",
+      "he": "לאפות",
+      "ru": "печь; выпекать",
+      "sheet": 42,
+      "asset": "assets/word-cards/bake-he-359.webp",
+      "git_blob": "889e80dd2615ff7fcebfc2e338e45ad6f3ad8f07",
+      "sha256": "ec3ff688a306ff87e52d2985115456c30d2517b0e18b3d58fbaf122edd05153d",
+      "pixel_sha256": "2913127a41052e398c188e92582d64185d7a57d27da09b1fc0c797ff82a129c9",
+      "dimensions": [
+        724,
+        543
+      ],
+      "action": "add_missing_asset",
+      "status": "saved_from_finished_sheet",
+      "source": "approved review 42/art/he-359.png",
+      "lossless_pixel_check": true
+    },
+    {
+      "id": "he-360",
+      "he": "לחתוך",
+      "ru": "резать",
+      "sheet": 42,
+      "asset": "assets/word-cards/cut-he-360.webp",
+      "git_blob": "09893f9914e079e37df089eec708e2453caae242",
+      "sha256": "1a98a775849d736aaaf62814b0cc46f17eb0d5d23096c74dcc03747fc4d98b3e",
+      "pixel_sha256": "f6e0ffa9918a935a681a2d4a4b70b249ac05286e9dbfbb5da6c31191ac382252",
+      "dimensions": [
+        724,
+        543
+      ],
+      "action": "add_missing_asset",
+      "status": "saved_from_finished_sheet",
+      "source": "approved review 42/art/he-360.png",
+      "lossless_pixel_check": true
+    },
+    {
+      "id": "he-365",
+      "he": "לתקן",
+      "ru": "ремонтировать; исправлять",
+      "sheet": 42,
+      "asset": "assets/word-cards/repair-he-365.webp",
+      "git_blob": "f51bd3db57bc622e7580bbcd29407f645e835ab5",
+      "sha256": "3e8775723997e819f6d346eb60e0561df9da3326f7eed6dded392bed19f8bfbd",
+      "pixel_sha256": "efa6b06c7abea64cb25906fd9d1a873d051633e1848e73d2c369364799b0c079",
+      "dimensions": [
+        724,
+        543
+      ],
+      "action": "add_missing_asset",
+      "status": "saved_from_finished_sheet",
+      "source": "approved review 42/art/he-365.png",
+      "lossless_pixel_check": true
+    },
+    {
+      "id": "he-361",
+      "he": "ללבוש",
+      "ru": "надевать одежду",
+      "sheet": 43,
+      "asset": "review-needed/split-fix-43-44/43/art/he-361.png",
+      "git_blob": "58209f567c2a56b27a55b2afd8db403074329f6c",
+      "action": "reuse_existing_no_duplicate",
+      "status": "geometry_fixed_content_notes",
+      "notes": "Previous content notes remain; geometry fix is not semantic approval."
+    },
+    {
+      "id": "he-362",
+      "he": "לנעול",
+      "ru": "надевать обувь; запирать",
+      "sheet": 43,
+      "asset": "review-needed/split-fix-43-44/43/art/he-362.png",
+      "git_blob": "8d181733dd8b6efe4c87256703918efd9ea5de4d",
+      "action": "reuse_existing_no_duplicate",
+      "status": "geometry_fixed_content_notes",
+      "notes": "Previous content notes remain; geometry fix is not semantic approval."
+    },
+    {
+      "id": "he-523",
+      "he": "להסתתר",
+      "ru": "прятаться; укрываться",
+      "sheet": 43,
+      "asset": "review-needed/split-fix-43-44/43/art/he-523.png",
+      "git_blob": "2f563faba95c5d646c71b42d0c1fd358e0be5907",
+      "action": "reuse_existing_no_duplicate",
+      "status": "geometry_fixed_content_notes",
+      "notes": "Previous content notes remain; geometry fix is not semantic approval."
+    },
+    {
+      "id": "he-294",
+      "he": "עייף",
+      "ru": "уставший",
+      "sheet": 43,
+      "asset": "review-needed/split-fix-43-44/43/art/he-294.png",
+      "git_blob": "f75ab1c5e360cf43b4b29aa0de3791b6ac4a9407",
+      "action": "reuse_existing_no_duplicate",
+      "status": "geometry_fixed_content_notes",
+      "notes": "Previous content notes remain; geometry fix is not semantic approval."
+    },
+    {
+      "id": "he-504",
+      "he": "מפה",
+      "ru": "карта (местности)",
+      "sheet": 44,
+      "asset": "review-needed/split-fix-43-44/44/art/he-504.png",
+      "git_blob": "f4557cd39df8d07f30ca91f58420361b00eaf172",
+      "action": "reuse_existing_no_duplicate",
+      "status": "geometry_fixed_content_notes",
+      "notes": "Previous content notes remain; geometry fix is not semantic approval."
+    },
+    {
+      "id": "he-555",
+      "he": "מושב",
+      "ru": "сиденье; место для сидения",
+      "sheet": 44,
+      "asset": "review-needed/split-fix-43-44/44/art/he-555.png",
+      "git_blob": "0c4bdec2e80bdbf65cc5652423c813fb11c0539b",
+      "action": "reuse_existing_no_duplicate",
+      "status": "geometry_fixed_content_notes",
+      "notes": "Previous content notes remain; geometry fix is not semantic approval."
+    },
+    {
+      "id": "he-616",
+      "he": "מאפה",
+      "ru": "печёное изделие",
+      "sheet": 44,
+      "asset": "review-needed/split-fix-43-44/44/art/he-616.png",
+      "git_blob": "c9dcd5f11d34a903b59d660aab23e78b2ba51d4d",
+      "action": "reuse_existing_no_duplicate",
+      "status": "geometry_fixed_content_notes",
+      "notes": "Previous content notes remain; geometry fix is not semantic approval."
+    },
+    {
+      "id": "he-641",
+      "he": "שליח",
+      "ru": "курьер; посланник",
+      "sheet": 44,
+      "asset": "review-needed/split-fix-43-44/44/art/he-641.png",
+      "git_blob": "dded38f1cf244dc07afa9ee5aa395844e4cda452",
+      "action": "reuse_existing_no_duplicate",
+      "status": "geometry_fixed_content_notes",
+      "notes": "Previous content notes remain; geometry fix is not semantic approval."
+    }
+  ]
+}
