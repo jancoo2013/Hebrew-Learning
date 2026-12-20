@@ -1,0 +1,93 @@
+{
+  "splitter_version": "2.0-scene-edges",
+  "source_sha256": "969a55a28ea5ad6d745d0984497809de98ec44ec05a4ef8d1db8bb9a7e3640fd",
+  "raw_dimensions": [
+    1448,
+    1086
+  ],
+  "diagnostics": {
+    "mode": "detected",
+    "guard_px": 2,
+    "horizontal_left": {
+      "position": 538,
+      "score": 20.909,
+      "baseline": 6.834,
+      "competing_score": 11.172,
+      "coverage": 0.767
+    },
+    "horizontal_right": {
+      "position": 538,
+      "score": 18.957,
+      "baseline": 6.028,
+      "competing_score": 17.395,
+      "coverage": 0.806
+    },
+    "vertical_top": {
+      "position": 724,
+      "score": 40.806,
+      "baseline": 4.141,
+      "competing_score": 9.866,
+      "coverage": 0.997
+    },
+    "vertical_bottom": {
+      "position": 724,
+      "score": 20.997,
+      "baseline": 6.378,
+      "competing_score": 13.155,
+      "coverage": 0.914
+    }
+  },
+  "scene_regions": [
+    [
+      0,
+      0,
+      722,
+      536
+    ],
+    [
+      726,
+      0,
+      722,
+      536
+    ],
+    [
+      0,
+      540,
+      722,
+      546
+    ],
+    [
+      726,
+      540,
+      722,
+      546
+    ]
+  ],
+  "crops": [
+    [
+      5,
+      1,
+      712,
+      534
+    ],
+    [
+      731,
+      1,
+      712,
+      534
+    ],
+    [
+      1,
+      543,
+      720,
+      540
+    ],
+    [
+      727,
+      543,
+      720,
+      540
+    ]
+  ],
+  "status": "GEOMETRY_REQUIRES_VISUAL_CHECK"
+}

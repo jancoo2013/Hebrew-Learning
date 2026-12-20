@@ -1,0 +1,133 @@
+{
+  "sheet": 44,
+  "raw_sha256": "10680c1f75eb6e054f65a048cd3f8b93f02aeab8befb0644e3d659e4ce536606",
+  "raw_dimensions": [
+    1448,
+    1086
+  ],
+  "splitter_version": "2.0-scene-edges",
+  "processing_fingerprint": "add6aa717150b9527f9d4827784b019619294938a0c4b61a34636d670992685a",
+  "status": "GEOMETRY_FIXED_CONTENT_REVIEW_REQUIRED",
+  "crops": [
+    {
+      "id": "he-504",
+      "raw_region": [
+        1,
+        0,
+        720,
+        540
+      ],
+      "scene_region": [
+        0,
+        0,
+        722,
+        540
+      ],
+      "needs_border_visual_check": true
+    },
+    {
+      "id": "he-555",
+      "raw_region": [
+        729,
+        1,
+        716,
+        537
+      ],
+      "scene_region": [
+        726,
+        0,
+        722,
+        539
+      ],
+      "needs_border_visual_check": true
+    },
+    {
+      "id": "he-616",
+      "raw_region": [
+        1,
+        545,
+        720,
+        540
+      ],
+      "scene_region": [
+        0,
+        544,
+        722,
+        542
+      ],
+      "needs_border_visual_check": true
+    },
+    {
+      "id": "he-641",
+      "raw_region": [
+        727,
+        544,
+        720,
+        540
+      ],
+      "scene_region": [
+        726,
+        543,
+        722,
+        543
+      ],
+      "needs_border_visual_check": true
+    }
+  ],
+  "tone": [
+    {
+      "id": "he-504",
+      "brightness": 55.7,
+      "contrast": 37.6,
+      "colour": 35.3,
+      "tone_status": "within_extended_daylight_range",
+      "meaning_and_style": "not_assessed_by_script"
+    },
+    {
+      "id": "he-555",
+      "brightness": 39.2,
+      "contrast": 46.8,
+      "colour": 14.1,
+      "tone_status": "manual_tone_review",
+      "meaning_and_style": "not_assessed_by_script"
+    },
+    {
+      "id": "he-616",
+      "brightness": 51.2,
+      "contrast": 41.2,
+      "colour": 45.5,
+      "tone_status": "within_extended_daylight_range",
+      "meaning_and_style": "not_assessed_by_script"
+    },
+    {
+      "id": "he-641",
+      "brightness": 48.8,
+      "contrast": 50.5,
+      "colour": 32.5,
+      "tone_status": "manual_tone_review",
+      "meaning_and_style": "not_assessed_by_script"
+    }
+  ],
+  "visual_checks": {
+    "first_reading_per_card": null,
+    "style_against_reference": null,
+    "no_cross_panel_leaks": true,
+    "captions_and_hebrew_rtl": true,
+    "important_subjects_unclipped": null,
+    "geometry_only_reviewed": true
+  },
+  "output_sha256": {
+    "crop-overlay.png": "8c796ec1f9fa77dbc3afc5c6c262119d689cf92893300e8a7ca0ed97ba946b28",
+    "manifest.json": "8b9181f62b2dd8d97265113d0f3bb5df54f3f2b4914d1cc64d21d197fd6e23f2",
+    "tone.tsv": "48c9e072348243cbad5cae483e63651da934fbd3ebc8040077ede7a5a496b425",
+    "geometry.json": "27482bee8b158624ed4f6020cc6069fbf59df21780cf97d7102139ed8f8da17d",
+    "sheets/HEB-word-cards-44.png": "216e06cc3319a3abe0b4fb23768fac16d88316bdf29de16755a83be5fb0b53b3",
+    "art/he-555.png": "fb204e2e0777481520ee79a8dadb9483e52dbd0cdfc716ddf492b668190827d5",
+    "art/he-616.png": "9d05e1187af87446ac363cef7e6b59da32dab5e2c5e24b8e1bd691794411f9de",
+    "art/he-504.png": "f75c18cb4971c72cf792d60d7b0a8cc30d6046da7409f68d356457523c76a353",
+    "art/he-641.png": "204cdf8522d6f0bff2e44f41a809523d92468b8f8e107c7a697910ff078ca858"
+  },
+  "remaining_source_issues": [
+    "The right edge of the unfolded map is clipped in the original source; slicing cannot reconstruct it."
+  ]
+}

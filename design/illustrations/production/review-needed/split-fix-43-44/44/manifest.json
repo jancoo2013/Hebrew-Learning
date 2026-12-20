@@ -1,0 +1,41 @@
+{
+  "sheets": [
+    {
+      "name": "HEB-word-cards-44",
+      "cards": [
+        {
+          "id": "he-504",
+          "he": "מפה",
+          "ru": "карта (местности)",
+          "pronunciation_ru": "мапа́",
+          "category": "home_objects",
+          "image": "art/he-504.png"
+        },
+        {
+          "id": "he-555",
+          "he": "מושב",
+          "ru": "сиденье; место для сидения",
+          "pronunciation_ru": "моша́в",
+          "category": "city_work_services",
+          "image": "art/he-555.png"
+        },
+        {
+          "id": "he-616",
+          "he": "מאפה",
+          "ru": "печёное изделие",
+          "pronunciation_ru": "маафэ́",
+          "category": "food_drink",
+          "image": "art/he-616.png"
+        },
+        {
+          "id": "he-641",
+          "he": "שליח",
+          "ru": "курьер; посланник",
+          "pronunciation_ru": "шали́ах",
+          "category": "people_health",
+          "image": "art/he-641.png"
+        }
+      ]
+    }
+  ]
+}

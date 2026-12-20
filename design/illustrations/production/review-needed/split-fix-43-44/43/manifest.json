@@ -1,0 +1,41 @@
+{
+  "sheets": [
+    {
+      "name": "HEB-word-cards-43",
+      "cards": [
+        {
+          "id": "he-361",
+          "he": "ללבוש",
+          "ru": "надевать одежду",
+          "pronunciation_ru": "лильбо́ш",
+          "category": "verbs_daily",
+          "image": "art/he-361.png"
+        },
+        {
+          "id": "he-362",
+          "he": "לנעול",
+          "ru": "надевать обувь; запирать",
+          "pronunciation_ru": "линъо́ль",
+          "category": "verbs_daily",
+          "image": "art/he-362.png"
+        },
+        {
+          "id": "he-523",
+          "he": "להסתתר",
+          "ru": "прятаться; укрываться",
+          "pronunciation_ru": "леhистате́р",
+          "category": "verbs_basic",
+          "image": "art/he-523.png"
+        },
+        {
+          "id": "he-294",
+          "he": "עייף",
+          "ru": "уставший",
+          "pronunciation_ru": "айэ́ф",
+          "category": "qualities_states",
+          "image": "art/he-294.png"
+        }
+      ]
+    }
+  ]
+}

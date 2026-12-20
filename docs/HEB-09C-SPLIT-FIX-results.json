@@ -1,0 +1,403 @@
+{
+  "new_generation_calls": 0,
+  "synthetic_regressions_passed": 8,
+  "exact_crop_checks_passed": 16,
+  "accepted_sheets_41_42_unchanged": true,
+  "real_sources": [
+    {
+      "sheet": 41,
+      "source_sha256": "6cad62758b451ef6ebd45ef611641323a928341c648276fadb51d292ab03958d",
+      "geometry": {
+        "splitter_version": "2.0-scene-edges",
+        "source_sha256": "6cad62758b451ef6ebd45ef611641323a928341c648276fadb51d292ab03958d",
+        "raw_dimensions": [
+          1448,
+          1086
+        ],
+        "diagnostics": {
+          "mode": "detected",
+          "guard_px": 2,
+          "horizontal_left": {
+            "position": 543,
+            "score": 39.79,
+            "baseline": 3.001,
+            "competing_score": 10.732,
+            "coverage": 1.0
+          },
+          "horizontal_right": {
+            "position": 543,
+            "score": 30.82,
+            "baseline": 8.143,
+            "competing_score": 15.508,
+            "coverage": 0.914
+          },
+          "vertical_top": {
+            "position": 724,
+            "score": 19.784,
+            "baseline": 6.695,
+            "competing_score": 16.532,
+            "coverage": 0.894
+          },
+          "vertical_bottom": {
+            "position": 724,
+            "score": 30.34,
+            "baseline": 2.849,
+            "competing_score": 6.093,
+            "coverage": 0.883
+          }
+        },
+        "scene_regions": [
+          [
+            0,
+            0,
+            722,
+            541
+          ],
+          [
+            726,
+            0,
+            722,
+            541
+          ],
+          [
+            0,
+            545,
+            722,
+            541
+          ],
+          [
+            726,
+            545,
+            722,
+            541
+          ]
+        ],
+        "crops": [
+          [
+            1,
+            0,
+            720,
+            540
+          ],
+          [
+            727,
+            0,
+            720,
+            540
+          ],
+          [
+            1,
+            545,
+            720,
+            540
+          ],
+          [
+            727,
+            545,
+            720,
+            540
+          ]
+        ],
+        "status": "GEOMETRY_REQUIRES_VISUAL_CHECK"
+      },
+      "all_four_crops_pixel_exact": true
+    },
+    {
+      "sheet": 42,
+      "source_sha256": "ef6b222560545e1acfad547f73e82cc55042886b137ed43740f543b7d2c3c0f7",
+      "geometry": {
+        "splitter_version": "2.0-scene-edges",
+        "source_sha256": "ef6b222560545e1acfad547f73e82cc55042886b137ed43740f543b7d2c3c0f7",
+        "raw_dimensions": [
+          1448,
+          1086
+        ],
+        "diagnostics": {
+          "mode": "detected",
+          "guard_px": 2,
+          "horizontal_left": {
+            "position": 543,
+            "score": 33.64,
+            "baseline": 5.765,
+            "competing_score": 14.083,
+            "coverage": 1.0
+          },
+          "horizontal_right": {
+            "position": 543,
+            "score": 46.613,
+            "baseline": 7.95,
+            "competing_score": 23.972,
+            "coverage": 0.987
+          },
+          "vertical_top": {
+            "position": 724,
+            "score": 38.131,
+            "baseline": 5.253,
+            "competing_score": 13.068,
+            "coverage": 1.0
+          },
+          "vertical_bottom": {
+            "position": 724,
+            "score": 36.627,
+            "baseline": 5.437,
+            "competing_score": 12.353,
+            "coverage": 0.989
+          }
+        },
+        "scene_regions": [
+          [
+            0,
+            0,
+            722,
+            541
+          ],
+          [
+            726,
+            0,
+            722,
+            541
+          ],
+          [
+            0,
+            545,
+            722,
+            541
+          ],
+          [
+            726,
+            545,
+            722,
+            541
+          ]
+        ],
+        "crops": [
+          [
+            1,
+            0,
+            720,
+            540
+          ],
+          [
+            727,
+            0,
+            720,
+            540
+          ],
+          [
+            1,
+            545,
+            720,
+            540
+          ],
+          [
+            727,
+            545,
+            720,
+            540
+          ]
+        ],
+        "status": "GEOMETRY_REQUIRES_VISUAL_CHECK"
+      },
+      "all_four_crops_pixel_exact": true
+    },
+    {
+      "sheet": 43,
+      "source_sha256": "969a55a28ea5ad6d745d0984497809de98ec44ec05a4ef8d1db8bb9a7e3640fd",
+      "geometry": {
+        "splitter_version": "2.0-scene-edges",
+        "source_sha256": "969a55a28ea5ad6d745d0984497809de98ec44ec05a4ef8d1db8bb9a7e3640fd",
+        "raw_dimensions": [
+          1448,
+          1086
+        ],
+        "diagnostics": {
+          "mode": "detected",
+          "guard_px": 2,
+          "horizontal_left": {
+            "position": 538,
+            "score": 20.909,
+            "baseline": 6.834,
+            "competing_score": 11.172,
+            "coverage": 0.767
+          },
+          "horizontal_right": {
+            "position": 538,
+            "score": 18.957,
+            "baseline": 6.028,
+            "competing_score": 17.395,
+            "coverage": 0.806
+          },
+          "vertical_top": {
+            "position": 724,
+            "score": 40.806,
+            "baseline": 4.141,
+            "competing_score": 9.866,
+            "coverage": 0.997
+          },
+          "vertical_bottom": {
+            "position": 724,
+            "score": 20.997,
+            "baseline": 6.378,
+            "competing_score": 13.155,
+            "coverage": 0.914
+          }
+        },
+        "scene_regions": [
+          [
+            0,
+            0,
+            722,
+            536
+          ],
+          [
+            726,
+            0,
+            722,
+            536
+          ],
+          [
+            0,
+            540,
+            722,
+            546
+          ],
+          [
+            726,
+            540,
+            722,
+            546
+          ]
+        ],
+        "crops": [
+          [
+            5,
+            1,
+            712,
+            534
+          ],
+          [
+            731,
+            1,
+            712,
+            534
+          ],
+          [
+            1,
+            543,
+            720,
+            540
+          ],
+          [
+            727,
+            543,
+            720,
+            540
+          ]
+        ],
+        "status": "GEOMETRY_REQUIRES_VISUAL_CHECK"
+      },
+      "all_four_crops_pixel_exact": true
+    },
+    {
+      "sheet": 44,
+      "source_sha256": "10680c1f75eb6e054f65a048cd3f8b93f02aeab8befb0644e3d659e4ce536606",
+      "geometry": {
+        "splitter_version": "2.0-scene-edges",
+        "source_sha256": "10680c1f75eb6e054f65a048cd3f8b93f02aeab8befb0644e3d659e4ce536606",
+        "raw_dimensions": [
+          1448,
+          1086
+        ],
+        "diagnostics": {
+          "mode": "detected",
+          "guard_px": 2,
+          "horizontal_left": {
+            "position": 542,
+            "score": 19.16,
+            "baseline": 4.785,
+            "competing_score": 9.793,
+            "coverage": 0.944
+          },
+          "horizontal_right": {
+            "position": 541,
+            "score": 34.865,
+            "baseline": 6.719,
+            "competing_score": 10.792,
+            "coverage": 0.905
+          },
+          "vertical_top": {
+            "position": 724,
+            "score": 20.072,
+            "baseline": 4.188,
+            "competing_score": 10.599,
+            "coverage": 0.992
+          },
+          "vertical_bottom": {
+            "position": 724,
+            "score": 25.787,
+            "baseline": 5.53,
+            "competing_score": 22.86,
+            "coverage": 0.97
+          }
+        },
+        "scene_regions": [
+          [
+            0,
+            0,
+            722,
+            540
+          ],
+          [
+            726,
+            0,
+            722,
+            539
+          ],
+          [
+            0,
+            544,
+            722,
+            542
+          ],
+          [
+            726,
+            543,
+            722,
+            543
+          ]
+        ],
+        "crops": [
+          [
+            1,
+            0,
+            720,
+            540
+          ],
+          [
+            729,
+            1,
+            716,
+            537
+          ],
+          [
+            1,
+            545,
+            720,
+            540
+          ],
+          [
+            727,
+            544,
+            720,
+            540
+          ]
+        ],
+        "status": "GEOMETRY_REQUIRES_VISUAL_CHECK"
+      },
+      "all_four_crops_pixel_exact": true
+    }
+  ],
+  "scope": "Geometry only; source semantic/clipping defects remain under review.",
+  "new_algorithm_resume_preserves_outputs": true,
+  "old_algorithm_outputs_require_new_directory": true
+}
