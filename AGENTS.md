@@ -9,11 +9,12 @@
 | Файл | Для чего нужен |
 |---|---|
 | [README.md](design/illustrations/card-sheet-template/README.md) | Порядок работы, общий запрос к генератору и ссылки на утверждённые иллюстрации |
+| [visual-style.md](design/illustrations/card-sheet-template/visual-style.md) | Постоянный запрос к генератору, эталоны по типу сцены и проверка стиля партии |
 | [example-preview.webp](design/illustrations/card-sheet-template/example-preview.webp) | Визуальный эталон готового листа с полями, цветными карточками и подписями |
 | [example.json](design/illustrations/card-sheet-template/example.json) | Формат манифеста с порядком карточек, словами, переводом, транскрипцией и путями к кадрам |
 | [render_sheet.py](design/illustrations/card-sheet-template/render_sheet.py) | Скрипт сборки PNG из манифеста и отдельных кадров |
 
-Сначала открой README шаблона и посмотри готовый лист. Если каталога нет в текущей ветке или репозиторий открыт через GitHub, открой его в ветке [feat/heb-09c-illustration-production](https://github.com/jancoo2013/Hebrew-Learning/tree/feat/heb-09c-illustration-production/design/illustrations/card-sheet-template). Все пути в таблице указаны от корня репозитория.
+Сначала открой README и visual-style.md шаблона, затем посмотри готовый лист. Для новой партии используй постоянный общий запрос и эталоны из visual-style.md. Если каталога нет в текущей ветке или репозиторий открыт через GitHub, открой его в ветке [feat/heb-09c-illustration-production](https://github.com/jancoo2013/Hebrew-Learning/tree/feat/heb-09c-illustration-production/design/illustrations/card-sheet-template). Все пути в таблице указаны от корня репозитория.
 
 1. Проверь, что у значения есть образ, узнаваемый с первого взгляда. Если прямого образа нет, укажи в манифесте `image: null`. Скрипт сделает текстовую карточку на цветном поле с переводом и транскрипцией под словом.
 2. Загрузи один-два эталонных кадра из README и передай их генератору как визуальные входы. Генерируй только сцены без текста, каждый кадр горизонтальный 4:3. В обычной партии начни с одного контрольного листа по правилам README.
