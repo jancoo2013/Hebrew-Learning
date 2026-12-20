@@ -1,0 +1,162 @@
+{
+  "sheet": 55,
+  "raw_sha256": "4830cfed8d3c315b6dd50e81ff943ad22e34f7ce9f2c58fb954b056c0471f066",
+  "raw_dimensions": [
+    1448,
+    1086
+  ],
+  "splitter_version": "2.0-scene-edges",
+  "processing_fingerprint": "e4f25de91ce350c780d9f4dd63dd83949218f0241804e7673938d887763327b9",
+  "status": "APPROVED",
+  "crops": [
+    {
+      "id": "he-072",
+      "raw_region": [
+        0,
+        0,
+        724,
+        543
+      ],
+      "scene_region": [
+        0,
+        0,
+        724,
+        543
+      ],
+      "needs_border_visual_check": true
+    },
+    {
+      "id": "he-088",
+      "raw_region": [
+        724,
+        0,
+        724,
+        543
+      ],
+      "scene_region": [
+        724,
+        0,
+        724,
+        543
+      ],
+      "needs_border_visual_check": true
+    },
+    {
+      "id": "he-089",
+      "raw_region": [
+        0,
+        543,
+        724,
+        543
+      ],
+      "scene_region": [
+        0,
+        543,
+        724,
+        543
+      ],
+      "needs_border_visual_check": true
+    },
+    {
+      "id": "he-090",
+      "raw_region": [
+        724,
+        543,
+        724,
+        543
+      ],
+      "scene_region": [
+        724,
+        543,
+        724,
+        543
+      ],
+      "needs_border_visual_check": true
+    }
+  ],
+  "tone": [
+    {
+      "id": "he-072",
+      "brightness": 49.5,
+      "contrast": 64.0,
+      "colour": 32.9,
+      "tone_status": "manual_tone_review",
+      "meaning_and_style": "visually_accepted"
+    },
+    {
+      "id": "he-088",
+      "brightness": 50.3,
+      "contrast": 49.8,
+      "colour": 22.4,
+      "tone_status": "within_extended_daylight_range",
+      "meaning_and_style": "visually_accepted"
+    },
+    {
+      "id": "he-089",
+      "brightness": 59.0,
+      "contrast": 50.5,
+      "colour": 27.5,
+      "tone_status": "manual_tone_review",
+      "meaning_and_style": "visually_accepted"
+    },
+    {
+      "id": "he-090",
+      "brightness": 53.7,
+      "contrast": 49.7,
+      "colour": 36.5,
+      "tone_status": "within_extended_daylight_range",
+      "meaning_and_style": "visually_accepted"
+    }
+  ],
+  "visual_checks": {
+    "first_reading_per_card": [
+      {
+        "id": "he-072",
+        "literal_observation": "Женщина прикладывает ладонь к уху и смотрит на дверной колокольчик.",
+        "first_reading": "Прислушиваться, слышать звон.",
+        "meaning_matches": true,
+        "accepted": true,
+        "notes": "Да. Контраст 64, тени остаются читаемыми, цвет естественный."
+      },
+      {
+        "id": "he-088",
+        "literal_observation": "Мужчина протягивает карандаш мальчику с раскрытой ладонью.",
+        "first_reading": "Давать карандаш.",
+        "meaning_matches": true,
+        "accepted": true,
+        "notes": "Да. Край причёски взрослого близко к верхней границе, лица, руки и карандаш читаются."
+      },
+      {
+        "id": "he-089",
+        "literal_observation": "Мальчик несёт корзину яблок к бабушке с раскрытыми руками.",
+        "first_reading": "Приносить яблоки.",
+        "meaning_matches": true,
+        "accepted": true,
+        "notes": "Да. Контраст 50,5 слегка выше расширенного ориентира."
+      },
+      {
+        "id": "he-090",
+        "literal_observation": "Пальцы держат ручку кувшина, основание касается деревянной полки.",
+        "first_reading": "Ставить кувшин на полку.",
+        "meaning_matches": true,
+        "accepted": true,
+        "notes": "Да. Кувшин целиком, пальцы и опора хорошо различимы."
+      }
+    ],
+    "style_against_reference": "Тёплый рисованный объём и ясные цветовые акценты соответствуют эталонам. Повышенный контраст у колокольчика усиливает разделение фигуры и фона без потери деталей.",
+    "no_cross_panel_leaks": true,
+    "captions_and_hebrew_rtl": true,
+    "important_subjects_unclipped": true
+  },
+  "output_sha256": {
+    "crop-overlay.png": "89c9402e39635c1c7b0ee416a4ae2c317357f9f2f67d4ada016bdf1702e8e526",
+    "manifest.json": "7b445f2c6198a3d20ecf10b766cc0d21fb8983e5abd6c67b1b06d6966abb58b6",
+    "tone.tsv": "8c17a811baabf6d3bdef88566a9ed0d709b37ec2a5fe8061fe8dc267f9ddc6cd",
+    "geometry.json": "3bad8d67ca68423320efd8014713894c4b9a2b439d8faf131673c5b58b17f629",
+    "sheets/HEB-word-cards-55.png": "4d30a09bb95f7b78672b575eaeb0b68d950d5a27805de83eb97c8a41016007a5",
+    "art/he-089.png": "32aaf53cfe8ba0b366c361e7d07a2100b889020ea8790d8ff5941afe86079827",
+    "art/he-072.png": "94c89cebe32e677ea00dd30653d6e6c8afdd5a42527b0c4c7b92eac3b9d6f0b0",
+    "art/he-090.png": "b4dcb58ccd9733fadfd215f1917853a8c4ae37e23258aec0df449f6e49c06191",
+    "art/he-088.png": "b334d95d3f4ccfc685f38729fb542461607b5afe6afeee938b977af7db43d1b3"
+  }
+}

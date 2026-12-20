@@ -1,0 +1,162 @@
+{
+  "sheet": 60,
+  "raw_sha256": "6c54b6f812bc3f672032d2e8dc2be9e52d6504537275bd9a8d5d8eaddd015183",
+  "raw_dimensions": [
+    1448,
+    1086
+  ],
+  "splitter_version": "2.0-scene-edges",
+  "processing_fingerprint": "bc6eb682064070805e9f2786cd68b302a1dfbed2ab3405a50163b8e6d02b8c35",
+  "status": "APPROVED",
+  "crops": [
+    {
+      "id": "he-347",
+      "raw_region": [
+        1,
+        0,
+        720,
+        540
+      ],
+      "scene_region": [
+        0,
+        0,
+        722,
+        541
+      ],
+      "needs_border_visual_check": true
+    },
+    {
+      "id": "he-368",
+      "raw_region": [
+        727,
+        0,
+        720,
+        540
+      ],
+      "scene_region": [
+        726,
+        0,
+        722,
+        541
+      ],
+      "needs_border_visual_check": true
+    },
+    {
+      "id": "he-378",
+      "raw_region": [
+        1,
+        545,
+        720,
+        540
+      ],
+      "scene_region": [
+        0,
+        545,
+        722,
+        541
+      ],
+      "needs_border_visual_check": true
+    },
+    {
+      "id": "he-390",
+      "raw_region": [
+        727,
+        545,
+        720,
+        540
+      ],
+      "scene_region": [
+        726,
+        545,
+        722,
+        541
+      ],
+      "needs_border_visual_check": true
+    }
+  ],
+  "tone": [
+    {
+      "id": "he-347",
+      "brightness": 65.0,
+      "contrast": 39.4,
+      "colour": 49.4,
+      "tone_status": "within_extended_daylight_range",
+      "meaning_and_style": "visually_accepted"
+    },
+    {
+      "id": "he-368",
+      "brightness": 51.8,
+      "contrast": 52.8,
+      "colour": 35.7,
+      "tone_status": "manual_tone_review",
+      "meaning_and_style": "visually_accepted"
+    },
+    {
+      "id": "he-378",
+      "brightness": 51.0,
+      "contrast": 48.8,
+      "colour": 27.5,
+      "tone_status": "within_extended_daylight_range",
+      "meaning_and_style": "visually_accepted"
+    },
+    {
+      "id": "he-390",
+      "brightness": 60.6,
+      "contrast": 50.7,
+      "colour": 19.6,
+      "tone_status": "manual_tone_review",
+      "meaning_and_style": "visually_accepted"
+    }
+  ],
+  "visual_checks": {
+    "first_reading_per_card": [
+      {
+        "id": "he-347",
+        "literal_observation": "Земля покрыта трещинами, рядом лежит ломкий сухой лист.",
+        "first_reading": "Пересохшая земля, сухо.",
+        "meaning_matches": true,
+        "accepted": true,
+        "notes": "Да. Земля и лист дополняют друг друга. Тёплая палитра повышает цветность до 49,4, в пределах расширенного ориентира."
+      },
+      {
+        "id": "he-368",
+        "literal_observation": "Из кошелька достают купюру, в кармашке видны монеты.",
+        "first_reading": "Наличные деньги.",
+        "meaning_matches": true,
+        "accepted": true,
+        "notes": "Да. Номиналы и валюта не читаются, купюры и монеты визуально выделены."
+      },
+      {
+        "id": "he-378",
+        "literal_observation": "Человек разглядывает вентилятор со сколотой лопастью и снятой передней решёткой.",
+        "first_reading": "Сломанный вентилятор, неисправность.",
+        "meaning_matches": true,
+        "accepted": true,
+        "notes": "Да. Вентилятор и дефект видны целиком; край снятой решётки выходит за кадр."
+      },
+      {
+        "id": "he-390",
+        "literal_observation": "Медработница делает укол в плечо сидящему взрослому в медицинском кабинете.",
+        "first_reading": "Прививка.",
+        "meaning_matches": true,
+        "accepted": true,
+        "notes": "Да. Место укола, шприц и обе руки хорошо видны, крови нет."
+      }
+    ],
+    "style_against_reference": "Тёплые фактуры земли и дерева, мягкий медицинский интерьер. Контраст наличных 52,8 и прививки 50,7 выше ориентира, ключевые детали читаются.",
+    "no_cross_panel_leaks": true,
+    "captions_and_hebrew_rtl": true,
+    "important_subjects_unclipped": true
+  },
+  "output_sha256": {
+    "crop-overlay.png": "9c6fbbd198377f1cb43749a4ef8a66d7b944bf20380599b7b42168d987a45f19",
+    "manifest.json": "b6bf99e71bc06339c20510e450247e07985aa601291a97605161504bfe0a4b2e",
+    "tone.tsv": "c636760e2579b072f2cc5164afd2e6ae6031782c75ba7d2e45900f9b6da6fa49",
+    "geometry.json": "984c4c1a29ef3a0184ce23b242c5b6d9652ef2813e9e74efbc0c32d1e191b864",
+    "sheets/HEB-word-cards-60.png": "19e860acd46f7ae05329a9a3eb985be734e3df168244ec8d83604afe49731f99",
+    "art/he-368.png": "dd0cf63e09b4ab793e9c3fb645116db201754fd38ced19eff5dc8e6f340b9990",
+    "art/he-378.png": "ae271505b2bf5ce76dbcc46d30132366af8011fb51b85ff864783701e3d10c63",
+    "art/he-390.png": "0671941e119f58f6d7ef7bb8c3b0a46df8c1f43b629a596cc3562ec2117c7b97",
+    "art/he-347.png": "2eb01ae49ba1b85f2727275229ee5f66a81eed84a6de80ee61aa3ca10f7854a3"
+  }
+}

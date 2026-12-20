@@ -1,0 +1,162 @@
+{
+  "sheet": 63,
+  "raw_sha256": "04d692c57a1278d6d5424feca353c26b1b48176f83d2bad1851720df3a7bb72f",
+  "raw_dimensions": [
+    1448,
+    1086
+  ],
+  "splitter_version": "2.0-scene-edges",
+  "processing_fingerprint": "933f33dece902b203db290290da5103f65432f04bde99c05480d30da79d7fa8a",
+  "status": "APPROVED",
+  "crops": [
+    {
+      "id": "he-501",
+      "raw_region": [
+        1,
+        0,
+        720,
+        540
+      ],
+      "scene_region": [
+        0,
+        0,
+        722,
+        541
+      ],
+      "needs_border_visual_check": true
+    },
+    {
+      "id": "he-507",
+      "raw_region": [
+        727,
+        0,
+        720,
+        540
+      ],
+      "scene_region": [
+        726,
+        0,
+        722,
+        541
+      ],
+      "needs_border_visual_check": true
+    },
+    {
+      "id": "he-552",
+      "raw_region": [
+        1,
+        545,
+        720,
+        540
+      ],
+      "scene_region": [
+        0,
+        545,
+        722,
+        541
+      ],
+      "needs_border_visual_check": true
+    },
+    {
+      "id": "he-584",
+      "raw_region": [
+        727,
+        545,
+        720,
+        540
+      ],
+      "scene_region": [
+        726,
+        545,
+        722,
+        541
+      ],
+      "needs_border_visual_check": true
+    }
+  ],
+  "tone": [
+    {
+      "id": "he-501",
+      "brightness": 47.4,
+      "contrast": 50.5,
+      "colour": 24.3,
+      "tone_status": "manual_tone_review",
+      "meaning_and_style": "visually_accepted"
+    },
+    {
+      "id": "he-507",
+      "brightness": 42.4,
+      "contrast": 44.8,
+      "colour": 25.1,
+      "tone_status": "manual_tone_review",
+      "meaning_and_style": "visually_accepted"
+    },
+    {
+      "id": "he-552",
+      "brightness": 60.2,
+      "contrast": 51.0,
+      "colour": 32.2,
+      "tone_status": "manual_tone_review",
+      "meaning_and_style": "visually_accepted"
+    },
+    {
+      "id": "he-584",
+      "brightness": 45.6,
+      "contrast": 60.6,
+      "colour": 10.6,
+      "tone_status": "manual_tone_review",
+      "meaning_and_style": "visually_accepted"
+    }
+  ],
+  "visual_checks": {
+    "first_reading_per_card": [
+      {
+        "id": "he-501",
+        "literal_observation": "Путник с картой оглядывается на развилке лесных дорожек.",
+        "first_reading": "Заблудился.",
+        "meaning_matches": true,
+        "accepted": true,
+        "notes": "Да. Развилка и растерянность читаются. Яркость 47,4 из-за лесной полутени."
+      },
+      {
+        "id": "he-507",
+        "literal_observation": "Женщина идёт впереди группы и открытой рукой показывает путь.",
+        "first_reading": "Ведёт группу.",
+        "meaning_matches": true,
+        "accepted": true,
+        "notes": "Да. Проводник выделен по глубине и жесту. Яркость 42,4 обусловлена тенью деревьев."
+      },
+      {
+        "id": "he-552",
+        "literal_observation": "Ребёнок зевает, опираясь головой на руку над раскрытой книгой.",
+        "first_reading": "Сонный ребёнок.",
+        "meaning_matches": true,
+        "accepted": true,
+        "notes": "Да. Поза и полузакрытые глаза считываются."
+      },
+      {
+        "id": "he-584",
+        "literal_observation": "Мужчина в форме держит руль автобуса, сзади пассажиры.",
+        "first_reading": "Водитель автобуса.",
+        "meaning_matches": true,
+        "accepted": true,
+        "notes": "Да. 45,6 / 60,6 / 10,6: тёмный и сдержанный салон, отчётливые лицо, руки и руль; вид за окном и поручни дают цветовой акцент."
+      }
+    ],
+    "style_against_reference": "Манера сохраняется в лесу, дневном портрете и затенённом автобусе. Салон приглушён, в ключевых деталях есть объём и цветовые акценты.",
+    "no_cross_panel_leaks": true,
+    "captions_and_hebrew_rtl": true,
+    "important_subjects_unclipped": true
+  },
+  "output_sha256": {
+    "crop-overlay.png": "30d1de5d6ddce713b472bd64931a0397d0f6f7d721ff7d62e14e7588f89e52d0",
+    "manifest.json": "9f23b7ab48103818810869c2552e7152ef5f851818d7ea49fb443506437f87d5",
+    "tone.tsv": "0588b3b9678df1a56635dfc0f076f5b97aa1acd0fe32e8297207f244b5821f16",
+    "geometry.json": "2d216c84572bbf355cf3ac8bba326f8e1f88fd7c6520b631236b2ec39eb13dff",
+    "sheets/HEB-word-cards-63.png": "7f00c05818e9d686343dee64587643c4d4b8acbd3fb3a7250fb6fa1aa79ffdfa",
+    "art/he-501.png": "922e6cbde3714209b8c1c978576d221cc68c2a489d6248b50ee01d2a55e8be84",
+    "art/he-507.png": "b119312fb26d1c4fea7b2a99b6f445212ad2360de95fa6627fe27538ffb03f1c",
+    "art/he-552.png": "8fc8fc8e6bdb3432d820690242cff0a5727d6a320d60dd44d33245534433396b",
+    "art/he-584.png": "e440fc8bc0af1474b775079c0323da9fa0e01cf00ade8a47a76b0f9afdbe02f7"
+  }
+}

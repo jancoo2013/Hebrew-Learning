@@ -1,0 +1,162 @@
+{
+  "sheet": 58,
+  "raw_sha256": "246f783570ad2bd616e87963631670159f209f0517edb54292825c81de20178c",
+  "raw_dimensions": [
+    1448,
+    1086
+  ],
+  "splitter_version": "2.0-scene-edges",
+  "processing_fingerprint": "9493d0c23974c0ca8805862f0e7fd22c72bdf951a4e510f12523c8136ff26825",
+  "status": "REVIEW_REQUIRED",
+  "crops": [
+    {
+      "id": "he-288",
+      "raw_region": [
+        0,
+        0,
+        720,
+        540
+      ],
+      "scene_region": [
+        0,
+        0,
+        721,
+        540
+      ],
+      "needs_border_visual_check": true
+    },
+    {
+      "id": "he-290",
+      "raw_region": [
+        727,
+        0,
+        720,
+        540
+      ],
+      "scene_region": [
+        727,
+        0,
+        721,
+        540
+      ],
+      "needs_border_visual_check": true
+    },
+    {
+      "id": "he-296",
+      "raw_region": [
+        0,
+        546,
+        720,
+        540
+      ],
+      "scene_region": [
+        0,
+        546,
+        721,
+        540
+      ],
+      "needs_border_visual_check": true
+    },
+    {
+      "id": "he-329",
+      "raw_region": [
+        727,
+        546,
+        720,
+        540
+      ],
+      "scene_region": [
+        727,
+        546,
+        721,
+        540
+      ],
+      "needs_border_visual_check": true
+    }
+  ],
+  "tone": [
+    {
+      "id": "he-288",
+      "brightness": 59.2,
+      "contrast": 36.5,
+      "colour": 31.0,
+      "tone_status": "within_extended_daylight_range",
+      "meaning_and_style": "visually_accepted"
+    },
+    {
+      "id": "he-290",
+      "brightness": 74.0,
+      "contrast": 41.7,
+      "colour": 22.0,
+      "tone_status": "manual_tone_review",
+      "meaning_and_style": "visually_rejected"
+    },
+    {
+      "id": "he-296",
+      "brightness": 45.8,
+      "contrast": 46.8,
+      "colour": 29.8,
+      "tone_status": "manual_tone_review",
+      "meaning_and_style": "visually_accepted"
+    },
+    {
+      "id": "he-329",
+      "brightness": 52.9,
+      "contrast": 56.2,
+      "colour": 27.1,
+      "tone_status": "manual_tone_review",
+      "meaning_and_style": "visually_accepted"
+    }
+  ],
+  "visual_checks": {
+    "first_reading_per_card": [
+      {
+        "id": "he-288",
+        "literal_observation": "В прозрачном кувшине вода до верхней части горловины.",
+        "first_reading": "Полный кувшин воды.",
+        "meaning_matches": true,
+        "accepted": true,
+        "notes": "Да. Граница воды видна. Блики выражены, стекло сохраняет рисованный характер."
+      },
+      {
+        "id": "he-290",
+        "literal_observation": "Белая выглаженная рубашка висит на крючке.",
+        "first_reading": "Белая рубашка.",
+        "meaning_matches": false,
+        "accepted": false,
+        "notes": "Сначала считывается цвет и вид одежды. У чистоты нет самостоятельного визуального признака."
+      },
+      {
+        "id": "he-296",
+        "literal_observation": "Уставший ребёнок тянется к стакану воды в руке другого человека.",
+        "first_reading": "Хочет пить, испытывает жажду.",
+        "meaning_matches": true,
+        "accepted": true,
+        "notes": "Да. Хотя медианная яркость 45,8, жест и стакан ясны."
+      },
+      {
+        "id": "he-329",
+        "literal_observation": "У лежащего мужчины красное лицо и компресс на лбу, рядом термометр.",
+        "first_reading": "Жар, температура.",
+        "meaning_matches": true,
+        "accepted": true,
+        "notes": "Да. Контраст 56,2, но лицо, компресс и термометр читаются."
+      }
+    ],
+    "style_against_reference": "Объём и цвет соответствуют эталонам. Яркость кадра с рубашкой 74,0 связана с белой тканью на светлой стене.",
+    "no_cross_panel_leaks": true,
+    "captions_and_hebrew_rtl": true,
+    "important_subjects_unclipped": true
+  },
+  "output_sha256": {
+    "crop-overlay.png": "7b153d3da915fae1f0e7a6ae33e5f1121134aaf9053feb348ec5f601dd47c465",
+    "manifest.json": "0176d00cced07695b792cbf8446093a60ad9b1b473070e9da41c53bf3c102c91",
+    "tone.tsv": "e8af330fe99e6b28e4d7221f3610af2965e15fccc259100d013d705a16fe3829",
+    "geometry.json": "70417474b73629e26071c3cb48fb4016c65de7b00c471f942897aec274de8cf2",
+    "sheets/HEB-word-cards-58.png": "925ccdca559e8655726f4abbd9f1afd3af1983a9957634dcf8861ed39878e728",
+    "art/he-296.png": "142cb63d3eb2c8f507c21f6bb854a50ddec469551c512bfac064ba5e3cb12b26",
+    "art/he-329.png": "1d33efa965d949fc81cba1cbd24a7a2d8c2f865bf3751ac3b9c4dd14d41fad61",
+    "art/he-288.png": "4ee77cdfd2f120dcc0eb04e845cd51c37235e2cf15ec20e67548584caa9f88ab",
+    "art/he-290.png": "36f6c1ca2c0bbbd874c1be065e1fac29e1776645a357243a26dd2eee6adf1271"
+  }
+}

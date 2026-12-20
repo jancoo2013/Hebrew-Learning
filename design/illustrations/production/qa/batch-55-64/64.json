@@ -1,0 +1,162 @@
+{
+  "sheet": 64,
+  "raw_sha256": "1bac8906668bfdc36f62543a8b250bc62a976590156530c95f1ef3a73cf3e9a8",
+  "raw_dimensions": [
+    1448,
+    1086
+  ],
+  "splitter_version": "2.0-scene-edges",
+  "processing_fingerprint": "6c173f86822e6f6e567b92b65ee35439848cea24000680bb134f3c1358b5bcc9",
+  "status": "APPROVED",
+  "crops": [
+    {
+      "id": "he-592",
+      "raw_region": [
+        2,
+        1,
+        716,
+        537
+      ],
+      "scene_region": [
+        0,
+        0,
+        720,
+        539
+      ],
+      "needs_border_visual_check": true
+    },
+    {
+      "id": "he-618",
+      "raw_region": [
+        730,
+        1,
+        716,
+        537
+      ],
+      "scene_region": [
+        728,
+        0,
+        720,
+        539
+      ],
+      "needs_border_visual_check": true
+    },
+    {
+      "id": "he-651",
+      "raw_region": [
+        2,
+        548,
+        716,
+        537
+      ],
+      "scene_region": [
+        0,
+        547,
+        720,
+        539
+      ],
+      "needs_border_visual_check": true
+    },
+    {
+      "id": "he-675",
+      "raw_region": [
+        730,
+        548,
+        716,
+        537
+      ],
+      "scene_region": [
+        728,
+        547,
+        720,
+        539
+      ],
+      "needs_border_visual_check": true
+    }
+  ],
+  "tone": [
+    {
+      "id": "he-592",
+      "brightness": 50.5,
+      "contrast": 53.5,
+      "colour": 26.7,
+      "tone_status": "manual_tone_review",
+      "meaning_and_style": "visually_accepted"
+    },
+    {
+      "id": "he-618",
+      "brightness": 53.9,
+      "contrast": 51.4,
+      "colour": 38.0,
+      "tone_status": "manual_tone_review",
+      "meaning_and_style": "visually_accepted"
+    },
+    {
+      "id": "he-651",
+      "brightness": 54.0,
+      "contrast": 47.5,
+      "colour": 38.0,
+      "tone_status": "within_extended_daylight_range",
+      "meaning_and_style": "visually_accepted"
+    },
+    {
+      "id": "he-675",
+      "brightness": 38.3,
+      "contrast": 41.7,
+      "colour": 15.3,
+      "tone_status": "manual_tone_review",
+      "meaning_and_style": "visually_accepted"
+    }
+  ],
+  "visual_checks": {
+    "first_reading_per_card": [
+      {
+        "id": "he-592",
+        "literal_observation": "Путешественник держит миниатюру арки, на дальнем плане видна настоящая арка.",
+        "first_reading": "Сувенир из поездки.",
+        "meaning_matches": true,
+        "accepted": true,
+        "notes": "Да. Обе арки различимы. Контраст 53,5 поддерживает читаемость."
+      },
+      {
+        "id": "he-618",
+        "literal_observation": "Рядом с бруском сыра лежит отделённый неровный фрагмент.",
+        "first_reading": "Кусок сыра.",
+        "meaning_matches": true,
+        "accepted": true,
+        "notes": "Да. Фрагмент отделён от целого и выделен композицией."
+      },
+      {
+        "id": "he-651",
+        "literal_observation": "Спортсмены занимают стартовые позиции на соседних дорожках.",
+        "first_reading": "Участники забега.",
+        "meaning_matches": true,
+        "accepted": true,
+        "notes": "Да. Поза и стартовые колодки однозначно задают соревнование."
+      },
+      {
+        "id": "he-675",
+        "literal_observation": "Двое путников сидят под навесом, рядом видны струи дождя и мокрые камни.",
+        "first_reading": "Укрытие от дождя.",
+        "meaning_matches": true,
+        "accepted": true,
+        "notes": "Да. Дождевой сюжет проверен отдельно: 38,3 / 41,7 / 15,3. Навес, сухая зона, лица и край дождя хорошо различимы."
+      }
+    ],
+    "style_against_reference": "Тёплая объёмная манера и естественные цвета. Снижение яркости и цветности в дождевой сцене объяснено погодой и тенью крыши.",
+    "no_cross_panel_leaks": true,
+    "captions_and_hebrew_rtl": true,
+    "important_subjects_unclipped": true
+  },
+  "output_sha256": {
+    "crop-overlay.png": "e8d480189e9c63c0830413fe7553821a9751783a0779af4d79832d53c8c454f3",
+    "manifest.json": "e7687159a6d5dea898dbf21734275f0e517314b81494eb2bc2cbaf642f484dbe",
+    "tone.tsv": "bca99d8671370cd79bfb51fb8ce5554826bf2480138a6fc1a723720e3a1575a0",
+    "geometry.json": "24260162a0ec55bf889de406afd0212a6a1ddce88858f617a9f8c1d7fd6f8ad2",
+    "sheets/HEB-word-cards-64.png": "1c35d3ffd501b62fbb8f5991372cc6096cdf92ef484b3b6a429229b130de271b",
+    "art/he-675.png": "c1071488ed5ea8072aa055c0d2d9cc484b8a78ac975f279672617fb471ad2561",
+    "art/he-618.png": "3de68dc931e100adb606cd43b44bfe25efe93abe72b47ab1d0e195e02ecb9f93",
+    "art/he-651.png": "ed7b2b376eaa026e906ee7086bf307d436d9a1dd2d5aa51c3a15a9a588836b4d",
+    "art/he-592.png": "03f2ed07143ce766b910de673972b2927bb77ac4a7d4c8e17a8e8486d94db2bb"
+  }
+}

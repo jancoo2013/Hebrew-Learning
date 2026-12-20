@@ -1,0 +1,162 @@
+{
+  "sheet": 61,
+  "raw_sha256": "cbb1d2f3c677d33322275054b9f952b0e64daf0c8b568fdc0e5202d3537abc8e",
+  "raw_dimensions": [
+    1448,
+    1086
+  ],
+  "splitter_version": "2.0-scene-edges",
+  "processing_fingerprint": "f78dc2482af7ac4d1c8fb4cea4bd8a954c521477b338fe4096f227d456fd6cdc",
+  "status": "APPROVED",
+  "crops": [
+    {
+      "id": "he-389",
+      "raw_region": [
+        0,
+        0,
+        720,
+        540
+      ],
+      "scene_region": [
+        0,
+        0,
+        721,
+        540
+      ],
+      "needs_border_visual_check": true
+    },
+    {
+      "id": "he-398",
+      "raw_region": [
+        727,
+        0,
+        720,
+        540
+      ],
+      "scene_region": [
+        727,
+        0,
+        721,
+        540
+      ],
+      "needs_border_visual_check": true
+    },
+    {
+      "id": "he-400",
+      "raw_region": [
+        0,
+        546,
+        720,
+        540
+      ],
+      "scene_region": [
+        0,
+        546,
+        721,
+        540
+      ],
+      "needs_border_visual_check": true
+    },
+    {
+      "id": "he-435",
+      "raw_region": [
+        727,
+        546,
+        720,
+        540
+      ],
+      "scene_region": [
+        727,
+        546,
+        721,
+        540
+      ],
+      "needs_border_visual_check": true
+    }
+  ],
+  "tone": [
+    {
+      "id": "he-389",
+      "brightness": 59.2,
+      "contrast": 52.7,
+      "colour": 18.8,
+      "tone_status": "manual_tone_review",
+      "meaning_and_style": "visually_accepted"
+    },
+    {
+      "id": "he-398",
+      "brightness": 52.3,
+      "contrast": 44.2,
+      "colour": 32.9,
+      "tone_status": "within_extended_daylight_range",
+      "meaning_and_style": "visually_accepted"
+    },
+    {
+      "id": "he-400",
+      "brightness": 57.2,
+      "contrast": 42.6,
+      "colour": 28.6,
+      "tone_status": "within_extended_daylight_range",
+      "meaning_and_style": "visually_accepted"
+    },
+    {
+      "id": "he-435",
+      "brightness": 57.2,
+      "contrast": 45.3,
+      "colour": 30.2,
+      "tone_status": "within_extended_daylight_range",
+      "meaning_and_style": "visually_accepted"
+    }
+  ],
+  "visual_checks": {
+    "first_reading_per_card": [
+      {
+        "id": "he-389",
+        "literal_observation": "Врач вручает пациентке лист с рисунком упаковки лекарства; рядом коробка таблеток.",
+        "first_reading": "Получить рецепт врача.",
+        "meaning_matches": true,
+        "accepted": true,
+        "notes": "Да. Линии на листе условные, видны обе руки. Цветность 18,8 связана со светлым халатом и бумагой."
+      },
+      {
+        "id": "he-398",
+        "literal_observation": "Мужчина откинулся на подушку в кресле, ноги на подставке.",
+        "first_reading": "Удобно сидеть.",
+        "meaning_matches": true,
+        "accepted": true,
+        "notes": "Да. Расслабленная поза и опоры читаются с первого взгляда."
+      },
+      {
+        "id": "he-400",
+        "literal_observation": "Двое закрывают уши, рядом работает отбойный молоток.",
+        "first_reading": "Очень шумно.",
+        "meaning_matches": true,
+        "accepted": true,
+        "notes": "Да. Связь жестов с источником звука ясна."
+      },
+      {
+        "id": "he-435",
+        "literal_observation": "Двое за столом приветствуют подошедшего коллегу, лежат блокноты.",
+        "first_reading": "Встреча коллег.",
+        "meaning_matches": true,
+        "accepted": true,
+        "notes": "Да. Жест приветствия, участники и рабочий контекст видны."
+      }
+    ],
+    "style_against_reference": "Живые акценты, тёплый свет и читаемые лица. Контраст у рецепта 52,7, детали на листе и в тенях сохраняются.",
+    "no_cross_panel_leaks": true,
+    "captions_and_hebrew_rtl": true,
+    "important_subjects_unclipped": true
+  },
+  "output_sha256": {
+    "crop-overlay.png": "c8ee1712d4c8aa6c704e639f77d39559dbd14bb545c0ae242abc272636a5eb95",
+    "manifest.json": "ce8a2d0d76c09e9f6be18235653e2135242d5482d75d004c3934b49f8dc9236a",
+    "tone.tsv": "39eefd1701e4d6e6774766434afbf47a8c13e86abbd4e4c3551d71c425d50f8d",
+    "geometry.json": "762d30b8d3cca1236c42a3f8b9caf786903c260ce628828e35bce8b3b4fa9462",
+    "sheets/HEB-word-cards-61.png": "bdcb90e9629e242902e499cee4cd4bd1d458f865ad0a620e7f202badb8f68916",
+    "art/he-389.png": "bdd8daa091c743299c5d70dc2938d2d044c323c9865b5d348dae91382344c0cb",
+    "art/he-400.png": "3cb122cc35d74565d7ba089af852ff0453c628ece14f0b93ec2099f827039364",
+    "art/he-435.png": "26ffeb993d3be71e751c18987b50b1b97a1df3d0e5911576ed67e050b551762e",
+    "art/he-398.png": "dcc4138be4f8c08c28ca66ed1a41eb0a4c7308ce20464b68d442f69929f5e1ea"
+  }
+}
