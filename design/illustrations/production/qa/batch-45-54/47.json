@@ -1,0 +1,162 @@
+{
+  "sheet": 47,
+  "raw_sha256": "23a3d940112eb79c408c2f5b1f51263e0a2d2c6ae1a8a5ee20ec8aef1b2921a0",
+  "raw_dimensions": [
+    1448,
+    1086
+  ],
+  "splitter_version": "2.0-scene-edges",
+  "processing_fingerprint": "d07c8e6aaf67f44de9d7e63ea1c15f026860837ce49408daf0f688541f7c236d",
+  "status": "REVIEW",
+  "crops": [
+    {
+      "id": "he-171",
+      "raw_region": [
+        1,
+        0,
+        720,
+        540
+      ],
+      "scene_region": [
+        0,
+        0,
+        722,
+        541
+      ],
+      "needs_border_visual_check": false
+    },
+    {
+      "id": "he-375",
+      "raw_region": [
+        727,
+        0,
+        720,
+        540
+      ],
+      "scene_region": [
+        726,
+        0,
+        722,
+        541
+      ],
+      "needs_border_visual_check": false
+    },
+    {
+      "id": "he-377",
+      "raw_region": [
+        1,
+        545,
+        720,
+        540
+      ],
+      "scene_region": [
+        0,
+        545,
+        722,
+        541
+      ],
+      "needs_border_visual_check": false
+    },
+    {
+      "id": "he-422",
+      "raw_region": [
+        727,
+        545,
+        720,
+        540
+      ],
+      "scene_region": [
+        726,
+        545,
+        722,
+        541
+      ],
+      "needs_border_visual_check": false
+    }
+  ],
+  "tone": [
+    {
+      "id": "he-171",
+      "brightness": 53.6,
+      "contrast": 45.9,
+      "colour": 36.9,
+      "tone_status": "within_extended_daylight_range",
+      "meaning_and_style": "see visual_checks"
+    },
+    {
+      "id": "he-375",
+      "brightness": 52.6,
+      "contrast": 43.3,
+      "colour": 43.5,
+      "tone_status": "within_extended_daylight_range",
+      "meaning_and_style": "see visual_checks"
+    },
+    {
+      "id": "he-377",
+      "brightness": 54.1,
+      "contrast": 33.2,
+      "colour": 29.8,
+      "tone_status": "within_extended_daylight_range",
+      "meaning_and_style": "see visual_checks"
+    },
+    {
+      "id": "he-422",
+      "brightness": 69.9,
+      "contrast": 47.9,
+      "colour": 14.9,
+      "tone_status": "manual_tone_review",
+      "meaning_and_style": "see visual_checks"
+    }
+  ],
+  "visual_checks": {
+    "first_reading_per_card": [
+      {
+        "id": "he-171",
+        "reading": "Вещи на стойке → одежда",
+        "meaning_match": "да",
+        "accepted": true,
+        "defect": ""
+      },
+      {
+        "id": "he-375",
+        "reading": "Молоток, отвёртка и пассатижи → инструменты",
+        "meaning_match": "да",
+        "accepted": true,
+        "defect": ""
+      },
+      {
+        "id": "he-377",
+        "reading": "Металл с отверстиями → деталь",
+        "meaning_match": "да",
+        "accepted": true,
+        "defect": ""
+      },
+      {
+        "id": "he-422",
+        "reading": "Поля и квадраты → бланк",
+        "meaning_match": "да",
+        "accepted": false,
+        "defect": "Лист растения закрывает верхний левый угол бумаги."
+      }
+    ],
+    "style_against_reference": "Мягкая объёмная иллюстрация. Белая бумага снижает цветность, контуры полей видны.",
+    "no_cross_panel_leaks": true,
+    "captions_and_hebrew_rtl": true,
+    "important_subjects_unclipped": false,
+    "size": [
+      1800,
+      1600
+    ]
+  },
+  "output_sha256": {
+    "crop-overlay.png": "143456895c67e305479f79b79afec4ae78cd9317e9ba92c41844ff14f2ad0f72",
+    "manifest.json": "92d3c8eaebe0e023efb2dca9e58d3d61978a2d0b16fe094c899a43f24e49f79f",
+    "tone.tsv": "85acd5a22d2f5fc35ffd3f5da789f69fa08dc9a2525eae8c7b1544d09cb9a5e0",
+    "geometry.json": "dc2b1bbc8d7507e887875fa9063c124908043148b7a4a57f0f81e26f8411c6cc",
+    "sheets/HEB-word-cards-47.png": "019b616d444039c139b48264637f2fac36ace9d118e6ee9457da61057ae7a266",
+    "art/he-375.png": "5f70b598fe04591ae26a42201956b795c2866e5cebfccd5ebd6ba49448c2d1b0",
+    "art/he-377.png": "c80ac836ed967236e882260b864f54bec7054b49f3a144b63d0a19d0db5ab99b",
+    "art/he-171.png": "559d202efc66a7f827869269bb1e6114ed343e81c9c7803a76d7d452606de9f0",
+    "art/he-422.png": "5eff9cdb25edd1824800c2744adb1b3467dfb1a7ae8b5b3dfe977dead89000b7"
+  }
+}

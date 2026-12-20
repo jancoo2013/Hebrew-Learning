@@ -1,0 +1,162 @@
+{
+  "sheet": 45,
+  "raw_sha256": "79a222149ad26429d366a4a26613c648076da3c57e64fe2d1372b993c1b73225",
+  "raw_dimensions": [
+    1448,
+    1086
+  ],
+  "splitter_version": "2.0-scene-edges",
+  "processing_fingerprint": "a9cf1e59f8c8dca96727d23181fd0ce7e574843458113e7f0ec5c5e27bf59c62",
+  "status": "APPROVED",
+  "crops": [
+    {
+      "id": "he-506",
+      "raw_region": [
+        1,
+        0,
+        720,
+        540
+      ],
+      "scene_region": [
+        0,
+        0,
+        722,
+        541
+      ],
+      "needs_border_visual_check": false
+    },
+    {
+      "id": "he-521",
+      "raw_region": [
+        727,
+        0,
+        720,
+        540
+      ],
+      "scene_region": [
+        726,
+        0,
+        722,
+        541
+      ],
+      "needs_border_visual_check": false
+    },
+    {
+      "id": "he-520",
+      "raw_region": [
+        1,
+        545,
+        720,
+        540
+      ],
+      "scene_region": [
+        0,
+        545,
+        722,
+        541
+      ],
+      "needs_border_visual_check": false
+    },
+    {
+      "id": "he-647",
+      "raw_region": [
+        727,
+        545,
+        720,
+        540
+      ],
+      "scene_region": [
+        726,
+        545,
+        722,
+        541
+      ],
+      "needs_border_visual_check": false
+    }
+  ],
+  "tone": [
+    {
+      "id": "he-506",
+      "brightness": 58.0,
+      "contrast": 46.8,
+      "colour": 28.2,
+      "tone_status": "within_extended_daylight_range",
+      "meaning_and_style": "see visual_checks"
+    },
+    {
+      "id": "he-521",
+      "brightness": 47.7,
+      "contrast": 36.4,
+      "colour": 13.3,
+      "tone_status": "manual_storm_review",
+      "meaning_and_style": "see visual_checks"
+    },
+    {
+      "id": "he-520",
+      "brightness": 72.6,
+      "contrast": 38.2,
+      "colour": 44.7,
+      "tone_status": "manual_tone_review",
+      "meaning_and_style": "see visual_checks"
+    },
+    {
+      "id": "he-647",
+      "brightness": 52.7,
+      "contrast": 49.8,
+      "colour": 23.1,
+      "tone_status": "within_extended_daylight_range",
+      "meaning_and_style": "see visual_checks"
+    }
+  ],
+  "visual_checks": {
+    "first_reading_per_card": [
+      {
+        "id": "he-506",
+        "reading": "Стены без крыши и арка → руины",
+        "meaning_match": "да",
+        "accepted": true,
+        "defect": ""
+      },
+      {
+        "id": "he-521",
+        "reading": "Согнутые деревья, дождь и волны → буря",
+        "meaning_match": "да",
+        "accepted": true,
+        "defect": ""
+      },
+      {
+        "id": "he-520",
+        "reading": "Пять верблюдов за погонщиком → караван",
+        "meaning_match": "да",
+        "accepted": true,
+        "defect": ""
+      },
+      {
+        "id": "he-647",
+        "reading": "Форма, будка и шлагбаум → охранник",
+        "meaning_match": "да",
+        "accepted": true,
+        "defect": ""
+      }
+    ],
+    "style_against_reference": "Мягкая объёмная иллюстрация. Буря холоднее, видны волны и зелень. Светлый песок сохраняет тени.",
+    "no_cross_panel_leaks": true,
+    "captions_and_hebrew_rtl": true,
+    "important_subjects_unclipped": true,
+    "size": [
+      1800,
+      1600
+    ]
+  },
+  "output_sha256": {
+    "crop-overlay.png": "0d4e295c01f6b411b1f94b23fc5b23df968ab10916e4a51e75eb7d8d879d3732",
+    "manifest.json": "1749a6b1017347a8ecae06144df2e7e231e1f60b6dd7a85dadeda5696979cc53",
+    "tone.tsv": "69e1cf42ac97e36987c7107fb2596d8dc45231a114bc760506be51f429cea1f9",
+    "geometry.json": "dc8aa5ee9e15952c6c02ea1ab835ff9c994940faa61006922ffd58537ed3d77b",
+    "sheets/HEB-word-cards-45.png": "5adbfbd9c9701c392a05344f4d61f1be4594cee4c94278e5c28f23a0aa13a652",
+    "art/he-521.png": "8d6128fa87aced6c0feb406515d7c5eaad78f61f7c4c30a09a5c00d2edc017fa",
+    "art/he-520.png": "46926cb4d3b0a1070e842235e4dd8d53be14876db4232e361b5f4b1e2dae3616",
+    "art/he-647.png": "591588f0eb33c219709fe8f431e4a3ccbe169da9d22d65dc12d63042f18571d5",
+    "art/he-506.png": "7d4efd3618fe208c747c42af79abff9f804937c5e3a55dc5278a5567567f4444"
+  }
+}

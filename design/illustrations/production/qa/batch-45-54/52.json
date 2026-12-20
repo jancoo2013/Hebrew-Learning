@@ -1,0 +1,162 @@
+{
+  "sheet": 52,
+  "raw_sha256": "85c821d4c870253bece0abffb83660b028955d81b389929a989a5c320728ce2a",
+  "raw_dimensions": [
+    1448,
+    1086
+  ],
+  "splitter_version": "2.0-scene-edges",
+  "processing_fingerprint": "53769036d5effab35a307784dd905fa9186bb6f38f7900f924cb0f324b8ad447",
+  "status": "APPROVED",
+  "crops": [
+    {
+      "id": "he-367",
+      "raw_region": [
+        1,
+        0,
+        720,
+        540
+      ],
+      "scene_region": [
+        0,
+        0,
+        722,
+        541
+      ],
+      "needs_border_visual_check": false
+    },
+    {
+      "id": "he-424",
+      "raw_region": [
+        727,
+        0,
+        720,
+        540
+      ],
+      "scene_region": [
+        726,
+        0,
+        722,
+        541
+      ],
+      "needs_border_visual_check": false
+    },
+    {
+      "id": "he-557",
+      "raw_region": [
+        1,
+        545,
+        720,
+        540
+      ],
+      "scene_region": [
+        0,
+        545,
+        722,
+        541
+      ],
+      "needs_border_visual_check": false
+    },
+    {
+      "id": "he-372",
+      "raw_region": [
+        727,
+        545,
+        720,
+        540
+      ],
+      "scene_region": [
+        726,
+        545,
+        722,
+        541
+      ],
+      "needs_border_visual_check": false
+    }
+  ],
+  "tone": [
+    {
+      "id": "he-367",
+      "brightness": 57.0,
+      "contrast": 58.4,
+      "colour": 26.3,
+      "tone_status": "manual_tone_review",
+      "meaning_and_style": "see visual_checks"
+    },
+    {
+      "id": "he-424",
+      "brightness": 61.7,
+      "contrast": 49.1,
+      "colour": 33.7,
+      "tone_status": "within_extended_daylight_range",
+      "meaning_and_style": "see visual_checks"
+    },
+    {
+      "id": "he-557",
+      "brightness": 65.2,
+      "contrast": 50.0,
+      "colour": 28.2,
+      "tone_status": "within_extended_daylight_range",
+      "meaning_and_style": "see visual_checks"
+    },
+    {
+      "id": "he-372",
+      "brightness": 42.2,
+      "contrast": 53.2,
+      "colour": 12.2,
+      "tone_status": "manual_tone_review",
+      "meaning_and_style": "see visual_checks"
+    }
+  ],
+  "visual_checks": {
+    "first_reading_per_card": [
+      {
+        "id": "he-367",
+        "reading": "Лента из кассы → чек",
+        "meaning_match": "да",
+        "accepted": true,
+        "defect": ""
+      },
+      {
+        "id": "he-424",
+        "reading": "Карточка с портретом и машиной → водительские права",
+        "meaning_match": "да",
+        "accepted": true,
+        "defect": ""
+      },
+      {
+        "id": "he-557",
+        "reading": "Пальцы поднимают лист книги → страница",
+        "meaning_match": "да",
+        "accepted": true,
+        "defect": ""
+      },
+      {
+        "id": "he-372",
+        "reading": "Человек с напильником у тисков → рабочий",
+        "meaning_match": "да",
+        "accepted": true,
+        "defect": ""
+      }
+    ],
+    "style_against_reference": "Мягкая объёмная иллюстрация. Белый чек и тёмная спецодежда контрастны.",
+    "no_cross_panel_leaks": true,
+    "captions_and_hebrew_rtl": true,
+    "important_subjects_unclipped": true,
+    "size": [
+      1800,
+      1600
+    ]
+  },
+  "output_sha256": {
+    "crop-overlay.png": "8f933143f4ad289dc4d0e1ba623b0775952932e211f621d42ceb8920b65b5361",
+    "manifest.json": "0c3fe187686b8a31b5d1572b7fd1b625d11975c700d45a5ea273634c62cbfdd7",
+    "tone.tsv": "95812bde61b92269769047aff812ddd04814ec4a68f0d9c12bd260403af620ee",
+    "geometry.json": "80221fb8941cda898e1d1ca74d9662631fb402b032b1a0e1f66dfc8b866c3252",
+    "sheets/HEB-word-cards-52.png": "ac6f802ea2b85d30ca5afc4fab83828ce8114a74184dbb82c151d0aa4cc4952d",
+    "art/he-557.png": "373f8adfb0d964036d13495617e293f190b39b1cd5aeb41d1375c8ba4de4824c",
+    "art/he-424.png": "4c9a09de1a2d05722951710a22ca39d30fc5a16b126a31d586e6285ce1eafc18",
+    "art/he-367.png": "acb9adf99feaafe49010ab622c5dfd8bdde255f319f38b347562ff8573db6ec1",
+    "art/he-372.png": "dc470b7b7b23d264aeaa82695b6ed22b880fb105d35f49a4f8d58a55dfc8c9d1"
+  }
+}

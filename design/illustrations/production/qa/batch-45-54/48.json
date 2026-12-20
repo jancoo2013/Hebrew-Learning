@@ -1,0 +1,162 @@
+{
+  "sheet": 48,
+  "raw_sha256": "f3987f33ecddcdcd25644f8eeb494e4bbe498c826c6c4f85b4b4e979fe9f3a48",
+  "raw_dimensions": [
+    1448,
+    1086
+  ],
+  "splitter_version": "2.0-scene-edges",
+  "processing_fingerprint": "eb3cb75f013e8b77fed9bde0fb52bbede95583923e532a94399ee8fb81c8adf0",
+  "status": "REVIEW",
+  "crops": [
+    {
+      "id": "he-132",
+      "raw_region": [
+        3,
+        1,
+        716,
+        537
+      ],
+      "scene_region": [
+        0,
+        0,
+        723,
+        539
+      ],
+      "needs_border_visual_check": false
+    },
+    {
+      "id": "he-150",
+      "raw_region": [
+        729,
+        1,
+        716,
+        537
+      ],
+      "scene_region": [
+        727,
+        0,
+        721,
+        539
+      ],
+      "needs_border_visual_check": false
+    },
+    {
+      "id": "he-330",
+      "raw_region": [
+        1,
+        544,
+        720,
+        540
+      ],
+      "scene_region": [
+        0,
+        543,
+        723,
+        543
+      ],
+      "needs_border_visual_check": false
+    },
+    {
+      "id": "he-388",
+      "raw_region": [
+        727,
+        544,
+        720,
+        540
+      ],
+      "scene_region": [
+        727,
+        543,
+        721,
+        543
+      ],
+      "needs_border_visual_check": false
+    }
+  ],
+  "tone": [
+    {
+      "id": "he-132",
+      "brightness": 58.3,
+      "contrast": 48.9,
+      "colour": 18.4,
+      "tone_status": "manual_tone_review",
+      "meaning_and_style": "see visual_checks"
+    },
+    {
+      "id": "he-150",
+      "brightness": 54.0,
+      "contrast": 45.4,
+      "colour": 25.5,
+      "tone_status": "within_extended_daylight_range",
+      "meaning_and_style": "see visual_checks"
+    },
+    {
+      "id": "he-330",
+      "brightness": 58.3,
+      "contrast": 51.2,
+      "colour": 25.9,
+      "tone_status": "manual_tone_review",
+      "meaning_and_style": "see visual_checks"
+    },
+    {
+      "id": "he-388",
+      "brightness": 62.1,
+      "contrast": 53.9,
+      "colour": 13.3,
+      "tone_status": "manual_tone_review",
+      "meaning_and_style": "see visual_checks"
+    }
+  ],
+  "visual_checks": {
+    "first_reading_per_card": [
+      {
+        "id": "he-132",
+        "reading": "Манжета в руках медсестры → медсестра",
+        "meaning_match": "да",
+        "accepted": true,
+        "defect": ""
+      },
+      {
+        "id": "he-150",
+        "reading": "Гримаса и ладонь на спине → боль",
+        "meaning_match": "да",
+        "accepted": false,
+        "defect": "Свободная кисть обрезана снизу."
+      },
+      {
+        "id": "he-330",
+        "reading": "Женщина в постели с салфетками → больная",
+        "meaning_match": "да",
+        "accepted": true,
+        "defect": ""
+      },
+      {
+        "id": "he-388",
+        "reading": "Врач со стетоскопом → обследование",
+        "meaning_match": "да",
+        "accepted": true,
+        "defect": ""
+      }
+    ],
+    "style_against_reference": "Мягкая объёмная иллюстрация. Много светлых нейтральных поверхностей. Верх шапочки у края.",
+    "no_cross_panel_leaks": true,
+    "captions_and_hebrew_rtl": true,
+    "important_subjects_unclipped": false,
+    "size": [
+      1800,
+      1600
+    ]
+  },
+  "output_sha256": {
+    "crop-overlay.png": "1038f28ceab5a9fdcb7d70479a2a7399e161a67701115772662617acdb02cd1d",
+    "manifest.json": "6b847798feb24a5bdcb9f09fdad9eb704456ceb7f795bf1246c2f842cfbad1a0",
+    "tone.tsv": "d6f87287afbf0778a1e1a72a8c8fe9e03b8d887c76d6f69f1530ec286317198a",
+    "geometry.json": "9a640aa0803b34b5a986eb26c6549c339f449e428df18cd7285f62d143369f06",
+    "sheets/HEB-word-cards-48.png": "7b8c452eb2dc6461cc2cba2059569de97b6d56ce2b5df34bbf18c681ae0ed894",
+    "art/he-330.png": "284cfa99859adb7e70f4186eaffb7652f1d671e34adcdba31d6f90138917f2fb",
+    "art/he-388.png": "0b0d85ecefeb63ebe2a4a3dd4ee3a54e325be1b2da599a60a08b9fe24ade7706",
+    "art/he-150.png": "f82009a83d518025ef9fdd6aec6a0f57cc9c5708007a16a8add58a01c160d2bf",
+    "art/he-132.png": "533bca6b2e8603046e450b8afb757098ec8fa34dd5c6c0b1b86b6b710c6acb7c"
+  }
+}

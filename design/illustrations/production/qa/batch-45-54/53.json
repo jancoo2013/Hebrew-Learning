@@ -1,0 +1,162 @@
+{
+  "sheet": 53,
+  "raw_sha256": "fe03b41c5cc1cd758f276cadff8bf8e07c2e61af645c767bfe24a9f8ac6b70a9",
+  "raw_dimensions": [
+    1448,
+    1086
+  ],
+  "splitter_version": "2.0-scene-edges",
+  "processing_fingerprint": "dce7169982a5ac005179a902bd173e8739917d805d0c32e3e611d98745749550",
+  "status": "REVIEW",
+  "crops": [
+    {
+      "id": "he-416",
+      "raw_region": [
+        1,
+        0,
+        720,
+        540
+      ],
+      "scene_region": [
+        0,
+        0,
+        722,
+        540
+      ],
+      "needs_border_visual_check": false
+    },
+    {
+      "id": "he-417",
+      "raw_region": [
+        727,
+        0,
+        720,
+        540
+      ],
+      "scene_region": [
+        726,
+        0,
+        722,
+        540
+      ],
+      "needs_border_visual_check": false
+    },
+    {
+      "id": "he-418",
+      "raw_region": [
+        1,
+        545,
+        720,
+        540
+      ],
+      "scene_region": [
+        0,
+        544,
+        722,
+        542
+      ],
+      "needs_border_visual_check": false
+    },
+    {
+      "id": "he-414",
+      "raw_region": [
+        727,
+        545,
+        720,
+        540
+      ],
+      "scene_region": [
+        726,
+        544,
+        722,
+        542
+      ],
+      "needs_border_visual_check": false
+    }
+  ],
+  "tone": [
+    {
+      "id": "he-416",
+      "brightness": 46.3,
+      "contrast": 47.7,
+      "colour": 25.5,
+      "tone_status": "manual_tone_review",
+      "meaning_and_style": "see visual_checks"
+    },
+    {
+      "id": "he-417",
+      "brightness": 66.6,
+      "contrast": 54.0,
+      "colour": 25.9,
+      "tone_status": "manual_tone_review",
+      "meaning_and_style": "see visual_checks"
+    },
+    {
+      "id": "he-418",
+      "brightness": 51.7,
+      "contrast": 57.9,
+      "colour": 32.9,
+      "tone_status": "manual_tone_review",
+      "meaning_and_style": "see visual_checks"
+    },
+    {
+      "id": "he-414",
+      "brightness": 49.5,
+      "contrast": 44.1,
+      "colour": 26.3,
+      "tone_status": "within_extended_daylight_range",
+      "meaning_and_style": "see visual_checks"
+    }
+  ],
+  "visual_checks": {
+    "first_reading_per_card": [
+      {
+        "id": "he-416",
+        "reading": "Конверт в щели ящика → отправлять",
+        "meaning_match": "да",
+        "accepted": false,
+        "defect": "Правая часть ящика вне кадра."
+      },
+      {
+        "id": "he-417",
+        "reading": "Росчерк ручкой → подписывать",
+        "meaning_match": "да",
+        "accepted": true,
+        "defect": ""
+      },
+      {
+        "id": "he-418",
+        "reading": "Перо на поле анкеты → заполнять",
+        "meaning_match": "да",
+        "accepted": true,
+        "defect": ""
+      },
+      {
+        "id": "he-414",
+        "reading": "Две лампочки и светильник → замена с физической ошибкой",
+        "meaning_match": "частично",
+        "accepted": false,
+        "defect": "Цоколь новой лампочки направлен от патрона."
+      }
+    ],
+    "style_against_reference": "Мягкая объёмная иллюстрация. Светлая бумага контрастирует со столом.",
+    "no_cross_panel_leaks": true,
+    "captions_and_hebrew_rtl": true,
+    "important_subjects_unclipped": false,
+    "size": [
+      1800,
+      1600
+    ]
+  },
+  "output_sha256": {
+    "crop-overlay.png": "932b0628663ef252641385ad3b5dcc00ee3ca22708ed7c1a8a2d6162b34d360b",
+    "manifest.json": "11c662fd9beeb0fe4b13994a4c8363ac8e58e17983a6694e0b689e0f5d38f267",
+    "tone.tsv": "c0c9f3164262463b1361c9260b9b819c55eb1f54f767311b1f2316d64fd55c16",
+    "geometry.json": "b4460910a7ccedfcf2f7772b4287c9c47e40e256490673b015f47ed1310036ef",
+    "sheets/HEB-word-cards-53.png": "d2537ec1503f5d58e804233e19a94d59606094c3b134e14b4d8e4f4572c35313",
+    "art/he-416.png": "933a7dc0f089e16ffba49afd76debe6b9af74ca4bb0ef67487fab96948c57f26",
+    "art/he-418.png": "f0c8f8a678485ecd07269cb57737e8738b22d08033cd1327925a7db7ff274890",
+    "art/he-414.png": "ab84ced5289d4f26a78eb6ced60c0b37da4aa1501caa82096f0a2b1954e35366",
+    "art/he-417.png": "ff097657daaaba27249c79a9704a0c0879957b1e6f075072048b7fcb8f16091f"
+  }
+}
