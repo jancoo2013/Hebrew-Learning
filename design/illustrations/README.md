@@ -3,6 +3,8 @@
 Source: `ad36ff6b54fc251f8a5a043e5b41287aea6d70fb` (successful Android unit-test revision).
 This is an editorial inventory, not an application integration or release approval.
 
+Для новых листов открой [шаблон сборки и визуальные эталоны](card-sheet-template/README.md).
+
 ## Правило для следующих партий: карточки без иллюстрации
 
 Если значение слова нельзя понятно и однозначно показать одной сценой без подписи, выбираем текстовую карточку. Это относится, например, к «ещё», «только» и похожим словам, смысл которых раскрывается в контексте. Для них не заказываем иллюстрацию и не ставим заглушку.
@@ -19,7 +21,7 @@ This is an editorial inventory, not an application integration or release approv
 - The old heb_196.png is not the active apple mapping (heb_r8_apple.webp is). Navigation art and mockups are excluded.
 - 57 disjoint candidate reuse groups (141 words, 139 with missing images) are listed in inventory.json. They are proposals, not approved assignments. If all pass visual/semantic review, provision 588 new scenes (one new scene per group, plus all other missing words), rather than 670. Existing drink art may save one more if it passes review. Rejected groups revert to individual scenes. Additional duplicate searches are possible; this is not a proven globally minimal number.
 - 31 contextual targets require sense-specific scenes; do not treat equal unpointed Hebrew spelling as equal meaning.
-- Current approved learning-card design (2026-12-18): see [learning-card reference](../reference/learning-cards-approved/README.md) and [card-style.json](../card-style.json). Dark app interface, neutral light-gray learning cards, no niqqud or extra sentence panels, no separate root heading, highlight audited root letters inside words. Use clean expressive softly volumetric 2D artwork with breathing room, landscape 4:3 target and non-destructive fitting of existing art. Inventory counts and candidate semantic reuse assignments remain unchanged; no runtime artwork changes here.
+- Current approved learning-card design (2026-12-18): see [learning-card reference](../reference/learning-cards-approved/README.md) and [card-style.json](../card-style.json). Dark app interface, neutral light-gray learning cards, no niqqud or extra sentence panels, no separate root heading, highlight audited root letters inside words. Use clean expressive softly volumetric 2D artwork with breathing room, landscape 4:3 required for new illustrations and non-destructive fitting of existing art. Inventory counts and candidate semantic reuse assignments remain unchanged; no runtime artwork changes here.
 
 ## Category and difficulty workload
 
@@ -48,6 +50,6 @@ This is an editorial inventory, not an application integration or release approv
 ## Production rules
 
 1. Begin with band 1 (120 missing word mappings); next-band probes make a full band-1-only image set insufficient for a complete learning release. Prioritize shared scenes by earliest participating band. No automatic claim of full episode coverage.
-2. Review proposed shared scenes against every listed sense and family phrase. Abstract/grammatical concepts need situational illustration and may require separate visual treatment; image alone is not evidence of a grammatical meaning. Shared art is unsuitable as an isolated scored image-to-word prompt where it has several correct answers.
+2. Review proposed shared scenes against every listed sense and family phrase. Use a text-only card when there is no directly recognizable visual equivalent, including grammatical concepts that require sentence context. Shared art is unsuitable as an isolated scored image-to-word prompt where it has several correct answers.
 3. Record final asset path, approved word IDs and family coverage separately; do not overload CardReference (which also contains text). Validate all reachable learning presentations, including standalone variants and extensions. Reject blank, placeholder, unrelated, text-embedded or duplicate assets.
 4. Independent linguistic and visual approval remains open. Do not mark all artwork complete until every presentation has a semantically approved local asset.
