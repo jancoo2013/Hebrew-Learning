@@ -1,0 +1,21 @@
+{
+  "status": "partial",
+  "created_ids": [
+    "he-105",
+    "he-110",
+    "he-116",
+    "he-118",
+    "he-351",
+    "he-404"
+  ],
+  "saved_ids": [
+    "he-105",
+    "he-110",
+    "he-118",
+    "he-351",
+    "he-404"
+  ],
+  "pending_review": [
+    "he-116"
+  ]
+}
