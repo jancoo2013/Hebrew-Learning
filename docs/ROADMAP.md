@@ -125,7 +125,9 @@ At completion of a suitable lesson, offer a single optional action «Скопи�
 - No dependency on internal dialogues: external practice can be introduced earlier, with phrases or even suitable word lessons, when lesson context is sufficiently meaningful. Core learning and assessment remain fully functional without external AI.
 - No implementation, provider selection, payload schema or release commitment at this stage.
 
-## Future: thematic live AI conversation and learner-owned memory (owner direction, 2026-12-16)
+## Block 3 — Free conversation with AI via API
+
+**Proposed sequence, 2026-12-21.** After vocabulary practice (Block 1) and guided comic dialogues (Block 2), the learner speaks in their own words. An AI model accessed through an API generates replies in the app based on what the learner actually says. Begin with familiar topics and gradually open up to unrestricted conversation. The optional clipboard handoff is independent of Block 3.
 
 Deferred until after version 1.0. An optional in-app AI conversation mode (Gemini API is a candidate, not a final provider decision) is distinct from the already documented external clipboard handoff. Core learning must continue to work offline independently. In-app online processing, network permission, credentials/backend design, costs and privacy require a separate approved design; no changes to the version 1.0 offline contract.
 
