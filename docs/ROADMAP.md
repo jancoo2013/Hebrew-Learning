@@ -1,6 +1,6 @@
 # Hebrew Learning — Development roadmap
 
-Updated: 2026-12-18. Planning document only; not authorization to implement future stages. Preserve accepted task identifiers and existing vocabulary IDs. Sequence below is proposed and may be refined after device testing.
+Updated: 2026-12-21. Planning document only; not authorization to implement future stages. Preserve accepted task identifiers and existing vocabulary IDs. Sequence below is proposed and may be refined after device testing.
 
 ## Product principles
 - Fully autonomous Android learning application: no required internet, accounts, advertisements, analytics, remote servers or paid APIs. For version 1.0, optional external AI practice is initiated and performed by the user outside the application. Optional in-app online AI practice is a separate post-1.0 proposal, subject to explicit approval.
@@ -97,6 +97,24 @@ Planned follow-up to HEB-06H. Documentation only; implementation and build requi
 - Difficulty guides new-word selection, not a hard eligibility barrier. Keep weak and due words from every difficulty band eligible for review. Higher/lower difficulty is not a declaration of mastery or a certified ulpan level.
 - Acceptance: verify plus/minus boundary behavior; no immediate automatic reversal based solely on old evidence; upward and downward automatic changes after sufficient new evidence; shared value after assessment in Learning and after restart; retention of existing history; overdue/weak word review across bands; offline operation and no INTERNET permission. Test on Galaxy A55 in addition to unit tests.
 
+
+## Block 2 — Interactive comic
+
+**Planning decision, 2026-12-21.** Build short offline Hebrew dialogues around the grandfather and grandson story. Draw on words the learner already knows from Block 1. Keep this concept separate from external AI practice. Release timing remains open.
+
+Use stylized static 2D panels without embedded dialogue. The app overlays speech bubbles, Hebrew text flowing right to left and interactive controls. Reuse a panel for several turns by changing the active speaker, bubble and exercise. No video production is required.
+
+### Proposed scene sequence
+
+1. **Listen and reconstruct.** The grandfather’s bubble starts empty. Play his line using synthesized Hebrew speech. The learner taps shuffled word tiles in the order heard. Each tap adds a word to the bubble from right to left.
+2. **Read aloud.** Show the grandson’s written reply. The learner voices his part. Use offline speech recognition to compare the recognized words with the expected line. This checks the spoken text and does not establish phonetic accuracy.
+3. **Respond in context.** At a dialogue turn, let the learner choose a reply that makes sense in the scene. Offer plausible alternatives that require understanding the preceding exchange. Show the other character’s reaction and continue the story.
+
+Advance to the next panel after the assigned interaction. Vary the exercises across turns so each panel can serve the dialogue naturally.
+
+### Proposed first prototype
+
+Try one short scene using all three exercises across several turns. Verify that the learner can reconstruct the heard line, speak a reply and demonstrate understanding through a choice. Check that the same artwork supports multiple turns on a phone without obscuring the characters. Decide how to handle retries, unavailable voice input and acceptable wording variations before expanding production.
 
 ## Future: external AI conversation handoff (owner direction)
 At completion of a suitable lesson, offer a single optional action «Скопировать для диалога». The app constructs a self-contained machine-readable text payload in memory and copies it into the system clipboard. The learner manually pastes it into an AI assistant of their choice (including voice chat where supported). The assistant, not Hebrew Learning, conducts the conversation.
