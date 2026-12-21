@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "status": "already_generated_do_not_repeat_automatically",
+  "sheets": [
+    85,
+    86,
+    87
+  ],
+  "word_ids": [
+    "he-076",
+    "he-104",
+    "he-117",
+    "he-419",
+    "he-462",
+    "he-412",
+    "he-394",
+    "he-446",
+    "he-046",
+    "he-048",
+    "he-040",
+    "he-047"
+  ],
+  "accepted": 12,
+  "needs_review": 0,
+  "catalog": "../ready-word-cards-85-87.json",
+  "archive_sha256": "faa8f64ae0fea6714e7a904ff9a416435630863071ac8417a16a9d5ee634a88c"
+}

@@ -1,0 +1,162 @@
+{
+  "sheet": 87,
+  "raw_sha256": "bb4a0c5da4226291d72a556beb63e35ae2433bd7d8c782e3dab6408f8ab413d6",
+  "raw_dimensions": [
+    1448,
+    1086
+  ],
+  "splitter_version": "2.0-scene-edges",
+  "processing_fingerprint": "654ba83c34f7a5c4a8a60a6429387e983cc7ee44c8c65defe7c7c9691ab8a108",
+  "status": "APPROVED",
+  "crops": [
+    {
+      "id": "he-046",
+      "raw_region": [
+        2,
+        0,
+        716,
+        537
+      ],
+      "scene_region": [
+        0,
+        0,
+        720,
+        538
+      ],
+      "needs_border_visual_check": false
+    },
+    {
+      "id": "he-048",
+      "raw_region": [
+        730,
+        0,
+        716,
+        537
+      ],
+      "scene_region": [
+        728,
+        0,
+        720,
+        538
+      ],
+      "needs_border_visual_check": false
+    },
+    {
+      "id": "he-040",
+      "raw_region": [
+        0,
+        546,
+        720,
+        540
+      ],
+      "scene_region": [
+        0,
+        546,
+        720,
+        540
+      ],
+      "needs_border_visual_check": false
+    },
+    {
+      "id": "he-047",
+      "raw_region": [
+        728,
+        546,
+        720,
+        540
+      ],
+      "scene_region": [
+        728,
+        546,
+        720,
+        540
+      ],
+      "needs_border_visual_check": false
+    }
+  ],
+  "tone": [
+    {
+      "id": "he-046",
+      "brightness": 58.8,
+      "contrast": 39.9,
+      "colour": 26.7,
+      "tone_status": "within_extended_daylight_range",
+      "meaning_and_style": "not_assessed_by_script"
+    },
+    {
+      "id": "he-048",
+      "brightness": 55.6,
+      "contrast": 44.2,
+      "colour": 34.1,
+      "tone_status": "within_extended_daylight_range",
+      "meaning_and_style": "not_assessed_by_script"
+    },
+    {
+      "id": "he-040",
+      "brightness": 55.2,
+      "contrast": 43.9,
+      "colour": 26.3,
+      "tone_status": "within_extended_daylight_range",
+      "meaning_and_style": "not_assessed_by_script"
+    },
+    {
+      "id": "he-047",
+      "brightness": 62.9,
+      "contrast": 40.9,
+      "colour": 26.7,
+      "tone_status": "within_extended_daylight_range",
+      "meaning_and_style": "not_assessed_by_script"
+    }
+  ],
+  "visual_checks": {
+    "first_reading_per_card": [
+      {
+        "id": "he-046",
+        "literal_observation": "Котёнок сидит в прозрачной ёмкости",
+        "first_reading": "Внутри",
+        "meaning_matches": true,
+        "accepted": true,
+        "notes": "Стенки видны со всех сторон"
+      },
+      {
+        "id": "he-048",
+        "literal_observation": "Котёнок сидит под сиденьем табурета",
+        "first_reading": "Под табуретом",
+        "meaning_matches": true,
+        "accepted": true,
+        "notes": "Лапы стоят на ковре"
+      },
+      {
+        "id": "he-040",
+        "literal_observation": "Котёнок сидит посередине между двумя синими сапогами",
+        "first_reading": "Между сапогами",
+        "meaning_matches": true,
+        "accepted": true,
+        "notes": "Виден каждый сапог целиком"
+      },
+      {
+        "id": "he-047",
+        "literal_observation": "Котёнок в воздухе выше синей перекладины",
+        "first_reading": "Над барьером",
+        "meaning_matches": true,
+        "accepted": true,
+        "notes": "Между лапами и перекладиной заметный просвет"
+      }
+    ],
+    "style_against_reference": "Единый рыжий котёнок, тёплая светотень, синие акценты. Все четыре измерения в расширенных границах. Проверена горизонтальная граница на y=542.",
+    "no_cross_panel_leaks": true,
+    "captions_and_hebrew_rtl": true,
+    "important_subjects_unclipped": true
+  },
+  "output_sha256": {
+    "crop-overlay.png": "960383c908761cd2d9810dd96b74e8205ce0b06bf1f579ae72e1b6ab39121458",
+    "manifest.json": "45539945c000e1a566c65eec2a8e08858df77eb91660f35fd92f08d85a9a6edb",
+    "tone.tsv": "20383b627c0ac5b1598fa0a0e8b4837c5467e25d167f23338148feb1e53836ba",
+    "geometry.json": "527b9ec6ac86c7f89a01e97279d2ae21125dd099a3831b1d8d572ed6ddb96bfa",
+    "sheets/HEB-word-cards-87.png": "32a7ffc326bd10a3137c6659843dbe022bcc6fe9d173438ef46050a2b5a9483e",
+    "art/he-040.png": "65d785bae634cc337c490b148e607c2546c6c65980df847a514f12d032e2eccb",
+    "art/he-048.png": "3dfc803dcc4545298c0ae531a725a3c0e550e730c5cdf920d84dd7859bb77f58",
+    "art/he-047.png": "19013279c221ce0e65bb985dcc01055c6d8af1448291e7fb90c3fb175c61c135",
+    "art/he-046.png": "cdf5d40f9c0db3919f12b25f34ef20657a9ada8185d8c53a3b54d551dc4d16db"
+  }
+}

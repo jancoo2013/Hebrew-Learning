@@ -1,0 +1,162 @@
+{
+  "sheet": 86,
+  "raw_sha256": "06ea15ba37052c5bf530a5dd4c16039de6edbb10238b9af33da9005bf54fb5d3",
+  "raw_dimensions": [
+    1448,
+    1086
+  ],
+  "splitter_version": "2.0-scene-edges",
+  "processing_fingerprint": "a45922051c7eb344a36185d21df854a4567f181f6447e58f73b59a22686252bf",
+  "status": "APPROVED",
+  "crops": [
+    {
+      "id": "he-462",
+      "raw_region": [
+        1,
+        0,
+        720,
+        540
+      ],
+      "scene_region": [
+        0,
+        0,
+        722,
+        541
+      ],
+      "needs_border_visual_check": false
+    },
+    {
+      "id": "he-412",
+      "raw_region": [
+        727,
+        0,
+        720,
+        540
+      ],
+      "scene_region": [
+        726,
+        0,
+        722,
+        541
+      ],
+      "needs_border_visual_check": false
+    },
+    {
+      "id": "he-394",
+      "raw_region": [
+        1,
+        545,
+        720,
+        540
+      ],
+      "scene_region": [
+        0,
+        545,
+        722,
+        541
+      ],
+      "needs_border_visual_check": false
+    },
+    {
+      "id": "he-446",
+      "raw_region": [
+        727,
+        545,
+        720,
+        540
+      ],
+      "scene_region": [
+        726,
+        545,
+        722,
+        541
+      ],
+      "needs_border_visual_check": false
+    }
+  ],
+  "tone": [
+    {
+      "id": "he-462",
+      "brightness": 49.2,
+      "contrast": 45.2,
+      "colour": 33.3,
+      "tone_status": "within_extended_daylight_range",
+      "meaning_and_style": "not_assessed_by_script"
+    },
+    {
+      "id": "he-412",
+      "brightness": 43.3,
+      "contrast": 51.5,
+      "colour": 12.2,
+      "tone_status": "manual_tone_review",
+      "meaning_and_style": "not_assessed_by_script"
+    },
+    {
+      "id": "he-394",
+      "brightness": 56.0,
+      "contrast": 45.6,
+      "colour": 26.7,
+      "tone_status": "within_extended_daylight_range",
+      "meaning_and_style": "not_assessed_by_script"
+    },
+    {
+      "id": "he-446",
+      "brightness": 51.4,
+      "contrast": 44.8,
+      "colour": 43.1,
+      "tone_status": "within_extended_daylight_range",
+      "meaning_and_style": "not_assessed_by_script"
+    }
+  ],
+  "visual_checks": {
+    "first_reading_per_card": [
+      {
+        "id": "he-462",
+        "literal_observation": "Девочка с удивлением указывает на маленькую божью коровку",
+        "first_reading": "Заметила жука",
+        "meaning_matches": true,
+        "accepted": true,
+        "notes": "Направление взгляда и выражение лица подсказывают момент обнаружения"
+      },
+      {
+        "id": "he-412",
+        "literal_observation": "Сотрудница аэропорта указывает на перечёркнутый самолёт, пассажир схватился за голову",
+        "first_reading": "Отменили рейс",
+        "meaning_matches": true,
+        "accepted": true,
+        "notes": "Грозовое небо и реакция пассажира поясняют знак"
+      },
+      {
+        "id": "he-394",
+        "literal_observation": "Игрушка на пружине выскочила из коробки, ребёнок отпрянул",
+        "first_reading": "Неожиданно выскочила игрушка",
+        "meaning_matches": true,
+        "accepted": true,
+        "notes": "Момент внезапности виден в позе и мимике"
+      },
+      {
+        "id": "he-446",
+        "literal_observation": "Рука подносит красную звезду к углублению такой же формы",
+        "first_reading": "Звезда подходит",
+        "meaning_matches": true,
+        "accepted": true,
+        "notes": "Две другие формы для контраста"
+      }
+    ],
+    "style_against_reference": "Естественные оттенки кожи, ясные силуэты. Сцена в аэропорту темнее и холоднее из-за грозы. Красная диагональ отчётливо выделяется на фоне серого неба.",
+    "no_cross_panel_leaks": true,
+    "captions_and_hebrew_rtl": true,
+    "important_subjects_unclipped": true
+  },
+  "output_sha256": {
+    "crop-overlay.png": "6aead36dadb7ae21587c0074c783b8a7fa598efb8a62f6a820187337715bd2a5",
+    "manifest.json": "32c96b26ea410f5a2829d63b234dc64b201891c5edbe884c624d7360d9039966",
+    "tone.tsv": "299f293d4fdf47d2bc7dcc5a27540a9801e73338441c6f37c0f69f9e2c0dc06e",
+    "geometry.json": "19094fd62689a5d23a0155935ddeccb07e3c4c4477834b9ef521cebd2236e73e",
+    "sheets/HEB-word-cards-86.png": "d9cbaa45e88bd3e52da77c0675891dce9349156dd3e28795b66a3e5180cf5413",
+    "art/he-462.png": "1fe1c6aa0c00222b065a37c6ca8a3cde52f47ac6a6a78ce220d25d8ff4ee563d",
+    "art/he-394.png": "f753a7044be083eaf375c868d041f31423e9f022a9cf8ed9253aa309ba62a8d5",
+    "art/he-446.png": "ed92efd5c55aa6881cd21d5672e084e846814773a025f911ed356075832cfb5c",
+    "art/he-412.png": "36ee28f72d1b1b5c413cacaef5ca09d79d03b1dd1d1d7e01fa68c01d39f4e604"
+  }
+}
