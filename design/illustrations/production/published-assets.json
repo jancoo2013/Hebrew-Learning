@@ -726,6 +726,7 @@
   "review_folder": "review-needed/",
   "audit": "qa01/clarity-audit.json",
   "excluded_from_standalone_cards": {
+    "he-074": "he-073",
     "he-240": "he-075",
     "he-405": "he-630",
     "he-430": "he-099",
@@ -738,7 +739,7 @@
     "he-488": "he-659",
     "he-495": "he-442",
     "he-508": "he-049",
-    "he-509": "he-074",
+    "he-509": "he-073",
     "he-513": "he-515",
     "he-531": "he-089",
     "he-532": "he-068",

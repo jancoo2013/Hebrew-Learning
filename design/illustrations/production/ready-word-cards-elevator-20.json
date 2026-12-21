@@ -1,0 +1,497 @@
+{
+  "schema_version": 1,
+  "source_commit": "edfb3b4f08d843e84e76163ff88f97980c7d8fc4",
+  "new_files": 19,
+  "reused_assets": 1,
+  "captioned_cards": 20,
+  "entries": [
+    {
+      "id": "he-331",
+      "category": "city_work_services",
+      "he": "מעלית",
+      "pronunciation_ru": "маали́т",
+      "ru": "лифт",
+      "asset": "assets/word-cards/elevator-he-331.webp",
+      "git_blob": "5780ed300bd466bdabb474ec6afeae1c2e6479ed",
+      "sha256": "348dce596b3e81bdcb8122b52c61400eb7be066fcd49dac64ba8c03673ef0b6d",
+      "dimensions": [
+        716,
+        537
+      ],
+      "card_type": "illustrated",
+      "example": {
+        "he": "איפה המעלית?",
+        "ru": "Где лифт?"
+      },
+      "captioned": {
+        "file": "captioned/word-cards/elevator-he-331.webp",
+        "git_blob": "be2b10b03e41b4e82114101c2cc1232316e3d591",
+        "sha256": "3d27caa23a16f3203f64b5d79f8f0bb1f24b1a5cc14b33e2d3ea0a2bb4e128f3"
+      }
+    },
+    {
+      "id": "he-340",
+      "category": "city_work_services",
+      "he": "רמזור",
+      "pronunciation_ru": "рамзо́р",
+      "ru": "светофор",
+      "asset": "assets/word-cards/traffic-light-he-340.webp",
+      "git_blob": "ff720e4449a26f239de4668ad35759d501b429b7",
+      "sha256": "f577a95cd1d0c261953de87b303263eeb7f4413c11742131acfa8eb99c7684c9",
+      "dimensions": [
+        716,
+        537
+      ],
+      "card_type": "illustrated",
+      "example": {
+        "he": "רמזור אדום",
+        "ru": "Красный сигнал светофора"
+      },
+      "captioned": {
+        "file": "captioned/word-cards/traffic-light-he-340.webp",
+        "git_blob": "79d06d084cdeaddd50f1fde0454580199ae3326e",
+        "sha256": "9f5007d3d66b6154c890b057fb33c9d4e2af0ca3b768c1669407b2b7c7bc0ff3"
+      }
+    },
+    {
+      "id": "he-043",
+      "category": "relations",
+      "he": "מול",
+      "pronunciation_ru": "муль",
+      "ru": "напротив",
+      "asset": "assets/word-cards/opposite-he-043.webp",
+      "git_blob": "d7510f3bb8f80776a8ad3f6ee5377193b33cf318",
+      "sha256": "a1c4f21b354914afdc55885f74361b772c273370eb25e503e1ce498be300fc28",
+      "dimensions": [
+        716,
+        537
+      ],
+      "card_type": "illustrated",
+      "example": {
+        "he": "זה מול זה",
+        "ru": "Друг напротив друга"
+      },
+      "captioned": {
+        "file": "captioned/word-cards/opposite-he-043.webp",
+        "git_blob": "b41fbbfcbc03f62a54a90a8c65e8f517ed1789c2",
+        "sha256": "e44cc91d48785d08c9612b77744380793499e4225556cf11418d438e727785ad"
+      }
+    },
+    {
+      "id": "he-123",
+      "category": "people_health",
+      "he": "אדם",
+      "pronunciation_ru": "ада́м",
+      "ru": "человек",
+      "asset": "assets/word-cards/person-he-123.webp",
+      "git_blob": "a431a62fff070ba0e4644cc56550b9442692c1f3",
+      "sha256": "d3cd53dacee4eeedc4eb3e6f486ed856667616c02d4676e4c51bd031550d7ea5",
+      "dimensions": [
+        716,
+        537
+      ],
+      "card_type": "illustrated",
+      "example": {
+        "he": "אדם אחד",
+        "ru": "Один человек"
+      },
+      "captioned": {
+        "file": "captioned/word-cards/person-he-123.webp",
+        "git_blob": "b3d5047dea3c5910e99ef6b4bd56e4bf9acb8dd0",
+        "sha256": "be57fafbee02db1365538bb4ed9ee1babe17064cc0930f466e43d14efea4b257"
+      }
+    },
+    {
+      "id": "he-230",
+      "category": "city_work_services",
+      "he": "מחיר",
+      "pronunciation_ru": "мэхи́р",
+      "ru": "цена",
+      "asset": "assets/word-cards/price-he-230.webp",
+      "git_blob": "e4bfeed70aa2ed05714fff24dba1d53a0fd17938",
+      "sha256": "310ccca3ab33e849d064c4e85eaaadbea7ef5c0f19e0abc0d68a25eed82446d1",
+      "dimensions": [
+        716,
+        537
+      ],
+      "card_type": "illustrated",
+      "example": {
+        "he": "מה המחיר?",
+        "ru": "Какая цена?"
+      },
+      "captioned": {
+        "file": "captioned/word-cards/price-he-230.webp",
+        "git_blob": "740da2d72b054425d63d00dd847b1a8853a53250",
+        "sha256": "abc032fe49d277c76a8e91eab08bb05ba6e7d512db1b0b13e9d36a6241c0f106"
+      }
+    },
+    {
+      "id": "he-231",
+      "category": "city_work_services",
+      "he": "חשבון",
+      "pronunciation_ru": "хэшбо́н",
+      "ru": "счёт",
+      "asset": "assets/word-cards/bill-he-231.webp",
+      "git_blob": "214591930262c30870b5602d06f236c80795890a",
+      "sha256": "63816d92890babff187b4496b666865bf955c020009150ace760c869cf86a403",
+      "dimensions": [
+        716,
+        537
+      ],
+      "card_type": "illustrated",
+      "example": {
+        "he": "אפשר חשבון בבקשה?",
+        "ru": "Можно счёт, пожалуйста?"
+      },
+      "captioned": {
+        "file": "captioned/word-cards/bill-he-231.webp",
+        "git_blob": "54aa420fc9da5ab1d206ce67e348e118c48c3d9a",
+        "sha256": "0efbbaf75a74914feceb5adc95be4cdafbe7cd14b9a31881fb936d645971b115"
+      }
+    },
+    {
+      "id": "he-284",
+      "category": "qualities_states",
+      "he": "יקר",
+      "pronunciation_ru": "яка́р",
+      "ru": "дорогой",
+      "asset": "assets/word-cards/expensive-he-284.webp",
+      "git_blob": "defa9c3e901cc4ae56cad27e0863b7eceab53c83",
+      "sha256": "2ffde256fa7e7abaad91270da722318b10546bc66d70672898caa34babb8f14b",
+      "dimensions": [
+        716,
+        537
+      ],
+      "card_type": "illustrated",
+      "example": {
+        "he": "שעון יקר",
+        "ru": "Дорогие часы"
+      },
+      "captioned": {
+        "file": "captioned/word-cards/expensive-he-284.webp",
+        "git_blob": "9495ff9683806e5a6a5a9faef96e59ef90e5120f",
+        "sha256": "4935b3c78c08eaca16cf7b5c38e7aa3daf981578eb8b1bcb0135ac336c660836"
+      }
+    },
+    {
+      "id": "he-285",
+      "category": "qualities_states",
+      "he": "זול",
+      "pronunciation_ru": "золь",
+      "ru": "дешёвый",
+      "asset": "assets/word-cards/cheap-he-285.webp",
+      "git_blob": "817939ea1a496a2083bdec9b8695b9ed144168c0",
+      "sha256": "f666515e84c16b570a606f6cc72b7b3a747b723c70169e20f0355f68b336485c",
+      "dimensions": [
+        716,
+        537
+      ],
+      "card_type": "illustrated",
+      "example": {
+        "he": "שעון זול",
+        "ru": "Дешёвые часы"
+      },
+      "captioned": {
+        "file": "captioned/word-cards/cheap-he-285.webp",
+        "git_blob": "9a49efb448150ee4d83ecc7e86fa66002d26eaf6",
+        "sha256": "8f877b4095e5841ba29433963543056bce40dc445875196f8bc0603aa77ff2ae"
+      }
+    },
+    {
+      "id": "he-213",
+      "category": "city_work_services",
+      "he": "מדינה",
+      "pronunciation_ru": "мэдина́",
+      "ru": "страна; государство",
+      "asset": "assets/word-cards/country-he-213.webp",
+      "git_blob": "183b3ad81d6b65f0760aa2afb1da44fb96b1c0ed",
+      "sha256": "7664c36b86dcac32ea1e47fb00fded3b6cc00af5677b0c2560f2e7bfb4529eb7",
+      "dimensions": [
+        716,
+        537
+      ],
+      "card_type": "illustrated",
+      "example": {
+        "he": "איטליה היא מדינה באירופה",
+        "ru": "Италия — страна в Европе"
+      },
+      "captioned": {
+        "file": "captioned/word-cards/country-he-213.webp",
+        "git_blob": "65eb2fa6533baa03d48a43c1dd5e932749527132",
+        "sha256": "8928b81e688a72ec31d1961b749ce15933d3b8af49e614cb79ffd10e12e9a1b9"
+      }
+    },
+    {
+      "id": "he-239",
+      "category": "city_work_services",
+      "he": "כתובת",
+      "pronunciation_ru": "кто́вет",
+      "ru": "адрес",
+      "asset": "assets/word-cards/address-he-239.webp",
+      "git_blob": "035dec6e18b6c42809c9b3e9c2fba1bc76daf366",
+      "sha256": "7af9320d62539f6eac0ad560a40cb8b7fb96241f1ff80dbf78a8457dd2daa3fe",
+      "dimensions": [
+        716,
+        537
+      ],
+      "card_type": "illustrated",
+      "example": {
+        "he": "מה הכתובת?",
+        "ru": "Какой адрес?"
+      },
+      "captioned": {
+        "file": "captioned/word-cards/address-he-239.webp",
+        "git_blob": "96913773fa7839e754db6737ab869b96a4204791",
+        "sha256": "0e71bf95e2ea835869875b5a67fa3ebf39cb44ba301f0fd132bb2707b49b9cdf"
+      }
+    },
+    {
+      "id": "he-260",
+      "category": "time_numbers",
+      "he": "חודש",
+      "pronunciation_ru": "хо́дэш",
+      "ru": "месяц",
+      "asset": "assets/word-cards/month-he-260.webp",
+      "git_blob": "2d7b1c4cbd1cb77adfe1c9507110bdee9a63d071",
+      "sha256": "f763dc0deeb972d4bf62f07059ba4cbbf250b0962025c89e6efd895f3aeddb02",
+      "dimensions": [
+        716,
+        537
+      ],
+      "card_type": "illustrated",
+      "example": {
+        "he": "חודש אחד",
+        "ru": "Один месяц"
+      },
+      "captioned": {
+        "file": "captioned/word-cards/month-he-260.webp",
+        "git_blob": "a572a64b542412e82a5ee30feed3dd9f8f5841e0",
+        "sha256": "6ae7cb98653305b01103c1e0089583ced0d7325b05cfde9818f8cfbaf98d5df7"
+      }
+    },
+    {
+      "id": "he-341",
+      "category": "time_numbers",
+      "he": "שנייה",
+      "pronunciation_ru": "шния́",
+      "ru": "секунда",
+      "asset": "assets/word-cards/second-he-341.webp",
+      "git_blob": "66af23d990d70a2ab26a42e4e870c083ad9525e1",
+      "sha256": "99d879bd27dbc03e75fddab622dd90d3b10936239924c45b3bac06a06c21d1c5",
+      "dimensions": [
+        716,
+        537
+      ],
+      "card_type": "illustrated",
+      "example": {
+        "he": "שנייה אחת",
+        "ru": "Одна секунда"
+      },
+      "captioned": {
+        "file": "captioned/word-cards/second-he-341.webp",
+        "git_blob": "f1f89d996dd3b4c6ad0f6cfed090e8e29a18c24a",
+        "sha256": "57afa3ff2bb25183adcb1a0d559075f7ad8796ccae4353653569f11e249d8c4e"
+      }
+    },
+    {
+      "id": "he-323",
+      "category": "people_health",
+      "he": "דוד",
+      "pronunciation_ru": "дод",
+      "ru": "дядя",
+      "asset": "assets/word-cards/uncle-he-323.webp",
+      "git_blob": "8cd832472bd34dc2bdab6b1aac77a43190127408",
+      "sha256": "cc134bc4b186aca0151f40d93341c74514d47c05625f1dff4cf784865e17f65c",
+      "dimensions": [
+        716,
+        537
+      ],
+      "card_type": "illustrated",
+      "example": {
+        "he": "הדוד שלי הוא אח של אמא",
+        "ru": "Мой дядя — брат мамы"
+      },
+      "captioned": {
+        "file": "captioned/word-cards/uncle-he-323.webp",
+        "git_blob": "c51961f232d884b088340dbb4a2bc0127cde475d",
+        "sha256": "5b6c333c66b5069443a332ea01456e2ea427eb72feff5ec88e7959e076849325"
+      }
+    },
+    {
+      "id": "he-324",
+      "category": "people_health",
+      "he": "דודה",
+      "pronunciation_ru": "дода́",
+      "ru": "тётя",
+      "asset": "assets/word-cards/aunt-he-324.webp",
+      "git_blob": "ccecf14dd8498940b17ce47b7c36852365986914",
+      "sha256": "0b5c28a4baa745be6d7365c1def6f85b1170d89ffe917332a58981df644561b9",
+      "dimensions": [
+        716,
+        537
+      ],
+      "card_type": "illustrated",
+      "example": {
+        "he": "הדודה שלי היא אחות של אמא",
+        "ru": "Моя тётя — сестра мамы"
+      },
+      "captioned": {
+        "file": "captioned/word-cards/aunt-he-324.webp",
+        "git_blob": "b2b76359536605b31bca0add55531f4312050703",
+        "sha256": "a57d1d80ed33cd553e7ba97bfbaa17b8c66948c5cf7f2e9702b0b64e4b6a7e6b"
+      }
+    },
+    {
+      "id": "he-370",
+      "category": "city_work_services",
+      "he": "משכורת",
+      "pronunciation_ru": "маско́рет",
+      "ru": "зарплата",
+      "asset": "assets/word-cards/salary-he-370.webp",
+      "git_blob": "3c633a550600b7a1be737cc8d15a81cf38c77c4f",
+      "sha256": "ae5e1e7e0588878b1de5b451f6450d0b21bf7719ab2cae92e9ef813906faac12",
+      "dimensions": [
+        716,
+        537
+      ],
+      "card_type": "illustrated",
+      "example": {
+        "he": "קיבלתי משכורת",
+        "ru": "Я получил зарплату"
+      },
+      "captioned": {
+        "file": "captioned/word-cards/salary-he-370.webp",
+        "git_blob": "602b4bf206632870901bfa0d39a91b66a0f90daa",
+        "sha256": "117621257bf51fa2bc92a7a4e4b87bf0630da828e2f7ec1c3172a9f2a5b2f321"
+      }
+    },
+    {
+      "id": "he-374",
+      "category": "city_work_services",
+      "he": "משמרת",
+      "pronunciation_ru": "мишме́рет",
+      "ru": "смена на работе",
+      "asset": "assets/word-cards/shift-he-374.webp",
+      "git_blob": "79193b79c08705794991cf66670d628f885af436",
+      "sha256": "f8d8bd3dead57a58d491f8ab02baac7043a04801a98be7ebbc5d94eda719c95f",
+      "dimensions": [
+        716,
+        537
+      ],
+      "card_type": "illustrated",
+      "example": {
+        "he": "משמרת ערב",
+        "ru": "Вечерняя смена"
+      },
+      "captioned": {
+        "file": "captioned/word-cards/shift-he-374.webp",
+        "git_blob": "ff43f80753956f28c5956fc5d42192377bfe57f0",
+        "sha256": "9b245468fc65c5faa1463b6869a90165d3a82b7289e34b996cb4ea580944106e"
+      }
+    },
+    {
+      "id": "he-344",
+      "category": "time_numbers",
+      "he": "מאה",
+      "pronunciation_ru": "меа́",
+      "ru": "сто",
+      "asset": "assets/word-cards/hundred-he-344.webp",
+      "git_blob": "0d78b9877639b8e6e22daab66ad3e0119bcb1cb2",
+      "sha256": "5b515c8495dfe89b580fa3105b2503bb964525dafae25c0227f6bb2ee5c67bf1",
+      "dimensions": [
+        716,
+        537
+      ],
+      "card_type": "illustrated",
+      "example": {
+        "he": "מאה שקלים",
+        "ru": "Сто шекелей"
+      },
+      "captioned": {
+        "file": "captioned/word-cards/hundred-he-344.webp",
+        "git_blob": "9c090227fbf21edfa5b67215cf194066d7bbde0d",
+        "sha256": "18a85e3dbeab7c8cdf9227e14e403af2d7c6ab44568e754086f61e301e1aaa57"
+      }
+    },
+    {
+      "id": "he-345",
+      "category": "time_numbers",
+      "he": "אלף",
+      "pronunciation_ru": "э́леф",
+      "ru": "тысяча",
+      "asset": "assets/word-cards/thousand-he-345.webp",
+      "git_blob": "67444a46291ea500b7fbedb1d597bf22bc13fb77",
+      "sha256": "f833a04b6b538ca41da2395444ba057f759133313f39d26106523136c5998ad5",
+      "dimensions": [
+        716,
+        537
+      ],
+      "card_type": "illustrated",
+      "example": {
+        "he": "אלף שקלים",
+        "ru": "Тысяча шекелей"
+      },
+      "captioned": {
+        "file": "captioned/word-cards/thousand-he-345.webp",
+        "git_blob": "529b5d0b2a753a135ed464ab12aa1f3677b8ef87",
+        "sha256": "d416b43c8fa863c20d283439631768d497dca5d7ae6e05ccab69ee2e96d3eadd"
+      }
+    },
+    {
+      "id": "he-369",
+      "category": "city_work_services",
+      "he": "הנחה",
+      "pronunciation_ru": "hанаха́",
+      "ru": "скидка",
+      "asset": "assets/word-cards/discount-he-369.webp",
+      "git_blob": "a8187a734b5ab0a97f237836674d4241a317dba0",
+      "sha256": "44203d280fb338f01bce6279a26275d6f03d0ce58893c47c132abcfe44c97ccc",
+      "dimensions": [
+        716,
+        537
+      ],
+      "card_type": "illustrated",
+      "example": {
+        "he": "הנחה של שלושים אחוז",
+        "ru": "Скидка тридцать процентов"
+      },
+      "captioned": {
+        "file": "captioned/word-cards/discount-he-369.webp",
+        "git_blob": "bba4cd2879625d0a355ffdbfc52095a15065079f",
+        "sha256": "e79dd5321ad5369654f086739239981a6cb5b3aaf416b207cf5342c2bc11ac9c"
+      }
+    },
+    {
+      "id": "he-073",
+      "category": "verbs_basic",
+      "he": "לדבר",
+      "pronunciation_ru": "лэдабэ́р",
+      "ru": "говорить",
+      "asset": "assets/art_he_073.webp",
+      "git_blob": "46ea7c4f06c21f429ad4269c52295b441b6dc3cc",
+      "sha256": "f5f7038177739c1108850beb4387a544ad75508eb1ce14567d69ef13a8b7944d",
+      "dimensions": [
+        768,
+        576
+      ],
+      "card_type": "illustrated",
+      "example": {
+        "he": "לדבר עברית / להגיד תודה",
+        "ru": "Говорить на иврите / сказать спасибо"
+      },
+      "related_words": [
+        {
+          "id": "he-074",
+          "he": "להגיד",
+          "ru": "сказать",
+          "pronunciation_ru": "леhаги́д"
+        }
+      ],
+      "captioned": {
+        "file": "captioned/word-cards/speak-and-say-he-073.webp",
+        "git_blob": "710e246c8c6d7faab832d58db52cb7328290132a",
+        "sha256": "95110fe1669f74f6efd39255e567694b928b10c1b1ee331c36d5fd3f2579ff7e"
+      }
+    }
+  ]
+}
