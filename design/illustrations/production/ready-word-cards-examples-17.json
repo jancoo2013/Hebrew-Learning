@@ -1,0 +1,441 @@
+{
+  "schema_version": 1,
+  "source_commit": "e19f54d53026309f988e0f9e5e60a2c94551215d",
+  "new_files": 17,
+  "accepted": 17,
+  "duplicates_skipped": 0,
+  "entries": [
+    {
+      "id": "he-269",
+      "category": "time_numbers",
+      "he": "מאוחר",
+      "pronunciation_ru": "мэуха́р",
+      "ru": "поздно; поздний",
+      "asset": "assets/word-cards/late-he-269.webp",
+      "git_blob": "66717c90a3cf80f5c724b89aff86d3b5c6b170c8",
+      "sha256": "5977ccfa17b97ded73344e3bec097dbd622a935c181031e385541b78fd59b5bb",
+      "dimensions": [
+        712,
+        534
+      ],
+      "card_type": "illustrated",
+      "accepted": true,
+      "example": {
+        "he": "כבר מאוחר",
+        "ru": "Уже поздно"
+      },
+      "related_words": [
+        {
+          "he": "לְאַחֵר",
+          "ru": "опоздать",
+          "pronunciation_ru": "леахэ́р"
+        }
+      ],
+      "captioned": {
+        "file": "captioned/word-cards/late-he-269.webp",
+        "git_blob": "05c3077e7d118cee08026a5c4cc00f8f60987689",
+        "sha256": "742558ec1b875104c1cff09aa41042beb759e2d5c8ddc2ff2ccd064e20998d23"
+      }
+    },
+    {
+      "id": "he-283",
+      "category": "qualities_states",
+      "he": "יפה",
+      "pronunciation_ru": "яфэ́",
+      "ru": "красивый",
+      "asset": "assets/word-cards/beautiful-he-283.webp",
+      "git_blob": "a1de3080105d752dd1a72df9f2ae59463a9281aa",
+      "sha256": "3f071e0c60cc4487722487b5196018374e3a524d65275fd0ba82ca4d61b59cc1",
+      "dimensions": [
+        712,
+        534
+      ],
+      "card_type": "illustrated",
+      "accepted": true,
+      "example": {
+        "he": "זר פרחים יפה",
+        "ru": "Красивый букет цветов"
+      },
+      "captioned": {
+        "file": "captioned/word-cards/beautiful-he-283.webp",
+        "git_blob": "92fcf787823704dab95b12c29338aab4df64dcb7",
+        "sha256": "af8d09ff40ee7587d71e46771a297c7c37dda93e4077354fdd1efc48c126b1eb"
+      }
+    },
+    {
+      "id": "he-408",
+      "category": "verbs_basic",
+      "he": "להסכים",
+      "pronunciation_ru": "леhаски́м",
+      "ru": "соглашаться",
+      "asset": "assets/word-cards/agree-he-408.webp",
+      "git_blob": "436ccbdaca6a753f995732f093074b7fb8692fad",
+      "sha256": "222ab9259a9c4f0d9e38368869bbdd24f72c50bdfca32fc79a0e20aabb474ea7",
+      "dimensions": [
+        712,
+        534
+      ],
+      "card_type": "illustrated",
+      "accepted": true,
+      "example": {
+        "he": "להסכים להצעה",
+        "ru": "Согласиться с предложением"
+      },
+      "captioned": {
+        "file": "captioned/word-cards/agree-he-408.webp",
+        "git_blob": "c6da4c6a26927c74cce2bf975ec72a529adff075",
+        "sha256": "93f98680416fd247d128b7db552ea1fda9ad286d0bcc8381f8ead69d819108f6"
+      }
+    },
+    {
+      "id": "he-668",
+      "category": "city_work_services",
+      "he": "אובדן",
+      "pronunciation_ru": "овда́н",
+      "ru": "потеря; утрата",
+      "asset": "assets/word-cards/loss-he-668.webp",
+      "git_blob": "b65a08c9d30e83eece1b7e2bcfe09e41d6065252",
+      "sha256": "6815615e4c8978df1532c86b001b385542a2405f13ab3f8dd773e6cb7eb41387",
+      "dimensions": [
+        712,
+        534
+      ],
+      "card_type": "illustrated",
+      "accepted": true,
+      "example": {
+        "he": "אובדן של אדם קרוב",
+        "ru": "Потеря близкого человека"
+      },
+      "captioned": {
+        "file": "captioned/word-cards/loss-he-668.webp",
+        "git_blob": "f65c14817b80901ea7ba13f39be715c3d6d5dd96",
+        "sha256": "91fadffbf51e67b61a6774eeb7db9a7f7d018ef6492289cd2e171eabbf9001fd"
+      }
+    },
+    {
+      "id": "he-481",
+      "category": "city_work_services",
+      "he": "התפתחות",
+      "pronunciation_ru": "hитпатху́т",
+      "ru": "развитие",
+      "asset": "assets/word-cards/development-he-481.webp",
+      "git_blob": "8c11897b6e5aa057972df2ee00643e68cd497b06",
+      "sha256": "7b7529a31e3eeee93d03a24414f39e49a166ef272541c81d9a7b58289689f87a",
+      "dimensions": [
+        712,
+        534
+      ],
+      "card_type": "illustrated",
+      "accepted": true,
+      "example": {
+        "he": "התפתחות הטלפון",
+        "ru": "Развитие телефона"
+      },
+      "captioned": {
+        "file": "captioned/word-cards/development-he-481.webp",
+        "git_blob": "48b1b82debc42ec2418d3e1fdff2b8e2b04bfa2b",
+        "sha256": "ab86c517f39654cb9003f83dcaaca8c6311e303019d6dca0a443dc5a7caee0c1"
+      }
+    },
+    {
+      "id": "he-455",
+      "category": "verbs_basic",
+      "he": "להשתפר",
+      "pronunciation_ru": "леhиштапе́р",
+      "ru": "улучшаться",
+      "asset": "assets/word-cards/improve-he-455.webp",
+      "git_blob": "33f711603051a51395475bbca75bd55bdcf3232f",
+      "sha256": "dc02f255dc942ad21980c80458b26e8c2919f358b3a78813c6b9cdbe4d5a463c",
+      "dimensions": [
+        712,
+        534
+      ],
+      "card_type": "illustrated",
+      "accepted": true,
+      "example": {
+        "he": "להשתפר בציור",
+        "ru": "Рисовать всё лучше"
+      },
+      "captioned": {
+        "file": "captioned/word-cards/improve-he-455.webp",
+        "git_blob": "4cbcd442c676ae19cdb0818886e2c616b9b32fb3",
+        "sha256": "3e73a359debcc39f2f336c3ef2ac72a1fa2c1cfa73ea56b033db8b0734b74627"
+      }
+    },
+    {
+      "id": "he-440",
+      "category": "city_work_services",
+      "he": "פתרון",
+      "pronunciation_ru": "питро́н",
+      "ru": "решение проблемы",
+      "asset": "assets/word-cards/solution-he-440.webp",
+      "git_blob": "bf90de195b7158c3eeaae79efea7c8d047afe399",
+      "sha256": "b247d0a72a6940f29d32f0c865bc11c17be328e9242e7611374b1825c5113250",
+      "dimensions": [
+        712,
+        534
+      ],
+      "card_type": "illustrated",
+      "accepted": true,
+      "example": {
+        "he": "פתרון לבעיה",
+        "ru": "Решение проблемы"
+      },
+      "captioned": {
+        "file": "captioned/word-cards/solution-he-440.webp",
+        "git_blob": "88590a9a423162c5fffd7a442b0685d292a499ef",
+        "sha256": "bc8f621be9280c87e36d4e83c1ac669b79545063dfd2b2b2c575094d0d6216b7"
+      }
+    },
+    {
+      "id": "he-500",
+      "category": "qualities_states",
+      "he": "מדויק",
+      "pronunciation_ru": "медуя́к",
+      "ru": "точный",
+      "asset": "assets/word-cards/accurate-he-500.webp",
+      "git_blob": "45f28d4714cfa07a6356a2f895c3a6293ac53799",
+      "sha256": "c335ba64e6c2bbdf9ffd90f0cc5c90ef394cb976021148e8d6dc7338c046cb9c",
+      "dimensions": [
+        712,
+        534
+      ],
+      "card_type": "illustrated",
+      "accepted": true,
+      "example": {
+        "he": "קליעה מדויקת",
+        "ru": "Точное попадание"
+      },
+      "captioned": {
+        "file": "captioned/word-cards/accurate-he-500.webp",
+        "git_blob": "d1a23a3727839cc4f0ebbab8caf913b5cd4e2482",
+        "sha256": "7a0ac50e8a7d978b06d94fdae737ffd800e0766f689ff00072c9cc00046c61b5"
+      }
+    },
+    {
+      "id": "he-268",
+      "category": "time_numbers",
+      "he": "מוקדם",
+      "pronunciation_ru": "мукда́м",
+      "ru": "рано; ранний",
+      "asset": "assets/word-cards/early-he-268.webp",
+      "git_blob": "78a3e2ba8e2cf4511831a79c280c6aa035fb17cf",
+      "sha256": "10089e52122f9b5f13412b25089f9d8a975bee29aa07fe750cb1c0ce3988f76a",
+      "dimensions": [
+        712,
+        534
+      ],
+      "card_type": "illustrated",
+      "accepted": true,
+      "example": {
+        "he": "מוקדם בבוקר",
+        "ru": "Рано утром"
+      },
+      "captioned": {
+        "file": "captioned/word-cards/early-he-268.webp",
+        "git_blob": "bb1da426fd2403c578ae4f57d54e5c0d7f83aa4c",
+        "sha256": "6de304998b9ced7718ed47030cfe096551b31141b9f881b7c8fb42971e993b80"
+      }
+    },
+    {
+      "id": "he-300",
+      "category": "qualities_states",
+      "he": "נכון",
+      "pronunciation_ru": "нахо́н",
+      "ru": "правильный; верно",
+      "asset": "assets/word-cards/correct-he-300.webp",
+      "git_blob": "7aed6a1a44da8b3762bdca1820d410045d394513",
+      "sha256": "7fd3dec138c088d9b104fd0d3660fdf67388b9a653f837a3bdf0f259cc06b975",
+      "dimensions": [
+        712,
+        534
+      ],
+      "card_type": "illustrated",
+      "accepted": true,
+      "example": {
+        "he": "זה נכון",
+        "ru": "Это верно"
+      },
+      "captioned": {
+        "file": "captioned/word-cards/correct-he-300.webp",
+        "git_blob": "f1e8761d43f8d7e484b340d7a768897de776c2f5",
+        "sha256": "bb73bbbfc4ead48007fb62394f21d2f6078b6b7dcf93e47f760f085ecbf17c89"
+      }
+    },
+    {
+      "id": "he-448",
+      "category": "qualities_states",
+      "he": "מיותר",
+      "pronunciation_ru": "мейута́р",
+      "ru": "лишний; ненужный",
+      "asset": "assets/word-cards/extra-he-448.webp",
+      "git_blob": "eb5bab0f8a27fa936a2615eba03f8b81f29b06d0",
+      "sha256": "0588bfc1d1b2f6711165e50dd17801884c23bc43c56ee402f98ecd58a8f64ac2",
+      "dimensions": [
+        712,
+        534
+      ],
+      "card_type": "illustrated",
+      "accepted": true,
+      "example": {
+        "he": "כדור מיותר",
+        "ru": "Лишний шарик"
+      },
+      "captioned": {
+        "file": "captioned/word-cards/extra-he-448.webp",
+        "git_blob": "b0e660c3e49f8f4678c14efaa1e5c0dff5f4f527",
+        "sha256": "8c260a7eddd40b8afa74b8503152e3c6abde2f53d582a6c1fd3e0c283679f1c0"
+      }
+    },
+    {
+      "id": "he-449",
+      "category": "qualities_states",
+      "he": "דחוף",
+      "pronunciation_ru": "даху́ф",
+      "ru": "срочный",
+      "asset": "assets/word-cards/urgent-he-449.webp",
+      "git_blob": "8c1903b4a9b050442a8fbe27c682c0fba71ae9ff",
+      "sha256": "20817c8a3d66bd83aa0b6d06f728980a1750ba6fe6900ca9e4fa02a46ef80178",
+      "dimensions": [
+        712,
+        534
+      ],
+      "card_type": "illustrated",
+      "accepted": true,
+      "example": {
+        "he": "מקרה דחוף",
+        "ru": "Срочный случай"
+      },
+      "captioned": {
+        "file": "captioned/word-cards/urgent-he-449.webp",
+        "git_blob": "0e74b8b08575a64a2e0231bad5a0c6a3ee57cce4",
+        "sha256": "6ac9efcfcbe7b70bfadd3f2236018a541184a227627022d12c990562f5fe727b"
+      }
+    },
+    {
+      "id": "he-439",
+      "category": "city_work_services",
+      "he": "שינוי",
+      "pronunciation_ru": "шину́й",
+      "ru": "изменение",
+      "asset": "assets/word-cards/change-he-439.webp",
+      "git_blob": "33f124f85f5cf4034418a3064cb0e6d741cbb075",
+      "sha256": "0b186ab9b29aa75f47a861abd55def9cd90b2c2d67cf0a1fd9100c400b99195e",
+      "dimensions": [
+        712,
+        534
+      ],
+      "card_type": "illustrated",
+      "accepted": true,
+      "example": {
+        "he": "שינוי בצבע העלים",
+        "ru": "Изменение цвета листьев"
+      },
+      "captioned": {
+        "file": "captioned/word-cards/change-he-439.webp",
+        "git_blob": "947d52a7f2d19ebb15673eac37b4b3e97b2b4e98",
+        "sha256": "8bb5e417e5dcdde2830fbe7dd6af5e9f82cdc2486a7bf52e0c6a7e50c8ca203f"
+      }
+    },
+    {
+      "id": "he-463",
+      "category": "verbs_basic",
+      "he": "להתנגד",
+      "pronunciation_ru": "леhитнаге́д",
+      "ru": "возражать; противостоять",
+      "asset": "assets/word-cards/object-to-he-463.webp",
+      "git_blob": "7c678fae8ced538ea2a221d6848bb9acd0344ccb",
+      "sha256": "e72e2304e8f3b76e2e6d306cb72be8dd3e29f1d6e85eff8b49a4e028ef1ac59e",
+      "dimensions": [
+        712,
+        534
+      ],
+      "card_type": "illustrated",
+      "accepted": true,
+      "example": {
+        "he": "להתנגד להצעה",
+        "ru": "Возражать против предложения"
+      },
+      "captioned": {
+        "file": "captioned/word-cards/object-to-he-463.webp",
+        "git_blob": "c5670308f8952b181a5334c0b5dff42286947d76",
+        "sha256": "2b3ee989b3c0a7be9c6e9fbcd0454162561cfc0002274d4dc0a5ca6e30a23940"
+      }
+    },
+    {
+      "id": "he-490",
+      "category": "city_work_services",
+      "he": "הבדל",
+      "pronunciation_ru": "hевде́ль",
+      "ru": "различие",
+      "asset": "assets/word-cards/difference-he-490.webp",
+      "git_blob": "bd647018e938aed24307333f2f1f9f502f830b9c",
+      "sha256": "f2c510d2abbb9b6599f3450060892f1316ac2f00fac24e8f3a81c574ecd596a1",
+      "dimensions": [
+        712,
+        534
+      ],
+      "card_type": "illustrated",
+      "accepted": true,
+      "example": {
+        "he": "הבדל בין שתי מכוניות",
+        "ru": "Различие между двумя машинами"
+      },
+      "captioned": {
+        "file": "captioned/word-cards/difference-he-490.webp",
+        "git_blob": "154d888b2ec0283bc1e08634e585eb2bc1dfa878",
+        "sha256": "14c0cc1c1055131227196cc4d60f83123e132120b3144509e942856fe76d6e88"
+      }
+    },
+    {
+      "id": "he-151",
+      "category": "people_health",
+      "he": "בריאות",
+      "pronunciation_ru": "бриу́т",
+      "ru": "здоровье",
+      "asset": "assets/word-cards/health-he-151.png",
+      "git_blob": "dfe02d260aa8ebc9061b251b3aa1198e1c9566bd",
+      "sha256": "5d551b64fcc74bc8f200d5d3c3befb24ab49b4fde3bddae28127f35ab31e839c",
+      "dimensions": [
+        1200,
+        900
+      ],
+      "card_type": "text",
+      "accepted": true,
+      "example": {
+        "he": "בריאות טובה",
+        "ru": "Крепкое здоровье"
+      },
+      "captioned": {
+        "file": "captioned/word-cards/health-he-151.webp",
+        "git_blob": "9b2c9e4c53db0228a7d54fa92771a997980774a4",
+        "sha256": "8522ec347ec461af6aadcd8a736559d8a7dbf79b5b55c31d86a300270ef56103"
+      }
+    },
+    {
+      "id": "he-596",
+      "category": "city_work_services",
+      "he": "רגש",
+      "pronunciation_ru": "рэ́гэш",
+      "ru": "чувство; эмоция",
+      "asset": "assets/word-cards/emotion-he-596.png",
+      "git_blob": "8d3920ce7d3df61f4ff74c1433419d427881b4ca",
+      "sha256": "b01a5d035a373fb1237a10b099318e5ce9367bea620c0afaf7271ba8a6fcdc2e",
+      "dimensions": [
+        1200,
+        900
+      ],
+      "card_type": "text",
+      "accepted": true,
+      "example": {
+        "he": "רגש חזק",
+        "ru": "Сильное чувство"
+      },
+      "captioned": {
+        "file": "captioned/word-cards/emotion-he-596.webp",
+        "git_blob": "2b9e2ec10f909cbb4e3ecaba18fb1229bcfab040",
+        "sha256": "91933229adb4dc4223883f2a6afc0d58345af191a9e785ccbe1248f6b66e2848"
+      }
+    }
+  ]
+}

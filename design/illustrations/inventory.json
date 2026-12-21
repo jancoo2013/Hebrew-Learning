@@ -3947,8 +3947,14 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
-        "assets": [],
+        "status": "saved",
+        "assets": [
+          {
+            "asset": "design/illustrations/production/assets/word-cards/health-he-151.png",
+            "status": "saved",
+            "source": "ready-word-cards-examples-17.json"
+          }
+        ],
         "has_review_material": false
       }
     },
@@ -6960,8 +6966,14 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
-        "assets": [],
+        "status": "saved",
+        "assets": [
+          {
+            "asset": "design/illustrations/production/assets/word-cards/early-he-268.webp",
+            "status": "saved",
+            "source": "ready-word-cards-examples-17.json"
+          }
+        ],
         "has_review_material": false
       }
     },
@@ -6980,8 +6992,14 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
-        "assets": [],
+        "status": "saved",
+        "assets": [
+          {
+            "asset": "design/illustrations/production/assets/word-cards/late-he-269.webp",
+            "status": "saved",
+            "source": "ready-word-cards-examples-17.json"
+          }
+        ],
         "has_review_material": false,
         "card_plan": {
           "related_words": [
@@ -7350,8 +7368,14 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
-        "assets": [],
+        "status": "saved",
+        "assets": [
+          {
+            "asset": "design/illustrations/production/assets/word-cards/beautiful-he-283.webp",
+            "status": "saved",
+            "source": "ready-word-cards-examples-17.json"
+          }
+        ],
         "has_review_material": false
       }
     },
@@ -7776,8 +7800,14 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
-        "assets": [],
+        "status": "saved",
+        "assets": [
+          {
+            "asset": "design/illustrations/production/assets/word-cards/correct-he-300.webp",
+            "status": "saved",
+            "source": "ready-word-cards-examples-17.json"
+          }
+        ],
         "has_review_material": false
       }
     },
@@ -10529,8 +10559,14 @@
       "proposed_shared_scene": "scene-he-408",
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
-        "assets": [],
+        "status": "saved",
+        "assets": [
+          {
+            "asset": "design/illustrations/production/assets/word-cards/agree-he-408.webp",
+            "status": "saved",
+            "source": "ready-word-cards-examples-17.json"
+          }
+        ],
         "has_review_material": false
       }
     },
@@ -11329,8 +11365,14 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
-        "assets": [],
+        "status": "saved",
+        "assets": [
+          {
+            "asset": "design/illustrations/production/assets/word-cards/change-he-439.webp",
+            "status": "saved",
+            "source": "ready-word-cards-examples-17.json"
+          }
+        ],
         "has_review_material": false
       }
     },
@@ -11349,8 +11391,14 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
-        "assets": [],
+        "status": "saved",
+        "assets": [
+          {
+            "asset": "design/illustrations/production/assets/word-cards/solution-he-440.webp",
+            "status": "saved",
+            "source": "ready-word-cards-examples-17.json"
+          }
+        ],
         "has_review_material": false
       }
     },
@@ -11551,8 +11599,14 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
-        "assets": [],
+        "status": "saved",
+        "assets": [
+          {
+            "asset": "design/illustrations/production/assets/word-cards/extra-he-448.webp",
+            "status": "saved",
+            "source": "ready-word-cards-examples-17.json"
+          }
+        ],
         "has_review_material": false
       }
     },
@@ -11571,8 +11625,14 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
-        "assets": [],
+        "status": "saved",
+        "assets": [
+          {
+            "asset": "design/illustrations/production/assets/word-cards/urgent-he-449.webp",
+            "status": "saved",
+            "source": "ready-word-cards-examples-17.json"
+          }
+        ],
         "has_review_material": false
       }
     },
@@ -11717,8 +11777,14 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
-        "assets": [],
+        "status": "saved",
+        "assets": [
+          {
+            "asset": "design/illustrations/production/assets/word-cards/improve-he-455.webp",
+            "status": "saved",
+            "source": "ready-word-cards-examples-17.json"
+          }
+        ],
         "has_review_material": false
       }
     },
@@ -11915,8 +11981,14 @@
       "proposed_shared_scene": "scene-he-463",
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
-        "assets": [],
+        "status": "saved",
+        "assets": [
+          {
+            "asset": "design/illustrations/production/assets/word-cards/object-to-he-463.webp",
+            "status": "saved",
+            "source": "ready-word-cards-examples-17.json"
+          }
+        ],
         "has_review_material": false
       }
     },
@@ -12383,8 +12455,14 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
-        "assets": [],
+        "status": "saved",
+        "assets": [
+          {
+            "asset": "design/illustrations/production/assets/word-cards/development-he-481.webp",
+            "status": "saved",
+            "source": "ready-word-cards-examples-17.json"
+          }
+        ],
         "has_review_material": false
       }
     },
@@ -12616,8 +12694,14 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
-        "assets": [],
+        "status": "saved",
+        "assets": [
+          {
+            "asset": "design/illustrations/production/assets/word-cards/difference-he-490.webp",
+            "status": "saved",
+            "source": "ready-word-cards-examples-17.json"
+          }
+        ],
         "has_review_material": false
       }
     },
@@ -12866,8 +12950,14 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
-        "assets": [],
+        "status": "saved",
+        "assets": [
+          {
+            "asset": "design/illustrations/production/assets/word-cards/accurate-he-500.webp",
+            "status": "saved",
+            "source": "ready-word-cards-examples-17.json"
+          }
+        ],
         "has_review_material": false
       }
     },
@@ -15413,8 +15503,14 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
-        "assets": [],
+        "status": "saved",
+        "assets": [
+          {
+            "asset": "design/illustrations/production/assets/word-cards/emotion-he-596.png",
+            "status": "saved",
+            "source": "ready-word-cards-examples-17.json"
+          }
+        ],
         "has_review_material": false
       }
     },
@@ -17328,8 +17424,14 @@
       "proposed_shared_scene": "scene-he-501",
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
-        "assets": [],
+        "status": "saved",
+        "assets": [
+          {
+            "asset": "design/illustrations/production/assets/word-cards/loss-he-668.webp",
+            "status": "saved",
+            "source": "ready-word-cards-examples-17.json"
+          }
+        ],
         "has_review_material": false
       }
     },
@@ -21306,11 +21408,11 @@
     "source_tree": "c1deaeb72cf10b8284908fdd1e48fd35654482ca",
     "scope": "Current card production. Only unclassified_without_asset remains for review. Excluded IDs have no standalone card. retained_id identifies the retained card, not a synonym or automatic image assignment. Original editorial fields and counts are historical.",
     "counts": {
-      "saved": 553,
+      "saved": 570,
       "needs_review": 0,
       "text_only": 22,
       "excluded": 45,
-      "unclassified_without_asset": 60
+      "unclassified_without_asset": 43
     },
     "words_with_review_material": 0,
     "review_files": [],
