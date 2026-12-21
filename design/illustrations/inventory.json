@@ -6982,7 +6982,16 @@
       "production": {
         "status": "unclassified_without_asset",
         "assets": [],
-        "has_review_material": false
+        "has_review_material": false,
+        "card_plan": {
+          "related_words": [
+            {
+              "he": "לְאַחֵר",
+              "ru": "опоздать, опаздывать"
+            }
+          ],
+          "scene_ru": "Человек прибегает на остановку вслед уходящему автобусу. Под одной иллюстрацией показать מאוחר (поздно) и לְאַחֵר (опоздать). Отдельная иллюстрация для глагола не нужна."
+        }
       }
     },
     {
