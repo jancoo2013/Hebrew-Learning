@@ -1,0 +1,514 @@
+{
+  "schema_version": 1,
+  "source_commit": "99611a2da69df3a1203f401da642e92a1175441e",
+  "new_files": 21,
+  "illustrated": 3,
+  "text": 18,
+  "captioned_cards": 21,
+  "entries": [
+    {
+      "id": "he-131",
+      "category": "people_health",
+      "he": "אח",
+      "pronunciation_ru": "ах",
+      "ru": "брат",
+      "asset": "assets/word-cards/brother-he-131.webp",
+      "git_blob": "bce40e6280f7c3a5f853222ed78fcac5d7712b49",
+      "sha256": "fb6fbf65a32dfad59d527c1adcaf613f6fa84e5227dbc3b00a2cec7c4cdfa157",
+      "dimensions": [
+        712,
+        534
+      ],
+      "card_type": "illustrated",
+      "example": {
+        "he": "זה אח שלי",
+        "ru": "Это мой брат"
+      },
+      "captioned": {
+        "file": "captioned/word-cards/brother-he-131.webp",
+        "git_blob": "24afd1e8ac4939672c5c7fecb883296157688c6e",
+        "sha256": "ba9a1368ada33e68e46a0e194bbd8c6b2990470c10e0ecb82dfc8d9f5ab9a190"
+      }
+    },
+    {
+      "id": "he-291",
+      "category": "qualities_states",
+      "he": "מלוכלך",
+      "pronunciation_ru": "мэлухла́х",
+      "ru": "грязный",
+      "asset": "assets/word-cards/dirty-he-291.webp",
+      "git_blob": "42000c235cf6b5db6bf66ed2bad60b0635b04d36",
+      "sha256": "9361843dc548d8a63cad87df99bfd6aa3e92a0f6aa5b6a50b1c79947e245d6b5",
+      "dimensions": [
+        712,
+        534
+      ],
+      "card_type": "illustrated",
+      "example": {
+        "he": "חולצה מלוכלכת",
+        "ru": "Грязная футболка"
+      },
+      "captioned": {
+        "file": "captioned/word-cards/dirty-he-291.webp",
+        "git_blob": "8f1e55e877e7e423cd66b9736d40e3314d45ed65",
+        "sha256": "3db7df6a155606b5e00e886ad261619c9708570374701851a9ac25b9346fa82a"
+      }
+    },
+    {
+      "id": "he-555",
+      "category": "city_work_services",
+      "he": "מושב",
+      "pronunciation_ru": "моша́в",
+      "ru": "сиденье; место для сидения",
+      "asset": "assets/word-cards/seat-he-555.webp",
+      "git_blob": "fcd6de76d6e6ec9333ea8b61c19a015212ec7566",
+      "sha256": "9a88baa1b665dc8cd645cd4b55c372f1091ae6f7df448510454bcfd54c8d20c3",
+      "dimensions": [
+        712,
+        534
+      ],
+      "card_type": "illustrated",
+      "example": {
+        "he": "מושב ליד החלון",
+        "ru": "Сиденье у окна"
+      },
+      "captioned": {
+        "file": "captioned/word-cards/seat-he-555.webp",
+        "git_blob": "a1a10ce9b1400c2f0f88340a56388baa4ffb91ef",
+        "sha256": "7ad03d08b2b261b6923935565d689f128e053a41e4f7c2b3f7c9964d43443e96"
+      }
+    },
+    {
+      "id": "he-005",
+      "category": "communication",
+      "he": "אתה",
+      "pronunciation_ru": "ата́",
+      "ru": "ты (м.)",
+      "asset": "assets/word-cards/you-masculine-he-005.png",
+      "git_blob": "258a8856dc34462da332905233a995b2d1873f19",
+      "sha256": "f0b156a7dbd5c78e4e397375d8c357f13e84840f3d41c92c7f3fd08db75dd4d6",
+      "dimensions": [
+        1200,
+        900
+      ],
+      "card_type": "text",
+      "example": {
+        "he": "אתה מוכן?",
+        "ru": "Ты готов?"
+      },
+      "captioned": {
+        "file": "captioned/word-cards/you-masculine-he-005.webp",
+        "git_blob": "f160462775244fafdcc68ba61dc876cf68943cad",
+        "sha256": "cb0981f41da0050a3796364bba71c03fb5e30aa492f47c9f3e10e46044f66720"
+      }
+    },
+    {
+      "id": "he-006",
+      "category": "communication",
+      "he": "את",
+      "pronunciation_ru": "ат",
+      "ru": "ты (ж.)",
+      "asset": "assets/word-cards/you-feminine-he-006.png",
+      "git_blob": "ee248ec7fd5b974a314842fc4037f8e0af77b401",
+      "sha256": "52fb5e354f677f601bb0c0b094c3916d5cea55bdfe140b9af71796f07ea78648",
+      "dimensions": [
+        1200,
+        900
+      ],
+      "card_type": "text",
+      "example": {
+        "he": "את מוכנה?",
+        "ru": "Ты готова?"
+      },
+      "captioned": {
+        "file": "captioned/word-cards/you-feminine-he-006.webp",
+        "git_blob": "096da6e2b87a3760cb0b9858fc1b6ecc3ef45976",
+        "sha256": "b7c920b683d008c270326076916f23dc406488dbcdb3af502c782cf00f7ad147"
+      }
+    },
+    {
+      "id": "he-007",
+      "category": "communication",
+      "he": "הוא",
+      "pronunciation_ru": "hу",
+      "ru": "он",
+      "asset": "assets/word-cards/he-he-007.png",
+      "git_blob": "1baa5a83fdc01e1fb1db9cfb25951104b2c4c1ba",
+      "sha256": "3f03f488888d7923407edc9ea77b6fdb9247b4341a284f6df6fc2ef1af9062e5",
+      "dimensions": [
+        1200,
+        900
+      ],
+      "card_type": "text",
+      "example": {
+        "he": "הוא בבית",
+        "ru": "Он дома"
+      },
+      "captioned": {
+        "file": "captioned/word-cards/he-he-007.webp",
+        "git_blob": "cd93dd6b84345e0dcb836ae20ef4cc12a57476ae",
+        "sha256": "3b8ce388f17f456143483682b6ab4e776788f099e900b63c2569762bceecc1c7"
+      }
+    },
+    {
+      "id": "he-008",
+      "category": "communication",
+      "he": "היא",
+      "pronunciation_ru": "hи",
+      "ru": "она",
+      "asset": "assets/word-cards/she-he-008.png",
+      "git_blob": "583cbf003f0b2d3055423e72d4778599193f01bd",
+      "sha256": "74560e385fe90a3e96dd9463568cf7a51ce9a93d55eb3525c00e581718f4e30d",
+      "dimensions": [
+        1200,
+        900
+      ],
+      "card_type": "text",
+      "example": {
+        "he": "היא בעבודה",
+        "ru": "Она на работе"
+      },
+      "captioned": {
+        "file": "captioned/word-cards/she-he-008.webp",
+        "git_blob": "484217d08115b033f8f56c1ea2d5e8a528877ae7",
+        "sha256": "568270d2aef753c74e8584f71a8734a807f3acefe406f8813aa8bb0f38872c1a"
+      }
+    },
+    {
+      "id": "he-010",
+      "category": "communication",
+      "he": "אתם",
+      "pronunciation_ru": "атэ́м",
+      "ru": "вы (м. или смешанная группа)",
+      "asset": "assets/word-cards/you-plural-he-010.png",
+      "git_blob": "b33934898774bf502c16fff0174bc1df1111e998",
+      "sha256": "6ff5a8ff11a635d119556e41654a0488c39609cfc78b6b2d987aad51e2d4f64c",
+      "dimensions": [
+        1200,
+        900
+      ],
+      "card_type": "text",
+      "example": {
+        "he": "אתם מוכנים?",
+        "ru": "Вы готовы?"
+      },
+      "captioned": {
+        "file": "captioned/word-cards/you-plural-he-010.webp",
+        "git_blob": "5a02cc3764f3693230a4e187ccb04fefa3925604",
+        "sha256": "e8d2ef3f94e4137b8f272810b9e1d3fa867ed24c817ea78376eda6a8b1072744"
+      }
+    },
+    {
+      "id": "he-016",
+      "category": "communication",
+      "he": "אלה",
+      "pronunciation_ru": "э́лэ",
+      "ru": "эти",
+      "asset": "assets/word-cards/these-he-016.png",
+      "git_blob": "d010c720543f6cd8b8991d053a8effd39be6624e",
+      "sha256": "acdddd21e7b11872be9e965f64b3cdcf9dcece28fbefc3013b2c26ba9b704379",
+      "dimensions": [
+        1200,
+        900
+      ],
+      "card_type": "text",
+      "example": {
+        "he": "אלה הספרים שלי",
+        "ru": "Это мои книги"
+      },
+      "captioned": {
+        "file": "captioned/word-cards/these-he-016.webp",
+        "git_blob": "67090f4f5e3df0fdf5e72caef3ae66a8f025ec9a",
+        "sha256": "8e05180db5774954175333807df6ad22f9bfaf174ac38e2094495de9e745fe36"
+      }
+    },
+    {
+      "id": "he-017",
+      "category": "communication",
+      "he": "מי",
+      "pronunciation_ru": "ми",
+      "ru": "кто",
+      "asset": "assets/word-cards/who-he-017.png",
+      "git_blob": "b36b7d716ce626d6627e8f9f483ad88925420912",
+      "sha256": "f2af5354f31892371c8f60bfde22e1d63376c71454782c90ec0274da35bf8013",
+      "dimensions": [
+        1200,
+        900
+      ],
+      "card_type": "text",
+      "example": {
+        "he": "מי שם?",
+        "ru": "Кто там?"
+      },
+      "captioned": {
+        "file": "captioned/word-cards/who-he-017.webp",
+        "git_blob": "7452c50ba41ff753be850fd10cef07fc18764f58",
+        "sha256": "3747441e1da69e8dfff464c747a7d4399ce6aafeecbdff19c0a86546151a4765"
+      }
+    },
+    {
+      "id": "he-018",
+      "category": "communication",
+      "he": "מה",
+      "pronunciation_ru": "ма",
+      "ru": "что",
+      "asset": "assets/word-cards/what-he-018.png",
+      "git_blob": "285f7b2f4ac33a0e4e5eb4296ccde510ede52d48",
+      "sha256": "cd0ec4746a24409a35ca5c92a92d12d396348b461407250f1747bf5d374d2c21",
+      "dimensions": [
+        1200,
+        900
+      ],
+      "card_type": "text",
+      "example": {
+        "he": "מה זה?",
+        "ru": "Что это?"
+      },
+      "captioned": {
+        "file": "captioned/word-cards/what-he-018.webp",
+        "git_blob": "e5ad2459851238499e61db1557e9ce152a6808a5",
+        "sha256": "0fe1b41b2f114696b52044b3a1ca773c1b32b949ea9692bbe56e2baf4442565d"
+      }
+    },
+    {
+      "id": "he-021",
+      "category": "communication",
+      "he": "למה",
+      "pronunciation_ru": "ла́ма",
+      "ru": "почему; зачем",
+      "asset": "assets/word-cards/why-he-021.png",
+      "git_blob": "3b0af51bb929db641f059b82d4a76b0b695d2ec3",
+      "sha256": "22118df24bb11a43bd5346913e91f365db6e07fe89df0fb1fa48301234d3f1f8",
+      "dimensions": [
+        1200,
+        900
+      ],
+      "card_type": "text",
+      "example": {
+        "he": "למה לא?",
+        "ru": "Почему нет?"
+      },
+      "captioned": {
+        "file": "captioned/word-cards/why-he-021.webp",
+        "git_blob": "7073d5e70fb76e5ca97983b6c780a2b5335dacff",
+        "sha256": "06346e021ccade295f5877cc50297912b33c29c9ad38c5532732ef61d9bcb8eb"
+      }
+    },
+    {
+      "id": "he-022",
+      "category": "communication",
+      "he": "איך",
+      "pronunciation_ru": "эйх",
+      "ru": "как",
+      "asset": "assets/word-cards/how-he-022.png",
+      "git_blob": "1771c8a5cbcacd5bc99e0962de472e2b9172b941",
+      "sha256": "81cee94c32358078dc917b629f317b3720689321d14d41e0816d129be74740fe",
+      "dimensions": [
+        1200,
+        900
+      ],
+      "card_type": "text",
+      "example": {
+        "he": "איך קוראים לך?",
+        "ru": "Как тебя зовут?"
+      },
+      "captioned": {
+        "file": "captioned/word-cards/how-he-022.webp",
+        "git_blob": "5f3f2de71eebcaaedb53ad4fb532400cf3f90fd3",
+        "sha256": "9440188e45d71a2084799e5d3cf520182ffb696a2866a78084c565670d1b390b"
+      }
+    },
+    {
+      "id": "he-024",
+      "category": "communication",
+      "he": "כן",
+      "pronunciation_ru": "кэн",
+      "ru": "да",
+      "asset": "assets/word-cards/yes-he-024.png",
+      "git_blob": "93a60f4102e1fa16e24f906938d7e1068a40eab9",
+      "sha256": "33d7c286f6d2ea26d486f53e98febf407b867b5c78383dffab6f9ef59aed5ac2",
+      "dimensions": [
+        1200,
+        900
+      ],
+      "card_type": "text",
+      "example": {
+        "he": "כן, תודה",
+        "ru": "Да, спасибо"
+      },
+      "captioned": {
+        "file": "captioned/word-cards/yes-he-024.webp",
+        "git_blob": "72a795ae1ebdc17c3cc56b35f10b69c4e581fea5",
+        "sha256": "24044a2e15a64af2ae9b988183af06d114ba2d9aa8b290a8bd780b6c6dbb465d"
+      }
+    },
+    {
+      "id": "he-026",
+      "category": "communication",
+      "he": "יש",
+      "pronunciation_ru": "еш",
+      "ru": "есть; имеется",
+      "asset": "assets/word-cards/there-is-he-026.png",
+      "git_blob": "25eba1740475358fda1649965942003ae9c852ad",
+      "sha256": "085aa5c7c8ebc28622465b9853fe639c1801b7b35f58219054b3739f4b9ffa25",
+      "dimensions": [
+        1200,
+        900
+      ],
+      "card_type": "text",
+      "example": {
+        "he": "יש לי זמן",
+        "ru": "У меня есть время"
+      },
+      "captioned": {
+        "file": "captioned/word-cards/there-is-he-026.webp",
+        "git_blob": "90566c22fc3d889b865ff8091d7a69c2751b2561",
+        "sha256": "d38b53629f2e2bba2e0331449efd90332d6d07e5aa61be474eb5a0bfa7a0170d"
+      }
+    },
+    {
+      "id": "he-030",
+      "category": "communication",
+      "he": "בבקשה",
+      "pronunciation_ru": "бэвакаша́",
+      "ru": "пожалуйста",
+      "asset": "assets/word-cards/please-he-030.png",
+      "git_blob": "a1101ea1f394f3899f0945c3c711c5dfeb91f3aa",
+      "sha256": "10b8ad5ad03fda20b206873fbe9017b4ed0abf3814ef1ca0654a0ca376782766",
+      "dimensions": [
+        1200,
+        900
+      ],
+      "card_type": "text",
+      "example": {
+        "he": "מים, בבקשה",
+        "ru": "Воды, пожалуйста"
+      },
+      "captioned": {
+        "file": "captioned/word-cards/please-he-030.webp",
+        "git_blob": "17da30433df6964bb932513b8ba262bd3f68faa1",
+        "sha256": "a08189b1d09df8ac3c530de346e71601609b415a37584774820a02adfad5af8e"
+      }
+    },
+    {
+      "id": "he-031",
+      "category": "communication",
+      "he": "סליחה",
+      "pronunciation_ru": "слиха́",
+      "ru": "извини; извините",
+      "asset": "assets/word-cards/excuse-me-he-031.png",
+      "git_blob": "a88a423dd14bf7fc43e1c13ebedc71dec14c0b76",
+      "sha256": "8379d03535742f18103726844669b713b8e28fccd61276859c301aea83d52702",
+      "dimensions": [
+        1200,
+        900
+      ],
+      "card_type": "text",
+      "example": {
+        "he": "סליחה, איפה התחנה?",
+        "ru": "Извините, где остановка?"
+      },
+      "captioned": {
+        "file": "captioned/word-cards/excuse-me-he-031.webp",
+        "git_blob": "4d57b05a752def52012dcb8f5c2afb200d402895",
+        "sha256": "7965c9c300c334ac8b945f86820e990da9ea729e937cadf20aa03a418fe09b38"
+      }
+    },
+    {
+      "id": "he-051",
+      "category": "relations",
+      "he": "גם",
+      "pronunciation_ru": "гам",
+      "ru": "тоже",
+      "asset": "assets/word-cards/also-he-051.png",
+      "git_blob": "2a806e8f959e2929582087b9c22795dc06b3ca55",
+      "sha256": "6c5a18066a8f714adeb6e80704cb6c340cecc9d362b99f123b7acf85e1e8aaf7",
+      "dimensions": [
+        1200,
+        900
+      ],
+      "card_type": "text",
+      "example": {
+        "he": "גם אני",
+        "ru": "Я тоже"
+      },
+      "captioned": {
+        "file": "captioned/word-cards/also-he-051.webp",
+        "git_blob": "a9d998574ed653ef40b44830d9251c466605be1c",
+        "sha256": "00289d0a051bc9586b11e4e2a896d741080d2422b9b2894866d941f9c26836be"
+      }
+    },
+    {
+      "id": "he-057",
+      "category": "relations",
+      "he": "עכשיו",
+      "pronunciation_ru": "ахша́в",
+      "ru": "сейчас",
+      "asset": "assets/word-cards/now-he-057.png",
+      "git_blob": "f1142493c0e847744955647df3199c4688f45040",
+      "sha256": "e027317cacc1051ac114ce429820467f356b2286237d78eefcf95f95a96a345c",
+      "dimensions": [
+        1200,
+        900
+      ],
+      "card_type": "text",
+      "example": {
+        "he": "עכשיו או מחר?",
+        "ru": "Сейчас или завтра?"
+      },
+      "captioned": {
+        "file": "captioned/word-cards/now-he-057.webp",
+        "git_blob": "3ec62a5c91ecad82e08e43082caa606dd89472d7",
+        "sha256": "3a2675b73a88418b7c4399b1f440913baecf8555305354fb371921c011436660"
+      }
+    },
+    {
+      "id": "he-113",
+      "category": "verbs_daily",
+      "he": "לגור",
+      "pronunciation_ru": "лагу́р",
+      "ru": "жить; проживать",
+      "asset": "assets/word-cards/reside-he-113.png",
+      "git_blob": "1d239fce1d12b504a1847f36a499c29f16d466d8",
+      "sha256": "25b824203a64f220431fb7a97113c73ad35d04b1bf07353a06167732aec2599a",
+      "dimensions": [
+        1200,
+        900
+      ],
+      "card_type": "text",
+      "example": {
+        "he": "לגור בחיפה",
+        "ru": "Жить в Хайфе"
+      },
+      "captioned": {
+        "file": "captioned/word-cards/reside-he-113.webp",
+        "git_blob": "eed6e08ef969b23494ab146d90c033994ac9a939",
+        "sha256": "82256def6bee8646d77dacda7c6b9c30b2fbbe3f28168ba4e4e5424943871cad"
+      }
+    },
+    {
+      "id": "he-238",
+      "category": "city_work_services",
+      "he": "עברית",
+      "pronunciation_ru": "иври́т",
+      "ru": "иврит",
+      "asset": "assets/word-cards/hebrew-he-238.png",
+      "git_blob": "4740698e79ee33930e820aed8b0b5daa00a9747d",
+      "sha256": "38ccac5e49e63838d1e7fb7ed2c8d30f34676aab3cf300268164687266dde40b",
+      "dimensions": [
+        1200,
+        900
+      ],
+      "card_type": "text",
+      "example": {
+        "he": "אני לומד עברית",
+        "ru": "Я учу иврит"
+      },
+      "captioned": {
+        "file": "captioned/word-cards/hebrew-he-238.webp",
+        "git_blob": "59f427b31938011f6f55784bd7bb98919c8cb647",
+        "sha256": "3fc1502075e4dffa2ec7dd747674bd5360d6f7f73f72723f0cc4be37a4c15f2b"
+      }
+    }
+  ]
+}

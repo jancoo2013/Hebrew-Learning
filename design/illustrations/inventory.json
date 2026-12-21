@@ -268,9 +268,16 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "text_only",
-        "assets": [],
-        "has_review_material": false
+        "status": "saved",
+        "assets": [
+          {
+            "asset": "design/illustrations/production/assets/word-cards/you-masculine-he-005.png",
+            "status": "saved",
+            "source": "ready-word-cards-completion-21.json"
+          }
+        ],
+        "has_review_material": false,
+        "captioned_card": "design/illustrations/production/captioned/word-cards/you-masculine-he-005.webp"
       }
     },
     {
@@ -291,9 +298,16 @@
         "ru_target": "ты (ж.)"
       },
       "production": {
-        "status": "text_only",
-        "assets": [],
-        "has_review_material": false
+        "status": "saved",
+        "assets": [
+          {
+            "asset": "design/illustrations/production/assets/word-cards/you-feminine-he-006.png",
+            "status": "saved",
+            "source": "ready-word-cards-completion-21.json"
+          }
+        ],
+        "has_review_material": false,
+        "captioned_card": "design/illustrations/production/captioned/word-cards/you-feminine-he-006.webp"
       }
     },
     {
@@ -311,9 +325,16 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "text_only",
-        "assets": [],
-        "has_review_material": false
+        "status": "saved",
+        "assets": [
+          {
+            "asset": "design/illustrations/production/assets/word-cards/he-he-007.png",
+            "status": "saved",
+            "source": "ready-word-cards-completion-21.json"
+          }
+        ],
+        "has_review_material": false,
+        "captioned_card": "design/illustrations/production/captioned/word-cards/he-he-007.webp"
       }
     },
     {
@@ -331,9 +352,16 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "text_only",
-        "assets": [],
-        "has_review_material": false
+        "status": "saved",
+        "assets": [
+          {
+            "asset": "design/illustrations/production/assets/word-cards/she-he-008.png",
+            "status": "saved",
+            "source": "ready-word-cards-completion-21.json"
+          }
+        ],
+        "has_review_material": false,
+        "captioned_card": "design/illustrations/production/captioned/word-cards/she-he-008.webp"
       }
     },
     {
@@ -377,9 +405,16 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "text_only",
-        "assets": [],
-        "has_review_material": false
+        "status": "saved",
+        "assets": [
+          {
+            "asset": "design/illustrations/production/assets/word-cards/you-plural-he-010.png",
+            "status": "saved",
+            "source": "ready-word-cards-completion-21.json"
+          }
+        ],
+        "has_review_material": false,
+        "captioned_card": "design/illustrations/production/captioned/word-cards/you-plural-he-010.webp"
       }
     },
     {
@@ -527,9 +562,16 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "text_only",
-        "assets": [],
-        "has_review_material": false
+        "status": "saved",
+        "assets": [
+          {
+            "asset": "design/illustrations/production/assets/word-cards/these-he-016.png",
+            "status": "saved",
+            "source": "ready-word-cards-completion-21.json"
+          }
+        ],
+        "has_review_material": false,
+        "captioned_card": "design/illustrations/production/captioned/word-cards/these-he-016.webp"
       }
     },
     {
@@ -547,9 +589,16 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "text_only",
-        "assets": [],
-        "has_review_material": false
+        "status": "saved",
+        "assets": [
+          {
+            "asset": "design/illustrations/production/assets/word-cards/who-he-017.png",
+            "status": "saved",
+            "source": "ready-word-cards-completion-21.json"
+          }
+        ],
+        "has_review_material": false,
+        "captioned_card": "design/illustrations/production/captioned/word-cards/who-he-017.webp"
       }
     },
     {
@@ -567,9 +616,16 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "text_only",
-        "assets": [],
-        "has_review_material": false
+        "status": "saved",
+        "assets": [
+          {
+            "asset": "design/illustrations/production/assets/word-cards/what-he-018.png",
+            "status": "saved",
+            "source": "ready-word-cards-completion-21.json"
+          }
+        ],
+        "has_review_material": false,
+        "captioned_card": "design/illustrations/production/captioned/word-cards/what-he-018.webp"
       }
     },
     {
@@ -639,9 +695,16 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "text_only",
-        "assets": [],
-        "has_review_material": false
+        "status": "saved",
+        "assets": [
+          {
+            "asset": "design/illustrations/production/assets/word-cards/why-he-021.png",
+            "status": "saved",
+            "source": "ready-word-cards-completion-21.json"
+          }
+        ],
+        "has_review_material": false,
+        "captioned_card": "design/illustrations/production/captioned/word-cards/why-he-021.webp"
       }
     },
     {
@@ -659,9 +722,16 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "text_only",
-        "assets": [],
-        "has_review_material": false
+        "status": "saved",
+        "assets": [
+          {
+            "asset": "design/illustrations/production/assets/word-cards/how-he-022.png",
+            "status": "saved",
+            "source": "ready-word-cards-completion-21.json"
+          }
+        ],
+        "has_review_material": false,
+        "captioned_card": "design/illustrations/production/captioned/word-cards/how-he-022.webp"
       }
     },
     {
@@ -705,9 +775,16 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "text_only",
-        "assets": [],
-        "has_review_material": false
+        "status": "saved",
+        "assets": [
+          {
+            "asset": "design/illustrations/production/assets/word-cards/yes-he-024.png",
+            "status": "saved",
+            "source": "ready-word-cards-completion-21.json"
+          }
+        ],
+        "has_review_material": false,
+        "captioned_card": "design/illustrations/production/captioned/word-cards/yes-he-024.webp"
       }
     },
     {
@@ -751,9 +828,16 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "text_only",
-        "assets": [],
-        "has_review_material": false
+        "status": "saved",
+        "assets": [
+          {
+            "asset": "design/illustrations/production/assets/word-cards/there-is-he-026.png",
+            "status": "saved",
+            "source": "ready-word-cards-completion-21.json"
+          }
+        ],
+        "has_review_material": false,
+        "captioned_card": "design/illustrations/production/captioned/word-cards/there-is-he-026.webp"
       }
     },
     {
@@ -849,9 +933,16 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "text_only",
-        "assets": [],
-        "has_review_material": false
+        "status": "saved",
+        "assets": [
+          {
+            "asset": "design/illustrations/production/assets/word-cards/please-he-030.png",
+            "status": "saved",
+            "source": "ready-word-cards-completion-21.json"
+          }
+        ],
+        "has_review_material": false,
+        "captioned_card": "design/illustrations/production/captioned/word-cards/please-he-030.webp"
       }
     },
     {
@@ -869,9 +960,16 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "text_only",
-        "assets": [],
-        "has_review_material": false
+        "status": "saved",
+        "assets": [
+          {
+            "asset": "design/illustrations/production/assets/word-cards/excuse-me-he-031.png",
+            "status": "saved",
+            "source": "ready-word-cards-completion-21.json"
+          }
+        ],
+        "has_review_material": false,
+        "captioned_card": "design/illustrations/production/captioned/word-cards/excuse-me-he-031.webp"
       }
     },
     {
@@ -1386,9 +1484,16 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "text_only",
-        "assets": [],
-        "has_review_material": false
+        "status": "saved",
+        "assets": [
+          {
+            "asset": "design/illustrations/production/assets/word-cards/also-he-051.png",
+            "status": "saved",
+            "source": "ready-word-cards-completion-21.json"
+          }
+        ],
+        "has_review_material": false,
+        "captioned_card": "design/illustrations/production/captioned/word-cards/also-he-051.webp"
       }
     },
     {
@@ -1536,9 +1641,16 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "text_only",
-        "assets": [],
-        "has_review_material": false
+        "status": "saved",
+        "assets": [
+          {
+            "asset": "design/illustrations/production/assets/word-cards/now-he-057.png",
+            "status": "saved",
+            "source": "ready-word-cards-completion-21.json"
+          }
+        ],
+        "has_review_material": false,
+        "captioned_card": "design/illustrations/production/captioned/word-cards/now-he-057.webp"
       }
     },
     {
@@ -2990,9 +3102,16 @@
       "proposed_shared_scene": "scene-he-113",
       "context_example": null,
       "production": {
-        "status": "text_only",
-        "assets": [],
-        "has_review_material": false
+        "status": "saved",
+        "assets": [
+          {
+            "asset": "design/illustrations/production/assets/word-cards/reside-he-113.png",
+            "status": "saved",
+            "source": "ready-word-cards-completion-21.json"
+          }
+        ],
+        "has_review_material": false,
+        "captioned_card": "design/illustrations/production/captioned/word-cards/reside-he-113.webp"
       }
     },
     {
@@ -3452,9 +3571,16 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "text_only",
-        "assets": [],
-        "has_review_material": false
+        "status": "saved",
+        "assets": [
+          {
+            "asset": "design/illustrations/production/assets/word-cards/brother-he-131.webp",
+            "status": "saved",
+            "source": "ready-word-cards-completion-21.json"
+          }
+        ],
+        "has_review_material": false,
+        "captioned_card": "design/illustrations/production/captioned/word-cards/brother-he-131.webp"
       }
     },
     {
@@ -6250,9 +6376,16 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "text_only",
-        "assets": [],
-        "has_review_material": false
+        "status": "saved",
+        "assets": [
+          {
+            "asset": "design/illustrations/production/assets/word-cards/hebrew-he-238.png",
+            "status": "saved",
+            "source": "ready-word-cards-completion-21.json"
+          }
+        ],
+        "has_review_material": false,
+        "captioned_card": "design/illustrations/production/captioned/word-cards/hebrew-he-238.webp"
       }
     },
     {
@@ -7653,9 +7786,16 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "text_only",
-        "assets": [],
-        "has_review_material": false
+        "status": "saved",
+        "assets": [
+          {
+            "asset": "design/illustrations/production/assets/word-cards/dirty-he-291.webp",
+            "status": "saved",
+            "source": "ready-word-cards-completion-21.json"
+          }
+        ],
+        "has_review_material": false,
+        "captioned_card": "design/illustrations/production/captioned/word-cards/dirty-he-291.webp"
       }
     },
     {
@@ -14582,9 +14722,16 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "text_only",
-        "assets": [],
-        "has_review_material": false
+        "status": "saved",
+        "assets": [
+          {
+            "asset": "design/illustrations/production/assets/word-cards/seat-he-555.webp",
+            "status": "saved",
+            "source": "ready-word-cards-completion-21.json"
+          }
+        ],
+        "has_review_material": false,
+        "captioned_card": "design/illustrations/production/captioned/word-cards/seat-he-555.webp"
       }
     },
     {
@@ -21697,9 +21844,9 @@
     "source_tree": "c1deaeb72cf10b8284908fdd1e48fd35654482ca",
     "scope": "Current card production. Only unclassified_without_asset remains for review. Excluded IDs have no standalone card. retained_id identifies the retained card, not a synonym or automatic image assignment. Original editorial fields and counts are historical.",
     "counts": {
-      "saved": 606,
+      "saved": 627,
       "needs_review": 0,
-      "text_only": 21,
+      "text_only": 0,
       "excluded": 53,
       "unclassified_without_asset": 0
     },
