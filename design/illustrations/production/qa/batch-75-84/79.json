@@ -1,0 +1,162 @@
+{
+  "sheet": 79,
+  "raw_sha256": "1edfe33125a20d61e4ef9cd6ffa4768bf01acbfcfca21627aea2b576629e2ea3",
+  "raw_dimensions": [
+    1448,
+    1086
+  ],
+  "splitter_version": "2.0-scene-edges",
+  "processing_fingerprint": "e0cae588dc46e4108b37c71269036580ae386b1082f9039de49f153a021cd6b8",
+  "status": "APPROVED",
+  "crops": [
+    {
+      "id": "he-581",
+      "raw_region": [
+        1,
+        0,
+        720,
+        540
+      ],
+      "scene_region": [
+        0,
+        0,
+        722,
+        541
+      ],
+      "needs_border_visual_check": false
+    },
+    {
+      "id": "he-583",
+      "raw_region": [
+        727,
+        0,
+        720,
+        540
+      ],
+      "scene_region": [
+        726,
+        0,
+        722,
+        541
+      ],
+      "needs_border_visual_check": false
+    },
+    {
+      "id": "he-585",
+      "raw_region": [
+        1,
+        545,
+        720,
+        540
+      ],
+      "scene_region": [
+        0,
+        545,
+        722,
+        541
+      ],
+      "needs_border_visual_check": false
+    },
+    {
+      "id": "he-503",
+      "raw_region": [
+        727,
+        545,
+        720,
+        540
+      ],
+      "scene_region": [
+        726,
+        545,
+        722,
+        541
+      ],
+      "needs_border_visual_check": false
+    }
+  ],
+  "tone": [
+    {
+      "id": "he-581",
+      "brightness": 48.5,
+      "contrast": 56.9,
+      "colour": 25.1,
+      "tone_status": "manual_tone_review",
+      "meaning_and_style": "not_assessed_by_script"
+    },
+    {
+      "id": "he-583",
+      "brightness": 47.5,
+      "contrast": 59.9,
+      "colour": 11.8,
+      "tone_status": "manual_tone_review",
+      "meaning_and_style": "not_assessed_by_script"
+    },
+    {
+      "id": "he-585",
+      "brightness": 65.0,
+      "contrast": 39.8,
+      "colour": 20.4,
+      "tone_status": "within_extended_daylight_range",
+      "meaning_and_style": "not_assessed_by_script"
+    },
+    {
+      "id": "he-503",
+      "brightness": 61.6,
+      "contrast": 43.0,
+      "colour": 24.7,
+      "tone_status": "within_extended_daylight_range",
+      "meaning_and_style": "not_assessed_by_script"
+    }
+  ],
+  "visual_checks": {
+    "first_reading_per_card": [
+      {
+        "id": "he-581",
+        "literal_observation": "Семья в вагоне смотрит на пейзаж, видны багаж и изгиб поезда",
+        "first_reading": "Поездка на поезде",
+        "meaning_matches": true,
+        "accepted": true,
+        "notes": "Контекст путешествия считывается"
+      },
+      {
+        "id": "he-583",
+        "literal_observation": "Руки на руле, через стекло видна дорога",
+        "first_reading": "Вождение автомобиля",
+        "meaning_matches": true,
+        "accepted": true,
+        "notes": "Положение наблюдателя за рулём"
+      },
+      {
+        "id": "he-585",
+        "literal_observation": "Задние колёса самолёта коснулись полосы, дым от шин, терминал",
+        "first_reading": "Посадка самолёта",
+        "meaning_matches": true,
+        "accepted": true,
+        "notes": "Касание полосы обозначает прибытие"
+      },
+      {
+        "id": "he-503",
+        "literal_observation": "Щенок с оборванным поводком оглядывается на улице",
+        "first_reading": "Потерявшийся щенок",
+        "meaning_matches": true,
+        "accepted": true,
+        "notes": "Обрывок поводка отличает от обычной прогулки"
+      }
+    ],
+    "style_against_reference": "Нейтральные тона салона автомобиля уравновешены видом из окна. Фигуры и предметы различимы, блики мягкие.",
+    "no_cross_panel_leaks": true,
+    "captions_and_hebrew_rtl": true,
+    "important_subjects_unclipped": true
+  },
+  "output_sha256": {
+    "crop-overlay.png": "ac4d7f1827cb9d2ce15fdbc7d91c18f63b3a1575ed9297b5e6c0206ec5c3636d",
+    "manifest.json": "8bc3565e4d4b622933284c1dd7c1c4a081059e9577625a77049bdf3d8ba9896f",
+    "tone.tsv": "20a7e4605fcc0ff057caa7cf3c771da45c661fe49e8f447cea95decf3f052731",
+    "geometry.json": "ef24831e2685ed3a67298a3fb18d4e9922df953e8e6932a2771f57bfee96888c",
+    "sheets/HEB-word-cards-79.png": "0f9df4401908beb69367693865d5442f50907321faf7fb3e7ab6fc067afa1ec1",
+    "art/he-503.png": "1e5b2966c45216bcb0b0e234b4afb5028b7ff048b5be93012c67ddeafdc453fb",
+    "art/he-581.png": "81b38430f4399069ead1a3d6423ba323801a33f4721caba34a600df84f9e9701",
+    "art/he-585.png": "44157d7d55793837c7c73e9fc8733be256151a62bb8bfcfd0220df849a528f9e",
+    "art/he-583.png": "12935183e1b3084fe2af74342c150bcfc3785e17c2e2ee557ac47ba895f0bb5b"
+  }
+}

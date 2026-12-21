@@ -1,0 +1,162 @@
+{
+  "sheet": 81,
+  "raw_sha256": "e99facb6bd83e9a3af07f36543ce74840abb927af01812d1ade99e1eb8fb6a3b",
+  "raw_dimensions": [
+    1448,
+    1086
+  ],
+  "splitter_version": "2.0-scene-edges",
+  "processing_fingerprint": "a19057cf1110d06dc674f062a8a071654e004d1f4fecea1e094ca6700389dfb5",
+  "status": "APPROVED",
+  "crops": [
+    {
+      "id": "he-420",
+      "raw_region": [
+        2,
+        0,
+        716,
+        537
+      ],
+      "scene_region": [
+        0,
+        0,
+        720,
+        537
+      ],
+      "needs_border_visual_check": false
+    },
+    {
+      "id": "he-676",
+      "raw_region": [
+        730,
+        0,
+        716,
+        537
+      ],
+      "scene_region": [
+        728,
+        0,
+        720,
+        537
+      ],
+      "needs_border_visual_check": false
+    },
+    {
+      "id": "he-571",
+      "raw_region": [
+        0,
+        545,
+        720,
+        540
+      ],
+      "scene_region": [
+        0,
+        545,
+        720,
+        541
+      ],
+      "needs_border_visual_check": false
+    },
+    {
+      "id": "he-573",
+      "raw_region": [
+        728,
+        545,
+        720,
+        540
+      ],
+      "scene_region": [
+        728,
+        545,
+        720,
+        541
+      ],
+      "needs_border_visual_check": false
+    }
+  ],
+  "tone": [
+    {
+      "id": "he-420",
+      "brightness": 44.2,
+      "contrast": 61.5,
+      "colour": 19.6,
+      "tone_status": "manual_tone_review",
+      "meaning_and_style": "not_assessed_by_script"
+    },
+    {
+      "id": "he-676",
+      "brightness": 36.8,
+      "contrast": 48.2,
+      "colour": 24.3,
+      "tone_status": "manual_tone_review",
+      "meaning_and_style": "not_assessed_by_script"
+    },
+    {
+      "id": "he-571",
+      "brightness": 43.1,
+      "contrast": 50.5,
+      "colour": 25.5,
+      "tone_status": "manual_tone_review",
+      "meaning_and_style": "not_assessed_by_script"
+    },
+    {
+      "id": "he-573",
+      "brightness": 50.0,
+      "contrast": 50.0,
+      "colour": 30.2,
+      "tone_status": "within_extended_daylight_range",
+      "meaning_and_style": "not_assessed_by_script"
+    }
+  ],
+  "visual_checks": {
+    "first_reading_per_card": [
+      {
+        "id": "he-420",
+        "literal_observation": "Овчарка лает на незнакомца у входа во двор",
+        "first_reading": "Охраняет дом",
+        "meaning_matches": true,
+        "accepted": true,
+        "notes": "Ворота задают контекст"
+      },
+      {
+        "id": "he-676",
+        "literal_observation": "За отведёнными листьями видны ручка и скважина двери",
+        "first_reading": "Скрытая дверь",
+        "meaning_matches": true,
+        "accepted": true,
+        "notes": "Плющ скрывает часть двери"
+      },
+      {
+        "id": "he-571",
+        "literal_observation": "Поисковая группа в лесу с собакой, идущей по следу",
+        "first_reading": "Поиск",
+        "meaning_matches": true,
+        "accepted": true,
+        "notes": "Видны найденная варежка и обследование местности"
+      },
+      {
+        "id": "he-573",
+        "literal_observation": "Археолог кистью очищает амфору в грунте",
+        "first_reading": "Археологическая находка",
+        "meaning_matches": true,
+        "accepted": true,
+        "notes": "Предмет занимает передний план"
+      }
+    ],
+    "style_against_reference": "Тени под деревьями глубже дневного ориентира. Дверь затемнена плющом по сюжету, ручка и замочная скважина читаются.",
+    "no_cross_panel_leaks": true,
+    "captions_and_hebrew_rtl": true,
+    "important_subjects_unclipped": true
+  },
+  "output_sha256": {
+    "crop-overlay.png": "610d7b124de668c9a18670ca8d75a21948940ed44ce504cb6d4215e9e5e23cb9",
+    "manifest.json": "4ca536e0b13e9be2c8947f3aaf9f25b22c23cf373793dc2d71309f595aa16c1b",
+    "tone.tsv": "45c35a98d4b7a6d990682072c5bf88137c1b83e75fa892b01c5c169820700757",
+    "geometry.json": "37c50e2009196a6037b1a39782c6404d106bfc94898d0c2d0efec4c3a63500ea",
+    "sheets/HEB-word-cards-81.png": "c01ae88c1f3c26dea0a0f4f5dad97ef3ab7600a973e383055bb69c5c74b3c6ad",
+    "art/he-676.png": "6218bc6c257e3dde61a5375a1f3631e1992644ea6dd8e4196d507b58ed14a451",
+    "art/he-573.png": "c3c15412a72745c68d9cc682aa12d6b9b75221f859a44ee25ad1029c93244016",
+    "art/he-571.png": "a53b101de83c4d5a209f5ed3165d69a0754d86784efec890a5c92f8fca139273",
+    "art/he-420.png": "6b576966fdd95c584d8fcd953301ff8cfe558464c3ca18dd96f1d8780590cbc4"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "source_commit": "276d74a4f671981a130c04a814bc59c9201ba0a5",
+  "new_files": 1,
+  "accepted": 1,
+  "needs_review": 0,
+  "entries": [
+    {
+      "id": "he-380",
+      "he": "כיוון",
+      "ru": "направление",
+      "pronunciation_ru": "киву́н",
+      "category": "city_work_services",
+      "asset": "assets/word-cards/direction-he-380.webp",
+      "git_blob": "98367a65b248ad1d6db1914a77f978f0546575a4",
+      "sha256": "a0177ea3b1df667f187624f951ae7f3086155c4dae69d3dc2ab4f380117d72f0",
+      "pixel_sha256": "62c315bc8418a16204c1762ea7392ef9c8f138f1604fce4b4bc974ec1055a8f8",
+      "final_png_sha256": "31f48f69589d4821c91e6af184e3d79525228611a7a5b0137d4850a66de597f2",
+      "dimensions": [
+        1448,
+        1086
+      ],
+      "lossless_pixel_check": true,
+      "action": "add_missing_asset",
+      "status": "accepted",
+      "source_png_sha256": "31f48f69589d4821c91e6af184e3d79525228611a7a5b0137d4850a66de597f2",
+      "source": "Standalone illustration explicitly requested by owner",
+      "review": {
+        "first_reading": "Указатель направлений на развилке",
+        "meaning_matches": true,
+        "accepted": true,
+        "notes": "Красная стрелка направо, синяя налево. Обе целиком видны. Контраст выше дневного ориентира, детали читаются.",
+        "brightness": 64,
+        "contrast": 58.2,
+        "colour": 33.7
+      }
+    }
+  ]
+}

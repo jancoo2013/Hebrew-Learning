@@ -1,0 +1,162 @@
+{
+  "sheet": 76,
+  "raw_sha256": "587daff18240322ebd8ee5b83e4273eba8ba43a676ae6cdbcfc2be90e651d1bd",
+  "raw_dimensions": [
+    1448,
+    1086
+  ],
+  "splitter_version": "2.0-scene-edges",
+  "processing_fingerprint": "a7cd374fb775aa0b2e8524e1ad56de63647a83be517d519e3111fd2517ac628f",
+  "status": "APPROVED",
+  "crops": [
+    {
+      "id": "he-611",
+      "raw_region": [
+        3,
+        1,
+        716,
+        537
+      ],
+      "scene_region": [
+        0,
+        0,
+        722,
+        539
+      ],
+      "needs_border_visual_check": false
+    },
+    {
+      "id": "he-612",
+      "raw_region": [
+        729,
+        1,
+        716,
+        537
+      ],
+      "scene_region": [
+        726,
+        0,
+        722,
+        539
+      ],
+      "needs_border_visual_check": false
+    },
+    {
+      "id": "he-617",
+      "raw_region": [
+        1,
+        544,
+        720,
+        540
+      ],
+      "scene_region": [
+        0,
+        543,
+        722,
+        543
+      ],
+      "needs_border_visual_check": false
+    },
+    {
+      "id": "he-438",
+      "raw_region": [
+        727,
+        544,
+        720,
+        540
+      ],
+      "scene_region": [
+        726,
+        543,
+        722,
+        543
+      ],
+      "needs_border_visual_check": false
+    }
+  ],
+  "tone": [
+    {
+      "id": "he-611",
+      "brightness": 47.4,
+      "contrast": 52.5,
+      "colour": 20.4,
+      "tone_status": "manual_tone_review",
+      "meaning_and_style": "not_assessed_by_script"
+    },
+    {
+      "id": "he-612",
+      "brightness": 55.2,
+      "contrast": 41.8,
+      "colour": 31.0,
+      "tone_status": "within_extended_daylight_range",
+      "meaning_and_style": "not_assessed_by_script"
+    },
+    {
+      "id": "he-617",
+      "brightness": 47.9,
+      "contrast": 42.4,
+      "colour": 24.7,
+      "tone_status": "manual_tone_review",
+      "meaning_and_style": "not_assessed_by_script"
+    },
+    {
+      "id": "he-438",
+      "brightness": 57.7,
+      "contrast": 40.7,
+      "colour": 25.5,
+      "tone_status": "within_extended_daylight_range",
+      "meaning_and_style": "not_assessed_by_script"
+    }
+  ],
+  "visual_checks": {
+    "first_reading_per_card": [
+      {
+        "id": "he-611",
+        "literal_observation": "Мальчик смывает пену с капота машины и держит губку",
+        "first_reading": "Мойка автомобиля",
+        "meaning_matches": true,
+        "accepted": true,
+        "notes": "Вода и пена хорошо различимы"
+      },
+      {
+        "id": "he-612",
+        "literal_observation": "Женщина подметает пол в совок рядом с ведром и шваброй",
+        "first_reading": "Уборка",
+        "meaning_matches": true,
+        "accepted": true,
+        "notes": "Состояние и процесс читаются по инвентарю"
+      },
+      {
+        "id": "he-617",
+        "literal_observation": "Ножницы режут ткань с цветочным узором",
+        "first_reading": "Раскрой ткани",
+        "meaning_matches": true,
+        "accepted": true,
+        "notes": "Видно разделение полотна"
+      },
+      {
+        "id": "he-438",
+        "literal_observation": "Мастер наносит краску на стену, рядом лестница и укрытый пол",
+        "first_reading": "Ремонт комнаты",
+        "meaning_matches": true,
+        "accepted": true,
+        "notes": "Показан конкретный этап ремонта"
+      }
+    ],
+    "style_against_reference": "Тёплый рассеянный свет, хорошо разделены пена, синяя ткань и зелёная стена. Небольшие отклонения яркости не скрывают действие.",
+    "no_cross_panel_leaks": true,
+    "captions_and_hebrew_rtl": true,
+    "important_subjects_unclipped": true
+  },
+  "output_sha256": {
+    "crop-overlay.png": "191f3c9472c55fb395ac4ce3ad48c5e35aadc73ee1f4012d912c48f1c33786fc",
+    "manifest.json": "9c3e2f36ed2cb1682374b970625cac917308bd3fee214fc4105f7e7544bc905c",
+    "tone.tsv": "6fe10327bd6ba8a87d3d5635426f237281af96574bd744e011a837a1d2132eaa",
+    "geometry.json": "d771b2921b90bb9c25e7fb390c72d2e13c1086d1a30ce4994fd5e42be43ba211",
+    "sheets/HEB-word-cards-76.png": "10f1fd00ea65b8dadd964aeafc1d070291c7ef1b2f098f0377aa8284141c1673",
+    "art/he-617.png": "f5b34cfd2c5cd7b2f7a2cdad6ec20988a1e9bcf43d02fe0e16248cd4cdadaee3",
+    "art/he-611.png": "d6b2d5356e6e0025f26ca5f9206bbd0bcc68891bcd1b28fe33c07a4266c89579",
+    "art/he-438.png": "d74352a08aff0d868a527fa85da1aeb463dcee2eb7f49b2d30c7df07986f099b",
+    "art/he-612.png": "685cc93dbe838f3d186f7097a96fc3bcf988ed1dd8dfaa251009b2e09c6ad8e0"
+  }
+}

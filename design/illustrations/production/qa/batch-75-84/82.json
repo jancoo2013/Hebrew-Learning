@@ -1,0 +1,162 @@
+{
+  "sheet": 82,
+  "raw_sha256": "b5d7e7f9dfa6f1cc0cd2bc6f273d5936c16748e8e91c0bf3f51f20dde8ce8846",
+  "raw_dimensions": [
+    1448,
+    1086
+  ],
+  "splitter_version": "2.0-scene-edges",
+  "processing_fingerprint": "2341e2d46c6b1bc7533a54908b401b1005e87f46eb98f0c3c3e16fe393c37fa7",
+  "status": "APPROVED",
+  "crops": [
+    {
+      "id": "he-621",
+      "raw_region": [
+        3,
+        1,
+        716,
+        537
+      ],
+      "scene_region": [
+        0,
+        0,
+        722,
+        539
+      ],
+      "needs_border_visual_check": false
+    },
+    {
+      "id": "he-623",
+      "raw_region": [
+        729,
+        1,
+        716,
+        537
+      ],
+      "scene_region": [
+        726,
+        0,
+        722,
+        539
+      ],
+      "needs_border_visual_check": false
+    },
+    {
+      "id": "he-646",
+      "raw_region": [
+        1,
+        544,
+        720,
+        540
+      ],
+      "scene_region": [
+        0,
+        543,
+        722,
+        543
+      ],
+      "needs_border_visual_check": false
+    },
+    {
+      "id": "he-397",
+      "raw_region": [
+        727,
+        544,
+        720,
+        540
+      ],
+      "scene_region": [
+        726,
+        543,
+        722,
+        543
+      ],
+      "needs_border_visual_check": false
+    }
+  ],
+  "tone": [
+    {
+      "id": "he-621",
+      "brightness": 45.7,
+      "contrast": 51.0,
+      "colour": 23.1,
+      "tone_status": "manual_tone_review",
+      "meaning_and_style": "not_assessed_by_script"
+    },
+    {
+      "id": "he-623",
+      "brightness": 45.9,
+      "contrast": 52.5,
+      "colour": 16.1,
+      "tone_status": "manual_tone_review",
+      "meaning_and_style": "not_assessed_by_script"
+    },
+    {
+      "id": "he-646",
+      "brightness": 55.2,
+      "contrast": 60.7,
+      "colour": 14.1,
+      "tone_status": "manual_tone_review",
+      "meaning_and_style": "not_assessed_by_script"
+    },
+    {
+      "id": "he-397",
+      "brightness": 36.6,
+      "contrast": 52.0,
+      "colour": 15.7,
+      "tone_status": "manual_tone_review",
+      "meaning_and_style": "not_assessed_by_script"
+    }
+  ],
+  "visual_checks": {
+    "first_reading_per_card": [
+      {
+        "id": "he-621",
+        "literal_observation": "Человек подносит огонь к сложенным веткам в круге камней",
+        "first_reading": "Разжигание костра",
+        "meaning_matches": true,
+        "accepted": true,
+        "notes": "Совпадает со значением зажигания"
+      },
+      {
+        "id": "he-623",
+        "literal_observation": "Пожарный направляет струю на огонь у сарая",
+        "first_reading": "Тушение",
+        "meaning_matches": true,
+        "accepted": true,
+        "notes": "Пламя и струя видны одновременно"
+      },
+      {
+        "id": "he-646",
+        "literal_observation": "Пост с мониторами и сотрудником у турникета",
+        "first_reading": "Охрана",
+        "meaning_matches": true,
+        "accepted": true,
+        "notes": "Показана работа целой службы"
+      },
+      {
+        "id": "he-397",
+        "literal_observation": "Взрослая проверяет пряжку ремней автокресла ребёнка",
+        "first_reading": "Безопасность ребёнка",
+        "meaning_matches": true,
+        "accepted": true,
+        "notes": "Визуальная подсказка относится к безопасности при поездке"
+      }
+    ],
+    "style_against_reference": "Контрастная сцена у пропускного пункта, приглушённая палитра формы и детского кресла. Лица и ремни читаются.",
+    "no_cross_panel_leaks": true,
+    "captions_and_hebrew_rtl": true,
+    "important_subjects_unclipped": true
+  },
+  "output_sha256": {
+    "crop-overlay.png": "971b52a3d366a9c5c80569809f8816bb61880c4d8f3fe2ac9a75332d9a4a38af",
+    "manifest.json": "8462f374d27ac24f117fbf6c7041ddf309df7a4d05c5712d98737aecd2aedf7d",
+    "tone.tsv": "1d410fda51962253c82ec6b839a0aad5603019cae651ffee4bab9864aba9852d",
+    "geometry.json": "e3fecdf9f558513532cf572563ec9706d1ffce57731bdffc716d3d40988ce583",
+    "sheets/HEB-word-cards-82.png": "6e5f0dfc53688228b0c7d988c92c76fa0b503de9ed3fd736bd01ca74fbe6a853",
+    "art/he-646.png": "6937508e2142c61e56413d911ff62ac19aaf5dbd112758d96c764940486ec41f",
+    "art/he-621.png": "91b660e175ab804ffa887be7856ecae85e172af5738ef26d55a4bf338df40ed1",
+    "art/he-397.png": "4ae734480eeb09b1753e37041905a19558a4b67913b41f33261794cdc13b73ae",
+    "art/he-623.png": "fb8a86e152bfd01273a506ff7aa640fd23b9e657100511b2b028cd44328b7052"
+  }
+}

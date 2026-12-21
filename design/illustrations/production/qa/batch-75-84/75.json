@@ -1,0 +1,162 @@
+{
+  "sheet": 75,
+  "raw_sha256": "689be595bab87099ce45a016a178f99af2999a11b5b8c4a6cae0c6383aa5d623",
+  "raw_dimensions": [
+    1448,
+    1086
+  ],
+  "splitter_version": "2.0-scene-edges",
+  "processing_fingerprint": "42569795d339961894e15e502d130238e54f53a78a7de290f831b1a88300f230",
+  "status": "APPROVED",
+  "crops": [
+    {
+      "id": "he-606",
+      "raw_region": [
+        2,
+        1,
+        716,
+        537
+      ],
+      "scene_region": [
+        0,
+        0,
+        720,
+        539
+      ],
+      "needs_border_visual_check": false
+    },
+    {
+      "id": "he-607",
+      "raw_region": [
+        730,
+        1,
+        716,
+        537
+      ],
+      "scene_region": [
+        728,
+        0,
+        720,
+        539
+      ],
+      "needs_border_visual_check": false
+    },
+    {
+      "id": "he-608",
+      "raw_region": [
+        2,
+        548,
+        716,
+        537
+      ],
+      "scene_region": [
+        0,
+        547,
+        720,
+        539
+      ],
+      "needs_border_visual_check": false
+    },
+    {
+      "id": "he-605",
+      "raw_region": [
+        730,
+        548,
+        716,
+        537
+      ],
+      "scene_region": [
+        728,
+        547,
+        720,
+        539
+      ],
+      "needs_border_visual_check": false
+    }
+  ],
+  "tone": [
+    {
+      "id": "he-606",
+      "brightness": 48.8,
+      "contrast": 62.4,
+      "colour": 21.2,
+      "tone_status": "manual_tone_review",
+      "meaning_and_style": "not_assessed_by_script"
+    },
+    {
+      "id": "he-607",
+      "brightness": 46.7,
+      "contrast": 47.3,
+      "colour": 25.9,
+      "tone_status": "manual_tone_review",
+      "meaning_and_style": "not_assessed_by_script"
+    },
+    {
+      "id": "he-608",
+      "brightness": 56.8,
+      "contrast": 51.2,
+      "colour": 20.0,
+      "tone_status": "manual_tone_review",
+      "meaning_and_style": "not_assessed_by_script"
+    },
+    {
+      "id": "he-605",
+      "brightness": 54.2,
+      "contrast": 43.9,
+      "colour": 40.4,
+      "tone_status": "within_extended_daylight_range",
+      "meaning_and_style": "not_assessed_by_script"
+    }
+  ],
+  "visual_checks": {
+    "first_reading_per_card": [
+      {
+        "id": "he-606",
+        "literal_observation": "Наездница на лошади в воздухе над барьером",
+        "first_reading": "Прыжок через препятствие",
+        "meaning_matches": true,
+        "accepted": true,
+        "notes": "Отчётливый просвет между копытами и перекладиной"
+      },
+      {
+        "id": "he-607",
+        "literal_observation": "Красное яблоко в воздухе под веткой, след сверху и плоды в траве",
+        "first_reading": "Яблоко падает",
+        "meaning_matches": true,
+        "accepted": true,
+        "notes": "След движения указывает направление"
+      },
+      {
+        "id": "he-608",
+        "literal_observation": "Спортсмен в приседе удерживает штангу над головой",
+        "first_reading": "Поднятие штанги",
+        "meaning_matches": true,
+        "accepted": true,
+        "notes": "Видна нагрузка на руки и ноги"
+      },
+      {
+        "id": "he-605",
+        "literal_observation": "Несколько спортсменов бегут по дорожкам стадиона",
+        "first_reading": "Бег",
+        "meaning_matches": true,
+        "accepted": true,
+        "notes": "Отчётливая фаза движения у всей группы"
+      }
+    ],
+    "style_against_reference": "Тёплое солнце и мягкая фактура. Контраст тёмного коня и светлого барьера выше ориентира, детали читаются. В тени дерева красное яблоко остаётся заметным.",
+    "no_cross_panel_leaks": true,
+    "captions_and_hebrew_rtl": true,
+    "important_subjects_unclipped": true
+  },
+  "output_sha256": {
+    "crop-overlay.png": "385fc43b1d1bb76117e0ff1bb4d0ecbab49be41f120b184f0f2358793a3d9476",
+    "manifest.json": "57ef6b740385e2e591a72ef03c3f5d184070f7623f5a244e2749e9a6681fec50",
+    "tone.tsv": "8fd6fc54f0fa38e84b41b320a71f7d6bf165e90faee66d940177732cd96ae7e2",
+    "geometry.json": "34f03d9cc73f9ac26bbbdd1c57f921b1a8b43b208d5799cb6ec6324313fa2d21",
+    "sheets/HEB-word-cards-75.png": "5e2ed909a15939b7b5f74943d9c18c7c5c112ffb5f9be2148edd26e9a39a57f9",
+    "art/he-607.png": "06d18d189decce60253248bc76a88229fdad79d2788813553394fbeace3a4c82",
+    "art/he-606.png": "f8940bfc78b8b43448a5d85ad0d50f16bbc917daa4b12219c0e80bd93c492415",
+    "art/he-605.png": "72b26f2cea37c00c2ece7d95a22eaa5095f8fb9bee9162678e008a03bcfb37be",
+    "art/he-608.png": "21357236a8200eba77930d1ac9da53f3fa86fc955ca97adfb4737f414cbe205d"
+  }
+}
