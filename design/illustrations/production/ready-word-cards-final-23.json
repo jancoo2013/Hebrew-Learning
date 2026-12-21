@@ -29,6 +29,13 @@
     "he-653",
     "he-664"
   ],
+  "owner_review": {
+    "status": "approved",
+    "date": "2026-12-22",
+    "approved_count": 21,
+    "reviewed_commit": "34c0119597ca9f09b6262cd0d7bd59170f81ca38",
+    "scope": "All 16 new and 5 expanded cards, including captions and examples, covering 23 queued words."
+  },
   "entries": [
     {
       "id": "he-384",
