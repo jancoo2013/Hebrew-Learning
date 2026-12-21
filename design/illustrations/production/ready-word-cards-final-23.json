@@ -1,0 +1,614 @@
+{
+  "schema_version": 1,
+  "source_commit": "caa2cae43ac914f9eaf89797561c24ed042d4dac",
+  "new_files": 16,
+  "reused_assets": 5,
+  "captioned_cards": 21,
+  "covered_queue_ids": [
+    "he-384",
+    "he-434",
+    "he-665",
+    "he-511",
+    "he-590",
+    "he-674",
+    "he-522",
+    "he-673",
+    "he-588",
+    "he-636",
+    "he-526",
+    "he-530",
+    "he-640",
+    "he-645",
+    "he-649",
+    "he-661",
+    "he-670",
+    "he-672",
+    "he-549",
+    "he-638",
+    "he-642",
+    "he-653",
+    "he-664"
+  ],
+  "entries": [
+    {
+      "id": "he-384",
+      "category": "people_health",
+      "he": "מבוגר",
+      "pronunciation_ru": "мевуга́р",
+      "ru": "взрослый",
+      "related_words": [],
+      "asset": "assets/word-cards/adult-he-384.webp",
+      "git_blob": "c1a35b2fed3c54411985692046bbcd2f7db80070",
+      "sha256": "9895a4f37b7d06033cd24a8036bf6f16b69a363ffdf4fb72757328a03b65f0ab",
+      "dimensions": [
+        712,
+        534
+      ],
+      "card_type": "illustrated",
+      "example": {
+        "he": "הוא כבר מבוגר",
+        "ru": "Он уже взрослый"
+      },
+      "captioned": {
+        "file": "captioned/word-cards/adult-he-384.webp",
+        "git_blob": "cfea067a561fae864883c18131bfd7e6f2a36142",
+        "sha256": "5d256ddda6a4b63a2dbaedfbbcaee9a52505957e9ebb7c827957682692434ffe"
+      }
+    },
+    {
+      "id": "he-434",
+      "category": "city_work_services",
+      "he": "עסק",
+      "pronunciation_ru": "э́сек",
+      "ru": "бизнес; предприятие",
+      "related_words": [],
+      "asset": "assets/word-cards/business-he-434.webp",
+      "git_blob": "46e6dc40cdf531277323c53d86d645914978e484",
+      "sha256": "f8d93e618203355f04751715334f88264fba22808ea62b99a579cc1e6fccc40e",
+      "dimensions": [
+        712,
+        534
+      ],
+      "card_type": "illustrated",
+      "example": {
+        "he": "יש לו עסק משלו",
+        "ru": "У него свой бизнес"
+      },
+      "captioned": {
+        "file": "captioned/word-cards/business-he-434.webp",
+        "git_blob": "19e4c0a5fa1e6184e03362f05318dc8c78829854",
+        "sha256": "c01f76802d6ba6daf2aee6ea9172ec4a47e14f566cffeea200b0182a4b78102c"
+      }
+    },
+    {
+      "id": "he-665",
+      "category": "people_health",
+      "he": "מתנגד",
+      "pronunciation_ru": "митнагэ́д",
+      "ru": "противник",
+      "related_words": [],
+      "asset": "assets/word-cards/opponent-he-665.webp",
+      "git_blob": "bfc963dc5bbcd96e24091a47d405276760250167",
+      "sha256": "c72fc91fe76095d53ef93144702e71d16ca078a0ce642c98499dbb55506d30c3",
+      "dimensions": [
+        712,
+        534
+      ],
+      "card_type": "illustrated",
+      "example": {
+        "he": "יריב בזירה",
+        "ru": "Соперник на ринге"
+      },
+      "captioned": {
+        "file": "captioned/word-cards/opponent-he-665.webp",
+        "git_blob": "972c20c70bc7adf9d2682e30fca8c25c33a5ab90",
+        "sha256": "0bbfac7069f0f4b43da2e9c739b473aa166b56ca0ebbb46bbe5464dc2d670625"
+      }
+    },
+    {
+      "id": "he-511",
+      "category": "communication",
+      "he": "קול",
+      "pronunciation_ru": "коль",
+      "ru": "голос; звук",
+      "related_words": [],
+      "asset": "assets/word-cards/voice-he-511.webp",
+      "git_blob": "cc5cbb8dfa738c2dc4c7a0e9b81131d2276c27c8",
+      "sha256": "5a15c85d377fc5b150c7c2d9ca599d0d596b20b32e13429ef8faf96b6cc1971f",
+      "dimensions": [
+        712,
+        534
+      ],
+      "card_type": "illustrated",
+      "example": {
+        "he": "יש לה קול יפה",
+        "ru": "У неё красивый голос"
+      },
+      "captioned": {
+        "file": "captioned/word-cards/voice-he-511.webp",
+        "git_blob": "009a72498147f5d10ee103d75e8f00cbe5c56a40",
+        "sha256": "01a3dfa8ea8dbda27189cd08f5096d3bfe3e4222486cad58f981cba1dd77b3cd"
+      }
+    },
+    {
+      "id": "he-590",
+      "category": "qualities_states",
+      "he": "חי",
+      "pronunciation_ru": "хай",
+      "ru": "живой",
+      "related_words": [],
+      "asset": "assets/word-cards/alive-he-590.webp",
+      "git_blob": "b0f0d4c7eeb5132b49d8ec7da4d2a0414e0270a6",
+      "sha256": "fa3d33fe2b2dac40c35652d34cb4bc96c8d9e6ae8d9020084edd2aa1442446ee",
+      "dimensions": [
+        712,
+        534
+      ],
+      "card_type": "illustrated",
+      "example": {
+        "he": "הדג עדיין חי",
+        "ru": "Рыбка ещё жива"
+      },
+      "captioned": {
+        "file": "captioned/word-cards/alive-he-590.webp",
+        "git_blob": "b8baa2120492b918955611793722caa0c8814641",
+        "sha256": "da4497c0036fa2db922f048ae7cb59382c38af4b0fe16dbf56eb87ae8d4cafd6"
+      }
+    },
+    {
+      "id": "he-674",
+      "category": "qualities_states",
+      "he": "מת",
+      "pronunciation_ru": "мэт",
+      "ru": "мёртвый",
+      "related_words": [
+        {
+          "id": "he-522",
+          "category": "verbs_basic",
+          "he": "למות",
+          "pronunciation_ru": "ламу́т",
+          "ru": "умирать; умереть"
+        },
+        {
+          "id": "he-673",
+          "category": "city_work_services",
+          "he": "מוות",
+          "pronunciation_ru": "ма́вэт",
+          "ru": "смерть"
+        }
+      ],
+      "asset": "assets/word-cards/dead-he-674.webp",
+      "git_blob": "9e2a268c512393d73bc80ba45a93780efa9f95ac",
+      "sha256": "2600e37b4a07a2ad41134c1932d7c569f9e60e65c74d3c99bc1bb0224a03d6ad",
+      "dimensions": [
+        712,
+        534
+      ],
+      "card_type": "illustrated",
+      "example": {
+        "he": "דג מת",
+        "ru": "Мёртвая рыбка"
+      },
+      "captioned": {
+        "file": "captioned/word-cards/dead-he-674.webp",
+        "git_blob": "583cb9a8e266789358ef2ebe7977e8f3e231e98c",
+        "sha256": "a820a5239d4f6eb83dfc73dab0ec6560f56ba0160e8bbe3bb1e0b358f45a07c1"
+      }
+    },
+    {
+      "id": "he-588",
+      "category": "city_work_services",
+      "he": "מגורים",
+      "pronunciation_ru": "мэгури́м",
+      "ru": "проживание; жильё",
+      "related_words": [],
+      "asset": "assets/word-cards/housing-he-588.webp",
+      "git_blob": "f2e0eab3be8f0897e8ec3fcd430448463ed31143",
+      "sha256": "8f5b2d6bc56285645c2b2893c0b9d123dfcdf1b9f5d63792900b3515692a88d1",
+      "dimensions": [
+        712,
+        534
+      ],
+      "card_type": "illustrated",
+      "example": {
+        "he": "בניין מגורים",
+        "ru": "Жилой дом"
+      },
+      "captioned": {
+        "file": "captioned/word-cards/housing-he-588.webp",
+        "git_blob": "3be84844c82ba9b76aa02ba1ff817c5378a3f4ac",
+        "sha256": "56ef1453f60e15c5fb6211b3e50f38503d5daac9cc5926bcdb4fde42d825ea7f"
+      }
+    },
+    {
+      "id": "he-636",
+      "category": "qualities_states",
+      "he": "מוזמן",
+      "pronunciation_ru": "музма́н",
+      "ru": "приглашённый",
+      "related_words": [],
+      "asset": "assets/word-cards/invited-he-636.webp",
+      "git_blob": "686c62570fc972fe4bb1a1d7c7d4f97f3dc833e5",
+      "sha256": "efd88b2b637204c7fac2e1a996a80328cd43b5c2c4af9f375b78d518d08e3686",
+      "dimensions": [
+        712,
+        534
+      ],
+      "card_type": "illustrated",
+      "example": {
+        "he": "אורח מוזמן",
+        "ru": "Приглашённый гость"
+      },
+      "captioned": {
+        "file": "captioned/word-cards/invited-he-636.webp",
+        "git_blob": "7967b4946eadaca17f1b2e4fb7e7a01fd73944f5",
+        "sha256": "9e63a3d61399daf1da7b43b5ca6a391ee46dd96672c45042d15dcc836e6bc838"
+      }
+    },
+    {
+      "id": "he-526",
+      "category": "qualities_states",
+      "he": "אכיל",
+      "pronunciation_ru": "ахи́ль",
+      "ru": "съедобный",
+      "related_words": [],
+      "asset": "assets/word-cards/edible-he-526.webp",
+      "git_blob": "7c34539d13556118843a6f028578e9d23206e205",
+      "sha256": "22257a23618b37d101ae0f662d8e6550d341c755468e3900a1f60b9ca01bd275",
+      "dimensions": [
+        712,
+        534
+      ],
+      "card_type": "illustrated",
+      "example": {
+        "he": "פטרייה אכילה",
+        "ru": "Съедобный гриб"
+      },
+      "captioned": {
+        "file": "captioned/word-cards/edible-he-526.webp",
+        "git_blob": "8e1a9cd3e08e8a4a5a7299519c4a7121e77593ac",
+        "sha256": "f21cfca02315505d90396fe6dfe1e450ded0980b4dbccd4174a6add410f92e85"
+      }
+    },
+    {
+      "id": "he-530",
+      "category": "city_work_services",
+      "he": "מבוא",
+      "pronunciation_ru": "маво́",
+      "ru": "введение; предисловие",
+      "related_words": [],
+      "asset": "assets/word-cards/introduction-he-530.webp",
+      "git_blob": "aaf27e377834be227e37094136625ce28356ace7",
+      "sha256": "8952cfd83df4702add5dfed087dba8e477ecdfc95e307c8d845feb7a4d015dd2",
+      "dimensions": [
+        712,
+        534
+      ],
+      "card_type": "illustrated",
+      "example": {
+        "he": "מבוא לספר",
+        "ru": "Введение к книге"
+      },
+      "captioned": {
+        "file": "captioned/word-cards/introduction-he-530.webp",
+        "git_blob": "4a617e575042764686789e83ffa3e5c3c9fdee50",
+        "sha256": "d606062e5ec84f2e9fb3e860df8ff88669513c7743bf7f5b62611f5fb79eb74e"
+      }
+    },
+    {
+      "id": "he-640",
+      "category": "city_work_services",
+      "he": "תחליף",
+      "pronunciation_ru": "тахли́ф",
+      "ru": "заменитель",
+      "related_words": [],
+      "asset": "assets/word-cards/substitute-he-640.webp",
+      "git_blob": "d178077617eca89bbbda2aae6dc27c8fd6251fb0",
+      "sha256": "384f267f42192797e0bba563351e3569c3aa8b8884ad86b79b85bfbdebbab078",
+      "dimensions": [
+        712,
+        534
+      ],
+      "card_type": "illustrated",
+      "example": {
+        "he": "תחליף סוכר",
+        "ru": "Заменитель сахара"
+      },
+      "captioned": {
+        "file": "captioned/word-cards/substitute-he-640.webp",
+        "git_blob": "ca033b4a4ae1f5976dff39ac31dc41d735e3afa1",
+        "sha256": "fc43dc6b713051a5f1158049845092c9d4e6866aef0421f59a48edde26ad98e8"
+      }
+    },
+    {
+      "id": "he-645",
+      "category": "qualities_states",
+      "he": "מוכן",
+      "pronunciation_ru": "муха́н",
+      "ru": "готовый",
+      "related_words": [],
+      "asset": "assets/word-cards/ready-he-645.webp",
+      "git_blob": "1b95a4c097ae6826d56de67131887733e1abbe67",
+      "sha256": "f45fbece968eca7fa10cad3f5b29568489541fcd6814337961de4b432c9a580e",
+      "dimensions": [
+        712,
+        534
+      ],
+      "card_type": "illustrated",
+      "example": {
+        "he": "האוכל מוכן",
+        "ru": "Еда готова"
+      },
+      "captioned": {
+        "file": "captioned/word-cards/ready-he-645.webp",
+        "git_blob": "9db4d449a22dd52f00a68220fcc09c593898d1eb",
+        "sha256": "9da8d99fa0fb98ec2c7e41cca3a0d05e9234591d67ff8bd3aa894b90ebf11a36"
+      }
+    },
+    {
+      "id": "he-649",
+      "category": "qualities_states",
+      "he": "שווה",
+      "pronunciation_ru": "шавэ́",
+      "ru": "равный; равноценный",
+      "related_words": [],
+      "asset": "assets/word-cards/equal-he-649.webp",
+      "git_blob": "9a6ab3220e73bf4ec15b670aa08fa1593e1a3696",
+      "sha256": "d4ab620ba80f18cdf98cd96c9f8825c56f355ddf56471522f89e01350d3c8677",
+      "dimensions": [
+        712,
+        534
+      ],
+      "card_type": "illustrated",
+      "example": {
+        "he": "משקל שווה",
+        "ru": "Равный вес"
+      },
+      "captioned": {
+        "file": "captioned/word-cards/equal-he-649.webp",
+        "git_blob": "c53cc9fd47aa83a762d6e7bad0dbc0a1f1dc4a93",
+        "sha256": "b9f869e21358623defdb3188834b64f78f5e2f40d5fd214befb0f4ee7d3787ef"
+      }
+    },
+    {
+      "id": "he-661",
+      "category": "qualities_states",
+      "he": "מונח",
+      "pronunciation_ru": "муна́х",
+      "ru": "положенный; помещённый",
+      "related_words": [],
+      "asset": "assets/word-cards/placed-he-661.webp",
+      "git_blob": "162b4269b85c6fced29d92d70e40a96bc5b10511",
+      "sha256": "8266d975eb543e0b75985856023d6a117446e75349fc907197f89859601d2d30",
+      "dimensions": [
+        712,
+        534
+      ],
+      "card_type": "illustrated",
+      "example": {
+        "he": "הספר מונח על השולחן",
+        "ru": "Книга лежит на столе"
+      },
+      "captioned": {
+        "file": "captioned/word-cards/placed-he-661.webp",
+        "git_blob": "c7dce2764696ebf0cc92a6355cf72762df7c7048",
+        "sha256": "96604caa8852c0d7e545eb6abaa611bbde847e19474e3d6ffaaa278a9afb987c"
+      }
+    },
+    {
+      "id": "he-670",
+      "category": "people_health",
+      "he": "מוביל",
+      "pronunciation_ru": "мови́ль",
+      "ru": "ведущий; перевозчик",
+      "related_words": [],
+      "asset": "assets/word-cards/mover-he-670.webp",
+      "git_blob": "4a297027fe4b8f4d1a43490efaf14338052bdc9c",
+      "sha256": "3100f046c2bdc8af6ec9d00f895bbbab38d4fb996333d6508bd827c721cabc5b",
+      "dimensions": [
+        712,
+        534
+      ],
+      "card_type": "illustrated",
+      "example": {
+        "he": "מוביל רהיטים",
+        "ru": "Перевозчик мебели"
+      },
+      "captioned": {
+        "file": "captioned/word-cards/mover-he-670.webp",
+        "git_blob": "d673d8d6711f930bd8fe95519852f0e87c5a0662",
+        "sha256": "507ea0fe7dd3c0f501b4a7e640ffde6ff68f43783a3da3b39180dcc347127f59"
+      }
+    },
+    {
+      "id": "he-672",
+      "category": "communication",
+      "he": "מאמר",
+      "pronunciation_ru": "маама́р",
+      "ru": "статья",
+      "related_words": [],
+      "asset": "assets/word-cards/article-he-672.webp",
+      "git_blob": "1e4762a4fdee553f916b3ebc5e8b6d20151a6d0b",
+      "sha256": "a57be7ea562bb5029107a0dc9dd7bdf2f94293ffcb74e637119f070ea954974f",
+      "dimensions": [
+        712,
+        534
+      ],
+      "card_type": "illustrated",
+      "example": {
+        "he": "מאמר בעיתון",
+        "ru": "Статья в газете"
+      },
+      "captioned": {
+        "file": "captioned/word-cards/article-he-672.webp",
+        "git_blob": "f9d332117e616c9fd02015143fc57b40bee32167",
+        "sha256": "f1ae3bb4e00966faab38229b2b29938c97f23461948012101dc72163a96c5c3f"
+      }
+    },
+    {
+      "id": "he-081",
+      "category": "verbs_basic",
+      "he": "לאהוב",
+      "pronunciation_ru": "леэhо́в",
+      "ru": "любить",
+      "related_words": [
+        {
+          "id": "he-549",
+          "category": "qualities_states",
+          "he": "אהוב",
+          "pronunciation_ru": "аhу́в",
+          "ru": "любимый"
+        }
+      ],
+      "asset": "assets/art_he_081.webp",
+      "git_blob": "c1630ad1097bb64e383eb5e7cb862623cd2ea620",
+      "sha256": "c4fc711d84628dd7812a5c393f7467ef4ec5b25338686611050645fad520ab42",
+      "dimensions": [
+        768,
+        576
+      ],
+      "card_type": "illustrated",
+      "example": {
+        "he": "בת אהובה",
+        "ru": "Любимая дочь"
+      },
+      "captioned": {
+        "file": "captioned/word-cards/love-and-beloved-he-081.webp",
+        "git_blob": "7b9d10b9cb95df233ff89f82c9f21d4d03f39c35",
+        "sha256": "102ea6188db726361d3e44d9de53de0c17eb0683e2a21694f485520641348816"
+      }
+    },
+    {
+      "id": "he-412",
+      "category": "verbs_daily",
+      "he": "לבטל",
+      "pronunciation_ru": "левате́ль",
+      "ru": "отменять",
+      "related_words": [
+        {
+          "id": "he-638",
+          "category": "qualities_states",
+          "he": "מבוטל",
+          "pronunciation_ru": "мэвута́ль",
+          "ru": "отменённый"
+        }
+      ],
+      "asset": "assets/word-cards/cancel-he-412.webp",
+      "git_blob": "a55fde41784a9d73b8f74b9365bdaa15366652c9",
+      "sha256": "9805af15cea134c05e4b84b81123c366dae20a77d346607cc94c27cfaa3833f3",
+      "dimensions": [
+        720,
+        540
+      ],
+      "card_type": "illustrated",
+      "example": {
+        "he": "הטיסה מבוטלת",
+        "ru": "Рейс отменён"
+      },
+      "captioned": {
+        "file": "captioned/word-cards/cancel-and-cancelled-he-412.webp",
+        "git_blob": "34c8e1677ff8658354b94e822acb4cd416f942b3",
+        "sha256": "58e60150bbaa87710c3c8e07ed658531745c4a7983d7bf67b2d8669fddd2648f"
+      }
+    },
+    {
+      "id": "he-417",
+      "category": "verbs_daily",
+      "he": "לחתום",
+      "pronunciation_ru": "лахто́м",
+      "ru": "подписывать",
+      "related_words": [
+        {
+          "id": "he-642",
+          "category": "qualities_states",
+          "he": "חתום",
+          "pronunciation_ru": "хату́м",
+          "ru": "подписанный"
+        }
+      ],
+      "asset": "assets/word-cards/sign-he-417.webp",
+      "git_blob": "89d8b0548f841e70ab4f907e93dae5b0f59c766a",
+      "sha256": "a8fb5b2301e426c3585391e81d88af9d25b087372fccb015fe5ba4b8ad467e05",
+      "dimensions": [
+        720,
+        540
+      ],
+      "card_type": "illustrated",
+      "example": {
+        "he": "מסמך חתום",
+        "ru": "Подписанный документ"
+      },
+      "captioned": {
+        "file": "captioned/word-cards/sign-and-signed-he-417.webp",
+        "git_blob": "4475ed524747e4a1b556ad52976728d40d8e5f5f",
+        "sha256": "40333662f4e55bfc603f678aeabbcb920820aab93e6bb66656a233441245317b"
+      }
+    },
+    {
+      "id": "he-455",
+      "category": "verbs_basic",
+      "he": "להשתפר",
+      "pronunciation_ru": "леhиштапе́р",
+      "ru": "улучшаться",
+      "related_words": [
+        {
+          "id": "he-653",
+          "category": "qualities_states",
+          "he": "משופר",
+          "pronunciation_ru": "мэшупа́р",
+          "ru": "улучшенный"
+        }
+      ],
+      "asset": "assets/word-cards/improve-he-455.webp",
+      "git_blob": "33f711603051a51395475bbca75bd55bdcf3232f",
+      "sha256": "dc02f255dc942ad21980c80458b26e8c2919f358b3a78813c6b9cdbe4d5a463c",
+      "dimensions": [
+        712,
+        534
+      ],
+      "card_type": "illustrated",
+      "example": {
+        "he": "ציור משופר",
+        "ru": "Улучшенный рисунок"
+      },
+      "captioned": {
+        "file": "captioned/word-cards/improve-and-improved-he-455.webp",
+        "git_blob": "4f4715da6dd3a5fd2f1e2439b78a65c9514bdb61",
+        "sha256": "c41e2b5eb4f880b9a87d22be81fd749398f11688d22cc95b18a7b49180873dd3"
+      }
+    },
+    {
+      "id": "he-463",
+      "category": "verbs_basic",
+      "he": "להתנגד",
+      "pronunciation_ru": "леhитнаге́д",
+      "ru": "возражать; противостоять",
+      "related_words": [
+        {
+          "id": "he-664",
+          "category": "city_work_services",
+          "he": "התנגדות",
+          "pronunciation_ru": "hитнагду́т",
+          "ru": "сопротивление; возражение"
+        }
+      ],
+      "asset": "assets/word-cards/object-to-he-463.webp",
+      "git_blob": "7c678fae8ced538ea2a221d6848bb9acd0344ccb",
+      "sha256": "e72e2304e8f3b76e2e6d306cb72be8dd3e29f1d6e85eff8b49a4e028ef1ac59e",
+      "dimensions": [
+        712,
+        534
+      ],
+      "card_type": "illustrated",
+      "example": {
+        "he": "התנגדות להצעה",
+        "ru": "Возражение против предложения"
+      },
+      "captioned": {
+        "file": "captioned/word-cards/object-and-objection-he-463.webp",
+        "git_blob": "5ddbba5f116755e782ad15343ce534ff2ec11846",
+        "sha256": "b784ccf0d621add9c2c4aad3277d077bcbdc8b80c5b9c68a688b4bca084a5b04"
+      }
+    }
+  ]
+}
