@@ -11686,9 +11686,11 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
+        "status": "excluded",
         "assets": [],
-        "has_review_material": false
+        "has_review_material": false,
+        "retained_id": "he-481",
+        "reason": "covered_by_related_card"
       }
     },
     {
@@ -16415,9 +16417,11 @@
       "proposed_shared_scene": "scene-he-408",
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
+        "status": "excluded",
         "assets": [],
-        "has_review_material": false
+        "has_review_material": false,
+        "retained_id": "he-408",
+        "reason": "covered_by_related_card"
       }
     },
     {
@@ -16890,9 +16894,11 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
+        "status": "excluded",
         "assets": [],
-        "has_review_material": false
+        "has_review_material": false,
+        "retained_id": "he-455",
+        "reason": "covered_by_related_card"
       }
     },
     {
@@ -21294,8 +21300,8 @@
       "saved": 553,
       "needs_review": 0,
       "text_only": 22,
-      "excluded": 42,
-      "unclassified_without_asset": 63
+      "excluded": 45,
+      "unclassified_without_asset": 60
     },
     "words_with_review_material": 0,
     "review_files": [],
