@@ -1,0 +1,296 @@
+{
+  "schema_version": 1,
+  "source_commit": "9a59b5264277f2e2486b89e87aeb27bd3be52eb6",
+  "source_archive": "HEB-19-text-cards-renamed.zip",
+  "card_type": "text",
+  "new_files": 19,
+  "accepted": 19,
+  "duplicates_skipped": 0,
+  "entries": [
+    {
+      "id": "he-032",
+      "category": "communication",
+      "he": "אולי",
+      "ru": "может быть",
+      "asset": "assets/word-cards/maybe.png",
+      "git_blob": "87c332a43072d5607a011d605b332fd6e8f5dd02",
+      "sha256": "02b43eeb524a0db0d6381bfd3f4a53ac2a9f34c608146c5777eb25fb2b425f1f",
+      "pixel_sha256": "a7efcf064f7fdd8272bd91120583bf28184f99ebf452462f3706f7e65be8964f",
+      "dimensions": [
+        1200,
+        900
+      ],
+      "accepted": true
+    },
+    {
+      "id": "he-033",
+      "category": "communication",
+      "he": "באמת",
+      "ru": "действительно",
+      "asset": "assets/word-cards/really.png",
+      "git_blob": "aa693bc181f461f1f4211a713aba6e82b60b3715",
+      "sha256": "6f8d1024c85fa87a2eca4b8c18e710b6a4628ce510fd8db7348b610430b9de8e",
+      "pixel_sha256": "59f610b86969778895a140ed640590829b79258078c031a7005ce2260c190567",
+      "dimensions": [
+        1200,
+        900
+      ],
+      "accepted": true
+    },
+    {
+      "id": "he-034",
+      "category": "relations",
+      "he": "של",
+      "ru": "принадлежность; чей-то",
+      "asset": "assets/word-cards/possession.png",
+      "git_blob": "20182d03dac33e0a9a07228e5a5bb54ada314c18",
+      "sha256": "9de9a9a46f48d893caafa8cc23dedcbb84d910b290a218cf86bf1e3210f9217d",
+      "pixel_sha256": "80287f40aefca82fc8bc76d56364fc7968918276e2e249df3da1288a2f9fc7d8",
+      "dimensions": [
+        1200,
+        900
+      ],
+      "accepted": true
+    },
+    {
+      "id": "he-052",
+      "category": "relations",
+      "he": "רק",
+      "ru": "только",
+      "asset": "assets/word-cards/only.png",
+      "git_blob": "9cbcea7f204ae7b74fc1c72fc3f24b3c9dc0a119",
+      "sha256": "e3f9a7d21540b729a6f3ac2bc4e9907d5e801158fb811b415a2082f3fc3358a9",
+      "pixel_sha256": "06c7d7f853212eed8a15eed3eff4bdcc53e977648b05d9b7a2b1022bcb864b45",
+      "dimensions": [
+        1200,
+        900
+      ],
+      "accepted": true
+    },
+    {
+      "id": "he-053",
+      "category": "relations",
+      "he": "עוד",
+      "ru": "ещё",
+      "asset": "assets/word-cards/more.png",
+      "git_blob": "5e0b5c9f061af1bf89c4514c7cc9700d3aab80b5",
+      "sha256": "5e29de641b2ee6605ca3c54cc5ead65c16c64baf503a7ab85b8c3d35da05e0c2",
+      "pixel_sha256": "0ae209f434622d6fdc745ab149cab68580a633f4a5376dff411a05fb06c0ab98",
+      "dimensions": [
+        1200,
+        900
+      ],
+      "accepted": true
+    },
+    {
+      "id": "he-054",
+      "category": "relations",
+      "he": "כבר",
+      "ru": "уже",
+      "asset": "assets/word-cards/already.png",
+      "git_blob": "319f5822bb21999ef2e0369f14c849ce0da89381",
+      "sha256": "f0cc7a9f64b3624380819501af23e306a254653738b27d55b786d1fa61f88ea0",
+      "pixel_sha256": "75f97ad8de78601365dd1697f0f8d662f6d77b854d4ccfa8a7935aef0d9fdc9f",
+      "dimensions": [
+        1200,
+        900
+      ],
+      "accepted": true
+    },
+    {
+      "id": "he-059",
+      "category": "relations",
+      "he": "אבל",
+      "ru": "но",
+      "asset": "assets/word-cards/but.png",
+      "git_blob": "c501d108a2cdb0807705f65103ae9e283584fa02",
+      "sha256": "adb8d5dd98f5ee794d7939134ea190e57e944624028243a5bda87ffcd6ecb459",
+      "pixel_sha256": "70ee536413106c8e8c4181204abf2d1c32c051bf1256fb69c28f5a1435d498fa",
+      "dimensions": [
+        1200,
+        900
+      ],
+      "accepted": true
+    },
+    {
+      "id": "he-060",
+      "category": "relations",
+      "he": "כי",
+      "ru": "потому что",
+      "asset": "assets/word-cards/because.png",
+      "git_blob": "b5ea9b2a693feed38a335bbd6b2689927dbc5322",
+      "sha256": "09adcde7414c9ab7ee361297698b0d9c26113bb426e6aaf752e7f8ff42134f4b",
+      "pixel_sha256": "591e448bfb4c2159024e34fa30517ad2d3d688564522d90352b0f134d697dfcd",
+      "dimensions": [
+        1200,
+        900
+      ],
+      "accepted": true
+    },
+    {
+      "id": "he-061",
+      "category": "relations",
+      "he": "אם",
+      "ru": "если",
+      "asset": "assets/word-cards/if.png",
+      "git_blob": "73de8085ae2c5067df302205fb383510c8035058",
+      "sha256": "c1d183a47c9d3fcaea318b47777f9a17cfdf8df69c3994294c81b99120c413f8",
+      "pixel_sha256": "f0f0df9624a02d5a02ebbcf18b2db67e1a64b6d41a7cfb6ef6ac76f4f21b52a4",
+      "dimensions": [
+        1200,
+        900
+      ],
+      "accepted": true
+    },
+    {
+      "id": "he-062",
+      "category": "relations",
+      "he": "או",
+      "ru": "или",
+      "asset": "assets/word-cards/or.png",
+      "git_blob": "cd80cb3198bce295cde9f34b10985bec9f5303c1",
+      "sha256": "12eff9ef698dc876ee7c679c8eb3191f1453f6e7994924914cf0bafb945730a5",
+      "pixel_sha256": "d277f5ea3532fb4e34cf49bb7beba1b7d7f802862c7f68994615f20f2a62004a",
+      "dimensions": [
+        1200,
+        900
+      ],
+      "accepted": true
+    },
+    {
+      "id": "he-063",
+      "category": "relations",
+      "he": "לכן",
+      "ru": "поэтому",
+      "asset": "assets/word-cards/therefore.png",
+      "git_blob": "fb6358f7e77f7c7f2a8b693e2e79af2cc8dded66",
+      "sha256": "f11c6f8b13b66fd069164a44de0cf9625b171aef018618f6c29692f5af446fe3",
+      "pixel_sha256": "c005520c87f16d946a067e99359dd867b67c8dbc007b8645b357e4f1529f307a",
+      "dimensions": [
+        1200,
+        900
+      ],
+      "accepted": true
+    },
+    {
+      "id": "he-391",
+      "category": "relations",
+      "he": "בערך",
+      "ru": "примерно",
+      "asset": "assets/word-cards/approximately.png",
+      "git_blob": "a3a1812efcca1febd1d58ad20f4a6fa621700876",
+      "sha256": "5ab876f47242b58a9d5cd43e16cb206a6516096a8bba2901959c0cb363ebe16b",
+      "pixel_sha256": "3de8b3a1d375ea077780ab65b290a9198b7c1fc7f4235f87403d31a882243610",
+      "dimensions": [
+        1200,
+        900
+      ],
+      "accepted": true
+    },
+    {
+      "id": "he-392",
+      "category": "relations",
+      "he": "כמעט",
+      "ru": "почти",
+      "asset": "assets/word-cards/almost.png",
+      "git_blob": "2850b982baba35dfbaba83255bd62d6e0b54923d",
+      "sha256": "190241a223d231aeb9be84b02ea766588ccfa4d1463bf90a863cf87995724de3",
+      "pixel_sha256": "b4adaa466da4c0d83fc9da23df130fc07a330100ea6377c3abf0b908c947629e",
+      "dimensions": [
+        1200,
+        900
+      ],
+      "accepted": true
+    },
+    {
+      "id": "he-441",
+      "category": "relations",
+      "he": "למרות",
+      "ru": "несмотря на",
+      "asset": "assets/word-cards/despite.png",
+      "git_blob": "f93c33d346c6242d79d03e7ea0ab0be7934cc11b",
+      "sha256": "e6594e7ba41844f74a7045460432f39aab773d8d998a2c2d64b5b37cdfabed50",
+      "pixel_sha256": "576005edd3313c801c63f37c9eb97a389f41d042cef67f5f7ea20391adafab83",
+      "dimensions": [
+        1200,
+        900
+      ],
+      "accepted": true
+    },
+    {
+      "id": "he-445",
+      "category": "relations",
+      "he": "בעיקר",
+      "ru": "главным образом",
+      "asset": "assets/word-cards/mainly.png",
+      "git_blob": "9a2ea103b272a7df50808fcfa79c8ff4ad17d56f",
+      "sha256": "7ab4263b216df3ef1325b115489e7c1be249f633a1f158493d0bdb0deaf20f5e",
+      "pixel_sha256": "30e4378c12f48576107815a0e5550d9db3eba4702d40e4cc151ab9bbd67c4ba6",
+      "dimensions": [
+        1200,
+        900
+      ],
+      "accepted": true
+    },
+    {
+      "id": "he-491",
+      "category": "relations",
+      "he": "לפיכך",
+      "ru": "следовательно",
+      "asset": "assets/word-cards/consequently.png",
+      "git_blob": "2e58d27cd38dd57b701fcfa2ea956d2541ac5746",
+      "sha256": "6790f7bd2832fd00bf18ef4c406e4dd4717638c8466236d42a7c88c5f353285e",
+      "pixel_sha256": "0da076d00a2663e26c7d42b120e575f11c9722d1446c5a4d6a49c5466f475455",
+      "dimensions": [
+        1200,
+        900
+      ],
+      "accepted": true
+    },
+    {
+      "id": "he-492",
+      "category": "relations",
+      "he": "אולם",
+      "ru": "однако",
+      "asset": "assets/word-cards/however.png",
+      "git_blob": "b81b8d07c242b75f411177f30b96166d11ee50b7",
+      "sha256": "c8fd49c6d3add88afa1e508df8926b609bb5cd829fcc3d6c1295faf35c6e8854",
+      "pixel_sha256": "1ea7c564d1de113bafdf0ce8bcc59ff43c0c8818b36810abb8f7a95200d41aa9",
+      "dimensions": [
+        1200,
+        900
+      ],
+      "accepted": true
+    },
+    {
+      "id": "he-493",
+      "category": "relations",
+      "he": "בנוסף",
+      "ru": "дополнительно",
+      "asset": "assets/word-cards/additionally.png",
+      "git_blob": "b6c96501cad0dc2fcab34c85ca8a633fb6537520",
+      "sha256": "8090b376a31177922cd0d944edc57db909ed7178781b96701bf163c26f5e9ea3",
+      "pixel_sha256": "1b949942495e563dd372c736833b9b9cb49737d5018e69cf076d0ce99b4a78f4",
+      "dimensions": [
+        1200,
+        900
+      ],
+      "accepted": true
+    },
+    {
+      "id": "he-510",
+      "category": "relations",
+      "he": "דווקא",
+      "ru": "именно; как раз",
+      "asset": "assets/word-cards/exactly.png",
+      "git_blob": "450ad949d45ecc666790394573aef81fca565f81",
+      "sha256": "f1d9b4f6c9295fe703aa9b77e2a7ee5aaade6c2b44f6d736ba0f3eec2bf98b32",
+      "pixel_sha256": "b9bb9623e01fe6a1616c9aa83a423f441efefe5fd2088f287187bb2875a7f9a4",
+      "dimensions": [
+        1200,
+        900
+      ],
+      "accepted": true
+    }
+  ]
+}
