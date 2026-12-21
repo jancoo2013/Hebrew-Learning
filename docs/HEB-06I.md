@@ -1,9 +1,0 @@
-# HEB-06I — Shared difficulty wheel
-
-Implemented on top of HEB-04R3. The 64 dp vertical ribbed wheel appears in the upper-right part of the assessment content; plus/minus tap targets remain 48 dp, vertical drag changes one band, endpoints are disabled. A manual change persists immediately and takes effect when the current question is completed; the unanswered tail is replanned excluding already answered words. The current answer, receipt, review schedule and ASR attempt are not cleared by moving the wheel.
-
-One local shared band (1–6) and an immutable-history cursor are saved together. Placement and prior history initialize legacy installations once. Later automatic evaluation after a completed assessment uses new relevant recognition evidence since the last actual level change. Old evidence can establish spaced recognition streaks but cannot by itself undo a manual change. The existing provisional thresholds remain: minimum 8 distinct words with two spaced successes and at least 80% confirmed among newly tested words, or minimum 5 words and at least 60% wrong for a downward adjustment (thresholds capped at band population). One automatic step per qualifying evidence window. Speech uncertainty, skips and views do not change difficulty. No changes to ASR, core vocabulary or evidence records.
-
-The same band is used by the assessment and study planners for new words; weak/due words remain eligible across bands. Saved study queues remain resumable until completed; subsequent queues use the persisted level. Learning home, study, progress dashboard and assessment summary display the shared level. No new network permissions or dependencies.
-
-Added policy tests; full Android compilation, unit tests, rendering and A55 acceptance remain pending. No APK or GitHub Actions run authorized by this task.

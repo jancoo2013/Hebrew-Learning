@@ -1,7 +1,0 @@
-<resources>
-    <string name="app_name">Hebrew Speech Diagnostic</string>
-    <string name="instructions">Hebrew (he-IL). Turn on airplane mode and turn off Wi-Fi. Tap Microphone once, wait for “Speak now”, then say one word or short phrase.</string>
-    <string name="refresh">Refresh status</string>
-    <string name="microphone">🎙 Microphone</string>
-    <string name="cancel">Cancel attempt</string>
-</resources>

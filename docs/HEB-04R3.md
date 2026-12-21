@@ -1,7 +1,0 @@
-# HEB-04R3 — Navigation and progress
-
-Owner-approved redesign: four colored rounded-square launcher-inspired symbols. Blue book/alef, pure yellow (#FFE02B) microphone/check, green rising chart, silver gear. These are original vector implementations of the approved concept, not copied mockup pixels. Selected tab has a tinted surface, full color and restrained colored shadow; inactive icons remain recognizable.
-
-The third tab becomes Progress, retaining its original serialized destination key for compatibility. Dashboard shows distinct words tested by translation, words viewed in learning, recognition confirmed by two spaced correct answers, distinct words with ASR matches, actual stored answer count and category coverage. Percentages represent coverage, not mastery. The learned-word dictionary opens inside Progress with viewed + confirmed words by default, and the full 300-word catalog remains accessible via a filter. Search/category filters and word detail are preserved. The main home progress card leads to Progress. Android back returns from detail to dictionary, then to dashboard. No changes to ASR, adaptive algorithms, evidence storage, core vocabulary or network permissions.
-
-Tests for progress aggregation added; no Gradle/CI/APK or device validation run. HEB-06I shared difficulty wheel remains separate. Actual icon appearance in both themes and font scaling require device acceptance.
