@@ -397,8 +397,14 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
-        "assets": [],
+        "status": "saved",
+        "assets": [
+          {
+            "asset": "design/illustrations/production/assets/word-cards/you-feminine-plural.png",
+            "status": "saved",
+            "source": "ready-word-cards-text-20.json"
+          }
+        ],
         "has_review_material": false
       }
     },
@@ -443,8 +449,14 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
-        "assets": [],
+        "status": "saved",
+        "assets": [
+          {
+            "asset": "design/illustrations/production/assets/word-cards/they-feminine.png",
+            "status": "saved",
+            "source": "ready-word-cards-text-20.json"
+          }
+        ],
         "has_review_material": false
       }
     },
@@ -955,8 +967,14 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
-        "assets": [],
+        "status": "saved",
+        "assets": [
+          {
+            "asset": "design/illustrations/production/assets/word-cards/with.png",
+            "status": "saved",
+            "source": "ready-word-cards-text-20.json"
+          }
+        ],
         "has_review_material": false
       }
     },
@@ -975,8 +993,14 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
-        "assets": [],
+        "status": "saved",
+        "assets": [
+          {
+            "asset": "design/illustrations/production/assets/word-cards/without.png",
+            "status": "saved",
+            "source": "ready-word-cards-text-20.json"
+          }
+        ],
         "has_review_material": false
       }
     },
@@ -995,8 +1019,14 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
-        "assets": [],
+        "status": "saved",
+        "assets": [
+          {
+            "asset": "design/illustrations/production/assets/word-cards/on.png",
+            "status": "saved",
+            "source": "ready-word-cards-text-20.json"
+          }
+        ],
         "has_review_material": false
       }
     },
@@ -1015,8 +1045,14 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
-        "assets": [],
+        "status": "saved",
+        "assets": [
+          {
+            "asset": "design/illustrations/production/assets/word-cards/to.png",
+            "status": "saved",
+            "source": "ready-word-cards-text-20.json"
+          }
+        ],
         "has_review_material": false
       }
     },
@@ -1035,8 +1071,14 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
-        "assets": [],
+        "status": "saved",
+        "assets": [
+          {
+            "asset": "design/illustrations/production/assets/word-cards/until.png",
+            "status": "saved",
+            "source": "ready-word-cards-text-20.json"
+          }
+        ],
         "has_review_material": false
       }
     },
@@ -1081,8 +1123,14 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
-        "assets": [],
+        "status": "saved",
+        "assets": [
+          {
+            "asset": "design/illustrations/production/assets/word-cards/at-someones-place.png",
+            "status": "saved",
+            "source": "ready-word-cards-text-20.json"
+          }
+        ],
         "has_review_material": false
       }
     },
@@ -1147,8 +1195,14 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
-        "assets": [],
+        "status": "saved",
+        "assets": [
+          {
+            "asset": "design/illustrations/production/assets/word-cards/before.png",
+            "status": "saved",
+            "source": "ready-word-cards-text-20.json"
+          }
+        ],
         "has_review_material": false
       }
     },
@@ -1167,8 +1221,14 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
-        "assets": [],
+        "status": "saved",
+        "assets": [
+          {
+            "asset": "design/illustrations/production/assets/word-cards/after.png",
+            "status": "saved",
+            "source": "ready-word-cards-text-20.json"
+          }
+        ],
         "has_review_material": false
       }
     },
@@ -1418,8 +1478,14 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
-        "assets": [],
+        "status": "saved",
+        "assets": [
+          {
+            "asset": "design/illustrations/production/assets/word-cards/always.png",
+            "status": "saved",
+            "source": "ready-word-cards-text-20.json"
+          }
+        ],
         "has_review_material": false
       }
     },
@@ -1438,8 +1504,14 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
-        "assets": [],
+        "status": "saved",
+        "assets": [
+          {
+            "asset": "design/illustrations/production/assets/word-cards/sometimes.png",
+            "status": "saved",
+            "source": "ready-word-cards-text-20.json"
+          }
+        ],
         "has_review_material": false
       }
     },
@@ -1478,8 +1550,14 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
-        "assets": [],
+        "status": "saved",
+        "assets": [
+          {
+            "asset": "design/illustrations/production/assets/word-cards/then.png",
+            "status": "saved",
+            "source": "ready-word-cards-text-20.json"
+          }
+        ],
         "has_review_material": false
       }
     },
@@ -1628,8 +1706,14 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
-        "assets": [],
+        "status": "saved",
+        "assets": [
+          {
+            "asset": "design/illustrations/production/assets/word-cards/to-be.png",
+            "status": "saved",
+            "source": "ready-word-cards-text-20.json"
+          }
+        ],
         "has_review_material": false
       }
     },
@@ -9966,8 +10050,14 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
-        "assets": [],
+        "status": "saved",
+        "assets": [
+          {
+            "asset": "design/illustrations/production/assets/word-cards/precisely.png",
+            "status": "saved",
+            "source": "ready-word-cards-text-20.json"
+          }
+        ],
         "has_review_material": false
       }
     },
@@ -10012,8 +10102,14 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
-        "assets": [],
+        "status": "saved",
+        "assets": [
+          {
+            "asset": "design/illustrations/production/assets/word-cards/usually.png",
+            "status": "saved",
+            "source": "ready-word-cards-text-20.json"
+          }
+        ],
         "has_review_material": false
       }
     },
@@ -11176,8 +11272,14 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
-        "assets": [],
+        "status": "saved",
+        "assets": [
+          {
+            "asset": "design/illustrations/production/assets/word-cards/because-of.png",
+            "status": "saved",
+            "source": "ready-word-cards-text-20.json"
+          }
+        ],
         "has_review_material": false
       }
     },
@@ -11196,8 +11298,14 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
-        "assets": [],
+        "status": "saved",
+        "assets": [
+          {
+            "asset": "design/illustrations/production/assets/word-cards/thanks-to.png",
+            "status": "saved",
+            "source": "ready-word-cards-text-20.json"
+          }
+        ],
         "has_review_material": false
       }
     },
@@ -11216,8 +11324,14 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
-        "assets": [],
+        "status": "saved",
+        "assets": [
+          {
+            "asset": "design/illustrations/production/assets/word-cards/meanwhile.png",
+            "status": "saved",
+            "source": "ready-word-cards-text-20.json"
+          }
+        ],
         "has_review_material": false
       }
     },
@@ -12299,8 +12413,14 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
-        "assets": [],
+        "status": "saved",
+        "assets": [
+          {
+            "asset": "design/illustrations/production/assets/word-cards/on-the-other-hand.png",
+            "status": "saved",
+            "source": "ready-word-cards-text-20.json"
+          }
+        ],
         "has_review_material": false
       }
     },
@@ -20613,11 +20733,11 @@
     "source_tree": "c1deaeb72cf10b8284908fdd1e48fd35654482ca",
     "scope": "Current card production. Only unclassified_without_asset remains for review. Excluded IDs have no standalone card. retained_id identifies the retained card, not a synonym or automatic image assignment. Original editorial fields and counts are historical.",
     "counts": {
-      "saved": 441,
+      "saved": 461,
       "needs_review": 0,
       "text_only": 22,
       "excluded": 39,
-      "unclassified_without_asset": 178
+      "unclassified_without_asset": 158
     },
     "words_with_review_material": 0,
     "review_files": [],
