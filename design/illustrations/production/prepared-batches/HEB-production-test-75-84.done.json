@@ -55,8 +55,12 @@
     "he-576",
     "he-630"
   ],
-  "accepted": 39,
+  "accepted": 37,
   "needs_review": 1,
   "catalog": "../ready-word-cards-75-84.json",
-  "archive_sha256": "d534de280063809f592e41fc9d0c39d808c5fafd7150628ee3ac1033512ed57c"
+  "archive_sha256": "d534de280063809f592e41fc9d0c39d808c5fafd7150628ee3ac1033512ed57c",
+  "retired_ids": [
+    "he-583",
+    "he-613"
+  ]
 }

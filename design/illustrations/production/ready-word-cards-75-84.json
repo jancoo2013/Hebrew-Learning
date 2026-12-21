@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "source_commit": "276d74a4f671981a130c04a814bc59c9201ba0a5",
-  "new_files": 40,
+  "new_files": 38,
   "duplicates_skipped": 0,
   "accepted_in_source_review": 39,
-  "accepted": 39,
+  "accepted": 37,
   "needs_review": 1,
   "source_sheets": [
     {
@@ -366,43 +366,6 @@
       "additional_review": "Retained original illustration"
     },
     {
-      "id": "he-613",
-      "he": "בישול",
-      "ru": "приготовление пищи",
-      "pronunciation_ru": "бишу́ль",
-      "category": "food_drink",
-      "asset": "assets/word-cards/cooking-he-613.webp",
-      "git_blob": "2eb6824decff04acd0e9d37e28cc1abcd022d9ed",
-      "sha256": "ff09c7ebbe3cd65ded594a4f3a957524e72345d55bbf2c3f78e80a8b032f9f64",
-      "pixel_sha256": "49734674be5b77525ae9ec976e5cf6cac188d5795f56ded3d69b2cfef911a6d5",
-      "final_png_sha256": "86d9afbf9d0a7f476db393798de476567b031b97f8bfd9297178e8a8a2ea56ca",
-      "dimensions": [
-        720,
-        540
-      ],
-      "lossless_pixel_check": true,
-      "action": "add_missing_asset",
-      "sheet": 77,
-      "status": "accepted",
-      "source_review_status": "APPROVED",
-      "review": {
-        "id": "he-613",
-        "literal_observation": "Два повара работают со сковородой и тестом",
-        "first_reading": "Приготовление пищи",
-        "meaning_matches": true,
-        "accepted": true,
-        "notes": "Оба действия относятся к готовке"
-      },
-      "source_png_sha256": "86d9afbf9d0a7f476db393798de476567b031b97f8bfd9297178e8a8a2ea56ca",
-      "raw_region": [
-        1,
-        0,
-        720,
-        540
-      ],
-      "additional_review": "Retained original illustration"
-    },
-    {
       "id": "he-615",
       "he": "אפייה",
       "ru": "выпекание",
@@ -692,43 +655,6 @@
       "source_png_sha256": "81b38430f4399069ead1a3d6423ba323801a33f4721caba34a600df84f9e9701",
       "raw_region": [
         1,
-        0,
-        720,
-        540
-      ],
-      "additional_review": "Retained original illustration"
-    },
-    {
-      "id": "he-583",
-      "he": "נהיגה",
-      "ru": "вождение",
-      "pronunciation_ru": "нэhига́",
-      "category": "city_work_services",
-      "asset": "assets/word-cards/driving-he-583.webp",
-      "git_blob": "08e8625f69e58e16ae3c3b516f45ef3c17b070e2",
-      "sha256": "6e1a076f4ba8cf5b9d9429c3f6cc6602e2a665ee3b8bfe8f29af064d57dc35c0",
-      "pixel_sha256": "c31329b2ddb8bae1f24197ffc3e3a636674153c9f6b87959bbb3daeb2ec85177",
-      "final_png_sha256": "12935183e1b3084fe2af74342c150bcfc3785e17c2e2ee557ac47ba895f0bb5b",
-      "dimensions": [
-        720,
-        540
-      ],
-      "lossless_pixel_check": true,
-      "action": "add_missing_asset",
-      "sheet": 79,
-      "status": "accepted",
-      "source_review_status": "APPROVED",
-      "review": {
-        "id": "he-583",
-        "literal_observation": "Руки на руле, через стекло видна дорога",
-        "first_reading": "Вождение автомобиля",
-        "meaning_matches": true,
-        "accepted": true,
-        "notes": "Положение наблюдателя за рулём"
-      },
-      "source_png_sha256": "12935183e1b3084fe2af74342c150bcfc3785e17c2e2ee557ac47ba895f0bb5b",
-      "raw_region": [
-        727,
         0,
         720,
         540
@@ -1550,5 +1476,9 @@
       ],
       "additional_review": "Upper rim of trophy clipped"
     }
+  ],
+  "retired_ids": [
+    "he-583",
+    "he-613"
   ]
 }
