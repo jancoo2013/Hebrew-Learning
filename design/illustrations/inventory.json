@@ -268,15 +268,9 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "needs_review",
-        "assets": [
-          {
-            "asset": "design/illustrations/production/review-needed/art_he_005.webp",
-            "status": "needs_review",
-            "source": "review-needed/index.json"
-          }
-        ],
-        "has_review_material": true
+        "status": "text_only",
+        "assets": [],
+        "has_review_material": false
       }
     },
     {
@@ -297,15 +291,9 @@
         "ru_target": "ты (ж.)"
       },
       "production": {
-        "status": "needs_review",
-        "assets": [
-          {
-            "asset": "design/illustrations/production/review-needed/art_he_006.webp",
-            "status": "needs_review",
-            "source": "review-needed/index.json"
-          }
-        ],
-        "has_review_material": true
+        "status": "text_only",
+        "assets": [],
+        "has_review_material": false
       }
     },
     {
@@ -323,15 +311,9 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "needs_review",
-        "assets": [
-          {
-            "asset": "design/illustrations/production/review-needed/art_he_007.webp",
-            "status": "needs_review",
-            "source": "review-needed/index.json"
-          }
-        ],
-        "has_review_material": true
+        "status": "text_only",
+        "assets": [],
+        "has_review_material": false
       }
     },
     {
@@ -349,15 +331,9 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "needs_review",
-        "assets": [
-          {
-            "asset": "design/illustrations/production/review-needed/art_he_008.webp",
-            "status": "needs_review",
-            "source": "review-needed/index.json"
-          }
-        ],
-        "has_review_material": true
+        "status": "text_only",
+        "assets": [],
+        "has_review_material": false
       }
     },
     {
@@ -401,15 +377,9 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "needs_review",
-        "assets": [
-          {
-            "asset": "design/illustrations/production/review-needed/art_he_010.webp",
-            "status": "needs_review",
-            "source": "review-needed/index.json"
-          }
-        ],
-        "has_review_material": true
+        "status": "text_only",
+        "assets": [],
+        "has_review_material": false
       }
     },
     {
@@ -545,15 +515,9 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "needs_review",
-        "assets": [
-          {
-            "asset": "design/illustrations/production/review-needed/art_he_016.webp",
-            "status": "needs_review",
-            "source": "review-needed/index.json"
-          }
-        ],
-        "has_review_material": true
+        "status": "text_only",
+        "assets": [],
+        "has_review_material": false
       }
     },
     {
@@ -571,15 +535,9 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "needs_review",
-        "assets": [
-          {
-            "asset": "design/illustrations/production/review-needed/art_he_017.webp",
-            "status": "needs_review",
-            "source": "review-needed/index.json"
-          }
-        ],
-        "has_review_material": true
+        "status": "text_only",
+        "assets": [],
+        "has_review_material": false
       }
     },
     {
@@ -597,15 +555,9 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "needs_review",
-        "assets": [
-          {
-            "asset": "design/illustrations/production/review-needed/art_he_018.webp",
-            "status": "needs_review",
-            "source": "review-needed/index.json"
-          }
-        ],
-        "has_review_material": true
+        "status": "text_only",
+        "assets": [],
+        "has_review_material": false
       }
     },
     {
@@ -675,15 +627,9 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "needs_review",
-        "assets": [
-          {
-            "asset": "design/illustrations/production/review-needed/art_he_021.webp",
-            "status": "needs_review",
-            "source": "review-needed/index.json"
-          }
-        ],
-        "has_review_material": true
+        "status": "text_only",
+        "assets": [],
+        "has_review_material": false
       }
     },
     {
@@ -701,15 +647,9 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "needs_review",
-        "assets": [
-          {
-            "asset": "design/illustrations/production/review-needed/art_he_022.webp",
-            "status": "needs_review",
-            "source": "review-needed/index.json"
-          }
-        ],
-        "has_review_material": true
+        "status": "text_only",
+        "assets": [],
+        "has_review_material": false
       }
     },
     {
@@ -753,15 +693,9 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "needs_review",
-        "assets": [
-          {
-            "asset": "design/illustrations/production/review-needed/art_he_024.webp",
-            "status": "needs_review",
-            "source": "review-needed/index.json"
-          }
-        ],
-        "has_review_material": true
+        "status": "text_only",
+        "assets": [],
+        "has_review_material": false
       }
     },
     {
@@ -805,15 +739,9 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "needs_review",
-        "assets": [
-          {
-            "asset": "design/illustrations/production/review-needed/art_he_026.webp",
-            "status": "needs_review",
-            "source": "review-needed/index.json"
-          }
-        ],
-        "has_review_material": true
+        "status": "text_only",
+        "assets": [],
+        "has_review_material": false
       }
     },
     {
@@ -903,15 +831,9 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "needs_review",
-        "assets": [
-          {
-            "asset": "design/illustrations/production/review-needed/art_he_030.webp",
-            "status": "needs_review",
-            "source": "review-needed/index.json"
-          }
-        ],
-        "has_review_material": true
+        "status": "text_only",
+        "assets": [],
+        "has_review_material": false
       }
     },
     {
@@ -929,15 +851,9 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "needs_review",
-        "assets": [
-          {
-            "asset": "design/illustrations/production/review-needed/art_he_031.webp",
-            "status": "needs_review",
-            "source": "review-needed/index.json"
-          }
-        ],
-        "has_review_material": true
+        "status": "text_only",
+        "assets": [],
+        "has_review_material": false
       }
     },
     {
@@ -1374,15 +1290,9 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "needs_review",
-        "assets": [
-          {
-            "asset": "design/illustrations/production/review-needed/art_he_051.webp",
-            "status": "needs_review",
-            "source": "review-needed/index.json"
-          }
-        ],
-        "has_review_material": true
+        "status": "text_only",
+        "assets": [],
+        "has_review_material": false
       }
     },
     {
@@ -1500,15 +1410,9 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "needs_review",
-        "assets": [
-          {
-            "asset": "design/illustrations/production/review-needed/art_he_057.webp",
-            "status": "needs_review",
-            "source": "review-needed/index.json"
-          }
-        ],
-        "has_review_material": true
+        "status": "text_only",
+        "assets": [],
+        "has_review_material": false
       }
     },
     {
@@ -2776,15 +2680,9 @@
       "proposed_shared_scene": "scene-he-113",
       "context_example": null,
       "production": {
-        "status": "needs_review",
-        "assets": [
-          {
-            "asset": "design/illustrations/production/review-needed/art_he_113.webp",
-            "status": "needs_review",
-            "source": "review-needed/index.json"
-          }
-        ],
-        "has_review_material": true
+        "status": "text_only",
+        "assets": [],
+        "has_review_material": false
       }
     },
     {
@@ -3214,15 +3112,9 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "needs_review",
-        "assets": [
-          {
-            "asset": "design/illustrations/production/review-needed/art_he_131.webp",
-            "status": "needs_review",
-            "source": "review-needed/index.json"
-          }
-        ],
-        "has_review_material": true
+        "status": "text_only",
+        "assets": [],
+        "has_review_material": false
       }
     },
     {
@@ -3645,15 +3537,15 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "needs_review",
+        "status": "saved",
         "assets": [
           {
-            "asset": "design/illustrations/production/review-needed/batch-45-54/pain-he-150.webp",
-            "status": "needs_review",
-            "source": "ready-word-cards-45-54.json"
+            "asset": "design/illustrations/production/assets/word-cards/approved-he-150.webp",
+            "status": "owner_approved",
+            "source": "owner-review-2026-12-21.json"
           }
         ],
-        "has_review_material": true
+        "has_review_material": false
       }
     },
     {
@@ -5056,15 +4948,15 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "needs_review",
+        "status": "saved",
         "assets": [
           {
-            "asset": "design/illustrations/production/review-needed/art_he_215.webp",
-            "status": "needs_review",
-            "source": "review-needed/index.json"
+            "asset": "design/illustrations/production/assets/word-cards/approved-he-215.webp",
+            "status": "owner_approved",
+            "source": "owner-review-2026-12-21.json"
           }
         ],
-        "has_review_material": true
+        "has_review_material": false
       }
     },
     {
@@ -5562,15 +5454,9 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "needs_review",
-        "assets": [
-          {
-            "asset": "design/illustrations/production/review-needed/art_he_238.webp",
-            "status": "needs_review",
-            "source": "review-needed/index.json"
-          }
-        ],
-        "has_review_material": true
+        "status": "text_only",
+        "assets": [],
+        "has_review_material": false
       }
     },
     {
@@ -5632,15 +5518,9 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "needs_review",
-        "assets": [
-          {
-            "asset": "design/illustrations/production/review-needed/art_he_241.webp",
-            "status": "needs_review",
-            "source": "review-needed/index.json"
-          }
-        ],
-        "has_review_material": true
+        "status": "text_only",
+        "assets": [],
+        "has_review_material": false
       }
     },
     {
@@ -6857,15 +6737,15 @@
       "proposed_shared_scene": "scene-he-357",
       "context_example": null,
       "production": {
-        "status": "needs_review",
+        "status": "saved",
         "assets": [
           {
-            "asset": "design/illustrations/production/review-needed/batch-55-64/clean-he-290.webp",
-            "status": "needs_review",
-            "source": "ready-word-cards-55-64.json"
+            "asset": "design/illustrations/production/assets/word-cards/approved-he-290.webp",
+            "status": "owner_approved",
+            "source": "owner-review-2026-12-21.json"
           }
         ],
-        "has_review_material": true
+        "has_review_material": false
       }
     },
     {
@@ -6883,15 +6763,9 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "needs_review",
-        "assets": [
-          {
-            "asset": "design/illustrations/production/review-needed/batch-45-54/dirty-he-291.webp",
-            "status": "needs_review",
-            "source": "ready-word-cards-45-54.json"
-          }
-        ],
-        "has_review_material": true
+        "status": "text_only",
+        "assets": [],
+        "has_review_material": false
       }
     },
     {
@@ -6961,15 +6835,15 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "needs_review",
+        "status": "saved",
         "assets": [
           {
-            "asset": "design/illustrations/production/review-needed/split-fix-43-44/43/art/he-294.png",
-            "status": "needs_review",
-            "source": "ready-word-cards-31-44.json"
+            "asset": "design/illustrations/production/assets/word-cards/approved-he-294.png",
+            "status": "owner_approved",
+            "source": "owner-review-2026-12-21.json"
           }
         ],
-        "has_review_material": true
+        "has_review_material": false
       }
     },
     {
@@ -6987,15 +6861,15 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "needs_review",
+        "status": "saved",
         "assets": [
           {
-            "asset": "design/illustrations/production/review-needed/batch-45-54/hungry-he-295.webp",
-            "status": "needs_review",
-            "source": "ready-word-cards-45-54.json"
+            "asset": "design/illustrations/production/assets/word-cards/approved-he-295.webp",
+            "status": "owner_approved",
+            "source": "owner-review-2026-12-21.json"
           }
         ],
-        "has_review_material": true
+        "has_review_material": false
       }
     },
     {
@@ -8647,15 +8521,15 @@
       "proposed_shared_scene": "scene-he-361",
       "context_example": null,
       "production": {
-        "status": "needs_review",
+        "status": "saved",
         "assets": [
           {
-            "asset": "design/illustrations/production/review-needed/split-fix-43-44/43/art/he-361.png",
-            "status": "needs_review",
-            "source": "ready-word-cards-31-44.json"
+            "asset": "design/illustrations/production/assets/word-cards/approved-he-361.png",
+            "status": "owner_approved",
+            "source": "owner-review-2026-12-21.json"
           }
         ],
-        "has_review_material": true
+        "has_review_material": false
       }
     },
     {
@@ -8673,15 +8547,15 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "needs_review",
+        "status": "saved",
         "assets": [
           {
-            "asset": "design/illustrations/production/review-needed/split-fix-43-44/43/art/he-362.png",
-            "status": "needs_review",
-            "source": "ready-word-cards-31-44.json"
+            "asset": "design/illustrations/production/assets/word-cards/approved-he-362.png",
+            "status": "owner_approved",
+            "source": "owner-review-2026-12-21.json"
           }
         ],
-        "has_review_material": true
+        "has_review_material": false
       }
     },
     {
@@ -9938,15 +9812,15 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "needs_review",
+        "status": "saved",
         "assets": [
           {
-            "asset": "design/illustrations/production/review-needed/batch-55-64/check-he-413.webp",
-            "status": "needs_review",
-            "source": "ready-word-cards-55-64.json"
+            "asset": "design/illustrations/production/assets/word-cards/approved-he-413.webp",
+            "status": "owner_approved",
+            "source": "owner-review-2026-12-21.json"
           }
         ],
-        "has_review_material": true
+        "has_review_material": false
       }
     },
     {
@@ -9964,15 +9838,15 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "needs_review",
+        "status": "saved",
         "assets": [
           {
-            "asset": "design/illustrations/production/review-needed/batch-45-54/replace-he-414.webp",
-            "status": "needs_review",
-            "source": "ready-word-cards-45-54.json"
+            "asset": "design/illustrations/production/assets/word-cards/approved-he-414.webp",
+            "status": "owner_approved",
+            "source": "owner-review-2026-12-21.json"
           }
         ],
-        "has_review_material": true
+        "has_review_material": false
       }
     },
     {
@@ -10016,15 +9890,15 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "needs_review",
+        "status": "saved",
         "assets": [
           {
-            "asset": "design/illustrations/production/review-needed/batch-45-54/send-he-416.webp",
-            "status": "needs_review",
-            "source": "ready-word-cards-45-54.json"
+            "asset": "design/illustrations/production/assets/word-cards/approved-he-416.webp",
+            "status": "owner_approved",
+            "source": "owner-review-2026-12-21.json"
           }
         ],
-        "has_review_material": true
+        "has_review_material": false
       }
     },
     {
@@ -10172,15 +10046,15 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "needs_review",
+        "status": "saved",
         "assets": [
           {
-            "asset": "design/illustrations/production/review-needed/batch-45-54/form-he-422.webp",
-            "status": "needs_review",
-            "source": "ready-word-cards-45-54.json"
+            "asset": "design/illustrations/production/assets/word-cards/approved-he-422.webp",
+            "status": "owner_approved",
+            "source": "owner-review-2026-12-21.json"
           }
         ],
-        "has_review_material": true
+        "has_review_material": false
       }
     },
     {
@@ -11957,15 +11831,15 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "needs_review",
+        "status": "saved",
         "assets": [
           {
-            "asset": "design/illustrations/production/review-needed/split-fix-43-44/44/art/he-504.png",
-            "status": "needs_review",
-            "source": "ready-word-cards-31-44.json"
+            "asset": "design/illustrations/production/assets/word-cards/approved-he-504.png",
+            "status": "owner_approved",
+            "source": "owner-review-2026-12-21.json"
           }
         ],
-        "has_review_material": true
+        "has_review_material": false
       }
     },
     {
@@ -12402,15 +12276,15 @@
       "proposed_shared_scene": "scene-he-523",
       "context_example": null,
       "production": {
-        "status": "needs_review",
+        "status": "saved",
         "assets": [
           {
-            "asset": "design/illustrations/production/review-needed/split-fix-43-44/43/art/he-523.png",
-            "status": "needs_review",
-            "source": "ready-word-cards-31-44.json"
+            "asset": "design/illustrations/production/assets/word-cards/approved-he-523.png",
+            "status": "owner_approved",
+            "source": "owner-review-2026-12-21.json"
           }
         ],
-        "has_review_material": true
+        "has_review_material": false
       }
     },
     {
@@ -13199,15 +13073,9 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "needs_review",
-        "assets": [
-          {
-            "asset": "design/illustrations/production/review-needed/split-fix-43-44/44/art/he-555.png",
-            "status": "needs_review",
-            "source": "ready-word-cards-31-44.json"
-          }
-        ],
-        "has_review_material": true
+        "status": "text_only",
+        "assets": [],
+        "has_review_material": false
       }
     },
     {
@@ -14772,15 +14640,15 @@
       "proposed_shared_scene": "scene-he-359",
       "context_example": null,
       "production": {
-        "status": "needs_review",
+        "status": "saved",
         "assets": [
           {
-            "asset": "design/illustrations/production/review-needed/split-fix-43-44/44/art/he-616.png",
-            "status": "needs_review",
-            "source": "ready-word-cards-31-44.json"
+            "asset": "design/illustrations/production/assets/word-cards/approved-he-616.png",
+            "status": "owner_approved",
+            "source": "owner-review-2026-12-21.json"
           }
         ],
-        "has_review_material": true
+        "has_review_material": false
       }
     },
     {
@@ -15134,15 +15002,15 @@
       "proposed_shared_scene": "scene-he-405",
       "context_example": null,
       "production": {
-        "status": "needs_review",
+        "status": "saved",
         "assets": [
           {
-            "asset": "design/illustrations/production/review-needed/batch-75-84/success-he-630.webp",
-            "status": "needs_review",
-            "source": "ready-word-cards-75-84.json"
+            "asset": "design/illustrations/production/assets/word-cards/approved-he-630.webp",
+            "status": "owner_approved",
+            "source": "owner-review-2026-12-21.json"
           }
         ],
-        "has_review_material": true
+        "has_review_material": false
       }
     },
     {
@@ -15388,15 +15256,15 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "needs_review",
+        "status": "saved",
         "assets": [
           {
-            "asset": "design/illustrations/production/review-needed/split-fix-43-44/44/art/he-641.png",
-            "status": "needs_review",
-            "source": "ready-word-cards-31-44.json"
+            "asset": "design/illustrations/production/assets/word-cards/approved-he-641.png",
+            "status": "owner_approved",
+            "source": "owner-review-2026-12-21.json"
           }
         ],
-        "has_review_material": true
+        "has_review_material": false
       }
     },
     {
@@ -19979,54 +19847,17 @@
   ],
   "production_snapshot": {
     "as_of": "2026-12-21",
-    "source_tree": "94f5dad02182e4d7d3bc9e6a536964080efb1bf6",
+    "source_tree": "207ec1e4e268beee0e60dc8e168378edcd85ceb8",
     "scope": "Production artwork inventory; original editorial fields and counts retained as historical baseline. Saved does not imply owner approval. Unclassified words are not automatically eligible for generation.",
     "counts": {
-      "saved": 311,
-      "needs_review": 38,
+      "saved": 327,
+      "needs_review": 0,
+      "text_only": 22,
       "unclassified_without_asset": 331
     },
-    "words_with_review_material": 38,
-    "review_files": [
-      "design/illustrations/production/review-needed/art_he_005.webp",
-      "design/illustrations/production/review-needed/art_he_006.webp",
-      "design/illustrations/production/review-needed/art_he_007.webp",
-      "design/illustrations/production/review-needed/art_he_008.webp",
-      "design/illustrations/production/review-needed/art_he_010.webp",
-      "design/illustrations/production/review-needed/art_he_016.webp",
-      "design/illustrations/production/review-needed/art_he_017.webp",
-      "design/illustrations/production/review-needed/art_he_018.webp",
-      "design/illustrations/production/review-needed/art_he_021.webp",
-      "design/illustrations/production/review-needed/art_he_022.webp",
-      "design/illustrations/production/review-needed/art_he_024.webp",
-      "design/illustrations/production/review-needed/art_he_026.webp",
-      "design/illustrations/production/review-needed/art_he_030.webp",
-      "design/illustrations/production/review-needed/art_he_031.webp",
-      "design/illustrations/production/review-needed/art_he_051.webp",
-      "design/illustrations/production/review-needed/art_he_057.webp",
-      "design/illustrations/production/review-needed/art_he_113.webp",
-      "design/illustrations/production/review-needed/art_he_131.webp",
-      "design/illustrations/production/review-needed/art_he_215.webp",
-      "design/illustrations/production/review-needed/art_he_238.webp",
-      "design/illustrations/production/review-needed/art_he_241.webp",
-      "design/illustrations/production/review-needed/batch-45-54/dirty-he-291.webp",
-      "design/illustrations/production/review-needed/batch-45-54/form-he-422.webp",
-      "design/illustrations/production/review-needed/batch-45-54/hungry-he-295.webp",
-      "design/illustrations/production/review-needed/batch-45-54/pain-he-150.webp",
-      "design/illustrations/production/review-needed/batch-45-54/replace-he-414.webp",
-      "design/illustrations/production/review-needed/batch-45-54/send-he-416.webp",
-      "design/illustrations/production/review-needed/batch-55-64/check-he-413.webp",
-      "design/illustrations/production/review-needed/batch-55-64/clean-he-290.webp",
-      "design/illustrations/production/review-needed/batch-75-84/success-he-630.webp",
-      "design/illustrations/production/review-needed/split-fix-43-44/43/art/he-294.png",
-      "design/illustrations/production/review-needed/split-fix-43-44/43/art/he-361.png",
-      "design/illustrations/production/review-needed/split-fix-43-44/43/art/he-362.png",
-      "design/illustrations/production/review-needed/split-fix-43-44/43/art/he-523.png",
-      "design/illustrations/production/review-needed/split-fix-43-44/44/art/he-504.png",
-      "design/illustrations/production/review-needed/split-fix-43-44/44/art/he-555.png",
-      "design/illustrations/production/review-needed/split-fix-43-44/44/art/he-616.png",
-      "design/illustrations/production/review-needed/split-fix-43-44/44/art/he-641.png"
-    ],
-    "unmatched_production_ids": []
+    "words_with_review_material": 0,
+    "review_files": [],
+    "unmatched_production_ids": [],
+    "owner_review": "design/illustrations/production/owner-review-2026-12-21.json"
   }
 }

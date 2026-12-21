@@ -479,7 +479,7 @@
       "pronunciation_ru": "наки́",
       "category": "qualities_states",
       "sheet": 58,
-      "status": "review_needed",
+      "status": "owner_approved",
       "source_review_status": "REVIEW_REQUIRED",
       "review": {
         "id": "he-290",
@@ -489,7 +489,7 @@
         "accepted": false,
         "notes": "Сначала считывается цвет и вид одежды. У чистоты нет самостоятельного визуального признака."
       },
-      "asset": "review-needed/batch-55-64/clean-he-290.webp",
+      "asset": "assets/word-cards/approved-he-290.webp",
       "git_blob": "cefe067fb4814edf8b84747c2265407ae044521d",
       "sha256": "e1332911fe403ff80fe1c642bb404eab2a358562bc07c3b55899463da83444a3",
       "pixel_sha256": "fe0be87bdcfeaee6bb26cbf0d7a8f078341d8ee4723b9836cdb0028e139b47c8",
@@ -500,7 +500,8 @@
       ],
       "lossless_pixel_check": true,
       "source_verification": "source individual PNG hash verified",
-      "action": "add_missing_asset"
+      "action": "add_missing_asset",
+      "owner_review": "owner-review-2026-12-21.json"
     },
     {
       "id": "he-296",
@@ -989,7 +990,7 @@
       "pronunciation_ru": "ливдо́к",
       "category": "verbs_daily",
       "sheet": 62,
-      "status": "review_needed",
+      "status": "owner_approved",
       "source_review_status": "REVIEW_REQUIRED",
       "review": {
         "id": "he-413",
@@ -999,7 +1000,7 @@
         "accepted": false,
         "notes": "Первым считывается «измерять». По положению губок неясно, какой размер они контролируют."
       },
-      "asset": "review-needed/batch-55-64/check-he-413.webp",
+      "asset": "assets/word-cards/approved-he-413.webp",
       "git_blob": "a42dcde0e6fde6aa0ca194a6736100dc42832a7e",
       "sha256": "3f4c95aef9be3d75252892e818c482f3c4792f8b28de40ebbfac5f5bd3741995",
       "pixel_sha256": "efbeeb9743d6a077aa6af3540fffebeb212f79e0998b8cc136df16517da4bc96",
@@ -1010,7 +1011,8 @@
       ],
       "lossless_pixel_check": true,
       "source_verification": "source individual PNG hash verified",
-      "action": "add_missing_asset"
+      "action": "add_missing_asset",
+      "owner_review": "owner-review-2026-12-21.json"
     },
     {
       "id": "he-415",
@@ -1290,5 +1292,6 @@
     "quota_percentage_points": 12,
     "quota_source": "user_report",
     "elapsed_seconds": 402
-  }
+  },
+  "owner_review_resolved": true
 }

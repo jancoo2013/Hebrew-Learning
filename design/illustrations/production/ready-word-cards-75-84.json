@@ -1445,7 +1445,7 @@
       "ru": "успех",
       "pronunciation_ru": "hацлаха́",
       "category": "city_work_services",
-      "asset": "review-needed/batch-75-84/success-he-630.webp",
+      "asset": "assets/word-cards/approved-he-630.webp",
       "git_blob": "9b8c00af1f762c4820038bea055b51be8a61cf07",
       "sha256": "5dd9cb5fe6b672fe8ad4c937ead58fa7b2ecc57ef256641583e5ac923454dc88",
       "pixel_sha256": "48107fd1b2d6895510d13331d41b50fec569945ce399994b74e23eda6cd4e7b8",
@@ -1457,7 +1457,7 @@
       "lossless_pixel_check": true,
       "action": "add_missing_asset",
       "sheet": 84,
-      "status": "review_needed",
+      "status": "owner_approved",
       "source_review_status": "REVIEW_REQUIRED",
       "review": {
         "id": "he-630",
@@ -1474,11 +1474,13 @@
         716,
         537
       ],
-      "additional_review": "Upper rim of trophy clipped"
+      "additional_review": "Upper rim of trophy clipped",
+      "owner_review": "owner-review-2026-12-21.json"
     }
   ],
   "retired_ids": [
     "he-583",
     "he-613"
-  ]
+  ],
+  "owner_review_resolved": true
 }

@@ -70,8 +70,15 @@ internal fun LearningCard(
                 .border(1.dp, lerp(Color(0xFFC9D1D9), Color(category.borderColor), 0.30f), chipShape)
                 .padding(horizontal = 10.dp, vertical = 4.dp),
         )
-        LearningCardIllustration(anchor.id)
-        LearningWordText(anchor, revealed)
+        if (isTextOnlyLearningCard(anchor.id)) {
+            LearningWordText(anchor, revealed, textOnly = true,
+                modifier = Modifier.clip(RoundedCornerShape(14.dp))
+                    .background(lerp(Color.White, Color(category.backgroundColor), 0.22f))
+                    .padding(horizontal = 12.dp, vertical = 24.dp))
+        } else {
+            LearningCardIllustration(anchor.id)
+            LearningWordText(anchor, revealed)
+        }
         if (revealed && primary.isNotEmpty()) RelatedWords(primary)
     }
 }
@@ -111,14 +118,15 @@ private fun LearningWordText(
     revealed: Boolean,
     compact: Boolean = false,
     modifier: Modifier = Modifier,
+    textOnly: Boolean = false,
 ) {
     val hebrew = remember(word) { annotatedLearningHebrew(word) }
     Column(modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(2.dp)) {
         Text(
             hebrew, Modifier.fillMaxWidth(), color = CardInk,
-            fontSize = (if (compact) 23 else 36).sp,
-            lineHeight = (if (compact) 29 else 44).sp,
+            fontSize = (if (compact) 23 else if (textOnly) 52 else 36).sp,
+            lineHeight = (if (compact) 29 else if (textOnly) 64 else 44).sp,
             fontWeight = FontWeight.Bold, textAlign = TextAlign.Center,
             style = MaterialTheme.typography.titleLarge.copy(textDirection = TextDirection.Rtl),
         )

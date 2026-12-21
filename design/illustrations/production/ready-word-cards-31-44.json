@@ -875,88 +875,97 @@
       "he": "ללבוש",
       "ru": "надевать одежду",
       "sheet": 43,
-      "asset": "review-needed/split-fix-43-44/43/art/he-361.png",
+      "asset": "assets/word-cards/approved-he-361.png",
       "git_blob": "58209f567c2a56b27a55b2afd8db403074329f6c",
       "action": "reuse_existing_no_duplicate",
-      "status": "geometry_fixed_content_notes",
-      "notes": "Previous content notes remain; geometry fix is not semantic approval."
+      "status": "owner_approved",
+      "notes": "Previous content notes remain; geometry fix is not semantic approval.",
+      "owner_review": "owner-review-2026-12-21.json"
     },
     {
       "id": "he-362",
       "he": "לנעול",
       "ru": "надевать обувь; запирать",
       "sheet": 43,
-      "asset": "review-needed/split-fix-43-44/43/art/he-362.png",
+      "asset": "assets/word-cards/approved-he-362.png",
       "git_blob": "8d181733dd8b6efe4c87256703918efd9ea5de4d",
       "action": "reuse_existing_no_duplicate",
-      "status": "geometry_fixed_content_notes",
-      "notes": "Previous content notes remain; geometry fix is not semantic approval."
+      "status": "owner_approved",
+      "notes": "Previous content notes remain; geometry fix is not semantic approval.",
+      "owner_review": "owner-review-2026-12-21.json"
     },
     {
       "id": "he-523",
       "he": "להסתתר",
       "ru": "прятаться; укрываться",
       "sheet": 43,
-      "asset": "review-needed/split-fix-43-44/43/art/he-523.png",
+      "asset": "assets/word-cards/approved-he-523.png",
       "git_blob": "2f563faba95c5d646c71b42d0c1fd358e0be5907",
       "action": "reuse_existing_no_duplicate",
-      "status": "geometry_fixed_content_notes",
-      "notes": "Previous content notes remain; geometry fix is not semantic approval."
+      "status": "owner_approved",
+      "notes": "Previous content notes remain; geometry fix is not semantic approval.",
+      "owner_review": "owner-review-2026-12-21.json"
     },
     {
       "id": "he-294",
       "he": "עייף",
       "ru": "уставший",
       "sheet": 43,
-      "asset": "review-needed/split-fix-43-44/43/art/he-294.png",
+      "asset": "assets/word-cards/approved-he-294.png",
       "git_blob": "f75ab1c5e360cf43b4b29aa0de3791b6ac4a9407",
       "action": "reuse_existing_no_duplicate",
-      "status": "geometry_fixed_content_notes",
-      "notes": "Previous content notes remain; geometry fix is not semantic approval."
+      "status": "owner_approved",
+      "notes": "Previous content notes remain; geometry fix is not semantic approval.",
+      "owner_review": "owner-review-2026-12-21.json"
     },
     {
       "id": "he-504",
       "he": "מפה",
       "ru": "карта (местности)",
       "sheet": 44,
-      "asset": "review-needed/split-fix-43-44/44/art/he-504.png",
+      "asset": "assets/word-cards/approved-he-504.png",
       "git_blob": "f4557cd39df8d07f30ca91f58420361b00eaf172",
       "action": "reuse_existing_no_duplicate",
-      "status": "geometry_fixed_content_notes",
-      "notes": "Previous content notes remain; geometry fix is not semantic approval."
+      "status": "owner_approved",
+      "notes": "Previous content notes remain; geometry fix is not semantic approval.",
+      "owner_review": "owner-review-2026-12-21.json"
     },
     {
       "id": "he-555",
       "he": "מושב",
       "ru": "сиденье; место для сидения",
       "sheet": 44,
-      "asset": "review-needed/split-fix-43-44/44/art/he-555.png",
+      "asset": null,
       "git_blob": "0c4bdec2e80bdbf65cc5652423c813fb11c0539b",
       "action": "reuse_existing_no_duplicate",
-      "status": "geometry_fixed_content_notes",
-      "notes": "Previous content notes remain; geometry fix is not semantic approval."
+      "status": "text_only",
+      "notes": "Previous content notes remain; geometry fix is not semantic approval.",
+      "owner_review": "owner-review-2026-12-21.json"
     },
     {
       "id": "he-616",
       "he": "מאפה",
       "ru": "печёное изделие",
       "sheet": 44,
-      "asset": "review-needed/split-fix-43-44/44/art/he-616.png",
+      "asset": "assets/word-cards/approved-he-616.png",
       "git_blob": "c9dcd5f11d34a903b59d660aab23e78b2ba51d4d",
       "action": "reuse_existing_no_duplicate",
-      "status": "geometry_fixed_content_notes",
-      "notes": "Previous content notes remain; geometry fix is not semantic approval."
+      "status": "owner_approved",
+      "notes": "Previous content notes remain; geometry fix is not semantic approval.",
+      "owner_review": "owner-review-2026-12-21.json"
     },
     {
       "id": "he-641",
       "he": "שליח",
       "ru": "курьер; посланник",
       "sheet": 44,
-      "asset": "review-needed/split-fix-43-44/44/art/he-641.png",
+      "asset": "assets/word-cards/approved-he-641.png",
       "git_blob": "dded38f1cf244dc07afa9ee5aa395844e4cda452",
       "action": "reuse_existing_no_duplicate",
-      "status": "geometry_fixed_content_notes",
-      "notes": "Previous content notes remain; geometry fix is not semantic approval."
+      "status": "owner_approved",
+      "notes": "Previous content notes remain; geometry fix is not semantic approval.",
+      "owner_review": "owner-review-2026-12-21.json"
     }
-  ]
+  ],
+  "owner_review_resolved": true
 }

@@ -1,0 +1,386 @@
+{
+  "schema_version": 1,
+  "source_commit": "cb6e6479d1f2c7fa83c872f0a8b7889b0224c9d7",
+  "decisions": [
+    {
+      "id": "he-005",
+      "he": "אתה",
+      "ru": "ты (м.)",
+      "category": "communication",
+      "decision": "text_only",
+      "asset": null,
+      "previous_asset": "design/illustrations/production/review-needed/art_he_005.webp",
+      "git_blob": null
+    },
+    {
+      "id": "he-006",
+      "he": "את",
+      "ru": "ты (ж.)",
+      "category": "communication",
+      "decision": "text_only",
+      "asset": null,
+      "previous_asset": "design/illustrations/production/review-needed/art_he_006.webp",
+      "git_blob": null
+    },
+    {
+      "id": "he-007",
+      "he": "הוא",
+      "ru": "он",
+      "category": "communication",
+      "decision": "text_only",
+      "asset": null,
+      "previous_asset": "design/illustrations/production/review-needed/art_he_007.webp",
+      "git_blob": null
+    },
+    {
+      "id": "he-008",
+      "he": "היא",
+      "ru": "она",
+      "category": "communication",
+      "decision": "text_only",
+      "asset": null,
+      "previous_asset": "design/illustrations/production/review-needed/art_he_008.webp",
+      "git_blob": null
+    },
+    {
+      "id": "he-010",
+      "he": "אתם",
+      "ru": "вы (м. или смешанная группа)",
+      "category": "communication",
+      "decision": "text_only",
+      "asset": null,
+      "previous_asset": "design/illustrations/production/review-needed/art_he_010.webp",
+      "git_blob": null
+    },
+    {
+      "id": "he-016",
+      "he": "אלה",
+      "ru": "эти",
+      "category": "communication",
+      "decision": "text_only",
+      "asset": null,
+      "previous_asset": "design/illustrations/production/review-needed/art_he_016.webp",
+      "git_blob": null
+    },
+    {
+      "id": "he-017",
+      "he": "מי",
+      "ru": "кто",
+      "category": "communication",
+      "decision": "text_only",
+      "asset": null,
+      "previous_asset": "design/illustrations/production/review-needed/art_he_017.webp",
+      "git_blob": null
+    },
+    {
+      "id": "he-018",
+      "he": "מה",
+      "ru": "что",
+      "category": "communication",
+      "decision": "text_only",
+      "asset": null,
+      "previous_asset": "design/illustrations/production/review-needed/art_he_018.webp",
+      "git_blob": null
+    },
+    {
+      "id": "he-021",
+      "he": "למה",
+      "ru": "почему; зачем",
+      "category": "communication",
+      "decision": "text_only",
+      "asset": null,
+      "previous_asset": "design/illustrations/production/review-needed/art_he_021.webp",
+      "git_blob": null
+    },
+    {
+      "id": "he-022",
+      "he": "איך",
+      "ru": "как",
+      "category": "communication",
+      "decision": "text_only",
+      "asset": null,
+      "previous_asset": "design/illustrations/production/review-needed/art_he_022.webp",
+      "git_blob": null
+    },
+    {
+      "id": "he-024",
+      "he": "כן",
+      "ru": "да",
+      "category": "communication",
+      "decision": "text_only",
+      "asset": null,
+      "previous_asset": "design/illustrations/production/review-needed/art_he_024.webp",
+      "git_blob": null
+    },
+    {
+      "id": "he-026",
+      "he": "יש",
+      "ru": "есть; имеется",
+      "category": "communication",
+      "decision": "text_only",
+      "asset": null,
+      "previous_asset": "design/illustrations/production/review-needed/art_he_026.webp",
+      "git_blob": null
+    },
+    {
+      "id": "he-030",
+      "he": "בבקשה",
+      "ru": "пожалуйста",
+      "category": "communication",
+      "decision": "text_only",
+      "asset": null,
+      "previous_asset": "design/illustrations/production/review-needed/art_he_030.webp",
+      "git_blob": null
+    },
+    {
+      "id": "he-031",
+      "he": "סליחה",
+      "ru": "извини; извините",
+      "category": "communication",
+      "decision": "text_only",
+      "asset": null,
+      "previous_asset": "design/illustrations/production/review-needed/art_he_031.webp",
+      "git_blob": null
+    },
+    {
+      "id": "he-051",
+      "he": "גם",
+      "ru": "тоже",
+      "category": "relations",
+      "decision": "text_only",
+      "asset": null,
+      "previous_asset": "design/illustrations/production/review-needed/art_he_051.webp",
+      "git_blob": null
+    },
+    {
+      "id": "he-057",
+      "he": "עכשיו",
+      "ru": "сейчас",
+      "category": "relations",
+      "decision": "text_only",
+      "asset": null,
+      "previous_asset": "design/illustrations/production/review-needed/art_he_057.webp",
+      "git_blob": null
+    },
+    {
+      "id": "he-113",
+      "he": "לגור",
+      "ru": "жить; проживать",
+      "category": "verbs_daily",
+      "decision": "text_only",
+      "asset": null,
+      "previous_asset": "design/illustrations/production/review-needed/art_he_113.webp",
+      "git_blob": null
+    },
+    {
+      "id": "he-131",
+      "he": "אח",
+      "ru": "брат",
+      "category": "people_health",
+      "decision": "text_only",
+      "asset": null,
+      "previous_asset": "design/illustrations/production/review-needed/art_he_131.webp",
+      "git_blob": null
+    },
+    {
+      "id": "he-150",
+      "he": "כאב",
+      "ru": "боль",
+      "category": "people_health",
+      "decision": "owner_approved",
+      "asset": "design/illustrations/production/assets/word-cards/approved-he-150.webp",
+      "previous_asset": "design/illustrations/production/review-needed/batch-45-54/pain-he-150.webp",
+      "git_blob": "44647745f3c486979312d8f07cdc45204e151b52"
+    },
+    {
+      "id": "he-215",
+      "he": "מקום",
+      "ru": "место",
+      "category": "city_work_services",
+      "decision": "owner_approved",
+      "asset": "design/illustrations/production/assets/word-cards/approved-he-215.webp",
+      "previous_asset": "design/illustrations/production/review-needed/art_he_215.webp",
+      "git_blob": "dc77a02007bb96f626557fffb965733487456425"
+    },
+    {
+      "id": "he-238",
+      "he": "עברית",
+      "ru": "иврит",
+      "category": "city_work_services",
+      "decision": "text_only",
+      "asset": null,
+      "previous_asset": "design/illustrations/production/review-needed/art_he_238.webp",
+      "git_blob": null
+    },
+    {
+      "id": "he-241",
+      "he": "אפס",
+      "ru": "ноль",
+      "category": "time_numbers",
+      "decision": "text_only",
+      "asset": null,
+      "previous_asset": "design/illustrations/production/review-needed/art_he_241.webp",
+      "git_blob": null
+    },
+    {
+      "id": "he-290",
+      "he": "נקי",
+      "ru": "чистый",
+      "category": "qualities_states",
+      "decision": "owner_approved",
+      "asset": "design/illustrations/production/assets/word-cards/approved-he-290.webp",
+      "previous_asset": "design/illustrations/production/review-needed/batch-55-64/clean-he-290.webp",
+      "git_blob": "cefe067fb4814edf8b84747c2265407ae044521d"
+    },
+    {
+      "id": "he-291",
+      "he": "מלוכלך",
+      "ru": "грязный",
+      "category": "qualities_states",
+      "decision": "text_only",
+      "asset": null,
+      "previous_asset": "design/illustrations/production/review-needed/batch-45-54/dirty-he-291.webp",
+      "git_blob": null
+    },
+    {
+      "id": "he-294",
+      "he": "עייף",
+      "ru": "уставший",
+      "category": "qualities_states",
+      "decision": "owner_approved",
+      "asset": "design/illustrations/production/assets/word-cards/approved-he-294.png",
+      "previous_asset": "design/illustrations/production/review-needed/split-fix-43-44/43/art/he-294.png",
+      "git_blob": "f75ab1c5e360cf43b4b29aa0de3791b6ac4a9407"
+    },
+    {
+      "id": "he-295",
+      "he": "רעב",
+      "ru": "голодный",
+      "category": "qualities_states",
+      "decision": "owner_approved",
+      "asset": "design/illustrations/production/assets/word-cards/approved-he-295.webp",
+      "previous_asset": "design/illustrations/production/review-needed/batch-45-54/hungry-he-295.webp",
+      "git_blob": "4452ce4171b520cc42c517681382102e204098a4"
+    },
+    {
+      "id": "he-361",
+      "he": "ללבוש",
+      "ru": "надевать одежду",
+      "category": "verbs_daily",
+      "decision": "owner_approved",
+      "asset": "design/illustrations/production/assets/word-cards/approved-he-361.png",
+      "previous_asset": "design/illustrations/production/review-needed/split-fix-43-44/43/art/he-361.png",
+      "git_blob": "58209f567c2a56b27a55b2afd8db403074329f6c"
+    },
+    {
+      "id": "he-362",
+      "he": "לנעול",
+      "ru": "надевать обувь; запирать",
+      "category": "verbs_daily",
+      "decision": "owner_approved",
+      "asset": "design/illustrations/production/assets/word-cards/approved-he-362.png",
+      "previous_asset": "design/illustrations/production/review-needed/split-fix-43-44/43/art/he-362.png",
+      "git_blob": "8d181733dd8b6efe4c87256703918efd9ea5de4d"
+    },
+    {
+      "id": "he-413",
+      "he": "לבדוק",
+      "ru": "проверять",
+      "category": "verbs_daily",
+      "decision": "owner_approved",
+      "asset": "design/illustrations/production/assets/word-cards/approved-he-413.webp",
+      "previous_asset": "design/illustrations/production/review-needed/batch-55-64/check-he-413.webp",
+      "git_blob": "a42dcde0e6fde6aa0ca194a6736100dc42832a7e"
+    },
+    {
+      "id": "he-414",
+      "he": "להחליף",
+      "ru": "заменять; обменивать",
+      "category": "verbs_daily",
+      "decision": "owner_approved",
+      "asset": "design/illustrations/production/assets/word-cards/approved-he-414.webp",
+      "previous_asset": "design/illustrations/production/review-needed/batch-45-54/replace-he-414.webp",
+      "git_blob": "322ace2d4c8d405c7dd677fe023855e899ceadad"
+    },
+    {
+      "id": "he-416",
+      "he": "לשלוח",
+      "ru": "отправлять",
+      "category": "verbs_daily",
+      "decision": "owner_approved",
+      "asset": "design/illustrations/production/assets/word-cards/approved-he-416.webp",
+      "previous_asset": "design/illustrations/production/review-needed/batch-45-54/send-he-416.webp",
+      "git_blob": "e0f8c12781496055c09c758302571bc52c092d65"
+    },
+    {
+      "id": "he-422",
+      "he": "טופס",
+      "ru": "бланк; форма",
+      "category": "city_work_services",
+      "decision": "owner_approved",
+      "asset": "design/illustrations/production/assets/word-cards/approved-he-422.webp",
+      "previous_asset": "design/illustrations/production/review-needed/batch-45-54/form-he-422.webp",
+      "git_blob": "0867d15ad71d40775a2201c27746618f53bd8cb5"
+    },
+    {
+      "id": "he-504",
+      "he": "מפה",
+      "ru": "карта (местности)",
+      "category": "home_objects",
+      "decision": "owner_approved",
+      "asset": "design/illustrations/production/assets/word-cards/approved-he-504.png",
+      "previous_asset": "design/illustrations/production/review-needed/split-fix-43-44/44/art/he-504.png",
+      "git_blob": "f4557cd39df8d07f30ca91f58420361b00eaf172"
+    },
+    {
+      "id": "he-523",
+      "he": "להסתתר",
+      "ru": "прятаться; укрываться",
+      "category": "verbs_basic",
+      "decision": "owner_approved",
+      "asset": "design/illustrations/production/assets/word-cards/approved-he-523.png",
+      "previous_asset": "design/illustrations/production/review-needed/split-fix-43-44/43/art/he-523.png",
+      "git_blob": "2f563faba95c5d646c71b42d0c1fd358e0be5907"
+    },
+    {
+      "id": "he-555",
+      "he": "מושב",
+      "ru": "сиденье; место для сидения",
+      "category": "city_work_services",
+      "decision": "text_only",
+      "asset": null,
+      "previous_asset": "design/illustrations/production/review-needed/split-fix-43-44/44/art/he-555.png",
+      "git_blob": null
+    },
+    {
+      "id": "he-616",
+      "he": "מאפה",
+      "ru": "печёное изделие",
+      "category": "food_drink",
+      "decision": "owner_approved",
+      "asset": "design/illustrations/production/assets/word-cards/approved-he-616.png",
+      "previous_asset": "design/illustrations/production/review-needed/split-fix-43-44/44/art/he-616.png",
+      "git_blob": "c9dcd5f11d34a903b59d660aab23e78b2ba51d4d"
+    },
+    {
+      "id": "he-630",
+      "he": "הצלחה",
+      "ru": "успех",
+      "category": "city_work_services",
+      "decision": "owner_approved",
+      "asset": "design/illustrations/production/assets/word-cards/approved-he-630.webp",
+      "previous_asset": "design/illustrations/production/review-needed/batch-75-84/success-he-630.webp",
+      "git_blob": "9b8c00af1f762c4820038bea055b51be8a61cf07"
+    },
+    {
+      "id": "he-641",
+      "he": "שליח",
+      "ru": "курьер; посланник",
+      "category": "people_health",
+      "decision": "owner_approved",
+      "asset": "design/illustrations/production/assets/word-cards/approved-he-641.png",
+      "previous_asset": "design/illustrations/production/review-needed/split-fix-43-44/44/art/he-641.png",
+      "git_blob": "dded38f1cf244dc07afa9ee5aa395844e4cda452"
+    }
+  ]
+}

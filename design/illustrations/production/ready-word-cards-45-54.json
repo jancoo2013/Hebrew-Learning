@@ -393,7 +393,7 @@
       "category": "city_work_services",
       "sheet": 47,
       "source_review_status": "REVIEW",
-      "status": "review_needed",
+      "status": "owner_approved",
       "review": {
         "id": "he-422",
         "reading": "Поля и квадраты → бланк",
@@ -407,11 +407,12 @@
         720,
         540
       ],
-      "asset": "review-needed/batch-45-54/form-he-422.webp",
+      "asset": "assets/word-cards/approved-he-422.webp",
       "git_blob": "0867d15ad71d40775a2201c27746618f53bd8cb5",
       "sha256": "1184832962db2a6682cd525009f7691595ea5e3ecc5679a0580df29c42a4a7b2",
       "lossless_pixel_check": true,
-      "action": "add_missing_asset"
+      "action": "add_missing_asset",
+      "owner_review": "owner-review-2026-12-21.json"
     },
     {
       "id": "he-132",
@@ -449,7 +450,7 @@
       "category": "people_health",
       "sheet": 48,
       "source_review_status": "REVIEW",
-      "status": "review_needed",
+      "status": "owner_approved",
       "review": {
         "id": "he-150",
         "reading": "Гримаса и ладонь на спине → боль",
@@ -463,11 +464,12 @@
         716,
         537
       ],
-      "asset": "review-needed/batch-45-54/pain-he-150.webp",
+      "asset": "assets/word-cards/approved-he-150.webp",
       "git_blob": "44647745f3c486979312d8f07cdc45204e151b52",
       "sha256": "6fa4632900ebab02edb5be33f32768fb8be661589dd603d92f47ca77999a0406",
       "lossless_pixel_check": true,
-      "action": "add_missing_asset"
+      "action": "add_missing_asset",
+      "owner_review": "owner-review-2026-12-21.json"
     },
     {
       "id": "he-330",
@@ -561,7 +563,7 @@
       "category": "qualities_states",
       "sheet": 49,
       "source_review_status": "REVIEW",
-      "status": "review_needed",
+      "status": "owner_approved",
       "review": {
         "id": "he-295",
         "reading": "Рука на животе и пустая тарелка → ожидание еды",
@@ -575,11 +577,12 @@
         716,
         537
       ],
-      "asset": "review-needed/batch-45-54/hungry-he-295.webp",
+      "asset": "assets/word-cards/approved-he-295.webp",
       "git_blob": "4452ce4171b520cc42c517681382102e204098a4",
       "sha256": "c4919c67500712a6e5a7bb7206272e94408bfd219eff024c40bf8f714cd9ef2e",
       "lossless_pixel_check": true,
-      "action": "add_missing_asset"
+      "action": "add_missing_asset",
+      "owner_review": "owner-review-2026-12-21.json"
     },
     {
       "id": "he-386",
@@ -785,7 +788,7 @@
       "category": "qualities_states",
       "sheet": 51,
       "source_review_status": "REVIEW",
-      "status": "review_needed",
+      "status": "text_only",
       "review": {
         "id": "he-291",
         "reading": "Ладони в земле → грязный",
@@ -799,11 +802,12 @@
         720,
         540
       ],
-      "asset": "review-needed/batch-45-54/dirty-he-291.webp",
+      "asset": null,
       "git_blob": "5c5827ced81116bea9c18a0a5253f11928beb262",
       "sha256": "00044a7ab26ca9337714c694b2cf9219422bd9c3bb45c2445f3e0e01ca8d9814",
       "lossless_pixel_check": true,
-      "action": "add_missing_asset"
+      "action": "add_missing_asset",
+      "owner_review": "owner-review-2026-12-21.json"
     },
     {
       "id": "he-524",
@@ -981,7 +985,7 @@
       "category": "verbs_daily",
       "sheet": 53,
       "source_review_status": "REVIEW",
-      "status": "review_needed",
+      "status": "owner_approved",
       "review": {
         "id": "he-416",
         "reading": "Конверт в щели ящика → отправлять",
@@ -995,11 +999,12 @@
         720,
         540
       ],
-      "asset": "review-needed/batch-45-54/send-he-416.webp",
+      "asset": "assets/word-cards/approved-he-416.webp",
       "git_blob": "e0f8c12781496055c09c758302571bc52c092d65",
       "sha256": "cde038687988adac5e654541c62846312f78148893b70ccf9faa023111f0dcf0",
       "lossless_pixel_check": true,
-      "action": "add_missing_asset"
+      "action": "add_missing_asset",
+      "owner_review": "owner-review-2026-12-21.json"
     },
     {
       "id": "he-417",
@@ -1065,7 +1070,7 @@
       "category": "verbs_daily",
       "sheet": 53,
       "source_review_status": "REVIEW",
-      "status": "review_needed",
+      "status": "owner_approved",
       "review": {
         "id": "he-414",
         "reading": "Две лампочки и светильник → замена с физической ошибкой",
@@ -1079,11 +1084,12 @@
         720,
         540
       ],
-      "asset": "review-needed/batch-45-54/replace-he-414.webp",
+      "asset": "assets/word-cards/approved-he-414.webp",
       "git_blob": "322ace2d4c8d405c7dd677fe023855e899ceadad",
       "sha256": "c0e576690f04fb33798f0b01c40b6e1a4a0cb9009bcbb8854279a9fe801b7c34",
       "lossless_pixel_check": true,
-      "action": "add_missing_asset"
+      "action": "add_missing_asset",
+      "owner_review": "owner-review-2026-12-21.json"
     },
     {
       "id": "he-570",
@@ -1197,5 +1203,6 @@
       "lossless_pixel_check": true,
       "action": "add_missing_asset"
     }
-  ]
+  ],
+  "owner_review_resolved": true
 }
