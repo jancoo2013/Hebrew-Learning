@@ -2,8 +2,8 @@
   "schema_version": 1,
   "source_commit": "078217b17b49363ad483b76f184baa5bd5a1a11c",
   "raw_sha256": "1cd6695e96da9f0b5f9f25a963d58a014ff744ca11664c3726702467bbbee2b4",
-  "new_files": 5,
-  "accepted": 5,
+  "new_files": 6,
+  "accepted": 6,
   "entries": [
     {
       "id": "he-105",
@@ -52,6 +52,32 @@
       ],
       "accepted": true,
       "first_reading": "Прибытие на вокзал"
+    },
+    {
+      "id": "he-116",
+      "category": "verbs_daily",
+      "he": "לשכוח",
+      "pronunciation_ru": "лишко́ах",
+      "ru": "забывать",
+      "asset": "assets/word-cards/forget-he-116.webp",
+      "git_blob": "6b87e87751ce154c367ae7d511a53098d4c2d2cc",
+      "sha256": "43561eaf2123c24bcbc15f2c164da16ca1e8164722df6670ad7c98b56db6b79f",
+      "pixel_sha256": "1a09c600af286fc078f0e1cf7d628a3d6d8c40cff0d4b01a7257c0b671cf3dcc",
+      "raw_sha256": "2324850d9d4b6f4015a16defda368877e28cb065190c57da8da569cd387a3be0",
+      "dimensions": [
+        1448,
+        1086
+      ],
+      "lossless_pixel_check": true,
+      "crop": [
+        0,
+        0,
+        1448,
+        1086
+      ],
+      "accepted": true,
+      "first_reading": "Мальчик забыл рюкзак на стуле",
+      "source": "standalone_owner_approved_revision"
     },
     {
       "id": "he-118",

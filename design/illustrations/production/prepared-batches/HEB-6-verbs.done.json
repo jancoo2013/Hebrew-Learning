@@ -1,5 +1,5 @@
 {
-  "status": "partial",
+  "status": "completed",
   "created_ids": [
     "he-105",
     "he-110",
@@ -11,11 +11,10 @@
   "saved_ids": [
     "he-105",
     "he-110",
+    "he-116",
     "he-118",
     "he-351",
     "he-404"
   ],
-  "pending_review": [
-    "he-116"
-  ]
+  "pending_review": []
 }
