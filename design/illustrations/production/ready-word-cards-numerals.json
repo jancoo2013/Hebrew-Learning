@@ -1,0 +1,349 @@
+{
+  "schema_version": 1,
+  "source_commit": "9455f935f2cb16618b52421ce9e961981aba439d",
+  "entries": [
+    {
+      "id": "he-241",
+      "category": "time_numbers",
+      "he": "אפס",
+      "pronunciation_ru": "э́фэс",
+      "ru": "ноль",
+      "numeral": "0",
+      "git_blob": "1164e327e45d3c5fe9612aa7ccd1cc191504c3cd",
+      "sha256": "0737875cbfa7befad70dfbad01ae34f6a8d26ed28e892e2402206739bb56fb5a",
+      "dimensions": [
+        1200,
+        900
+      ],
+      "card_type": "text",
+      "background": "#63C9FF",
+      "asset": "assets/word-cards/zero-he-241.webp",
+      "example": {
+        "he": "אפס מעלות",
+        "ru": "Ноль градусов"
+      },
+      "captioned": {
+        "file": "captioned/word-cards/zero-he-241.webp",
+        "git_blob": "2d7ee826c8a4701002e93fc65313b6581352ca66",
+        "sha256": "0b5d07e9c9da487bcb9dff601534db7dea4dcc3be71a9860e95d0290d5470459"
+      }
+    },
+    {
+      "id": "he-242",
+      "category": "time_numbers",
+      "he": "אחד",
+      "pronunciation_ru": "эха́д",
+      "ru": "один (м.)",
+      "numeral": "1",
+      "git_blob": "6487d715955274d9f48fa943d40d909b551c737f",
+      "sha256": "8bb4a19ed3f2e82507042d9ee9e1eec7bb4da5a200373eaf52c83310ae863ba7",
+      "dimensions": [
+        1200,
+        900
+      ],
+      "card_type": "text",
+      "background": "#63C9FF",
+      "asset": "assets/art_he_242.webp",
+      "example": {
+        "he": "שקל אחד",
+        "ru": "Один шекель"
+      },
+      "captioned": {
+        "file": "captioned/word-cards/one-he-242.webp",
+        "git_blob": "5bb467cd24dcee3fd372fdc317aede3cc69d7a80",
+        "sha256": "d2ec6a6cfa471b00924dd2f3c6ebdeb115e899bf0cb7dcb10d1988ba14e07129"
+      }
+    },
+    {
+      "id": "he-243",
+      "category": "time_numbers",
+      "he": "שניים",
+      "pronunciation_ru": "шна́йим",
+      "ru": "два (м.)",
+      "numeral": "2",
+      "git_blob": "513002fd4e940d1ffb233568798a3de5173a4028",
+      "sha256": "30483c7e139e90bae2340d9419f9d727e7b699fc9ebb76aa5e1b016ae7447587",
+      "dimensions": [
+        1200,
+        900
+      ],
+      "card_type": "text",
+      "background": "#63C9FF",
+      "asset": "assets/art_he_243.webp",
+      "example": {
+        "he": "אנחנו שניים",
+        "ru": "Нас двое"
+      },
+      "captioned": {
+        "file": "captioned/word-cards/two-he-243.webp",
+        "git_blob": "c3e412e19b29fa7adaccf8fac2342b8e16f031bc",
+        "sha256": "14fb24dac7722e01053379a9de68d7b5dc23830cd24bb1443bbaed5915d95b1a"
+      }
+    },
+    {
+      "id": "he-244",
+      "category": "time_numbers",
+      "he": "שלושה",
+      "pronunciation_ru": "шлоша́",
+      "ru": "три (м.)",
+      "numeral": "3",
+      "git_blob": "99cc2826250e68c6d27a29ec9382a4185bd9294b",
+      "sha256": "0769de7639a9c7a3531782e0f11de1d236d2ed59717f43e099d76062a3c3b701",
+      "dimensions": [
+        1200,
+        900
+      ],
+      "card_type": "text",
+      "background": "#63C9FF",
+      "asset": "assets/art_he_244.webp",
+      "example": {
+        "he": "שלושה שקלים",
+        "ru": "Три шекеля"
+      },
+      "captioned": {
+        "file": "captioned/word-cards/three-he-244.webp",
+        "git_blob": "d65cd61a059b5a812b1086b297be672e9050e456",
+        "sha256": "2473974a237b9f6ed966c31b3c72b4fb17230d2fc19f44ea2b3a53b8ea99aaf7"
+      }
+    },
+    {
+      "id": "he-245",
+      "category": "time_numbers",
+      "he": "ארבעה",
+      "pronunciation_ru": "арбаа́",
+      "ru": "четыре (м.)",
+      "numeral": "4",
+      "git_blob": "d5add874c694604303a3607bc671467bd6b84402",
+      "sha256": "47d564a423f5fa6661371afc3d4874571c35fd1c09e77b770467a4e1bb7a98ba",
+      "dimensions": [
+        1200,
+        900
+      ],
+      "card_type": "text",
+      "background": "#63C9FF",
+      "asset": "assets/art_he_245.webp",
+      "example": {
+        "he": "ארבעה שקלים",
+        "ru": "Четыре шекеля"
+      },
+      "captioned": {
+        "file": "captioned/word-cards/four-he-245.webp",
+        "git_blob": "9c1dd3d38eac79d12049227e16d9c95bc9a82d84",
+        "sha256": "6bac5fd4519d976785928dee56adcbd5dec99a5be9e5fd98c15d2d720abcdd81"
+      }
+    },
+    {
+      "id": "he-246",
+      "category": "time_numbers",
+      "he": "חמישה",
+      "pronunciation_ru": "хамиша́",
+      "ru": "пять (м.)",
+      "numeral": "5",
+      "git_blob": "e5dad9bd86064569c88f1498482a800cf88185b1",
+      "sha256": "059a625606d1196e5c50c35d612d0d924d29369098bb6688c3c7657173db618a",
+      "dimensions": [
+        1200,
+        900
+      ],
+      "card_type": "text",
+      "background": "#63C9FF",
+      "asset": "assets/art_he_246.webp",
+      "example": {
+        "he": "חמישה שקלים",
+        "ru": "Пять шекелей"
+      },
+      "captioned": {
+        "file": "captioned/word-cards/five-he-246.webp",
+        "git_blob": "e1da60f2ab5da1be5179af95c32ff0a51031f981",
+        "sha256": "070ca6e5db8d070d1ccaf1941b88a58b4f86a1cf655cc8271b61060498a02817"
+      }
+    },
+    {
+      "id": "he-247",
+      "category": "time_numbers",
+      "he": "שישה",
+      "pronunciation_ru": "шиша́",
+      "ru": "шесть (м.)",
+      "numeral": "6",
+      "git_blob": "51962ce03c034d1817891bf8d1851eb5e12ad1b7",
+      "sha256": "8807ea18c126bd1f4f6b85f36abe528865009de8105a9e8936e7995c9e6c7481",
+      "dimensions": [
+        1200,
+        900
+      ],
+      "card_type": "text",
+      "background": "#63C9FF",
+      "asset": "assets/art_he_247.webp",
+      "example": {
+        "he": "שישה שקלים",
+        "ru": "Шесть шекелей"
+      },
+      "captioned": {
+        "file": "captioned/word-cards/six-he-247.webp",
+        "git_blob": "73736a0e4cfd168bad2e0635d24646159de62c1d",
+        "sha256": "a8bdb5e448ed1de45869c9a337f3644479ad0f799737aeaf7468fdc9f078ae93"
+      }
+    },
+    {
+      "id": "he-248",
+      "category": "time_numbers",
+      "he": "שבעה",
+      "pronunciation_ru": "шивъа́",
+      "ru": "семь (м.)",
+      "numeral": "7",
+      "git_blob": "6cb3cf78ad2f49964a83b968788195c759abc793",
+      "sha256": "ce793cc0b002da8c0624abc2533501d0b11197c787711a71280f2b8275d2d355",
+      "dimensions": [
+        1200,
+        900
+      ],
+      "card_type": "text",
+      "background": "#63C9FF",
+      "asset": "assets/art_he_248.webp",
+      "example": {
+        "he": "שבעה שקלים",
+        "ru": "Семь шекелей"
+      },
+      "captioned": {
+        "file": "captioned/word-cards/seven-he-248.webp",
+        "git_blob": "73cb284c066ed11638ce9c9583e09066870bd748",
+        "sha256": "aac6bac9ee99cb7ea10592b3d9bf42b6c3f5175f1ea8ca1cf2ed45ba2836e4ee"
+      }
+    },
+    {
+      "id": "he-249",
+      "category": "time_numbers",
+      "he": "שמונה",
+      "pronunciation_ru": "шмона́",
+      "ru": "восемь (м.)",
+      "numeral": "8",
+      "git_blob": "1cfb5461ee1ea062517fb3d0d7c6e6389d3e4049",
+      "sha256": "245749ed0de7aaccb528a06b65d9642dd1993421c0a1ef02cd718112f7b55b2e",
+      "dimensions": [
+        1200,
+        900
+      ],
+      "card_type": "text",
+      "background": "#63C9FF",
+      "asset": "assets/art_he_249.webp",
+      "example": {
+        "he": "שמונה שקלים",
+        "ru": "Восемь шекелей"
+      },
+      "captioned": {
+        "file": "captioned/word-cards/eight-he-249.webp",
+        "git_blob": "8659dde72823037d6379b419417d7ca55c78413a",
+        "sha256": "bbe67ca6b12f74a6653f4a74b911b7a4b6e486fdec72a28b1a01defec7d1b092"
+      }
+    },
+    {
+      "id": "he-250",
+      "category": "time_numbers",
+      "he": "תשעה",
+      "pronunciation_ru": "тишъа́",
+      "ru": "девять (м.)",
+      "numeral": "9",
+      "git_blob": "b384e9b2f136ee490439502d60e6d469f919a835",
+      "sha256": "d10292cb9a2eb7886917f0000a9089755b71e2a0e8790bb6768aa4df7f875eb3",
+      "dimensions": [
+        1200,
+        900
+      ],
+      "card_type": "text",
+      "background": "#63C9FF",
+      "asset": "assets/art_he_250.webp",
+      "example": {
+        "he": "תשעה שקלים",
+        "ru": "Девять шекелей"
+      },
+      "captioned": {
+        "file": "captioned/word-cards/nine-he-250.webp",
+        "git_blob": "adaacb7c24d2a58388f82060014ae8620be9dd50",
+        "sha256": "f8ab7f990258f34bea00b49c17076534f4e090a46510b2e31efa597bf04c184d"
+      }
+    },
+    {
+      "id": "he-251",
+      "category": "time_numbers",
+      "he": "עשרה",
+      "pronunciation_ru": "асара́",
+      "ru": "десять (м.)",
+      "numeral": "10",
+      "git_blob": "9638d6ee77bb07adba84f5b9531dedb723362b1e",
+      "sha256": "e036db04d6d1782749edc8cfa032a2ced327090ba509b73a7d200d9336c8ed1a",
+      "dimensions": [
+        1200,
+        900
+      ],
+      "card_type": "text",
+      "background": "#63C9FF",
+      "asset": "assets/art_he_251.webp",
+      "example": {
+        "he": "עשרה שקלים",
+        "ru": "Десять шекелей"
+      },
+      "captioned": {
+        "file": "captioned/word-cards/ten-he-251.webp",
+        "git_blob": "bc561dd9c3c3b4d0ed6fe62099b7c8695f243cd6",
+        "sha256": "d9854e77c06fdbcf5c5f0208e5b65dd564a6afb5805b6ccccbc958fafa030543"
+      }
+    },
+    {
+      "id": "he-342",
+      "category": "time_numbers",
+      "he": "חצי",
+      "pronunciation_ru": "хаци́",
+      "ru": "половина",
+      "numeral": "½",
+      "git_blob": "e82a20ade9c11051d44ac43da4fb9170448ce13b",
+      "sha256": "a5d8ab9e720b1e2520b49bd1890e18ade4cf2ab906da81cf26de21bea4afbbbb",
+      "dimensions": [
+        1200,
+        900
+      ],
+      "card_type": "text",
+      "background": "#63C9FF",
+      "asset": "assets/word-cards/half-he-342.webp",
+      "example": {
+        "he": "חצי שעה",
+        "ru": "Полчаса"
+      },
+      "captioned": {
+        "file": "captioned/word-cards/half-he-342.webp",
+        "git_blob": "91c9ae316862b4f245f1555f4e2a9a3fee295cac",
+        "sha256": "8ade3da2453c73f983150f731351aa0a2b786c29a99f4c63af4e6dfeb229842e"
+      }
+    },
+    {
+      "id": "he-343",
+      "category": "time_numbers",
+      "he": "רבע",
+      "pronunciation_ru": "ре́ва",
+      "ru": "четверть",
+      "numeral": "¼",
+      "git_blob": "8048efcc0cba9f13714052f6b8b7406783505151",
+      "sha256": "77ae8020b9fbea4bbfed66c02ed53af9d6bd4c2849d3994aa5635bec9bcc3592",
+      "dimensions": [
+        1200,
+        900
+      ],
+      "card_type": "text",
+      "background": "#63C9FF",
+      "asset": "assets/word-cards/quarter-he-343.webp",
+      "example": {
+        "he": "רבע שעה",
+        "ru": "Четверть часа"
+      },
+      "captioned": {
+        "file": "captioned/word-cards/quarter-he-343.webp",
+        "git_blob": "cfcbef9f55006790a6aeae37820f378f82ace2a5",
+        "sha256": "03bbecf89c4f59e8661d76bfd7649eb474e706b3bd884a6eb5cabfaf12955670"
+      }
+    }
+  ],
+  "related_catalog": "ready-word-cards-elevator-20.json",
+  "related_ids": [
+    "he-344",
+    "he-345"
+  ]
+}

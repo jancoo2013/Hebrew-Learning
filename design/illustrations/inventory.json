@@ -6318,9 +6318,16 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "text_only",
-        "assets": [],
-        "has_review_material": false
+        "status": "saved",
+        "assets": [
+          {
+            "asset": "design/illustrations/production/assets/word-cards/zero-he-241.webp",
+            "status": "saved",
+            "source": "ready-word-cards-numerals.json"
+          }
+        ],
+        "has_review_material": false,
+        "captioned_card": "design/illustrations/production/captioned/word-cards/zero-he-241.webp"
       }
     },
     {
@@ -6346,7 +6353,8 @@
             "source": "published-assets.json"
           }
         ],
-        "has_review_material": false
+        "has_review_material": false,
+        "captioned_card": "design/illustrations/production/captioned/word-cards/one-he-242.webp"
       }
     },
     {
@@ -6372,7 +6380,8 @@
             "source": "published-assets.json"
           }
         ],
-        "has_review_material": false
+        "has_review_material": false,
+        "captioned_card": "design/illustrations/production/captioned/word-cards/two-he-243.webp"
       }
     },
     {
@@ -6398,7 +6407,8 @@
             "source": "published-assets.json"
           }
         ],
-        "has_review_material": false
+        "has_review_material": false,
+        "captioned_card": "design/illustrations/production/captioned/word-cards/three-he-244.webp"
       }
     },
     {
@@ -6424,7 +6434,8 @@
             "source": "published-assets.json"
           }
         ],
-        "has_review_material": false
+        "has_review_material": false,
+        "captioned_card": "design/illustrations/production/captioned/word-cards/four-he-245.webp"
       }
     },
     {
@@ -6450,7 +6461,8 @@
             "source": "published-assets.json"
           }
         ],
-        "has_review_material": false
+        "has_review_material": false,
+        "captioned_card": "design/illustrations/production/captioned/word-cards/five-he-246.webp"
       }
     },
     {
@@ -6476,7 +6488,8 @@
             "source": "published-assets.json"
           }
         ],
-        "has_review_material": false
+        "has_review_material": false,
+        "captioned_card": "design/illustrations/production/captioned/word-cards/six-he-247.webp"
       }
     },
     {
@@ -6502,7 +6515,8 @@
             "source": "published-assets.json"
           }
         ],
-        "has_review_material": false
+        "has_review_material": false,
+        "captioned_card": "design/illustrations/production/captioned/word-cards/seven-he-248.webp"
       }
     },
     {
@@ -6528,7 +6542,8 @@
             "source": "published-assets.json"
           }
         ],
-        "has_review_material": false
+        "has_review_material": false,
+        "captioned_card": "design/illustrations/production/captioned/word-cards/eight-he-249.webp"
       }
     },
     {
@@ -6554,7 +6569,8 @@
             "source": "published-assets.json"
           }
         ],
-        "has_review_material": false
+        "has_review_material": false,
+        "captioned_card": "design/illustrations/production/captioned/word-cards/nine-he-250.webp"
       }
     },
     {
@@ -6580,7 +6596,8 @@
             "source": "published-assets.json"
           }
         ],
-        "has_review_material": false
+        "has_review_material": false,
+        "captioned_card": "design/illustrations/production/captioned/word-cards/ten-he-251.webp"
       }
     },
     {
@@ -8970,7 +8987,8 @@
             "source": "ready-word-cards-55-64.json"
           }
         ],
-        "has_review_material": false
+        "has_review_material": false,
+        "captioned_card": "design/illustrations/production/captioned/word-cards/half-he-342.webp"
       }
     },
     {
@@ -8996,7 +9014,8 @@
             "source": "ready-word-cards-55-64.json"
           }
         ],
-        "has_review_material": false
+        "has_review_material": false,
+        "captioned_card": "design/illustrations/production/captioned/word-cards/quarter-he-343.webp"
       }
     },
     {
@@ -21524,13 +21543,13 @@
     }
   ],
   "production_snapshot": {
-    "as_of": "2026-12-21",
+    "as_of": "2026-12-22",
     "source_tree": "c1deaeb72cf10b8284908fdd1e48fd35654482ca",
     "scope": "Current card production. Only unclassified_without_asset remains for review. Excluded IDs have no standalone card. retained_id identifies the retained card, not a synonym or automatic image assignment. Original editorial fields and counts are historical.",
     "counts": {
-      "saved": 589,
+      "saved": 590,
       "needs_review": 0,
-      "text_only": 22,
+      "text_only": 21,
       "excluded": 46,
       "unclassified_without_asset": 23
     },

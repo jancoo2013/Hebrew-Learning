@@ -630,28 +630,41 @@
       "pronunciation_ru": "хаци́",
       "category": "time_numbers",
       "sheet": 59,
-      "status": "accepted_in_source_review",
       "source_review_status": "APPROVED",
-      "review": {
-        "id": "he-342",
-        "literal_observation": "Круглый пирог разделён на два почти равных полукруга, между ними зазор.",
-        "first_reading": "Две половины пирога.",
-        "meaning_matches": true,
-        "accepted": true,
-        "notes": "Да. Разлом и форма полукругов хорошо видны."
-      },
       "asset": "assets/word-cards/half-he-342.webp",
-      "git_blob": "e24f13934972fdd6fe9713632b7d3859440968a6",
-      "sha256": "845f1b7db1004b7565c33038578f7fb8748932db733b2274badd5f1a070539c5",
-      "pixel_sha256": "6171ee34d9aac0be91750783fb86500000f6e5a17c78c30ba2d7468eff759447",
-      "source_png_sha256": "9e995b34d5166fd3966546046319fb379022cb977acd365107687208338904cb",
+      "git_blob": "e82a20ade9c11051d44ac43da4fb9170448ce13b",
+      "sha256": "a5d8ab9e720b1e2520b49bd1890e18ade4cf2ab906da81cf26de21bea4afbbbb",
       "dimensions": [
-        720,
-        540
+        1200,
+        900
       ],
-      "lossless_pixel_check": true,
-      "source_verification": "raw SHA and original crop rectangle verified",
-      "action": "add_missing_asset"
+      "card_type": "text",
+      "numeral": "½",
+      "background": "#63C9FF",
+      "original_illustration": {
+        "review": {
+          "id": "he-342",
+          "literal_observation": "Круглый пирог разделён на два почти равных полукруга, между ними зазор.",
+          "first_reading": "Две половины пирога.",
+          "meaning_matches": true,
+          "accepted": true,
+          "notes": "Да. Разлом и форма полукругов хорошо видны."
+        },
+        "pixel_sha256": "6171ee34d9aac0be91750783fb86500000f6e5a17c78c30ba2d7468eff759447",
+        "source_png_sha256": "9e995b34d5166fd3966546046319fb379022cb977acd365107687208338904cb",
+        "lossless_pixel_check": true,
+        "source_verification": "raw SHA and original crop rectangle verified",
+        "action": "add_missing_asset",
+        "git_blob": "e24f13934972fdd6fe9713632b7d3859440968a6",
+        "sha256": "845f1b7db1004b7565c33038578f7fb8748932db733b2274badd5f1a070539c5",
+        "dimensions": [
+          720,
+          540
+        ],
+        "status": "accepted_in_source_review"
+      },
+      "status": "saved",
+      "action": "replace_with_plain_numeral"
     },
     {
       "id": "he-343",
@@ -660,28 +673,41 @@
       "pronunciation_ru": "ре́ва",
       "category": "time_numbers",
       "sheet": 59,
-      "status": "accepted_in_source_review",
       "source_review_status": "APPROVED",
-      "review": {
-        "id": "he-343",
-        "literal_observation": "Три сектора круглой лепёшки на тарелке, четвёртый приподнят рукой над зазором.",
-        "first_reading": "Одна четверть лепёшки.",
-        "meaning_matches": true,
-        "accepted": true,
-        "notes": "Да. Целое восстанавливается из четырёх секторов."
-      },
       "asset": "assets/word-cards/quarter-he-343.webp",
-      "git_blob": "bd64b6e2370a6981082efba6016aee969c711ab3",
-      "sha256": "47529fa5f706d84181901af001190f9c5af9195ff441fdaf11448f97b8999929",
-      "pixel_sha256": "4f6ddf73fe316bc183f408378b6413c2e0d5aff6f98db1cbe62c7208b3e29e11",
-      "source_png_sha256": "3d04e87f2286a5920921481b0b6ed959ea50f6d7bdde4e81e1765b81aa61cfa4",
+      "git_blob": "8048efcc0cba9f13714052f6b8b7406783505151",
+      "sha256": "77ae8020b9fbea4bbfed66c02ed53af9d6bd4c2849d3994aa5635bec9bcc3592",
       "dimensions": [
-        720,
-        540
+        1200,
+        900
       ],
-      "lossless_pixel_check": true,
-      "source_verification": "raw SHA and original crop rectangle verified",
-      "action": "add_missing_asset"
+      "card_type": "text",
+      "numeral": "¼",
+      "background": "#63C9FF",
+      "original_illustration": {
+        "review": {
+          "id": "he-343",
+          "literal_observation": "Три сектора круглой лепёшки на тарелке, четвёртый приподнят рукой над зазором.",
+          "first_reading": "Одна четверть лепёшки.",
+          "meaning_matches": true,
+          "accepted": true,
+          "notes": "Да. Целое восстанавливается из четырёх секторов."
+        },
+        "pixel_sha256": "4f6ddf73fe316bc183f408378b6413c2e0d5aff6f98db1cbe62c7208b3e29e11",
+        "source_png_sha256": "3d04e87f2286a5920921481b0b6ed959ea50f6d7bdde4e81e1765b81aa61cfa4",
+        "lossless_pixel_check": true,
+        "source_verification": "raw SHA and original crop rectangle verified",
+        "action": "add_missing_asset",
+        "git_blob": "bd64b6e2370a6981082efba6016aee969c711ab3",
+        "sha256": "47529fa5f706d84181901af001190f9c5af9195ff441fdaf11448f97b8999929",
+        "dimensions": [
+          720,
+          540
+        ],
+        "status": "accepted_in_source_review"
+      },
+      "status": "saved",
+      "action": "replace_with_plain_numeral"
     },
     {
       "id": "he-347",
