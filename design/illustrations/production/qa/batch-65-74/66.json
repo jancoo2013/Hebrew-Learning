@@ -1,0 +1,162 @@
+{
+  "sheet": 66,
+  "raw_sha256": "58ac68dcc659f3a25a26f7b277406ce590389c58ce0b76313b5ff13ffd197e09",
+  "raw_dimensions": [
+    1448,
+    1086
+  ],
+  "splitter_version": "2.0-scene-edges",
+  "processing_fingerprint": "aea6c60de572feb8dbf8b69d88437d0561a737351ed3589c4169ff549dac6e0c",
+  "status": "APPROVED",
+  "crops": [
+    {
+      "id": "he-348",
+      "raw_region": [
+        1,
+        0,
+        720,
+        540
+      ],
+      "scene_region": [
+        0,
+        0,
+        722,
+        541
+      ],
+      "needs_border_visual_check": false
+    },
+    {
+      "id": "he-349",
+      "raw_region": [
+        727,
+        0,
+        720,
+        540
+      ],
+      "scene_region": [
+        726,
+        0,
+        722,
+        541
+      ],
+      "needs_border_visual_check": false
+    },
+    {
+      "id": "he-350",
+      "raw_region": [
+        1,
+        545,
+        720,
+        540
+      ],
+      "scene_region": [
+        0,
+        545,
+        722,
+        541
+      ],
+      "needs_border_visual_check": false
+    },
+    {
+      "id": "he-614",
+      "raw_region": [
+        727,
+        545,
+        720,
+        540
+      ],
+      "scene_region": [
+        726,
+        545,
+        722,
+        541
+      ],
+      "needs_border_visual_check": false
+    }
+  ],
+  "tone": [
+    {
+      "id": "he-348",
+      "brightness": 52.5,
+      "contrast": 51.0,
+      "colour": 35.7,
+      "tone_status": "manual_tone_review",
+      "meaning_and_style": "not_assessed_by_script"
+    },
+    {
+      "id": "he-349",
+      "brightness": 49.4,
+      "contrast": 45.4,
+      "colour": 40.4,
+      "tone_status": "within_extended_daylight_range",
+      "meaning_and_style": "not_assessed_by_script"
+    },
+    {
+      "id": "he-350",
+      "brightness": 60.8,
+      "contrast": 46.7,
+      "colour": 36.5,
+      "tone_status": "within_extended_daylight_range",
+      "meaning_and_style": "not_assessed_by_script"
+    },
+    {
+      "id": "he-614",
+      "brightness": 53.8,
+      "contrast": 54.8,
+      "colour": 31.4,
+      "tone_status": "manual_tone_review",
+      "meaning_and_style": "not_assessed_by_script"
+    }
+  ],
+  "visual_checks": {
+    "first_reading_per_card": [
+      {
+        "id": "he-348",
+        "literal_observation": "Разноцветные конфеты и мармелад в сахаре",
+        "first_reading": "Сладости",
+        "meaning_matches": true,
+        "accepted": true,
+        "notes": "Вкус передан через сахарную обсыпку"
+      },
+      {
+        "id": "he-349",
+        "literal_observation": "Крендель с крупной солью рядом с солонкой",
+        "first_reading": "Солёный крендель",
+        "meaning_matches": true,
+        "accepted": true,
+        "notes": "Кристаллы и солонка различимы"
+      },
+      {
+        "id": "he-350",
+        "literal_observation": "Женщина с ложкой облизывает губы и поднимает большой палец",
+        "first_reading": "Очень вкусно",
+        "meaning_matches": true,
+        "accepted": true,
+        "notes": "Мимика подкрепляет жест"
+      },
+      {
+        "id": "he-614",
+        "literal_observation": "Две половины яйца с плотным желтком, скорлупа и кастрюля",
+        "first_reading": "Варёное яйцо",
+        "meaning_matches": true,
+        "accepted": true,
+        "notes": "Хорошо видна степень готовности"
+      }
+    ],
+    "style_against_reference": "Яркие сладости, естественная кожа. Контраст у яйца выше ориентира, на белке виден объём.",
+    "no_cross_panel_leaks": true,
+    "captions_and_hebrew_rtl": true,
+    "important_subjects_unclipped": true
+  },
+  "output_sha256": {
+    "crop-overlay.png": "97079685edf67dd227c98843f5a4cb5238933e6fa79984d366315a183d304b03",
+    "manifest.json": "4918831b46fb0d2eac15274b74fd91e9c7b6f9cae28a937b0fd1040924e25324",
+    "tone.tsv": "924730697e2e96d53f30b7eab4166a4932cbf3813f8924348b64151df6c8598a",
+    "geometry.json": "c64901092a73a65937ebe5a72843432f4260891c32b6ee026e1be65c31f62b14",
+    "sheets/HEB-word-cards-66.png": "31fe1e2e8ef767582b001fdb27e3ec499ee150720039f64c49f50dbd20759f05",
+    "art/he-614.png": "50bfb7f7ee6705afaa504f66cf149247638dd0d939cc42fdba856bd841c2a92e",
+    "art/he-350.png": "9e795ee0ff18a929564ab923824a29633905de95318ea6ba6642814afba1375d",
+    "art/he-348.png": "83d0b58106ae6c6d494bea05cf8349608d02e9152b2f4c1acb8af2b2acfb8734",
+    "art/he-349.png": "d261483ae7ce47a208eea12d2bc158e0c93fd1ed4e4fc613e154c6113127c9a1"
+  }
+}

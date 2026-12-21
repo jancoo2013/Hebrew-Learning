@@ -1,0 +1,162 @@
+{
+  "sheet": 65,
+  "raw_sha256": "8e61858d8ae3d197d6d2ed0294772f5c787c99b0f3867acbcc2873322e8dbc5e",
+  "raw_dimensions": [
+    1448,
+    1086
+  ],
+  "splitter_version": "2.0-scene-edges",
+  "processing_fingerprint": "dc2bc860cc306daf8a76d8eeb73df76a5df4ed7a9664534f809150619f4a70f9",
+  "status": "APPROVED",
+  "crops": [
+    {
+      "id": "he-286",
+      "raw_region": [
+        2,
+        1,
+        716,
+        537
+      ],
+      "scene_region": [
+        0,
+        0,
+        720,
+        539
+      ],
+      "needs_border_visual_check": false
+    },
+    {
+      "id": "he-287",
+      "raw_region": [
+        730,
+        1,
+        716,
+        537
+      ],
+      "scene_region": [
+        728,
+        0,
+        720,
+        539
+      ],
+      "needs_border_visual_check": false
+    },
+    {
+      "id": "he-281",
+      "raw_region": [
+        2,
+        548,
+        716,
+        537
+      ],
+      "scene_region": [
+        0,
+        547,
+        720,
+        539
+      ],
+      "needs_border_visual_check": false
+    },
+    {
+      "id": "he-282",
+      "raw_region": [
+        730,
+        548,
+        716,
+        537
+      ],
+      "scene_region": [
+        728,
+        547,
+        720,
+        539
+      ],
+      "needs_border_visual_check": false
+    }
+  ],
+  "tone": [
+    {
+      "id": "he-286",
+      "brightness": 62.1,
+      "contrast": 53.8,
+      "colour": 26.7,
+      "tone_status": "manual_tone_review",
+      "meaning_and_style": "not_assessed_by_script"
+    },
+    {
+      "id": "he-287",
+      "brightness": 61.9,
+      "contrast": 56.7,
+      "colour": 28.2,
+      "tone_status": "manual_tone_review",
+      "meaning_and_style": "not_assessed_by_script"
+    },
+    {
+      "id": "he-281",
+      "brightness": 69.4,
+      "contrast": 34.5,
+      "colour": 47.1,
+      "tone_status": "manual_tone_review",
+      "meaning_and_style": "not_assessed_by_script"
+    },
+    {
+      "id": "he-282",
+      "brightness": 56.5,
+      "contrast": 40.0,
+      "colour": 36.9,
+      "tone_status": "within_extended_daylight_range",
+      "meaning_and_style": "not_assessed_by_script"
+    }
+  ],
+  "visual_checks": {
+    "first_reading_per_card": [
+      {
+        "id": "he-286",
+        "literal_observation": "Красный чемодан с поднятой крышкой, видны ремни и подкладка",
+        "first_reading": "Открытый чемодан",
+        "meaning_matches": true,
+        "accepted": true,
+        "notes": "Статичное положение, нет рук"
+      },
+      {
+        "id": "he-287",
+        "literal_observation": "Синий чемодан, обе защёлки сомкнуты",
+        "first_reading": "Закрытый чемодан",
+        "meaning_matches": true,
+        "accepted": true,
+        "notes": "Состояние различимо по крышке"
+      },
+      {
+        "id": "he-281",
+        "literal_observation": "Гепард вытянулся в беге за антилопами",
+        "first_reading": "Быстрый гепард",
+        "meaning_matches": true,
+        "accepted": true,
+        "notes": "Скорость читается, хотя гепард ещё не обогнал антилоп"
+      },
+      {
+        "id": "he-282",
+        "literal_observation": "Улитка ползёт по листу позади цепочки муравьёв",
+        "first_reading": "Медленная улитка",
+        "meaning_matches": true,
+        "accepted": true,
+        "notes": "Контраст с муравьями поддерживает образ"
+      }
+    ],
+    "style_against_reference": "Живописная фактура, тёплые полутона. Контраст чемоданов выше ориентира, подкладка и тени читаются. Светлая саванна без потери силуэта.",
+    "no_cross_panel_leaks": true,
+    "captions_and_hebrew_rtl": true,
+    "important_subjects_unclipped": true
+  },
+  "output_sha256": {
+    "crop-overlay.png": "667eb7e4e10598946efec80d37b3cd26a314b8ec59b1897615a8ab1078cbea1a",
+    "manifest.json": "6115b221eccac4cc0dca70c5c620a5e7a513d2eebe41252efcd42beb55a6b33f",
+    "tone.tsv": "5d746593746782fe3b6f1c798526f82519cfaf80d2fb889fecb692824fbee345",
+    "geometry.json": "5a36658216d5a39428711b90a8b7c19323dd84954685a01a01246754e3b2e89c",
+    "sheets/HEB-word-cards-65.png": "8bcad7fda3c84eead8d0cf7b6e151b7a1ed7e6c8ca4a348fe7b65d182026b791",
+    "art/he-282.png": "d6c86899af3a6cecaa5422fade8a09aa6e2c694bd26db49082d1f52a0dc5e141",
+    "art/he-286.png": "a510af8b24c35ae1a394f7f11f0cabd0a242bd274a7ddb77e76cac68eaadbf1d",
+    "art/he-287.png": "14640a9740ada74f0a7e31d2a91f157ed1ef2670ed22bc9034bfec488ea35165",
+    "art/he-281.png": "6f68c02ae25d102db693287b6583524bda7626ab29c3f49be7cfa1240b00036d"
+  }
+}

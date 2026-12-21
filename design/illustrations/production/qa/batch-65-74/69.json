@@ -1,0 +1,162 @@
+{
+  "sheet": 69,
+  "raw_sha256": "11ae6c32deb79d088d21cf47dd187953b4d38e1734ed7d0dcbf0220bff47064f",
+  "raw_dimensions": [
+    1448,
+    1086
+  ],
+  "splitter_version": "2.0-scene-edges",
+  "processing_fingerprint": "26f2f82260ef512055c547144f7cd4562ec28eb32592cb393177c3ff03d4e760",
+  "status": "APPROVED",
+  "crops": [
+    {
+      "id": "he-079",
+      "raw_region": [
+        3,
+        1,
+        716,
+        537
+      ],
+      "scene_region": [
+        0,
+        0,
+        722,
+        539
+      ],
+      "needs_border_visual_check": false
+    },
+    {
+      "id": "he-452",
+      "raw_region": [
+        729,
+        1,
+        716,
+        537
+      ],
+      "scene_region": [
+        726,
+        0,
+        722,
+        539
+      ],
+      "needs_border_visual_check": false
+    },
+    {
+      "id": "he-401",
+      "raw_region": [
+        1,
+        544,
+        720,
+        540
+      ],
+      "scene_region": [
+        0,
+        543,
+        722,
+        543
+      ],
+      "needs_border_visual_check": false
+    },
+    {
+      "id": "he-515",
+      "raw_region": [
+        727,
+        544,
+        720,
+        540
+      ],
+      "scene_region": [
+        726,
+        543,
+        722,
+        543
+      ],
+      "needs_border_visual_check": false
+    }
+  ],
+  "tone": [
+    {
+      "id": "he-079",
+      "brightness": 49.6,
+      "contrast": 48.5,
+      "colour": 24.7,
+      "tone_status": "within_extended_daylight_range",
+      "meaning_and_style": "not_assessed_by_script"
+    },
+    {
+      "id": "he-452",
+      "brightness": 44.5,
+      "contrast": 45.6,
+      "colour": 29.4,
+      "tone_status": "manual_tone_review",
+      "meaning_and_style": "not_assessed_by_script"
+    },
+    {
+      "id": "he-401",
+      "brightness": 44.7,
+      "contrast": 44.3,
+      "colour": 23.9,
+      "tone_status": "manual_tone_review",
+      "meaning_and_style": "not_assessed_by_script"
+    },
+    {
+      "id": "he-515",
+      "brightness": 41.4,
+      "contrast": 44.7,
+      "colour": 20.8,
+      "tone_status": "manual_tone_review",
+      "meaning_and_style": "not_assessed_by_script"
+    }
+  ],
+  "visual_checks": {
+    "first_reading_per_card": [
+      {
+        "id": "he-079",
+        "literal_observation": "Мужчина подпёр рукой подбородок над шахматной доской",
+        "first_reading": "Думает над ходом",
+        "meaning_matches": true,
+        "accepted": true,
+        "notes": "Взгляд отвлечён от фигур"
+      },
+      {
+        "id": "he-452",
+        "literal_observation": "Женщина сопоставляет два образца ткани",
+        "first_reading": "Сравнивает цвета",
+        "meaning_matches": true,
+        "accepted": true,
+        "notes": "Разница оттенков различима"
+      },
+      {
+        "id": "he-401",
+        "literal_observation": "Женщина указывает на освещённый лампой глобус, мальчик слушает",
+        "first_reading": "Объясняет на примере",
+        "meaning_matches": true,
+        "accepted": true,
+        "notes": "Понятна роль слушателя"
+      },
+      {
+        "id": "he-515",
+        "literal_observation": "Старик увлечённо жестикулирует перед детьми у костра",
+        "first_reading": "Рассказывает историю",
+        "meaning_matches": true,
+        "accepted": true,
+        "notes": "Внимание детей направлено на рассказчика"
+      }
+    ],
+    "style_against_reference": "Часть сцен темнее дневного ориентира, особенно у костра. Тёплые лица и жесты читаются, сохраняется рисованная фактура.",
+    "no_cross_panel_leaks": true,
+    "captions_and_hebrew_rtl": true,
+    "important_subjects_unclipped": true
+  },
+  "output_sha256": {
+    "crop-overlay.png": "6fb3994f0a088b9a4a8038696b2d870437d52736c091eceede33701a54b549e6",
+    "manifest.json": "e69339e935cba8d7642529affda7df0ffe1b5f5fb70772c7673542b5f27bc454",
+    "tone.tsv": "78a5c3822d82e7539d5663e1991f06c4468414e48c790f6992b2b7dc832f089c",
+    "geometry.json": "aaed36a84d920bcf951f32d668788a538aabd25994c7fc12f33d55321a84d3ab",
+    "sheets/HEB-word-cards-69.png": "ec853e8fe194f1d01871606f93895bafb7e23369b397406162aecaaaeca0d6cb",
+    "art/he-515.png": "89724b6bac97f89a077d21ef4c93e09d084e27aac638c5fc08151a6a5726921d",
+    "art/he-079.png": "9ac7e29fe0b6cab285eee1d9fb25ea12addf273c5648d059af7a5b127c234568",
+    "art/he-401.png": "315bbf417551e1b17b6e227daca456b181a3b3093861982ade6ff68ab0e8fe64",
+    "art/he-452.png": "afc2aaec7e042aa9f3986fddea1bfb20130fabd7408da6380c84f911acc7d42e"
+  }
+}

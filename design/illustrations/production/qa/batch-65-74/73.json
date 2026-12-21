@@ -1,0 +1,162 @@
+{
+  "sheet": 73,
+  "raw_sha256": "1c1a1b84bd74f1aeff80b78190549d45105a104ab6b7a703cbc545017ad067f6",
+  "raw_dimensions": [
+    1448,
+    1086
+  ],
+  "splitter_version": "2.0-scene-edges",
+  "processing_fingerprint": "a92bc9a85857f8c65347c164c784a5d1a01225c108b0883d9d8bbad1132ba7cd",
+  "status": "APPROVED",
+  "crops": [
+    {
+      "id": "he-539",
+      "raw_region": [
+        1,
+        0,
+        720,
+        540
+      ],
+      "scene_region": [
+        0,
+        0,
+        722,
+        541
+      ],
+      "needs_border_visual_check": false
+    },
+    {
+      "id": "he-431",
+      "raw_region": [
+        727,
+        0,
+        720,
+        540
+      ],
+      "scene_region": [
+        726,
+        0,
+        722,
+        541
+      ],
+      "needs_border_visual_check": false
+    },
+    {
+      "id": "he-433",
+      "raw_region": [
+        1,
+        545,
+        720,
+        540
+      ],
+      "scene_region": [
+        0,
+        545,
+        722,
+        541
+      ],
+      "needs_border_visual_check": false
+    },
+    {
+      "id": "he-428",
+      "raw_region": [
+        727,
+        545,
+        720,
+        540
+      ],
+      "scene_region": [
+        726,
+        545,
+        722,
+        541
+      ],
+      "needs_border_visual_check": false
+    }
+  ],
+  "tone": [
+    {
+      "id": "he-539",
+      "brightness": 41.1,
+      "contrast": 52.0,
+      "colour": 20.4,
+      "tone_status": "manual_tone_review",
+      "meaning_and_style": "not_assessed_by_script"
+    },
+    {
+      "id": "he-431",
+      "brightness": 55.1,
+      "contrast": 43.6,
+      "colour": 38.4,
+      "tone_status": "within_extended_daylight_range",
+      "meaning_and_style": "not_assessed_by_script"
+    },
+    {
+      "id": "he-433",
+      "brightness": 52.1,
+      "contrast": 54.1,
+      "colour": 17.6,
+      "tone_status": "manual_tone_review",
+      "meaning_and_style": "not_assessed_by_script"
+    },
+    {
+      "id": "he-428",
+      "brightness": 54.8,
+      "contrast": 64.4,
+      "colour": 24.3,
+      "tone_status": "manual_tone_review",
+      "meaning_and_style": "not_assessed_by_script"
+    }
+  ],
+  "visual_checks": {
+    "first_reading_per_card": [
+      {
+        "id": "he-539",
+        "literal_observation": "Женщина за трибуной, журналисты с камерой и блокнотами",
+        "first_reading": "Выступление представителя перед прессой",
+        "meaning_matches": true,
+        "accepted": true,
+        "notes": "Подходит к значению говорящий"
+      },
+      {
+        "id": "he-431",
+        "literal_observation": "На дисплее конверт с красной точкой",
+        "first_reading": "Новое сообщение",
+        "meaning_matches": true,
+        "accepted": true,
+        "notes": "Уведомление выделено"
+      },
+      {
+        "id": "he-433",
+        "literal_observation": "Репортёр с микрофоном и камерой на затопленной улице",
+        "first_reading": "Репортаж с места событий",
+        "meaning_matches": true,
+        "accepted": true,
+        "notes": "Выбрано второе значение"
+      },
+      {
+        "id": "he-428",
+        "literal_observation": "Партнёры пожимают руки над парой документов с печатями",
+        "first_reading": "Заключение договора",
+        "meaning_matches": true,
+        "accepted": true,
+        "notes": "Два экземпляра усиливают смысл"
+      }
+    ],
+    "style_against_reference": "Сдержанная палитра прессы и документов, высокий контраст белой бумаги и костюмов. Детали в тенях различимы.",
+    "no_cross_panel_leaks": true,
+    "captions_and_hebrew_rtl": true,
+    "important_subjects_unclipped": true
+  },
+  "output_sha256": {
+    "crop-overlay.png": "4203ccd61a273637d52a5fe16fcb35a6ab1d12ff189daa2dc6beeceabb1f223d",
+    "manifest.json": "201f8333cc340640a6f452a47203b64bc09d343bc5377920fa239215ddb1a121",
+    "tone.tsv": "3ca7271635d0f068b20e48796004b167135e15fd51cf8cca9052094f245ebc04",
+    "geometry.json": "51f99ff58e9baab7f91fd7af76a7a56bc456d2cced93e46fa9cf00d6f4d46cd2",
+    "sheets/HEB-word-cards-73.png": "a0811468a6a10aba81e159443d3a5712e6ca94d7eabd27de5ebeef9624d12404",
+    "art/he-431.png": "aaa5932ac4d76dd9f441dfe1d430f0cfffd858291eff6295d518d8ba1475dc1c",
+    "art/he-539.png": "73bd1825b22f9ae8c146ac69ad4672a4986c7c5d1fc8e1c1bae9c7b276bdea76",
+    "art/he-428.png": "d55f72f90538b6d24de75545c1e8a0d17cdf648c935c2d6b05039c194b666ebd",
+    "art/he-433.png": "b99fc64123ff7238b9bd3bab8eeef3b8d14d486b67d4c46bb308bc64d1caeff4"
+  }
+}

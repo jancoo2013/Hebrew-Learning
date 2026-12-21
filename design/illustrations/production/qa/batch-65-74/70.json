@@ -1,0 +1,162 @@
+{
+  "sheet": 70,
+  "raw_sha256": "b6b9fecf52aa3221f90e83ff8def2f74ca8249986ae0b28aa2a5a60fa48c6686",
+  "raw_dimensions": [
+    1448,
+    1086
+  ],
+  "splitter_version": "2.0-scene-edges",
+  "processing_fingerprint": "13bd636f7ac1515f76bcc7ce5bd32a96df1baf2131847b3f87e0585853618ad0",
+  "status": "APPROVED",
+  "crops": [
+    {
+      "id": "he-505",
+      "raw_region": [
+        1,
+        0,
+        720,
+        540
+      ],
+      "scene_region": [
+        0,
+        0,
+        722,
+        541
+      ],
+      "needs_border_visual_check": false
+    },
+    {
+      "id": "he-540",
+      "raw_region": [
+        727,
+        0,
+        720,
+        540
+      ],
+      "scene_region": [
+        726,
+        0,
+        722,
+        541
+      ],
+      "needs_border_visual_check": false
+    },
+    {
+      "id": "he-537",
+      "raw_region": [
+        1,
+        545,
+        720,
+        540
+      ],
+      "scene_region": [
+        0,
+        545,
+        722,
+        541
+      ],
+      "needs_border_visual_check": false
+    },
+    {
+      "id": "he-517",
+      "raw_region": [
+        727,
+        545,
+        720,
+        540
+      ],
+      "scene_region": [
+        726,
+        545,
+        722,
+        541
+      ],
+      "needs_border_visual_check": false
+    }
+  ],
+  "tone": [
+    {
+      "id": "he-505",
+      "brightness": 61.1,
+      "contrast": 45.9,
+      "colour": 18.0,
+      "tone_status": "manual_tone_review",
+      "meaning_and_style": "not_assessed_by_script"
+    },
+    {
+      "id": "he-540",
+      "brightness": 56.9,
+      "contrast": 52.9,
+      "colour": 32.5,
+      "tone_status": "manual_tone_review",
+      "meaning_and_style": "not_assessed_by_script"
+    },
+    {
+      "id": "he-537",
+      "brightness": 50.8,
+      "contrast": 52.9,
+      "colour": 31.4,
+      "tone_status": "manual_tone_review",
+      "meaning_and_style": "not_assessed_by_script"
+    },
+    {
+      "id": "he-517",
+      "brightness": 58.3,
+      "contrast": 41.5,
+      "colour": 26.3,
+      "tone_status": "within_extended_daylight_range",
+      "meaning_and_style": "not_assessed_by_script"
+    }
+  ],
+  "visual_checks": {
+    "first_reading_per_card": [
+      {
+        "id": "he-505",
+        "literal_observation": "Спящая девочка видит себя летящей на птице",
+        "first_reading": "Сновидение",
+        "meaning_matches": true,
+        "accepted": true,
+        "notes": "Облако отделяет сон от спальни"
+      },
+      {
+        "id": "he-540",
+        "literal_observation": "Из раскрытой книги поднимается замок с драконом",
+        "first_reading": "Сказка",
+        "meaning_matches": true,
+        "accepted": true,
+        "notes": "Фантастический сюжет связан с книгой"
+      },
+      {
+        "id": "he-537",
+        "literal_observation": "Три женщины шепчутся, третья удивлена",
+        "first_reading": "Передают сплетню",
+        "meaning_matches": true,
+        "accepted": true,
+        "notes": "Различимо распространение слуха"
+      },
+      {
+        "id": "he-517",
+        "literal_observation": "Один зритель среди пустых кресел стадиона",
+        "first_reading": "Совсем один",
+        "meaning_matches": true,
+        "accepted": true,
+        "notes": "Контраст с пустыми рядами"
+      }
+    ],
+    "style_against_reference": "Мягкие живописные сцены. Облако сна приглушает цвет, лица хорошо различимы.",
+    "no_cross_panel_leaks": true,
+    "captions_and_hebrew_rtl": true,
+    "important_subjects_unclipped": true
+  },
+  "output_sha256": {
+    "crop-overlay.png": "13b20453020a67f690797c2172a7b1382eb846f19f92c117db6d3169c7718bb5",
+    "manifest.json": "e67a2d6450089d4ca7db6f035b2fa2083e4205c20ad63b9f5834fc230eb408cf",
+    "tone.tsv": "e0cd4c3b84e0f09d09cf02f4a140f1d255e64b490ceb2122a53075eaf180be3f",
+    "geometry.json": "04e57097d592c91ba23e67208fbcdf61b8f1d4f9709f0a601b5cccbccabf2730",
+    "sheets/HEB-word-cards-70.png": "904df6f7a0ed4b3ded453ac86fc7c331e0bc00bbce320144f610477a5525b92f",
+    "art/he-505.png": "97e63c8052332a632732163f64fc1aae408f5b9b9e4789fec7819331d0c7eb63",
+    "art/he-540.png": "3dfd9fe2eb86cecc029d748407e27e87987e1b7ce9fb0372c0c7189ef829ec1a",
+    "art/he-517.png": "b78c2302fb4a79eab0ead60fab482c525cab45f2120d6bde54d331cd851666c2",
+    "art/he-537.png": "ec371a4e223cf31280480f1575ed2f21d684f1d28362abb38d6593ab40160a3b"
+  }
+}

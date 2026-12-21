@@ -1,0 +1,162 @@
+{
+  "sheet": 67,
+  "raw_sha256": "81687a8f3c808f7a96435d6f169b0750518627139bb5d067e245fbcdd04d7df2",
+  "raw_dimensions": [
+    1448,
+    1086
+  ],
+  "splitter_version": "2.0-scene-edges",
+  "processing_fingerprint": "abb6aa84cdb712da14d32dfa4a38d229cf88700ab6b29cd9b1dd0f5baea2ba25",
+  "status": "APPROVED",
+  "crops": [
+    {
+      "id": "he-165",
+      "raw_region": [
+        1,
+        0,
+        720,
+        540
+      ],
+      "scene_region": [
+        0,
+        0,
+        722,
+        540
+      ],
+      "needs_border_visual_check": false
+    },
+    {
+      "id": "he-622",
+      "raw_region": [
+        727,
+        0,
+        720,
+        540
+      ],
+      "scene_region": [
+        726,
+        0,
+        722,
+        540
+      ],
+      "needs_border_visual_check": false
+    },
+    {
+      "id": "he-624",
+      "raw_region": [
+        1,
+        545,
+        720,
+        540
+      ],
+      "scene_region": [
+        0,
+        544,
+        722,
+        542
+      ],
+      "needs_border_visual_check": false
+    },
+    {
+      "id": "he-632",
+      "raw_region": [
+        727,
+        545,
+        720,
+        540
+      ],
+      "scene_region": [
+        726,
+        544,
+        722,
+        542
+      ],
+      "needs_border_visual_check": false
+    }
+  ],
+  "tone": [
+    {
+      "id": "he-165",
+      "brightness": 42.0,
+      "contrast": 42.8,
+      "colour": 21.6,
+      "tone_status": "manual_tone_review",
+      "meaning_and_style": "not_assessed_by_script"
+    },
+    {
+      "id": "he-622",
+      "brightness": 46.7,
+      "contrast": 31.6,
+      "colour": 33.3,
+      "tone_status": "manual_tone_review",
+      "meaning_and_style": "not_assessed_by_script"
+    },
+    {
+      "id": "he-624",
+      "brightness": 46.2,
+      "contrast": 30.1,
+      "colour": 31.0,
+      "tone_status": "manual_tone_review",
+      "meaning_and_style": "not_assessed_by_script"
+    },
+    {
+      "id": "he-632",
+      "brightness": 55.0,
+      "contrast": 44.4,
+      "colour": 26.3,
+      "tone_status": "within_extended_daylight_range",
+      "meaning_and_style": "not_assessed_by_script"
+    }
+  ],
+  "visual_checks": {
+    "first_reading_per_card": [
+      {
+        "id": "he-165",
+        "literal_observation": "Между металлическими шарами светится дуга",
+        "first_reading": "Электрический разряд",
+        "meaning_matches": true,
+        "accepted": true,
+        "notes": "Видны оба электрода"
+      },
+      {
+        "id": "he-622",
+        "literal_observation": "Свеча с ярким пламенем",
+        "first_reading": "Горящая свеча",
+        "meaning_matches": true,
+        "accepted": true,
+        "notes": "Состояние ясно без действия"
+      },
+      {
+        "id": "he-624",
+        "literal_observation": "Дым над почерневшим фитилём без огня",
+        "first_reading": "Погасшая свеча",
+        "meaning_matches": true,
+        "accepted": true,
+        "notes": "Остаточный дым различим"
+      },
+      {
+        "id": "he-632",
+        "literal_observation": "Девочка в защитных очках с пипеткой над пенящейся колбой",
+        "first_reading": "Химический опыт",
+        "meaning_matches": true,
+        "accepted": true,
+        "notes": "Видна реакция"
+      }
+    ],
+    "style_against_reference": "Тёплые тени, мягкая светотень и яркие светящиеся акценты согласуются с эталонами.",
+    "no_cross_panel_leaks": true,
+    "captions_and_hebrew_rtl": true,
+    "important_subjects_unclipped": true
+  },
+  "output_sha256": {
+    "crop-overlay.png": "dbca6d294e650a2f2d63d8fb0f12a0283b650de3c2c750c8c8db89aaa880796b",
+    "manifest.json": "6752abcfc537638ca3c49d5f80269f68404dc01b840dfb0588a39d286409c728",
+    "tone.tsv": "bfb53479e9562a7875f9f9772b7d035e4611a7bb9f793cfb3618523810beafa0",
+    "geometry.json": "87de35992199a719561647f15713ff104154dc3316922aaa09f264d86483af11",
+    "sheets/HEB-word-cards-67.png": "278e10ed5e0ae61a7eae3f4f6f75c53f27883bd2e090f447153f95ffc785f1f8",
+    "art/he-622.png": "a8be11af7f8dce1ac9659fdb0326dd1703d96bee49fbd4045b47ee811695db91",
+    "art/he-624.png": "3b2a779da43c24721858bee22707458be458b8891b158a4a3f11ce6ce824fca7",
+    "art/he-165.png": "7e44f28a839e09e732eade33177aafeacb2f8f30ab18fa2f9f33b5fee3ffea11",
+    "art/he-632.png": "2d9e026a15187ce128b4d02f86b70f41446a5b0491341b1702f6e0729b37cfa4"
+  }
+}

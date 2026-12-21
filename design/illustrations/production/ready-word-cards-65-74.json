@@ -1,0 +1,1553 @@
+{
+  "schema_version": 1,
+  "source_commit": "1d492faedc6f6025d7aed65380ce6ce74697ae21",
+  "new_files": 40,
+  "duplicates_skipped": 0,
+  "accepted_in_source_review": 39,
+  "accepted": 40,
+  "needs_review": 0,
+  "source_sheets": [
+    {
+      "sheet": 65,
+      "status": "APPROVED",
+      "raw_sha256": "8e61858d8ae3d197d6d2ed0294772f5c787c99b0f3867acbcc2873322e8dbc5e",
+      "qa_file": "qa/batch-65-74/65.json"
+    },
+    {
+      "sheet": 66,
+      "status": "APPROVED",
+      "raw_sha256": "58ac68dcc659f3a25a26f7b277406ce590389c58ce0b76313b5ff13ffd197e09",
+      "qa_file": "qa/batch-65-74/66.json"
+    },
+    {
+      "sheet": 67,
+      "status": "APPROVED",
+      "raw_sha256": "81687a8f3c808f7a96435d6f169b0750518627139bb5d067e245fbcdd04d7df2",
+      "qa_file": "qa/batch-65-74/67.json"
+    },
+    {
+      "sheet": 68,
+      "status": "REVIEW_REQUIRED",
+      "raw_sha256": "87c2c61bbe2fe4532bc6c43c732dc53d681f533643e66880302a2e2a591637d3",
+      "qa_file": "qa/batch-65-74/68.json"
+    },
+    {
+      "sheet": 69,
+      "status": "APPROVED",
+      "raw_sha256": "11ae6c32deb79d088d21cf47dd187953b4d38e1734ed7d0dcbf0220bff47064f",
+      "qa_file": "qa/batch-65-74/69.json"
+    },
+    {
+      "sheet": 70,
+      "status": "APPROVED",
+      "raw_sha256": "b6b9fecf52aa3221f90e83ff8def2f74ca8249986ae0b28aa2a5a60fa48c6686",
+      "qa_file": "qa/batch-65-74/70.json"
+    },
+    {
+      "sheet": 71,
+      "status": "APPROVED",
+      "raw_sha256": "8e5dd6e00a2ab050c4d66000c7969b4c19d55c7a5732b0d4d6bb9f442e2b9484",
+      "qa_file": "qa/batch-65-74/71.json"
+    },
+    {
+      "sheet": 72,
+      "status": "APPROVED",
+      "raw_sha256": "a41ee92d700e42d747ab888ec93ccf56fc541d954e4dcc801884f5406010c152",
+      "qa_file": "qa/batch-65-74/72.json"
+    },
+    {
+      "sheet": 73,
+      "status": "APPROVED",
+      "raw_sha256": "1c1a1b84bd74f1aeff80b78190549d45105a104ab6b7a703cbc545017ad067f6",
+      "qa_file": "qa/batch-65-74/73.json"
+    },
+    {
+      "sheet": 74,
+      "status": "APPROVED",
+      "raw_sha256": "622a56ef58fe3ba02783907585617abf2074b9edeea70785103aba07401d55d4",
+      "qa_file": "qa/batch-65-74/74.json"
+    }
+  ],
+  "entries": [
+    {
+      "id": "he-286",
+      "he": "פתוח",
+      "ru": "открытый",
+      "pronunciation_ru": "пату́ах",
+      "category": "qualities_states",
+      "sheet": 65,
+      "status": "accepted",
+      "source_review_status": "APPROVED",
+      "review": {
+        "id": "he-286",
+        "literal_observation": "Красный чемодан с поднятой крышкой, видны ремни и подкладка",
+        "first_reading": "Открытый чемодан",
+        "meaning_matches": true,
+        "accepted": true,
+        "notes": "Статичное положение, нет рук"
+      },
+      "additional_review": "Owner accepted unchanged",
+      "asset": "assets/word-cards/open-he-286.webp",
+      "git_blob": "5b4a8526fa1c0ee66d7ea1a4fe3cd5410bde5b86",
+      "sha256": "7d867071eea7f43f24205952913721d29e511b87af4dc6abe81a824801be68cb",
+      "pixel_sha256": "f87280fc8353fca1b8689e896d560bc83b8c6aaebe89126a8b5c7bbe1be86040",
+      "source_png_sha256": "a510af8b24c35ae1a394f7f11f0cabd0a242bd274a7ddb77e76cac68eaadbf1d",
+      "final_png_sha256": "a510af8b24c35ae1a394f7f11f0cabd0a242bd274a7ddb77e76cac68eaadbf1d",
+      "dimensions": [
+        716,
+        537
+      ],
+      "raw_region": [
+        2,
+        1,
+        716,
+        537
+      ],
+      "lossless_pixel_check": true,
+      "action": "add_missing_asset"
+    },
+    {
+      "id": "he-287",
+      "he": "סגור",
+      "ru": "закрытый",
+      "pronunciation_ru": "сагу́р",
+      "category": "qualities_states",
+      "sheet": 65,
+      "status": "accepted",
+      "source_review_status": "APPROVED",
+      "review": {
+        "id": "he-287",
+        "literal_observation": "Синий чемодан, обе защёлки сомкнуты",
+        "first_reading": "Закрытый чемодан",
+        "meaning_matches": true,
+        "accepted": true,
+        "notes": "Состояние различимо по крышке"
+      },
+      "additional_review": "Owner accepted unchanged",
+      "asset": "assets/word-cards/closed-he-287.webp",
+      "git_blob": "67be2c9c283d298adfc77174b6788c7209c956ee",
+      "sha256": "3e456da8e2014dee67e32cdda1620e89655606a30da3e919abf9f377ed64a0c2",
+      "pixel_sha256": "d08ba807d2741b0b3e57cf7c2ea3aef11da88c2ec4f9e8b08b8201ec392d494d",
+      "source_png_sha256": "14640a9740ada74f0a7e31d2a91f157ed1ef2670ed22bc9034bfec488ea35165",
+      "final_png_sha256": "14640a9740ada74f0a7e31d2a91f157ed1ef2670ed22bc9034bfec488ea35165",
+      "dimensions": [
+        716,
+        537
+      ],
+      "raw_region": [
+        730,
+        1,
+        716,
+        537
+      ],
+      "lossless_pixel_check": true,
+      "action": "add_missing_asset"
+    },
+    {
+      "id": "he-281",
+      "he": "מהיר",
+      "ru": "быстрый",
+      "pronunciation_ru": "маhи́р",
+      "category": "qualities_states",
+      "sheet": 65,
+      "status": "accepted",
+      "source_review_status": "APPROVED",
+      "review": {
+        "id": "he-281",
+        "literal_observation": "Гепард вытянулся в беге за антилопами",
+        "first_reading": "Быстрый гепард",
+        "meaning_matches": true,
+        "accepted": true,
+        "notes": "Скорость читается, хотя гепард ещё не обогнал антилоп"
+      },
+      "additional_review": "Owner accepted unchanged",
+      "asset": "assets/word-cards/fast-he-281.webp",
+      "git_blob": "b3882d04b6524d07bb5ea5dc7361328301f11aa4",
+      "sha256": "840cb5013513c50d31aae39c74cc50d976575ee1455f678310cbc8bbac17ce7c",
+      "pixel_sha256": "ea4d4db954dbade7d3875fa86ad857ac75468545daf11dcfa1cae704d0547425",
+      "source_png_sha256": "6f68c02ae25d102db693287b6583524bda7626ab29c3f49be7cfa1240b00036d",
+      "final_png_sha256": "6f68c02ae25d102db693287b6583524bda7626ab29c3f49be7cfa1240b00036d",
+      "dimensions": [
+        716,
+        537
+      ],
+      "raw_region": [
+        2,
+        548,
+        716,
+        537
+      ],
+      "lossless_pixel_check": true,
+      "action": "add_missing_asset"
+    },
+    {
+      "id": "he-282",
+      "he": "איטי",
+      "ru": "медленный",
+      "pronunciation_ru": "ити́",
+      "category": "qualities_states",
+      "sheet": 65,
+      "status": "accepted",
+      "source_review_status": "APPROVED",
+      "review": {
+        "id": "he-282",
+        "literal_observation": "Улитка ползёт по листу позади цепочки муравьёв",
+        "first_reading": "Медленная улитка",
+        "meaning_matches": true,
+        "accepted": true,
+        "notes": "Контраст с муравьями поддерживает образ"
+      },
+      "additional_review": "Owner accepted unchanged",
+      "asset": "assets/word-cards/slow-he-282.webp",
+      "git_blob": "586f3d1a74bdebcfd46133e1cc1f397b18e10641",
+      "sha256": "992af56504806371de0359b6696bac9d0bf325251cb35a4c6878a40ba5dbea71",
+      "pixel_sha256": "48ffd5587bc26371e61078240d4dd4aa42f2f382400aa37b373135fb509da386",
+      "source_png_sha256": "d6c86899af3a6cecaa5422fade8a09aa6e2c694bd26db49082d1f52a0dc5e141",
+      "final_png_sha256": "d6c86899af3a6cecaa5422fade8a09aa6e2c694bd26db49082d1f52a0dc5e141",
+      "dimensions": [
+        716,
+        537
+      ],
+      "raw_region": [
+        730,
+        548,
+        716,
+        537
+      ],
+      "lossless_pixel_check": true,
+      "action": "add_missing_asset"
+    },
+    {
+      "id": "he-348",
+      "he": "מתוק",
+      "ru": "сладкий",
+      "pronunciation_ru": "мато́к",
+      "category": "qualities_states",
+      "sheet": 66,
+      "status": "accepted",
+      "source_review_status": "APPROVED",
+      "review": {
+        "id": "he-348",
+        "literal_observation": "Разноцветные конфеты и мармелад в сахаре",
+        "first_reading": "Сладости",
+        "meaning_matches": true,
+        "accepted": true,
+        "notes": "Вкус передан через сахарную обсыпку"
+      },
+      "additional_review": "Owner accepted unchanged",
+      "asset": "assets/word-cards/sweet-he-348.webp",
+      "git_blob": "908dc7fc83045a19f5554186d4432c5244c6c563",
+      "sha256": "880e0fcb29bffc02fe6ca056de8cfc85d5dff5e585254331106f0086d79b227d",
+      "pixel_sha256": "20f49a9c21f76c542705ae80aa5a73a47aee7b4fe1ab727e3a4ba9a02f7f1654",
+      "source_png_sha256": "83d0b58106ae6c6d494bea05cf8349608d02e9152b2f4c1acb8af2b2acfb8734",
+      "final_png_sha256": "83d0b58106ae6c6d494bea05cf8349608d02e9152b2f4c1acb8af2b2acfb8734",
+      "dimensions": [
+        720,
+        540
+      ],
+      "raw_region": [
+        1,
+        0,
+        720,
+        540
+      ],
+      "lossless_pixel_check": true,
+      "action": "add_missing_asset"
+    },
+    {
+      "id": "he-349",
+      "he": "מלוח",
+      "ru": "солёный",
+      "pronunciation_ru": "малу́ах",
+      "category": "qualities_states",
+      "sheet": 66,
+      "status": "accepted",
+      "source_review_status": "APPROVED",
+      "review": {
+        "id": "he-349",
+        "literal_observation": "Крендель с крупной солью рядом с солонкой",
+        "first_reading": "Солёный крендель",
+        "meaning_matches": true,
+        "accepted": true,
+        "notes": "Кристаллы и солонка различимы"
+      },
+      "additional_review": "Owner accepted unchanged",
+      "asset": "assets/word-cards/salty-he-349.webp",
+      "git_blob": "bf05ec30bd83fc58c26e5aa1a4247f13d354bcc7",
+      "sha256": "4d328b36e159d237837b89dea07e49f8fd5472bf2bad02ffe3ac5533f5cd3a04",
+      "pixel_sha256": "ec7d75a385a21501417fd9d90d9eaabedb29bdc8b3784224b8019755b631b112",
+      "source_png_sha256": "d261483ae7ce47a208eea12d2bc158e0c93fd1ed4e4fc613e154c6113127c9a1",
+      "final_png_sha256": "d261483ae7ce47a208eea12d2bc158e0c93fd1ed4e4fc613e154c6113127c9a1",
+      "dimensions": [
+        720,
+        540
+      ],
+      "raw_region": [
+        727,
+        0,
+        720,
+        540
+      ],
+      "lossless_pixel_check": true,
+      "action": "add_missing_asset"
+    },
+    {
+      "id": "he-350",
+      "he": "טעים",
+      "ru": "вкусный",
+      "pronunciation_ru": "таи́м",
+      "category": "qualities_states",
+      "sheet": 66,
+      "status": "accepted",
+      "source_review_status": "APPROVED",
+      "review": {
+        "id": "he-350",
+        "literal_observation": "Женщина с ложкой облизывает губы и поднимает большой палец",
+        "first_reading": "Очень вкусно",
+        "meaning_matches": true,
+        "accepted": true,
+        "notes": "Мимика подкрепляет жест"
+      },
+      "additional_review": "Owner accepted unchanged",
+      "asset": "assets/word-cards/tasty-he-350.webp",
+      "git_blob": "214021294834d9267a8051f6709aefa91c933287",
+      "sha256": "148b35aa48f3b78bd927c95c3992fe4541fd44d29ff483be65c9be71cec99d9d",
+      "pixel_sha256": "f020b450ebc7482ecf40af16437fe0210825fd9a1fea51622045f0a806ceb62e",
+      "source_png_sha256": "9e795ee0ff18a929564ab923824a29633905de95318ea6ba6642814afba1375d",
+      "final_png_sha256": "9e795ee0ff18a929564ab923824a29633905de95318ea6ba6642814afba1375d",
+      "dimensions": [
+        720,
+        540
+      ],
+      "raw_region": [
+        1,
+        545,
+        720,
+        540
+      ],
+      "lossless_pixel_check": true,
+      "action": "add_missing_asset"
+    },
+    {
+      "id": "he-614",
+      "he": "מבושל",
+      "ru": "варёный; приготовленный",
+      "pronunciation_ru": "мэвуша́ль",
+      "category": "qualities_states",
+      "sheet": 66,
+      "status": "accepted",
+      "source_review_status": "APPROVED",
+      "review": {
+        "id": "he-614",
+        "literal_observation": "Две половины яйца с плотным желтком, скорлупа и кастрюля",
+        "first_reading": "Варёное яйцо",
+        "meaning_matches": true,
+        "accepted": true,
+        "notes": "Хорошо видна степень готовности"
+      },
+      "additional_review": "Owner accepted unchanged",
+      "asset": "assets/word-cards/boiled-he-614.webp",
+      "git_blob": "8487dd1bf21498a72dc2b21dda675d13acd10758",
+      "sha256": "83980031b7bd1b09c2cb97267ba0349576787f5590dcc9464e779aa329c7870d",
+      "pixel_sha256": "696c266123e8ef04e15c93725500a9625a926960f9a3eaa90eb96cffb120d447",
+      "source_png_sha256": "50bfb7f7ee6705afaa504f66cf149247638dd0d939cc42fdba856bd841c2a92e",
+      "final_png_sha256": "50bfb7f7ee6705afaa504f66cf149247638dd0d939cc42fdba856bd841c2a92e",
+      "dimensions": [
+        720,
+        540
+      ],
+      "raw_region": [
+        727,
+        545,
+        720,
+        540
+      ],
+      "lossless_pixel_check": true,
+      "action": "add_missing_asset"
+    },
+    {
+      "id": "he-165",
+      "he": "חשמל",
+      "ru": "электричество",
+      "pronunciation_ru": "хашма́ль",
+      "category": "home_objects",
+      "sheet": 67,
+      "status": "accepted",
+      "source_review_status": "APPROVED",
+      "review": {
+        "id": "he-165",
+        "literal_observation": "Между металлическими шарами светится дуга",
+        "first_reading": "Электрический разряд",
+        "meaning_matches": true,
+        "accepted": true,
+        "notes": "Видны оба электрода"
+      },
+      "additional_review": "Owner accepted unchanged",
+      "asset": "assets/word-cards/electricity-he-165.webp",
+      "git_blob": "a07d147b7601458260f3b334bc56361d06e53328",
+      "sha256": "3b82c838e8beaf682046233f9d62ea6cd671683e67821ed5881a8ba33fc6b00d",
+      "pixel_sha256": "a4cb5629c6f161ddbeffbee3803aa87790eda0210ae623dffc5b532469f85a8f",
+      "source_png_sha256": "7e44f28a839e09e732eade33177aafeacb2f8f30ab18fa2f9f33b5fee3ffea11",
+      "final_png_sha256": "7e44f28a839e09e732eade33177aafeacb2f8f30ab18fa2f9f33b5fee3ffea11",
+      "dimensions": [
+        720,
+        540
+      ],
+      "raw_region": [
+        1,
+        0,
+        720,
+        540
+      ],
+      "lossless_pixel_check": true,
+      "action": "add_missing_asset"
+    },
+    {
+      "id": "he-622",
+      "he": "דלוק",
+      "ru": "включённый; горящий",
+      "pronunciation_ru": "далу́к",
+      "category": "qualities_states",
+      "sheet": 67,
+      "status": "accepted",
+      "source_review_status": "APPROVED",
+      "review": {
+        "id": "he-622",
+        "literal_observation": "Свеча с ярким пламенем",
+        "first_reading": "Горящая свеча",
+        "meaning_matches": true,
+        "accepted": true,
+        "notes": "Состояние ясно без действия"
+      },
+      "additional_review": "Owner accepted unchanged",
+      "asset": "assets/word-cards/lit-he-622.webp",
+      "git_blob": "e3fe071247cf93100a5e7232eb609930299736ef",
+      "sha256": "cf3553b1b4cc1a2d642a0e447ff0c49452edf9c750f776a549172cd3e7faff63",
+      "pixel_sha256": "5423ac9c23d4767b366bed3cd77e550192767c2d1e156fc20e2c9b3be00b3675",
+      "source_png_sha256": "a8be11af7f8dce1ac9659fdb0326dd1703d96bee49fbd4045b47ee811695db91",
+      "final_png_sha256": "a8be11af7f8dce1ac9659fdb0326dd1703d96bee49fbd4045b47ee811695db91",
+      "dimensions": [
+        720,
+        540
+      ],
+      "raw_region": [
+        727,
+        0,
+        720,
+        540
+      ],
+      "lossless_pixel_check": true,
+      "action": "add_missing_asset"
+    },
+    {
+      "id": "he-624",
+      "he": "כבוי",
+      "ru": "выключенный; погасший",
+      "pronunciation_ru": "каву́й",
+      "category": "qualities_states",
+      "sheet": 67,
+      "status": "accepted",
+      "source_review_status": "APPROVED",
+      "review": {
+        "id": "he-624",
+        "literal_observation": "Дым над почерневшим фитилём без огня",
+        "first_reading": "Погасшая свеча",
+        "meaning_matches": true,
+        "accepted": true,
+        "notes": "Остаточный дым различим"
+      },
+      "additional_review": "Owner accepted unchanged",
+      "asset": "assets/word-cards/extinguished-he-624.webp",
+      "git_blob": "41f020f24e75d7c5cd91a8b4d381abb38cec8f5c",
+      "sha256": "6126b58c048030651c4d4f80f39a0af97dbe72c8ccdfef10cf778dc7530bf024",
+      "pixel_sha256": "407f97491b8b68e6cb3eeed52e7a3763f6e7cf7f12341d1ded1e8b932c7d5d2c",
+      "source_png_sha256": "3b2a779da43c24721858bee22707458be458b8891b158a4a3f11ce6ce824fca7",
+      "final_png_sha256": "3b2a779da43c24721858bee22707458be458b8891b158a4a3f11ce6ce824fca7",
+      "dimensions": [
+        720,
+        540
+      ],
+      "raw_region": [
+        1,
+        545,
+        720,
+        540
+      ],
+      "lossless_pixel_check": true,
+      "action": "add_missing_asset"
+    },
+    {
+      "id": "he-632",
+      "he": "ניסוי",
+      "ru": "эксперимент",
+      "pronunciation_ru": "нису́й",
+      "category": "city_work_services",
+      "sheet": 67,
+      "status": "accepted",
+      "source_review_status": "APPROVED",
+      "review": {
+        "id": "he-632",
+        "literal_observation": "Девочка в защитных очках с пипеткой над пенящейся колбой",
+        "first_reading": "Химический опыт",
+        "meaning_matches": true,
+        "accepted": true,
+        "notes": "Видна реакция"
+      },
+      "additional_review": "Owner accepted unchanged",
+      "asset": "assets/word-cards/experiment-he-632.webp",
+      "git_blob": "33833814b0e8995425cd57fa290fe50fae51f4c4",
+      "sha256": "a8493dec783d938c00bc43c0f6d65466435469de55324eb6245b69d0a9197cec",
+      "pixel_sha256": "e45eaa7d25d673924386494961aa02c4568d66aaab00d8162431e3cf7c9b912e",
+      "source_png_sha256": "2d9e026a15187ce128b4d02f86b70f41446a5b0491341b1702f6e0729b37cfa4",
+      "final_png_sha256": "2d9e026a15187ce128b4d02f86b70f41446a5b0491341b1702f6e0729b37cfa4",
+      "dimensions": [
+        720,
+        540
+      ],
+      "raw_region": [
+        727,
+        545,
+        720,
+        540
+      ],
+      "lossless_pixel_check": true,
+      "action": "add_missing_asset"
+    },
+    {
+      "id": "he-381",
+      "he": "שכן",
+      "ru": "сосед",
+      "pronunciation_ru": "шахе́н",
+      "category": "people_health",
+      "sheet": 68,
+      "status": "accepted",
+      "source_review_status": "APPROVED",
+      "review": {
+        "id": "he-381",
+        "literal_observation": "Два человека машут с разных сторон забора у своих домов",
+        "first_reading": "Соседи",
+        "meaning_matches": true,
+        "accepted": true,
+        "notes": "Раздельные дворы помогают прочтению"
+      },
+      "additional_review": "Owner accepted unchanged",
+      "asset": "assets/word-cards/neighbor-he-381.webp",
+      "git_blob": "9ed2f2aec33f020d7c019e37787188f466a76fbb",
+      "sha256": "7dafec03496e8ca453d82a846ee21d26df9ed22ebd5bf807459e56deaf92496b",
+      "pixel_sha256": "5cd13bfc85213506ab00b4fb6ad3c449adde785ad873c8abb4c7c875834bbcde",
+      "source_png_sha256": "be9c7f057f02aed737a91ce20caaa61dbbe2962cb27d684427372ea805745d16",
+      "final_png_sha256": "be9c7f057f02aed737a91ce20caaa61dbbe2962cb27d684427372ea805745d16",
+      "dimensions": [
+        716,
+        537
+      ],
+      "raw_region": [
+        2,
+        1,
+        716,
+        537
+      ],
+      "lossless_pixel_check": true,
+      "action": "add_missing_asset"
+    },
+    {
+      "id": "he-432",
+      "he": "משלוח",
+      "ru": "доставка; отправление",
+      "pronunciation_ru": "мишло́ах",
+      "category": "city_work_services",
+      "sheet": 68,
+      "status": "accepted",
+      "source_review_status": "APPROVED",
+      "review": {
+        "id": "he-432",
+        "literal_observation": "Посылка у двери, фургон с коробками вдалеке",
+        "first_reading": "Доставка",
+        "meaning_matches": true,
+        "accepted": true,
+        "notes": "Контекст понятен по фургону"
+      },
+      "additional_review": "Owner accepted unchanged",
+      "asset": "assets/word-cards/delivery-he-432.webp",
+      "git_blob": "3b371e70f7828ba1be3ed0d16feafd3a7bf1c6c8",
+      "sha256": "e393ab065ee1209f51c4a671e3784b0822c2ace86469932048027b2fe01ad4a7",
+      "pixel_sha256": "e7cdd87d889f9d8ce418762c32bc1c9bddbf936c7ad08eeba2d091ac61e516a4",
+      "source_png_sha256": "61761e05fe5b00e3342aaf17b6ddd5ddff0a04d8ccc68a0050a1f70a5e6206ca",
+      "final_png_sha256": "61761e05fe5b00e3342aaf17b6ddd5ddff0a04d8ccc68a0050a1f70a5e6206ca",
+      "dimensions": [
+        716,
+        537
+      ],
+      "raw_region": [
+        730,
+        1,
+        716,
+        537
+      ],
+      "lossless_pixel_check": true,
+      "action": "add_missing_asset"
+    },
+    {
+      "id": "he-669",
+      "he": "הובלה",
+      "ru": "перевозка; ведение",
+      "pronunciation_ru": "hовала́",
+      "category": "city_work_services",
+      "sheet": 68,
+      "status": "accepted",
+      "source_review_status": "APPROVED",
+      "review": {
+        "id": "he-669",
+        "literal_observation": "На грузовике закреплены диван и коробки",
+        "first_reading": "Перевозка мебели",
+        "meaning_matches": true,
+        "accepted": true,
+        "notes": "Ремни и дорога подчёркивают перевозку"
+      },
+      "additional_review": "Owner accepted unchanged",
+      "asset": "assets/word-cards/transportation-he-669.webp",
+      "git_blob": "52bace4c762f272a03ac7f2ac1a0d81461f20aa9",
+      "sha256": "89e3798ff4432794e48e39d351f3ba6ff58f6cb2828c6013dc2b5859e2c91531",
+      "pixel_sha256": "795fe7968fc543d78cc0eaba700d8e7778a7b6b96bf90499d1f5593c26cce3c4",
+      "source_png_sha256": "3037feb7adc83699bc0f675716ae63d95039c085159732121dc4ba61a5f6fc33",
+      "final_png_sha256": "3037feb7adc83699bc0f675716ae63d95039c085159732121dc4ba61a5f6fc33",
+      "dimensions": [
+        716,
+        537
+      ],
+      "raw_region": [
+        2,
+        548,
+        716,
+        537
+      ],
+      "lossless_pixel_check": true,
+      "action": "add_missing_asset"
+    },
+    {
+      "id": "he-355",
+      "he": "להוריד",
+      "ru": "опускать; снимать",
+      "pronunciation_ru": "леhори́д",
+      "category": "verbs_basic",
+      "sheet": 68,
+      "status": "accepted",
+      "source_review_status": "REVIEW_REQUIRED",
+      "review": {
+        "id": "he-355",
+        "literal_observation": "Женщина держит корзину у полки и смотрит вверх",
+        "first_reading": "Ставит корзину на полку",
+        "meaning_matches": false,
+        "accepted": false,
+        "notes": "Направление движения неоднозначно, можно понять противоположно"
+      },
+      "additional_review": "Owner accepted despite initial direction ambiguity",
+      "asset": "assets/word-cards/take-down-he-355.webp",
+      "git_blob": "9f6012f28d755a496231ad20e92df1c68f9937d2",
+      "sha256": "e57b31c36d08c8567196186794f6b683580074d5c397f20bbf9c70219ea9bfb1",
+      "pixel_sha256": "8a3311cc2c3661aff0414cd675d8a8dc9f9bf0bde9a5399465cd03deafb06819",
+      "source_png_sha256": "8f008dbdaf0a9303393a7adf0aa4927e262aa7d526a174999f1416e0fdb02a5c",
+      "final_png_sha256": "8f008dbdaf0a9303393a7adf0aa4927e262aa7d526a174999f1416e0fdb02a5c",
+      "dimensions": [
+        716,
+        537
+      ],
+      "raw_region": [
+        730,
+        548,
+        716,
+        537
+      ],
+      "lossless_pixel_check": true,
+      "action": "add_missing_asset"
+    },
+    {
+      "id": "he-079",
+      "he": "לחשוב",
+      "ru": "думать",
+      "pronunciation_ru": "лахшо́в",
+      "category": "verbs_basic",
+      "sheet": 69,
+      "status": "accepted",
+      "source_review_status": "APPROVED",
+      "review": {
+        "id": "he-079",
+        "literal_observation": "Мужчина подпёр рукой подбородок над шахматной доской",
+        "first_reading": "Думает над ходом",
+        "meaning_matches": true,
+        "accepted": true,
+        "notes": "Взгляд отвлечён от фигур"
+      },
+      "additional_review": "Owner accepted unchanged",
+      "asset": "assets/word-cards/think-he-079.webp",
+      "git_blob": "6a08c10a778eb039daa7a2c79342c79f31940c8a",
+      "sha256": "ad3b5da27ef3fddc9ab16e29f6e48c1abf3f7abbb46101e23ae87a3d74bb0158",
+      "pixel_sha256": "94190dd52488b4b788fbd3ec5dffde042702f805a186fe081b76df7d11b4f698",
+      "source_png_sha256": "9ac7e29fe0b6cab285eee1d9fb25ea12addf273c5648d059af7a5b127c234568",
+      "final_png_sha256": "9ac7e29fe0b6cab285eee1d9fb25ea12addf273c5648d059af7a5b127c234568",
+      "dimensions": [
+        716,
+        537
+      ],
+      "raw_region": [
+        3,
+        1,
+        716,
+        537
+      ],
+      "lossless_pixel_check": true,
+      "action": "add_missing_asset"
+    },
+    {
+      "id": "he-452",
+      "he": "להשוות",
+      "ru": "сравнивать",
+      "pronunciation_ru": "леhашво́т",
+      "category": "verbs_basic",
+      "sheet": 69,
+      "status": "accepted",
+      "source_review_status": "APPROVED",
+      "review": {
+        "id": "he-452",
+        "literal_observation": "Женщина сопоставляет два образца ткани",
+        "first_reading": "Сравнивает цвета",
+        "meaning_matches": true,
+        "accepted": true,
+        "notes": "Разница оттенков различима"
+      },
+      "additional_review": "Owner accepted unchanged",
+      "asset": "assets/word-cards/compare-he-452.webp",
+      "git_blob": "8626ffb4a13fb732b113f01a882f73092af6c70a",
+      "sha256": "46810a4d2d114afe6cfc9a4713572ce12aa9db55dcc408bd6e062f18d63c29f3",
+      "pixel_sha256": "54a2df0051abb8b93158df871ae23e396af81aa13ffe2169d95bec7fed0e632b",
+      "source_png_sha256": "afc2aaec7e042aa9f3986fddea1bfb20130fabd7408da6380c84f911acc7d42e",
+      "final_png_sha256": "afc2aaec7e042aa9f3986fddea1bfb20130fabd7408da6380c84f911acc7d42e",
+      "dimensions": [
+        716,
+        537
+      ],
+      "raw_region": [
+        729,
+        1,
+        716,
+        537
+      ],
+      "lossless_pixel_check": true,
+      "action": "add_missing_asset"
+    },
+    {
+      "id": "he-401",
+      "he": "להסביר",
+      "ru": "объяснять",
+      "pronunciation_ru": "леhасби́р",
+      "category": "verbs_basic",
+      "sheet": 69,
+      "status": "accepted",
+      "source_review_status": "APPROVED",
+      "review": {
+        "id": "he-401",
+        "literal_observation": "Женщина указывает на освещённый лампой глобус, мальчик слушает",
+        "first_reading": "Объясняет на примере",
+        "meaning_matches": true,
+        "accepted": true,
+        "notes": "Понятна роль слушателя"
+      },
+      "additional_review": "Owner accepted unchanged",
+      "asset": "assets/word-cards/explain-he-401.webp",
+      "git_blob": "b86b1babcaea1c13682023bf2fd2a08a8030f844",
+      "sha256": "987932f5d6ffb0cefea4bb79d741b9df419d6603949e3ab93fd9188c34609743",
+      "pixel_sha256": "269185d14a9d70287c2aec0895d9060ba2cc19c57cdcaa1da0dfb3394a598d3f",
+      "source_png_sha256": "315bbf417551e1b17b6e227daca456b181a3b3093861982ade6ff68ab0e8fe64",
+      "final_png_sha256": "315bbf417551e1b17b6e227daca456b181a3b3093861982ade6ff68ab0e8fe64",
+      "dimensions": [
+        720,
+        540
+      ],
+      "raw_region": [
+        1,
+        544,
+        720,
+        540
+      ],
+      "lossless_pixel_check": true,
+      "action": "add_missing_asset"
+    },
+    {
+      "id": "he-515",
+      "he": "לספר",
+      "ru": "рассказывать",
+      "pronunciation_ru": "лесапе́р",
+      "category": "verbs_basic",
+      "sheet": 69,
+      "status": "accepted",
+      "source_review_status": "APPROVED",
+      "review": {
+        "id": "he-515",
+        "literal_observation": "Старик увлечённо жестикулирует перед детьми у костра",
+        "first_reading": "Рассказывает историю",
+        "meaning_matches": true,
+        "accepted": true,
+        "notes": "Внимание детей направлено на рассказчика"
+      },
+      "additional_review": "Owner accepted unchanged",
+      "asset": "assets/word-cards/tell-he-515.webp",
+      "git_blob": "1cdef25d4168e4820abfb56001a6b6aabc89f076",
+      "sha256": "6a93db580648d127b4e81e36d287ebfc96094a83d1cced5f0f27ec702e444bfb",
+      "pixel_sha256": "609280bf183283bc866df8f7ef6ec364854d6cd737435faf935ba8857c6ad953",
+      "source_png_sha256": "89724b6bac97f89a077d21ef4c93e09d084e27aac638c5fc08151a6a5726921d",
+      "final_png_sha256": "89724b6bac97f89a077d21ef4c93e09d084e27aac638c5fc08151a6a5726921d",
+      "dimensions": [
+        720,
+        540
+      ],
+      "raw_region": [
+        727,
+        544,
+        720,
+        540
+      ],
+      "lossless_pixel_check": true,
+      "action": "add_missing_asset"
+    },
+    {
+      "id": "he-505",
+      "he": "חלום",
+      "ru": "сон; мечта",
+      "pronunciation_ru": "хало́м",
+      "category": "qualities_states",
+      "sheet": 70,
+      "status": "accepted",
+      "source_review_status": "APPROVED",
+      "review": {
+        "id": "he-505",
+        "literal_observation": "Спящая девочка видит себя летящей на птице",
+        "first_reading": "Сновидение",
+        "meaning_matches": true,
+        "accepted": true,
+        "notes": "Облако отделяет сон от спальни"
+      },
+      "additional_review": "Owner accepted unchanged",
+      "asset": "assets/word-cards/dream-he-505.webp",
+      "git_blob": "520b0b15a0c46b6094edf56a2c22c08734f37ffc",
+      "sha256": "d2690e50bd6fb5d19cc7615be99b53e85ee7176628458fc0b4393a317bf6a018",
+      "pixel_sha256": "b97ceb38750b59d425170ade30ee428a7ba87d61abd4185b8a84d6051d5b0262",
+      "source_png_sha256": "97e63c8052332a632732163f64fc1aae408f5b9b9e4789fec7819331d0c7eb63",
+      "final_png_sha256": "97e63c8052332a632732163f64fc1aae408f5b9b9e4789fec7819331d0c7eb63",
+      "dimensions": [
+        720,
+        540
+      ],
+      "raw_region": [
+        1,
+        0,
+        720,
+        540
+      ],
+      "lossless_pixel_check": true,
+      "action": "add_missing_asset"
+    },
+    {
+      "id": "he-540",
+      "he": "אגדה",
+      "ru": "сказка; легенда",
+      "pronunciation_ru": "агада́",
+      "category": "communication",
+      "sheet": 70,
+      "status": "accepted",
+      "source_review_status": "APPROVED",
+      "review": {
+        "id": "he-540",
+        "literal_observation": "Из раскрытой книги поднимается замок с драконом",
+        "first_reading": "Сказка",
+        "meaning_matches": true,
+        "accepted": true,
+        "notes": "Фантастический сюжет связан с книгой"
+      },
+      "additional_review": "Owner accepted unchanged",
+      "asset": "assets/word-cards/fairy-tale-he-540.webp",
+      "git_blob": "826359c985d29aa085d52cbf7157a07ae70bc755",
+      "sha256": "442ce9a55724c75cebcaa09bb33ef929877009958e102d913a33ed94da11e6f5",
+      "pixel_sha256": "9f061cdfde281f98c355e11d6ccd1ae529ef1b39dfbd118730104084e98becb5",
+      "source_png_sha256": "3dfd9fe2eb86cecc029d748407e27e87987e1b7ce9fb0372c0c7189ef829ec1a",
+      "final_png_sha256": "3dfd9fe2eb86cecc029d748407e27e87987e1b7ce9fb0372c0c7189ef829ec1a",
+      "dimensions": [
+        720,
+        540
+      ],
+      "raw_region": [
+        727,
+        0,
+        720,
+        540
+      ],
+      "lossless_pixel_check": true,
+      "action": "add_missing_asset"
+    },
+    {
+      "id": "he-537",
+      "he": "שמועה",
+      "ru": "слух; молва",
+      "pronunciation_ru": "шмуа́",
+      "category": "communication",
+      "sheet": 70,
+      "status": "accepted",
+      "source_review_status": "APPROVED",
+      "review": {
+        "id": "he-537",
+        "literal_observation": "Три женщины шепчутся, третья удивлена",
+        "first_reading": "Передают сплетню",
+        "meaning_matches": true,
+        "accepted": true,
+        "notes": "Различимо распространение слуха"
+      },
+      "additional_review": "Owner accepted unchanged",
+      "asset": "assets/word-cards/rumor-he-537.webp",
+      "git_blob": "58b4d8b1cb8b9af8c5f6dc28e18e2cdfee74f0b9",
+      "sha256": "c69bac4b1bac0333dab403c42cdb1becfe8edde88f7101b3561589c20c79055d",
+      "pixel_sha256": "8ff5b50970eb29c72092d665b072a6a370ee88f3d577cd0c5f65f15bff3f6f0c",
+      "source_png_sha256": "ec371a4e223cf31280480f1575ed2f21d684f1d28362abb38d6593ab40160a3b",
+      "final_png_sha256": "ec371a4e223cf31280480f1575ed2f21d684f1d28362abb38d6593ab40160a3b",
+      "dimensions": [
+        720,
+        540
+      ],
+      "raw_region": [
+        1,
+        545,
+        720,
+        540
+      ],
+      "lossless_pixel_check": true,
+      "action": "add_missing_asset"
+    },
+    {
+      "id": "he-517",
+      "he": "לבד",
+      "ru": "один; в одиночестве",
+      "pronunciation_ru": "лева́д",
+      "category": "relations",
+      "sheet": 70,
+      "status": "accepted",
+      "source_review_status": "APPROVED",
+      "review": {
+        "id": "he-517",
+        "literal_observation": "Один зритель среди пустых кресел стадиона",
+        "first_reading": "Совсем один",
+        "meaning_matches": true,
+        "accepted": true,
+        "notes": "Контраст с пустыми рядами"
+      },
+      "additional_review": "Owner accepted unchanged",
+      "asset": "assets/word-cards/alone-he-517.webp",
+      "git_blob": "262086196290639b38b69482ec0b24a01129fced",
+      "sha256": "6849da4ca4fef2d9fb8e674db3b6e1dd510ea968c389da4a6971755ab9d16a81",
+      "pixel_sha256": "6305d00e66eac3f79cf9ae5edc61dc416cdf52e695fad7b463d179504af1e637",
+      "source_png_sha256": "b78c2302fb4a79eab0ead60fab482c525cab45f2120d6bde54d331cd851666c2",
+      "final_png_sha256": "b78c2302fb4a79eab0ead60fab482c525cab45f2120d6bde54d331cd851666c2",
+      "dimensions": [
+        720,
+        540
+      ],
+      "raw_region": [
+        727,
+        545,
+        720,
+        540
+      ],
+      "lossless_pixel_check": true,
+      "action": "add_missing_asset"
+    },
+    {
+      "id": "he-256",
+      "he": "צהריים",
+      "ru": "полдень",
+      "pronunciation_ru": "цоhора́йим",
+      "category": "time_numbers",
+      "sheet": 71,
+      "status": "accepted",
+      "source_review_status": "APPROVED",
+      "review": {
+        "id": "he-256",
+        "literal_observation": "Стрелки на двенадцати, солнце над пальмой",
+        "first_reading": "Полдень",
+        "meaning_matches": true,
+        "accepted": true,
+        "notes": "Дневное освещение исключает полночь"
+      },
+      "additional_review": "Owner accepted unchanged",
+      "asset": "assets/word-cards/noon-he-256.webp",
+      "git_blob": "31ce24ed9ce57a5d6701d2de705976868e119063",
+      "sha256": "7a1210b105711b4cfb4f953771d4d124f4772782fdcaff06705d5abb83cee1e7",
+      "pixel_sha256": "c9968277be3e42f515927f49682f1a87637a87773bf009f263501a85e4d00978",
+      "source_png_sha256": "4b19666ea5a1b64c0eb5437231f4ee861bd097abcdc3f5121d887ff787bd0f57",
+      "final_png_sha256": "4b19666ea5a1b64c0eb5437231f4ee861bd097abcdc3f5121d887ff787bd0f57",
+      "dimensions": [
+        720,
+        540
+      ],
+      "raw_region": [
+        1,
+        0,
+        720,
+        540
+      ],
+      "lossless_pixel_check": true,
+      "action": "add_missing_asset"
+    },
+    {
+      "id": "he-270",
+      "he": "חופש",
+      "ru": "свобода; отпуск",
+      "pronunciation_ru": "хо́фэш",
+      "category": "time_numbers",
+      "sheet": 71,
+      "status": "accepted",
+      "source_review_status": "APPROVED",
+      "review": {
+        "id": "he-270",
+        "literal_observation": "Мужчина в гамаке с чемоданом у моря",
+        "first_reading": "Отпуск",
+        "meaning_matches": true,
+        "accepted": true,
+        "notes": "Чемодан указывает на поездку"
+      },
+      "additional_review": "Owner accepted unchanged",
+      "asset": "assets/word-cards/vacation-he-270.webp",
+      "git_blob": "9066fa38c22b542e73e1df20a0097fe357063645",
+      "sha256": "a14e516b7384b313b10b1b9552a6ed614c536e886423169bff1c229d50ec9d08",
+      "pixel_sha256": "8159af53d609a44904b0c7c1885a969c74139ac1de2773158ea342a34ede1240",
+      "source_png_sha256": "3ce793a37873a9013f84a7395bc1345c7e3b8194aa809e03aa9448fc0fff743f",
+      "final_png_sha256": "3ce793a37873a9013f84a7395bc1345c7e3b8194aa809e03aa9448fc0fff743f",
+      "dimensions": [
+        720,
+        540
+      ],
+      "raw_region": [
+        727,
+        0,
+        720,
+        540
+      ],
+      "lossless_pixel_check": true,
+      "action": "add_missing_asset"
+    },
+    {
+      "id": "he-610",
+      "he": "ירידה",
+      "ru": "спуск; снижение",
+      "pronunciation_ru": "йерида́",
+      "category": "city_work_services",
+      "sheet": 71,
+      "status": "accepted",
+      "source_review_status": "APPROVED",
+      "review": {
+        "id": "he-610",
+        "literal_observation": "Лыжник движется вниз, след уходит вверх",
+        "first_reading": "Спуск с горы",
+        "meaning_matches": true,
+        "accepted": true,
+        "notes": "Уклон и след читаются"
+      },
+      "additional_review": "Owner accepted unchanged",
+      "asset": "assets/word-cards/descent-he-610.webp",
+      "git_blob": "e5822841458c77c674ff137d3d2d29ce2d6c90a5",
+      "sha256": "9ea8338e9b76574c3f16960c760aeb23d12c64e56393f59d51d5c772614fea9a",
+      "pixel_sha256": "13c86386029e3b3821968a2406bea88ac08c17673922ab85d80da50e719ebd4b",
+      "source_png_sha256": "92a93dfe8b9562990bbb77f6d21f3c87cecc0adb981d586ec69a5a5b2b50beff",
+      "final_png_sha256": "92a93dfe8b9562990bbb77f6d21f3c87cecc0adb981d586ec69a5a5b2b50beff",
+      "dimensions": [
+        720,
+        540
+      ],
+      "raw_region": [
+        1,
+        545,
+        720,
+        540
+      ],
+      "lossless_pixel_check": true,
+      "action": "add_missing_asset"
+    },
+    {
+      "id": "he-586",
+      "he": "מעבר",
+      "ru": "переход; проход",
+      "pronunciation_ru": "маава́р",
+      "category": "city_work_services",
+      "sheet": 71,
+      "status": "accepted",
+      "source_review_status": "APPROVED",
+      "review": {
+        "id": "he-586",
+        "literal_observation": "Белые полосы зебры на городской улице",
+        "first_reading": "Пешеходный переход",
+        "meaning_matches": true,
+        "accepted": true,
+        "notes": "Разметка на первом плане"
+      },
+      "additional_review": "Owner accepted unchanged",
+      "asset": "assets/word-cards/crossing-he-586.webp",
+      "git_blob": "ced0fe492826143aa48d5cd0ad05d17a83579896",
+      "sha256": "5905c6f4a52a21e59c8b1b1a5149ba797a8c4290570f23f2001ef97822ebc2a5",
+      "pixel_sha256": "79af8643f9665a36bba4c42238279187284fdce658bd2e2fd9499136ec0f3d34",
+      "source_png_sha256": "b07c608c35051dde91e541cdadde5c74c2f3116a7f5bcead98902d5bb17e1d3c",
+      "final_png_sha256": "b07c608c35051dde91e541cdadde5c74c2f3116a7f5bcead98902d5bb17e1d3c",
+      "dimensions": [
+        720,
+        540
+      ],
+      "raw_region": [
+        727,
+        545,
+        720,
+        540
+      ],
+      "lossless_pixel_check": true,
+      "action": "add_missing_asset"
+    },
+    {
+      "id": "he-535",
+      "he": "ראייה",
+      "ru": "зрение",
+      "pronunciation_ru": "рэия́",
+      "category": "city_work_services",
+      "sheet": 72,
+      "status": "accepted",
+      "source_review_status": "APPROVED",
+      "review": {
+        "id": "he-535",
+        "literal_observation": "Девочка закрыла глаз перед таблицей колец",
+        "first_reading": "Проверка зрения",
+        "meaning_matches": true,
+        "accepted": true,
+        "notes": "Значение передано через обследование"
+      },
+      "additional_review": "Hebrew letters and digits replace rings on eye chart only; revised image visually checked",
+      "asset": "assets/word-cards/vision-he-535.webp",
+      "git_blob": "5046553c6f58370887a9fd62f40408dc71191a4f",
+      "sha256": "c8fb6740e5df1c45668663e6d1dd74a4f1c3145dfe22dc925db9243fbfacb392",
+      "pixel_sha256": "0b88ed1604cd799aab65015ba81409e4602a54437fc08b81164aea9e8210112c",
+      "source_png_sha256": "9ffdc70b0cc57ea60842ede3c9089b9e659840785c816c29a48171e09692b8c5",
+      "final_png_sha256": "bfa511835183a7a1fed5bf9025a03a55ebaf9cdd569f3f8b1c8a4fb9d795170b",
+      "dimensions": [
+        720,
+        540
+      ],
+      "raw_region": [
+        1,
+        0,
+        720,
+        540
+      ],
+      "lossless_pixel_check": true,
+      "action": "add_missing_asset"
+    },
+    {
+      "id": "he-536",
+      "he": "שמיעה",
+      "ru": "слух (способность слышать)",
+      "pronunciation_ru": "шмиа́",
+      "category": "city_work_services",
+      "sheet": 72,
+      "status": "accepted",
+      "source_review_status": "APPROVED",
+      "review": {
+        "id": "he-536",
+        "literal_observation": "Мальчик в наушниках поднимает руку перед специалистом за стеклом",
+        "first_reading": "Проверка слуха",
+        "meaning_matches": true,
+        "accepted": true,
+        "notes": "Аппаратура отличает от музыки"
+      },
+      "additional_review": "Owner accepted unchanged",
+      "asset": "assets/word-cards/hearing-he-536.webp",
+      "git_blob": "4e777fb8030d342fb0ed99623124ada35d2771eb",
+      "sha256": "91be0ecfb510eca9ad68a073b171f1e964e83d4c14998f283e56b64dbc60cb5b",
+      "pixel_sha256": "b279de64feab4742e5bfbdb3e047416ccd070270afa8779a37ea1b988737e166",
+      "source_png_sha256": "95b4266db0cd835c4dec08d78b4f27dc2c24cf7a6346c5f8df12381365adda14",
+      "final_png_sha256": "95b4266db0cd835c4dec08d78b4f27dc2c24cf7a6346c5f8df12381365adda14",
+      "dimensions": [
+        720,
+        540
+      ],
+      "raw_region": [
+        727,
+        0,
+        720,
+        540
+      ],
+      "lossless_pixel_check": true,
+      "action": "add_missing_asset"
+    },
+    {
+      "id": "he-396",
+      "he": "מסוכן",
+      "ru": "опасный",
+      "pronunciation_ru": "месука́н",
+      "category": "qualities_states",
+      "sheet": 72,
+      "status": "accepted",
+      "source_review_status": "APPROVED",
+      "review": {
+        "id": "he-396",
+        "literal_observation": "Турист остановился у разорванного моста над ущельем",
+        "first_reading": "Опасный мост",
+        "meaning_matches": true,
+        "accepted": true,
+        "notes": "Виден провал"
+      },
+      "additional_review": "Owner accepted unchanged",
+      "asset": "assets/word-cards/dangerous-he-396.webp",
+      "git_blob": "9a584cd1bf1fb6319ffcc3219c826bba7f5f32d3",
+      "sha256": "24a714043d4dba301b5402b20c3f4ea50f0e1fbe60057b286e194caab4eca145",
+      "pixel_sha256": "f42f041405ddf45df59ed85a1cca896f04663a87daff073caa24cedf498f479a",
+      "source_png_sha256": "03c6083079bbd17c07ecfc6660e524de78107832dcaae666df3dc61bc976465d",
+      "final_png_sha256": "03c6083079bbd17c07ecfc6660e524de78107832dcaae666df3dc61bc976465d",
+      "dimensions": [
+        720,
+        540
+      ],
+      "raw_region": [
+        1,
+        545,
+        720,
+        540
+      ],
+      "lossless_pixel_check": true,
+      "action": "add_missing_asset"
+    },
+    {
+      "id": "he-399",
+      "he": "שקט",
+      "ru": "тихий; спокойный",
+      "pronunciation_ru": "шаке́т",
+      "category": "qualities_states",
+      "sheet": 72,
+      "status": "accepted",
+      "source_review_status": "APPROVED",
+      "review": {
+        "id": "he-399",
+        "literal_observation": "Библиотекарь держит палец у губ в читальном зале",
+        "first_reading": "Соблюдайте тишину",
+        "meaning_matches": true,
+        "accepted": true,
+        "notes": "Контекст библиотеки снимает двусмысленность"
+      },
+      "additional_review": "Owner accepted unchanged",
+      "asset": "assets/word-cards/quiet-he-399.webp",
+      "git_blob": "a4854c0889ebcaab453fe00266fbeb6e08b4fe70",
+      "sha256": "6129d59591d58550c281cc2053184a0bc1548b7d8a9ff9d37a2b66452f626e21",
+      "pixel_sha256": "4a47b1b65fd5fb6b8d60d7147588d7162aa6ac59065bb272d782f42f7d7c0584",
+      "source_png_sha256": "3610e1d4f4b8c568713790cda392fe364f9ec944ae1ba08e7c1ead42b11a86cf",
+      "final_png_sha256": "3610e1d4f4b8c568713790cda392fe364f9ec944ae1ba08e7c1ead42b11a86cf",
+      "dimensions": [
+        720,
+        540
+      ],
+      "raw_region": [
+        727,
+        545,
+        720,
+        540
+      ],
+      "lossless_pixel_check": true,
+      "action": "add_missing_asset"
+    },
+    {
+      "id": "he-539",
+      "he": "דובר",
+      "ru": "официальный представитель; говорящий",
+      "pronunciation_ru": "довэ́р",
+      "category": "people_health",
+      "sheet": 73,
+      "status": "accepted",
+      "source_review_status": "APPROVED",
+      "review": {
+        "id": "he-539",
+        "literal_observation": "Женщина за трибуной, журналисты с камерой и блокнотами",
+        "first_reading": "Выступление представителя перед прессой",
+        "meaning_matches": true,
+        "accepted": true,
+        "notes": "Подходит к значению говорящий"
+      },
+      "additional_review": "Owner accepted unchanged",
+      "asset": "assets/word-cards/spokesperson-he-539.webp",
+      "git_blob": "807cb165a7a5c2227f04f78b2ab50fc32ca8ffd5",
+      "sha256": "0cb97a0394144d4d5ef79e2600636558d347818f2a4a23a65852190a78ff2511",
+      "pixel_sha256": "a46fd17572f4e28fa9b769bcde86ea08fba1fec39668482e0d71b9f4771428b7",
+      "source_png_sha256": "73bd1825b22f9ae8c146ac69ad4672a4986c7c5d1fc8e1c1bae9c7b276bdea76",
+      "final_png_sha256": "73bd1825b22f9ae8c146ac69ad4672a4986c7c5d1fc8e1c1bae9c7b276bdea76",
+      "dimensions": [
+        720,
+        540
+      ],
+      "raw_region": [
+        1,
+        0,
+        720,
+        540
+      ],
+      "lossless_pixel_check": true,
+      "action": "add_missing_asset"
+    },
+    {
+      "id": "he-431",
+      "he": "הודעה",
+      "ru": "сообщение; уведомление",
+      "pronunciation_ru": "hодаа́",
+      "category": "communication",
+      "sheet": 73,
+      "status": "accepted",
+      "source_review_status": "APPROVED",
+      "review": {
+        "id": "he-431",
+        "literal_observation": "На дисплее конверт с красной точкой",
+        "first_reading": "Новое сообщение",
+        "meaning_matches": true,
+        "accepted": true,
+        "notes": "Уведомление выделено"
+      },
+      "additional_review": "Owner accepted unchanged",
+      "asset": "assets/word-cards/notification-he-431.webp",
+      "git_blob": "fe4882c1a3c46ec65d7ce9c6f08707e5d37abe03",
+      "sha256": "cc7cddaca08454c38a7abcc35e5018b87f37a86135a37e07ab8ef8a27e50984a",
+      "pixel_sha256": "fa79d8e8c2b12580374e5ea35c90c6b88fcf4d891d1b1cfd32dc2c29fa1d9b92",
+      "source_png_sha256": "aaa5932ac4d76dd9f441dfe1d430f0cfffd858291eff6295d518d8ba1475dc1c",
+      "final_png_sha256": "aaa5932ac4d76dd9f441dfe1d430f0cfffd858291eff6295d518d8ba1475dc1c",
+      "dimensions": [
+        720,
+        540
+      ],
+      "raw_region": [
+        727,
+        0,
+        720,
+        540
+      ],
+      "lossless_pixel_check": true,
+      "action": "add_missing_asset"
+    },
+    {
+      "id": "he-433",
+      "he": "כתבה",
+      "ru": "статья; репортаж",
+      "pronunciation_ru": "катава́",
+      "category": "communication",
+      "sheet": 73,
+      "status": "accepted",
+      "source_review_status": "APPROVED",
+      "review": {
+        "id": "he-433",
+        "literal_observation": "Репортёр с микрофоном и камерой на затопленной улице",
+        "first_reading": "Репортаж с места событий",
+        "meaning_matches": true,
+        "accepted": true,
+        "notes": "Выбрано второе значение"
+      },
+      "additional_review": "Owner accepted unchanged",
+      "asset": "assets/word-cards/reportage-he-433.webp",
+      "git_blob": "3b18718ec9e00ec835b367449f07bdf2ad22407d",
+      "sha256": "cfc525f17c4be931b71f8aa209cd31030574124fa4dea40cd4662712f0b784dc",
+      "pixel_sha256": "bdf9eab4407706654db650838562fda7f224494358482a73fea68c381e58fde4",
+      "source_png_sha256": "b99fc64123ff7238b9bd3bab8eeef3b8d14d486b67d4c46bb308bc64d1caeff4",
+      "final_png_sha256": "b99fc64123ff7238b9bd3bab8eeef3b8d14d486b67d4c46bb308bc64d1caeff4",
+      "dimensions": [
+        720,
+        540
+      ],
+      "raw_region": [
+        1,
+        545,
+        720,
+        540
+      ],
+      "lossless_pixel_check": true,
+      "action": "add_missing_asset"
+    },
+    {
+      "id": "he-428",
+      "he": "חוזה",
+      "ru": "договор",
+      "pronunciation_ru": "хозэ́",
+      "category": "city_work_services",
+      "sheet": 73,
+      "status": "accepted",
+      "source_review_status": "APPROVED",
+      "review": {
+        "id": "he-428",
+        "literal_observation": "Партнёры пожимают руки над парой документов с печатями",
+        "first_reading": "Заключение договора",
+        "meaning_matches": true,
+        "accepted": true,
+        "notes": "Два экземпляра усиливают смысл"
+      },
+      "additional_review": "Owner accepted unchanged",
+      "asset": "assets/word-cards/contract-he-428.webp",
+      "git_blob": "2f57ba3112b87ee1dab334f706ce0563bb697edc",
+      "sha256": "f1ce1da165e72a806e07e6681b4b9a25c41daee75f5e9704ef0cb1d9bcafa4be",
+      "pixel_sha256": "277f1d80a706e9ce871f85618076fcbd1ca078adc068102fbdecbba76e772f61",
+      "source_png_sha256": "d55f72f90538b6d24de75545c1e8a0d17cdf648c935c2d6b05039c194b666ebd",
+      "final_png_sha256": "d55f72f90538b6d24de75545c1e8a0d17cdf648c935c2d6b05039c194b666ebd",
+      "dimensions": [
+        720,
+        540
+      ],
+      "raw_region": [
+        727,
+        545,
+        720,
+        540
+      ],
+      "lossless_pixel_check": true,
+      "action": "add_missing_asset"
+    },
+    {
+      "id": "he-643",
+      "he": "מילוי",
+      "ru": "заполнение; наполнение",
+      "pronunciation_ru": "милу́й",
+      "category": "city_work_services",
+      "sheet": 74,
+      "status": "accepted",
+      "source_review_status": "APPROVED",
+      "review": {
+        "id": "he-643",
+        "literal_observation": "Вода из крана льётся в прозрачную лейку",
+        "first_reading": "Наполнение лейки",
+        "meaning_matches": true,
+        "accepted": true,
+        "notes": "Видны струя и уровень"
+      },
+      "additional_review": "Owner accepted unchanged",
+      "asset": "assets/word-cards/filling-he-643.webp",
+      "git_blob": "f5e8eb6e9b6ad794f97a57da1b878ede35a775e2",
+      "sha256": "973eedf700aa3d1c92842279f370c435aa50eaed3873d822402f0da77fc0b4b7",
+      "pixel_sha256": "6471666f8804eefb7ff2e43df38249a3adcde19065012542c95956a0d1a227dc",
+      "source_png_sha256": "efde70fd9c97118c4d2fc76dc3dfbee07a6ed43b6b8082b73fcf91dc61b1932a",
+      "final_png_sha256": "efde70fd9c97118c4d2fc76dc3dfbee07a6ed43b6b8082b73fcf91dc61b1932a",
+      "dimensions": [
+        720,
+        540
+      ],
+      "raw_region": [
+        1,
+        0,
+        720,
+        540
+      ],
+      "lossless_pixel_check": true,
+      "action": "add_missing_asset"
+    },
+    {
+      "id": "he-587",
+      "he": "שארית",
+      "ru": "остаток",
+      "pronunciation_ru": "шээри́т",
+      "category": "city_work_services",
+      "sheet": 74,
+      "status": "accepted",
+      "source_review_status": "APPROVED",
+      "review": {
+        "id": "he-587",
+        "literal_observation": "Один кусок пиццы среди крошек на блюде",
+        "first_reading": "Последний оставшийся кусок",
+        "meaning_matches": true,
+        "accepted": true,
+        "notes": "Следы от съеденной части задают контекст"
+      },
+      "additional_review": "Owner accepted unchanged",
+      "asset": "assets/word-cards/remainder-he-587.webp",
+      "git_blob": "b0636ec27bb2b7868fe246c82669a2c0c26c0861",
+      "sha256": "74007d7ec9385eebeb31d2da88c02bdb03f6becf3e04584321ed87aa1e7708c2",
+      "pixel_sha256": "71637277ff18c0de224cd592ae6b161065b15954ecfeefc011e98c3211b9d8f2",
+      "source_png_sha256": "865ff89104f1a69f4e063c62b7cf8cfe2e274d6096266e432d7e73ecd62da34f",
+      "final_png_sha256": "865ff89104f1a69f4e063c62b7cf8cfe2e274d6096266e432d7e73ecd62da34f",
+      "dimensions": [
+        720,
+        540
+      ],
+      "raw_region": [
+        727,
+        0,
+        720,
+        540
+      ],
+      "lossless_pixel_check": true,
+      "action": "add_missing_asset"
+    },
+    {
+      "id": "he-594",
+      "he": "נשכח",
+      "ru": "забытый",
+      "pronunciation_ru": "нишка́х",
+      "category": "qualities_states",
+      "sheet": 74,
+      "status": "accepted",
+      "source_review_status": "APPROVED",
+      "review": {
+        "id": "he-594",
+        "literal_observation": "Рюкзак на остановке, мальчик в заднем окне автобуса тянет руку",
+        "first_reading": "Забытый рюкзак",
+        "meaning_matches": true,
+        "accepted": true,
+        "notes": "Реакция мальчика поддерживает смысл"
+      },
+      "additional_review": "Owner accepted unchanged",
+      "asset": "assets/word-cards/forgotten-he-594.webp",
+      "git_blob": "ecbe471ee3b9cb85b75adc5bf2d116b13e2a200f",
+      "sha256": "62a99376a6966bbe388c8116811a23cc0dc15c676b37beb2b08bf09208ab411e",
+      "pixel_sha256": "aad52eb023b6508882ae1fcab8b60b1e36eea0f202bfb790a93bb3ca731f5ce4",
+      "source_png_sha256": "6f1807c3f11d9b0b1e536a91af4eed70a811465164f1b5ba39f116ab3c9683bf",
+      "final_png_sha256": "6f1807c3f11d9b0b1e536a91af4eed70a811465164f1b5ba39f116ab3c9683bf",
+      "dimensions": [
+        720,
+        540
+      ],
+      "raw_region": [
+        1,
+        545,
+        720,
+        540
+      ],
+      "lossless_pixel_check": true,
+      "action": "add_missing_asset"
+    },
+    {
+      "id": "he-629",
+      "he": "הפסקה",
+      "ru": "перерыв; прекращение",
+      "pronunciation_ru": "hафсака́",
+      "category": "city_work_services",
+      "sheet": 74,
+      "status": "accepted",
+      "source_review_status": "APPROVED",
+      "review": {
+        "id": "he-629",
+        "literal_observation": "Строители с кружками сидят рядом с инструментами",
+        "first_reading": "Перерыв на работе",
+        "meaning_matches": true,
+        "accepted": true,
+        "notes": "Снятые каски и отложенные мастерки"
+      },
+      "additional_review": "Owner accepted unchanged",
+      "asset": "assets/word-cards/break-he-629.webp",
+      "git_blob": "ef7194b3e87c3416aeae5216d22bdf925778787e",
+      "sha256": "d92beae7990e7fbfc179bc04d00c7bfd8e71d617e697a589789f3070e963c0c9",
+      "pixel_sha256": "4374000dfe99673c3953f6cde0506cbe985d4714d1940a16dde1eda8755fdc96",
+      "source_png_sha256": "d50e4d4a869b702cc2bfb4893b8537cf5167bd41439b9995de00890365495de4",
+      "final_png_sha256": "d50e4d4a869b702cc2bfb4893b8537cf5167bd41439b9995de00890365495de4",
+      "dimensions": [
+        720,
+        540
+      ],
+      "raw_region": [
+        727,
+        545,
+        720,
+        540
+      ],
+      "lossless_pixel_check": true,
+      "action": "add_missing_asset"
+    }
+  ]
+}
