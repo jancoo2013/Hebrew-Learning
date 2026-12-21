@@ -996,10 +996,10 @@
       "additional_review": "Retained original illustration"
     },
     {
-      "id": "he-573",
-      "he": "ממצא",
-      "ru": "результат исследования; находка",
-      "pronunciation_ru": "мимца́",
+      "id": "he-572",
+      "he": "מציאה",
+      "ru": "находка; выгодная покупка",
+      "pronunciation_ru": "мэциа́",
       "category": "city_work_services",
       "asset": "assets/word-cards/discovery-he-573.webp",
       "git_blob": "7cc8ab2471e3be9dbb137e17ac4862a24d1131ab",
@@ -1030,7 +1030,8 @@
         720,
         540
       ],
-      "additional_review": "Retained original illustration"
+      "additional_review": "Original sheet and source review document he-573. Reassigned to he-572 for the everyday sense «находка». Keep the existing artwork and filename.",
+      "source_word_id": "he-573"
     },
     {
       "id": "he-621",
@@ -1480,7 +1481,8 @@
   ],
   "retired_ids": [
     "he-583",
-    "he-613"
+    "he-613",
+    "he-573"
   ],
   "owner_review_resolved": true
 }

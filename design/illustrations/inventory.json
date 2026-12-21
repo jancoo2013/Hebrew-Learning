@@ -785,8 +785,14 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
-        "assets": [],
+        "status": "saved",
+        "assets": [
+          {
+            "asset": "app/src/main/res/drawable-nodpi/heb_028.png",
+            "status": "saved",
+            "source": "LearningCardIllustrations.kt"
+          }
+        ],
         "has_review_material": false
       }
     },
@@ -1077,8 +1083,14 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
-        "assets": [],
+        "status": "saved",
+        "assets": [
+          {
+            "asset": "app/src/main/res/drawable-nodpi/heb_042.png",
+            "status": "saved",
+            "source": "LearningCardIllustrations.kt"
+          }
+        ],
         "has_review_material": false
       }
     },
@@ -1570,8 +1582,14 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
-        "assets": [],
+        "status": "saved",
+        "assets": [
+          {
+            "asset": "design/illustrations/production/assets/make.webp",
+            "status": "saved",
+            "source": "standalone-illustrations"
+          }
+        ],
         "has_review_material": false
       }
     },
@@ -1642,8 +1660,14 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
-        "assets": [],
+        "status": "saved",
+        "assets": [
+          {
+            "asset": "design/illustrations/production/assets/return.webp",
+            "status": "saved",
+            "source": "standalone-illustrations"
+          }
+        ],
         "has_review_material": false
       }
     },
@@ -1662,8 +1686,14 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
-        "assets": [],
+        "status": "saved",
+        "assets": [
+          {
+            "asset": "design/illustrations/production/assets/word-cards/go-out-he-069.webp",
+            "status": "saved",
+            "source": "word-cards-01-30"
+          }
+        ],
         "has_review_material": false
       }
     },
@@ -1682,8 +1712,14 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
-        "assets": [],
+        "status": "saved",
+        "assets": [
+          {
+            "asset": "design/illustrations/production/assets/word-cards/enter-he-070.webp",
+            "status": "saved",
+            "source": "word-cards-01-30"
+          }
+        ],
         "has_review_material": false
       }
     },
@@ -1702,8 +1738,14 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
-        "assets": [],
+        "status": "saved",
+        "assets": [
+          {
+            "asset": "design/illustrations/production/assets/see.webp",
+            "status": "saved",
+            "source": "standalone-illustrations"
+          }
+        ],
         "has_review_material": false
       }
     },
@@ -1794,8 +1836,14 @@
       "proposed_shared_scene": "scene-he-075",
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
-        "assets": [],
+        "status": "saved",
+        "assets": [
+          {
+            "asset": "design/illustrations/production/assets/word-cards/ask-he-075.webp",
+            "status": "saved",
+            "source": "word-cards-01-30"
+          }
+        ],
         "has_review_material": false
       }
     },
@@ -1958,8 +2006,14 @@
       "proposed_shared_scene": "scene-he-082",
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
-        "assets": [],
+        "status": "saved",
+        "assets": [
+          {
+            "asset": "design/illustrations/production/assets/word-cards/drink-he-082.webp",
+            "status": "saved",
+            "source": "word-cards-01-30"
+          }
+        ],
         "has_review_material": false
       }
     },
@@ -2004,8 +2058,14 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
-        "assets": [],
+        "status": "saved",
+        "assets": [
+          {
+            "asset": "design/illustrations/production/assets/word-cards/stand-up-he-084.webp",
+            "status": "saved",
+            "source": "word-cards-01-30"
+          }
+        ],
         "has_review_material": false
       }
     },
@@ -2024,8 +2084,14 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
-        "assets": [],
+        "status": "saved",
+        "assets": [
+          {
+            "asset": "design/illustrations/production/assets/word-cards/sit-he-085.webp",
+            "status": "saved",
+            "source": "word-cards-01-30"
+          }
+        ],
         "has_review_material": false
       }
     },
@@ -2044,8 +2110,14 @@
       "proposed_shared_scene": "scene-he-086",
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
-        "assets": [],
+        "status": "saved",
+        "assets": [
+          {
+            "asset": "design/illustrations/production/assets/word-cards/stand-he-086.webp",
+            "status": "saved",
+            "source": "word-cards-01-30"
+          }
+        ],
         "has_review_material": false
       }
     },
@@ -2194,8 +2266,14 @@
       "proposed_shared_scene": "scene-he-092",
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
-        "assets": [],
+        "status": "saved",
+        "assets": [
+          {
+            "asset": "design/illustrations/production/assets/word-cards/close-he-092.webp",
+            "status": "saved",
+            "source": "word-cards-01-30"
+          }
+        ],
         "has_review_material": false
       }
     },
@@ -2266,8 +2344,14 @@
       "proposed_shared_scene": "scene-he-095",
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
-        "assets": [],
+        "status": "saved",
+        "assets": [
+          {
+            "asset": "design/illustrations/production/assets/word-cards/read-he-095.webp",
+            "status": "saved",
+            "source": "word-cards-01-30"
+          }
+        ],
         "has_review_material": false
       }
     },
@@ -2286,8 +2370,14 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
-        "assets": [],
+        "status": "saved",
+        "assets": [
+          {
+            "asset": "design/illustrations/production/assets/word-cards/write-he-096.webp",
+            "status": "saved",
+            "source": "word-cards-01-30"
+          }
+        ],
         "has_review_material": false
       }
     },
@@ -2358,8 +2448,14 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
-        "assets": [],
+        "status": "saved",
+        "assets": [
+          {
+            "asset": "design/illustrations/production/assets/word-cards/pay-he-099.webp",
+            "status": "saved",
+            "source": "word-cards-01-30"
+          }
+        ],
         "has_review_material": false
       }
     },
@@ -2404,8 +2500,14 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
-        "assets": [],
+        "status": "saved",
+        "assets": [
+          {
+            "asset": "design/illustrations/production/assets/word-cards/wait-he-101.webp",
+            "status": "saved",
+            "source": "word-cards-01-30"
+          }
+        ],
         "has_review_material": false
       }
     },
@@ -2424,8 +2526,14 @@
       "proposed_shared_scene": "scene-he-102",
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
-        "assets": [],
+        "status": "saved",
+        "assets": [
+          {
+            "asset": "design/illustrations/production/assets/word-cards/search-he-102.webp",
+            "status": "saved",
+            "source": "word-cards-01-30"
+          }
+        ],
         "has_review_material": false
       }
     },
@@ -2594,8 +2702,14 @@
       "proposed_shared_scene": "scene-he-109",
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
-        "assets": [],
+        "status": "saved",
+        "assets": [
+          {
+            "asset": "design/illustrations/production/assets/word-cards/drive-he-109.webp",
+            "status": "saved",
+            "source": "word-cards-01-30"
+          }
+        ],
         "has_review_material": false
       }
     },
@@ -2640,8 +2754,14 @@
       "proposed_shared_scene": "scene-he-111",
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
-        "assets": [],
+        "status": "saved",
+        "assets": [
+          {
+            "asset": "design/illustrations/production/assets/word-cards/cross-he-111.webp",
+            "status": "saved",
+            "source": "word-cards-01-30"
+          }
+        ],
         "has_review_material": false
       }
     },
@@ -2870,8 +2990,14 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
-        "assets": [],
+        "status": "saved",
+        "assets": [
+          {
+            "asset": "design/illustrations/production/assets/word-cards/play-he-121.webp",
+            "status": "saved",
+            "source": "word-cards-01-30"
+          }
+        ],
         "has_review_material": false
       }
     },
@@ -2890,8 +3016,14 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
-        "assets": [],
+        "status": "saved",
+        "assets": [
+          {
+            "asset": "design/illustrations/production/assets/word-cards/call-he-122.webp",
+            "status": "saved",
+            "source": "word-cards-01-30"
+          }
+        ],
         "has_review_material": false
       }
     },
@@ -3265,8 +3397,14 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
-        "assets": [],
+        "status": "saved",
+        "assets": [
+          {
+            "asset": "design/illustrations/production/assets/word-cards/body-he-137.webp",
+            "status": "saved",
+            "source": "word-cards-01-30"
+          }
+        ],
         "has_review_material": false
       }
     },
@@ -3285,8 +3423,14 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
-        "assets": [],
+        "status": "saved",
+        "assets": [
+          {
+            "asset": "design/illustrations/production/assets/word-cards/head-he-138.webp",
+            "status": "saved",
+            "source": "word-cards-01-30"
+          }
+        ],
         "has_review_material": false
       }
     },
@@ -3305,8 +3449,14 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
-        "assets": [],
+        "status": "saved",
+        "assets": [
+          {
+            "asset": "design/illustrations/production/assets/word-cards/face-he-139.webp",
+            "status": "saved",
+            "source": "word-cards-01-30"
+          }
+        ],
         "has_review_material": false
       }
     },
@@ -3325,8 +3475,14 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
-        "assets": [],
+        "status": "saved",
+        "assets": [
+          {
+            "asset": "design/illustrations/production/assets/word-cards/eye-he-140.webp",
+            "status": "saved",
+            "source": "word-cards-01-30"
+          }
+        ],
         "has_review_material": false
       }
     },
@@ -3345,8 +3501,14 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
-        "assets": [],
+        "status": "saved",
+        "assets": [
+          {
+            "asset": "design/illustrations/production/assets/word-cards/ear-he-141.webp",
+            "status": "saved",
+            "source": "word-cards-01-30"
+          }
+        ],
         "has_review_material": false
       }
     },
@@ -3365,8 +3527,14 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
-        "assets": [],
+        "status": "saved",
+        "assets": [
+          {
+            "asset": "design/illustrations/production/assets/word-cards/nose-he-142.webp",
+            "status": "saved",
+            "source": "word-cards-01-30"
+          }
+        ],
         "has_review_material": false
       }
     },
@@ -3411,8 +3579,14 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
-        "assets": [],
+        "status": "saved",
+        "assets": [
+          {
+            "asset": "design/illustrations/production/assets/word-cards/leg-he-144.webp",
+            "status": "saved",
+            "source": "word-cards-01-30"
+          }
+        ],
         "has_review_material": false
       }
     },
@@ -3431,8 +3605,14 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
-        "assets": [],
+        "status": "saved",
+        "assets": [
+          {
+            "asset": "design/illustrations/production/assets/word-cards/heart-he-145.webp",
+            "status": "saved",
+            "source": "word-cards-01-30"
+          }
+        ],
         "has_review_material": false
       }
     },
@@ -3451,8 +3631,14 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
-        "assets": [],
+        "status": "saved",
+        "assets": [
+          {
+            "asset": "design/illustrations/production/assets/word-cards/belly-he-146.webp",
+            "status": "saved",
+            "source": "word-cards-01-30"
+          }
+        ],
         "has_review_material": false
       }
     },
@@ -3471,8 +3657,14 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
-        "assets": [],
+        "status": "saved",
+        "assets": [
+          {
+            "asset": "design/illustrations/production/assets/word-cards/back-he-147.webp",
+            "status": "saved",
+            "source": "word-cards-01-30"
+          }
+        ],
         "has_review_material": false
       }
     },
@@ -3491,8 +3683,14 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
-        "assets": [],
+        "status": "saved",
+        "assets": [
+          {
+            "asset": "design/illustrations/production/assets/word-cards/tooth-he-148.webp",
+            "status": "saved",
+            "source": "word-cards-01-30"
+          }
+        ],
         "has_review_material": false
       }
     },
@@ -3583,8 +3781,14 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
-        "assets": [],
+        "status": "saved",
+        "assets": [
+          {
+            "asset": "design/illustrations/production/assets/word-cards/medicine-he-152.webp",
+            "status": "saved",
+            "source": "word-cards-01-30"
+          }
+        ],
         "has_review_material": false
       }
     },
@@ -3603,8 +3807,14 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
-        "assets": [],
+        "status": "saved",
+        "assets": [
+          {
+            "asset": "design/illustrations/production/assets/word-cards/apartment-he-153.webp",
+            "status": "saved",
+            "source": "word-cards-01-30"
+          }
+        ],
         "has_review_material": false
       }
     },
@@ -3675,8 +3885,14 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
-        "assets": [],
+        "status": "saved",
+        "assets": [
+          {
+            "asset": "design/illustrations/production/assets/word-cards/window-he-156.webp",
+            "status": "saved",
+            "source": "word-cards-01-30"
+          }
+        ],
         "has_review_material": false
       }
     },
@@ -3695,8 +3911,14 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
-        "assets": [],
+        "status": "saved",
+        "assets": [
+          {
+            "asset": "design/illustrations/production/assets/word-cards/table-he-157.webp",
+            "status": "saved",
+            "source": "word-cards-01-30"
+          }
+        ],
         "has_review_material": false
       }
     },
@@ -3715,8 +3937,14 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
-        "assets": [],
+        "status": "saved",
+        "assets": [
+          {
+            "asset": "design/illustrations/production/assets/word-cards/chair-he-158.webp",
+            "status": "saved",
+            "source": "word-cards-01-30"
+          }
+        ],
         "has_review_material": false
       }
     },
@@ -3735,8 +3963,14 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
-        "assets": [],
+        "status": "saved",
+        "assets": [
+          {
+            "asset": "design/illustrations/production/assets/word-cards/bed-he-159.webp",
+            "status": "saved",
+            "source": "word-cards-01-30"
+          }
+        ],
         "has_review_material": false
       }
     },
@@ -3755,8 +3989,14 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
-        "assets": [],
+        "status": "saved",
+        "assets": [
+          {
+            "asset": "design/illustrations/production/assets/word-cards/kitchen-he-160.webp",
+            "status": "saved",
+            "source": "word-cards-01-30"
+          }
+        ],
         "has_review_material": false
       }
     },
@@ -3775,8 +4015,14 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
-        "assets": [],
+        "status": "saved",
+        "assets": [
+          {
+            "asset": "design/illustrations/production/assets/word-cards/toilet-he-161.webp",
+            "status": "saved",
+            "source": "word-cards-01-30"
+          }
+        ],
         "has_review_material": false
       }
     },
@@ -3795,8 +4041,14 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
-        "assets": [],
+        "status": "saved",
+        "assets": [
+          {
+            "asset": "design/illustrations/production/assets/word-cards/shower-he-162.webp",
+            "status": "saved",
+            "source": "word-cards-01-30"
+          }
+        ],
         "has_review_material": false
       }
     },
@@ -3817,8 +4069,14 @@
       "proposed_shared_scene": "scene-he-091",
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
-        "assets": [],
+        "status": "saved",
+        "assets": [
+          {
+            "asset": "design/illustrations/production/assets/word-cards/key-he-163.webp",
+            "status": "saved",
+            "source": "word-cards-01-30"
+          }
+        ],
         "has_review_material": false
       }
     },
@@ -3837,8 +4095,14 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
-        "assets": [],
+        "status": "saved",
+        "assets": [
+          {
+            "asset": "design/illustrations/production/assets/word-cards/light-he-164.webp",
+            "status": "saved",
+            "source": "word-cards-01-30"
+          }
+        ],
         "has_review_material": false
       }
     },
@@ -3911,8 +4175,14 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
-        "assets": [],
+        "status": "saved",
+        "assets": [
+          {
+            "asset": "design/illustrations/production/assets/word-cards/computer-he-167.webp",
+            "status": "saved",
+            "source": "word-cards-01-30"
+          }
+        ],
         "has_review_material": false
       }
     },
@@ -3962,8 +4232,14 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
-        "assets": [],
+        "status": "saved",
+        "assets": [
+          {
+            "asset": "design/illustrations/production/assets/word-cards/bag-he-169.webp",
+            "status": "saved",
+            "source": "word-cards-01-30"
+          }
+        ],
         "has_review_material": false
       }
     },
@@ -4034,8 +4310,14 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
-        "assets": [],
+        "status": "saved",
+        "assets": [
+          {
+            "asset": "design/illustrations/production/assets/word-cards/shirt-he-172.webp",
+            "status": "saved",
+            "source": "word-cards-01-30"
+          }
+        ],
         "has_review_material": false
       }
     },
@@ -4054,8 +4336,14 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
-        "assets": [],
+        "status": "saved",
+        "assets": [
+          {
+            "asset": "design/illustrations/production/assets/word-cards/trousers-he-173.webp",
+            "status": "saved",
+            "source": "word-cards-01-30"
+          }
+        ],
         "has_review_material": false
       }
     },
@@ -4076,8 +4364,14 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
-        "assets": [],
+        "status": "saved",
+        "assets": [
+          {
+            "asset": "design/illustrations/production/assets/word-cards/shoes-he-174.webp",
+            "status": "saved",
+            "source": "word-cards-01-30"
+          }
+        ],
         "has_review_material": false
       }
     },
@@ -4096,8 +4390,14 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
-        "assets": [],
+        "status": "saved",
+        "assets": [
+          {
+            "asset": "design/illustrations/production/assets/word-cards/laundry-he-175.webp",
+            "status": "saved",
+            "source": "word-cards-01-30"
+          }
+        ],
         "has_review_material": false
       }
     },
@@ -4116,8 +4416,14 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
-        "assets": [],
+        "status": "saved",
+        "assets": [
+          {
+            "asset": "design/illustrations/production/assets/word-cards/soap-he-176.webp",
+            "status": "saved",
+            "source": "word-cards-01-30"
+          }
+        ],
         "has_review_material": false
       }
     },
@@ -4136,8 +4442,14 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
-        "assets": [],
+        "status": "saved",
+        "assets": [
+          {
+            "asset": "design/illustrations/production/assets/word-cards/towel-he-177.webp",
+            "status": "saved",
+            "source": "word-cards-01-30"
+          }
+        ],
         "has_review_material": false
       }
     },
@@ -4156,8 +4468,14 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
-        "assets": [],
+        "status": "saved",
+        "assets": [
+          {
+            "asset": "design/illustrations/production/assets/word-cards/paper-he-178.webp",
+            "status": "saved",
+            "source": "word-cards-01-30"
+          }
+        ],
         "has_review_material": false
       }
     },
@@ -4176,8 +4494,14 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
-        "assets": [],
+        "status": "saved",
+        "assets": [
+          {
+            "asset": "design/illustrations/production/assets/word-cards/pen-he-179.webp",
+            "status": "saved",
+            "source": "word-cards-01-30"
+          }
+        ],
         "has_review_material": false
       }
     },
@@ -4196,8 +4520,14 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
-        "assets": [],
+        "status": "saved",
+        "assets": [
+          {
+            "asset": "design/illustrations/production/assets/word-cards/clock-he-180.webp",
+            "status": "saved",
+            "source": "word-cards-01-30"
+          }
+        ],
         "has_review_material": false
       }
     },
@@ -4216,8 +4546,14 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
-        "assets": [],
+        "status": "saved",
+        "assets": [
+          {
+            "asset": "design/illustrations/production/assets/word-cards/glasses-he-181.webp",
+            "status": "saved",
+            "source": "word-cards-01-30"
+          }
+        ],
         "has_review_material": false
       }
     },
@@ -4368,8 +4704,14 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
-        "assets": [],
+        "status": "saved",
+        "assets": [
+          {
+            "asset": "design/illustrations/production/assets/word-cards/sugar-he-187.webp",
+            "status": "saved",
+            "source": "word-cards-01-30"
+          }
+        ],
         "has_review_material": false
       }
     },
@@ -4388,8 +4730,14 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
-        "assets": [],
+        "status": "saved",
+        "assets": [
+          {
+            "asset": "design/illustrations/production/assets/word-cards/salt-he-188.webp",
+            "status": "saved",
+            "source": "word-cards-01-30"
+          }
+        ],
         "has_review_material": false
       }
     },
@@ -4408,8 +4756,14 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
-        "assets": [],
+        "status": "saved",
+        "assets": [
+          {
+            "asset": "design/illustrations/production/assets/word-cards/egg-he-189.webp",
+            "status": "saved",
+            "source": "word-cards-01-30"
+          }
+        ],
         "has_review_material": false
       }
     },
@@ -4428,8 +4782,14 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
-        "assets": [],
+        "status": "saved",
+        "assets": [
+          {
+            "asset": "design/illustrations/production/assets/word-cards/meat-he-190.webp",
+            "status": "saved",
+            "source": "word-cards-01-30"
+          }
+        ],
         "has_review_material": false
       }
     },
@@ -4448,8 +4808,14 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
-        "assets": [],
+        "status": "saved",
+        "assets": [
+          {
+            "asset": "design/illustrations/production/assets/word-cards/hen-he-191.webp",
+            "status": "saved",
+            "source": "word-cards-01-30"
+          }
+        ],
         "has_review_material": false
       }
     },
@@ -4468,8 +4834,14 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
-        "assets": [],
+        "status": "saved",
+        "assets": [
+          {
+            "asset": "design/illustrations/production/assets/word-cards/fish-he-192.webp",
+            "status": "saved",
+            "source": "word-cards-01-30"
+          }
+        ],
         "has_review_material": false
       }
     },
@@ -4488,8 +4860,14 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
-        "assets": [],
+        "status": "saved",
+        "assets": [
+          {
+            "asset": "design/illustrations/production/assets/word-cards/rice-he-193.webp",
+            "status": "saved",
+            "source": "word-cards-01-30"
+          }
+        ],
         "has_review_material": false
       }
     },
@@ -4508,8 +4886,14 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
-        "assets": [],
+        "status": "saved",
+        "assets": [
+          {
+            "asset": "design/illustrations/production/assets/word-cards/vegetable-he-194.webp",
+            "status": "saved",
+            "source": "word-cards-01-30"
+          }
+        ],
         "has_review_material": false
       }
     },
@@ -4528,8 +4912,14 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
-        "assets": [],
+        "status": "saved",
+        "assets": [
+          {
+            "asset": "design/illustrations/production/assets/word-cards/fruit-he-195.webp",
+            "status": "saved",
+            "source": "word-cards-01-30"
+          }
+        ],
         "has_review_material": false
       }
     },
@@ -4548,8 +4938,14 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
-        "assets": [],
+        "status": "saved",
+        "assets": [
+          {
+            "asset": "design/illustrations/production/assets/word-cards/apple-he-196.webp",
+            "status": "saved",
+            "source": "word-cards-01-30"
+          }
+        ],
         "has_review_material": false
       }
     },
@@ -4568,8 +4964,14 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
-        "assets": [],
+        "status": "saved",
+        "assets": [
+          {
+            "asset": "design/illustrations/production/assets/word-cards/banana-he-197.webp",
+            "status": "saved",
+            "source": "word-cards-01-30"
+          }
+        ],
         "has_review_material": false
       }
     },
@@ -4588,8 +4990,14 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
-        "assets": [],
+        "status": "saved",
+        "assets": [
+          {
+            "asset": "design/illustrations/production/assets/word-cards/tomato-he-198.webp",
+            "status": "saved",
+            "source": "word-cards-01-30"
+          }
+        ],
         "has_review_material": false
       }
     },
@@ -4608,8 +5016,14 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
-        "assets": [],
+        "status": "saved",
+        "assets": [
+          {
+            "asset": "design/illustrations/production/assets/word-cards/cucumber-he-199.webp",
+            "status": "saved",
+            "source": "word-cards-01-30"
+          }
+        ],
         "has_review_material": false
       }
     },
@@ -4628,8 +5042,14 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
-        "assets": [],
+        "status": "saved",
+        "assets": [
+          {
+            "asset": "design/illustrations/production/assets/word-cards/cheese-he-200.webp",
+            "status": "saved",
+            "source": "word-cards-01-30"
+          }
+        ],
         "has_review_material": false
       }
     },
@@ -4648,8 +5068,14 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
-        "assets": [],
+        "status": "saved",
+        "assets": [
+          {
+            "asset": "design/illustrations/production/assets/word-cards/oil-he-201.webp",
+            "status": "saved",
+            "source": "word-cards-01-30"
+          }
+        ],
         "has_review_material": false
       }
     },
@@ -4668,8 +5094,14 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
-        "assets": [],
+        "status": "saved",
+        "assets": [
+          {
+            "asset": "design/illustrations/production/assets/word-cards/soup-he-202.webp",
+            "status": "saved",
+            "source": "word-cards-01-30"
+          }
+        ],
         "has_review_material": false
       }
     },
@@ -4688,8 +5120,14 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
-        "assets": [],
+        "status": "saved",
+        "assets": [
+          {
+            "asset": "design/illustrations/production/assets/word-cards/salad-he-203.webp",
+            "status": "saved",
+            "source": "word-cards-01-30"
+          }
+        ],
         "has_review_material": false
       }
     },
@@ -4708,8 +5146,14 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
-        "assets": [],
+        "status": "saved",
+        "assets": [
+          {
+            "asset": "design/illustrations/production/assets/word-cards/glass-he-204.webp",
+            "status": "saved",
+            "source": "word-cards-01-30"
+          }
+        ],
         "has_review_material": false
       }
     },
@@ -4728,8 +5172,14 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
-        "assets": [],
+        "status": "saved",
+        "assets": [
+          {
+            "asset": "design/illustrations/production/assets/word-cards/plate-he-205.webp",
+            "status": "saved",
+            "source": "word-cards-01-30"
+          }
+        ],
         "has_review_material": false
       }
     },
@@ -4748,8 +5198,14 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
-        "assets": [],
+        "status": "saved",
+        "assets": [
+          {
+            "asset": "design/illustrations/production/assets/word-cards/teaspoon-he-206.webp",
+            "status": "saved",
+            "source": "word-cards-01-30"
+          }
+        ],
         "has_review_material": false
       }
     },
@@ -4768,8 +5224,14 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
-        "assets": [],
+        "status": "saved",
+        "assets": [
+          {
+            "asset": "design/illustrations/production/assets/word-cards/knife-he-207.webp",
+            "status": "saved",
+            "source": "word-cards-01-30"
+          }
+        ],
         "has_review_material": false
       }
     },
@@ -4788,8 +5250,14 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
-        "assets": [],
+        "status": "saved",
+        "assets": [
+          {
+            "asset": "design/illustrations/production/assets/word-cards/fork-he-208.webp",
+            "status": "saved",
+            "source": "word-cards-01-30"
+          }
+        ],
         "has_review_material": false
       }
     },
@@ -4808,8 +5276,14 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
-        "assets": [],
+        "status": "saved",
+        "assets": [
+          {
+            "asset": "design/illustrations/production/assets/word-cards/bottle-he-209.webp",
+            "status": "saved",
+            "source": "word-cards-01-30"
+          }
+        ],
         "has_review_material": false
       }
     },
@@ -5000,8 +5474,14 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
-        "assets": [],
+        "status": "saved",
+        "assets": [
+          {
+            "asset": "design/illustrations/production/assets/word-cards/market-he-217.webp",
+            "status": "saved",
+            "source": "word-cards-01-30"
+          }
+        ],
         "has_review_material": false
       }
     },
@@ -5020,8 +5500,14 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
-        "assets": [],
+        "status": "saved",
+        "assets": [
+          {
+            "asset": "design/illustrations/production/assets/word-cards/supermarket-he-218.webp",
+            "status": "saved",
+            "source": "word-cards-01-30"
+          }
+        ],
         "has_review_material": false
       }
     },
@@ -5068,8 +5554,14 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
-        "assets": [],
+        "status": "saved",
+        "assets": [
+          {
+            "asset": "design/illustrations/production/assets/word-cards/factory-he-220.webp",
+            "status": "saved",
+            "source": "word-cards-01-30"
+          }
+        ],
         "has_review_material": false
       }
     },
@@ -5088,8 +5580,14 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
-        "assets": [],
+        "status": "saved",
+        "assets": [
+          {
+            "asset": "design/illustrations/production/assets/word-cards/office-he-221.webp",
+            "status": "saved",
+            "source": "word-cards-01-30"
+          }
+        ],
         "has_review_material": false
       }
     },
@@ -5108,8 +5606,14 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
-        "assets": [],
+        "status": "saved",
+        "assets": [
+          {
+            "asset": "design/illustrations/production/assets/word-cards/bus-stop-he-222.webp",
+            "status": "saved",
+            "source": "word-cards-01-30"
+          }
+        ],
         "has_review_material": false
       }
     },
@@ -5128,8 +5632,14 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
-        "assets": [],
+        "status": "saved",
+        "assets": [
+          {
+            "asset": "design/illustrations/production/assets/word-cards/bus-he-223.webp",
+            "status": "saved",
+            "source": "word-cards-01-30"
+          }
+        ],
         "has_review_material": false
       }
     },
@@ -5148,8 +5658,14 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
-        "assets": [],
+        "status": "saved",
+        "assets": [
+          {
+            "asset": "design/illustrations/production/assets/word-cards/train-he-224.webp",
+            "status": "saved",
+            "source": "word-cards-01-30"
+          }
+        ],
         "has_review_material": false
       }
     },
@@ -5220,8 +5736,14 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
-        "assets": [],
+        "status": "saved",
+        "assets": [
+          {
+            "asset": "design/illustrations/production/assets/word-cards/highway-he-227.webp",
+            "status": "saved",
+            "source": "word-cards-01-30"
+          }
+        ],
         "has_review_material": false
       }
     },
@@ -5260,8 +5782,14 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
-        "assets": [],
+        "status": "saved",
+        "assets": [
+          {
+            "asset": "design/illustrations/production/assets/word-cards/ticket-he-229.webp",
+            "status": "saved",
+            "source": "word-cards-01-30"
+          }
+        ],
         "has_review_material": false
       }
     },
@@ -5322,8 +5850,14 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
-        "assets": [],
+        "status": "saved",
+        "assets": [
+          {
+            "asset": "design/illustrations/production/assets/word-cards/bank-he-232.webp",
+            "status": "saved",
+            "source": "word-cards-01-30"
+          }
+        ],
         "has_review_material": false
       }
     },
@@ -5342,8 +5876,14 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
-        "assets": [],
+        "status": "saved",
+        "assets": [
+          {
+            "asset": "design/illustrations/production/assets/word-cards/post-office-he-233.webp",
+            "status": "saved",
+            "source": "word-cards-01-30"
+          }
+        ],
         "has_review_material": false
       }
     },
@@ -5388,8 +5928,14 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
-        "assets": [],
+        "status": "saved",
+        "assets": [
+          {
+            "asset": "design/illustrations/production/assets/word-cards/restaurant-he-235.webp",
+            "status": "saved",
+            "source": "word-cards-01-30"
+          }
+        ],
         "has_review_material": false
       }
     },
@@ -5498,9 +6044,11 @@
       "proposed_shared_scene": "scene-he-075",
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
+        "status": "excluded",
         "assets": [],
-        "has_review_material": false
+        "has_review_material": false,
+        "retained_id": "he-075",
+        "reason": "covered_by_related_card"
       }
     },
     {
@@ -5824,8 +6372,14 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
-        "assets": [],
+        "status": "saved",
+        "assets": [
+          {
+            "asset": "design/illustrations/production/assets/word-cards/night-he-253.webp",
+            "status": "saved",
+            "source": "word-cards-01-30"
+          }
+        ],
         "has_review_material": false
       }
     },
@@ -6715,8 +7269,14 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
-        "assets": [],
+        "status": "saved",
+        "assets": [
+          {
+            "asset": "app/src/main/res/drawable-nodpi/heb_289.png",
+            "status": "saved",
+            "source": "LearningCardIllustrations.kt"
+          }
+        ],
         "has_review_material": false
       }
     },
@@ -9616,9 +10176,11 @@
       "proposed_shared_scene": "scene-he-405",
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
+        "status": "excluded",
         "assets": [],
-        "has_review_material": false
+        "has_review_material": false,
+        "retained_id": "he-630",
+        "reason": "covered_by_related_card"
       }
     },
     {
@@ -10242,9 +10804,11 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
+        "status": "excluded",
         "assets": [],
-        "has_review_material": false
+        "has_review_material": false,
+        "retained_id": "he-099",
+        "reason": "covered_by_related_card"
       }
     },
     {
@@ -10418,9 +10982,11 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
+        "status": "excluded",
         "assets": [],
-        "has_review_material": false
+        "has_review_material": false,
+        "retained_id": "he-411",
+        "reason": "covered_by_related_card"
       }
     },
     {
@@ -10898,9 +11464,11 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
+        "status": "excluded",
         "assets": [],
-        "has_review_material": false
+        "has_review_material": false,
+        "retained_id": "he-090",
+        "reason": "everyday_variant_selected"
       }
     },
     {
@@ -11172,9 +11740,11 @@
       "proposed_shared_scene": "scene-he-408",
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
+        "status": "excluded",
         "assets": [],
-        "has_review_material": false
+        "has_review_material": false,
+        "retained_id": "he-428",
+        "reason": "everyday_variant_selected"
       }
     },
     {
@@ -11194,9 +11764,11 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
+        "status": "excluded",
         "assets": [],
-        "has_review_material": false
+        "has_review_material": false,
+        "retained_id": "he-407",
+        "reason": "covered_by_related_card"
       }
     },
     {
@@ -11326,9 +11898,11 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
+        "status": "excluded",
         "assets": [],
-        "has_review_material": false
+        "has_review_material": false,
+        "retained_id": "he-406",
+        "reason": "covered_by_related_card"
       }
     },
     {
@@ -11935,9 +12509,11 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
+        "status": "excluded",
         "assets": [],
-        "has_review_material": false
+        "has_review_material": false,
+        "retained_id": "he-049",
+        "reason": "everyday_variant_selected"
       }
     },
     {
@@ -12037,9 +12613,11 @@
       "proposed_shared_scene": "scene-he-515",
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
+        "status": "excluded",
         "assets": [],
-        "has_review_material": false
+        "has_review_material": false,
+        "retained_id": "he-515",
+        "reason": "covered_by_related_card"
       }
     },
     {
@@ -12474,9 +13052,11 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
+        "status": "excluded",
         "assets": [],
-        "has_review_material": false
+        "has_review_material": false,
+        "retained_id": "he-089",
+        "reason": "covered_by_related_card"
       }
     },
     {
@@ -12496,9 +13076,11 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
+        "status": "excluded",
         "assets": [],
-        "has_review_material": false
+        "has_review_material": false,
+        "retained_id": "he-068",
+        "reason": "covered_by_related_card"
       }
     },
     {
@@ -12518,9 +13100,11 @@
       "proposed_shared_scene": "scene-he-415",
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
+        "status": "excluded",
         "assets": [],
-        "has_review_material": false
+        "has_review_material": false,
+        "retained_id": "he-415",
+        "reason": "covered_by_related_card"
       }
     },
     {
@@ -12738,9 +13322,11 @@
       "proposed_shared_scene": "scene-he-076",
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
+        "status": "excluded",
         "assets": [],
-        "has_review_material": false
+        "has_review_material": false,
+        "retained_id": "he-076",
+        "reason": "covered_by_related_card"
       }
     },
     {
@@ -12829,9 +13415,11 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
+        "status": "excluded",
         "assets": [],
-        "has_review_material": false
+        "has_review_material": false,
+        "retained_id": "he-079",
+        "reason": "covered_by_related_card"
       }
     },
     {
@@ -12851,9 +13439,11 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
+        "status": "excluded",
         "assets": [],
-        "has_review_material": false
+        "has_review_material": false,
+        "retained_id": "he-080",
+        "reason": "covered_by_related_card"
       }
     },
     {
@@ -12895,8 +13485,14 @@
       "proposed_shared_scene": "scene-he-081",
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
-        "assets": [],
+        "status": "saved",
+        "assets": [
+          {
+            "asset": "design/illustrations/production/assets/love.webp",
+            "status": "saved",
+            "source": "standalone-illustrations"
+          }
+        ],
         "has_review_material": false
       }
     },
@@ -13023,9 +13619,11 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
+        "status": "excluded",
         "assets": [],
-        "has_review_material": false
+        "has_review_material": false,
+        "retained_id": "he-084",
+        "reason": "covered_by_related_card"
       }
     },
     {
@@ -13095,9 +13693,11 @@
       "proposed_shared_scene": "scene-he-086",
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
+        "status": "excluded",
         "assets": [],
-        "has_review_material": false
+        "has_review_material": false,
+        "retained_id": "he-086",
+        "reason": "covered_by_related_card"
       }
     },
     {
@@ -13204,9 +13804,11 @@
       "proposed_shared_scene": "scene-he-088",
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
+        "status": "excluded",
         "assets": [],
-        "has_review_material": false
+        "has_review_material": false,
+        "retained_id": "he-088",
+        "reason": "covered_by_related_card"
       }
     },
     {
@@ -13248,9 +13850,11 @@
       "proposed_shared_scene": "scene-he-092",
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
+        "status": "excluded",
         "assets": [],
-        "has_review_material": false
+        "has_review_material": false,
+        "retained_id": "he-092",
+        "reason": "covered_by_related_card"
       }
     },
     {
@@ -13326,9 +13930,11 @@
       "proposed_shared_scene": "scene-he-095",
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
+        "status": "excluded",
         "assets": [],
-        "has_review_material": false
+        "has_review_material": false,
+        "retained_id": "he-095",
+        "reason": "covered_by_related_card"
       }
     },
     {
@@ -13438,9 +14044,11 @@
       "proposed_shared_scene": "scene-he-098",
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
+        "status": "excluded",
         "assets": [],
-        "has_review_material": false
+        "has_review_material": false,
+        "retained_id": "he-098",
+        "reason": "covered_by_related_card"
       }
     },
     {
@@ -13519,9 +14127,16 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
-        "assets": [],
-        "has_review_material": false
+        "status": "saved",
+        "assets": [
+          {
+            "asset": "design/illustrations/production/assets/word-cards/discovery-he-573.webp",
+            "status": "saved",
+            "source": "ready-word-cards-75-84.json"
+          }
+        ],
+        "has_review_material": false,
+        "illustrated_sense_ru": "находка"
       }
     },
     {
@@ -13541,15 +14156,11 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "saved",
-        "assets": [
-          {
-            "asset": "design/illustrations/production/assets/word-cards/discovery-he-573.webp",
-            "status": "saved",
-            "source": "ready-word-cards-75-84.json"
-          }
-        ],
-        "has_review_material": false
+        "status": "excluded",
+        "assets": [],
+        "has_review_material": false,
+        "retained_id": "he-572",
+        "reason": "everyday_variant_selected"
       }
     },
     {
@@ -13569,9 +14180,11 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
+        "status": "excluded",
         "assets": [],
-        "has_review_material": false
+        "has_review_material": false,
+        "retained_id": "he-104",
+        "reason": "covered_by_related_card"
       }
     },
     {
@@ -13803,9 +14416,11 @@
       "proposed_shared_scene": "scene-he-109",
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
+        "status": "excluded",
         "assets": [],
-        "has_review_material": false
+        "has_review_material": false,
+        "retained_id": "he-109",
+        "reason": "covered_by_related_card"
       }
     },
     {
@@ -14109,9 +14724,11 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
+        "status": "excluded",
         "assets": [],
-        "has_review_material": false
+        "has_review_material": false,
+        "retained_id": "he-117",
+        "reason": "covered_by_related_card"
       }
     },
     {
@@ -14225,9 +14842,11 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
+        "status": "excluded",
         "assets": [],
-        "has_review_material": false
+        "has_review_material": false,
+        "retained_id": "he-120",
+        "reason": "covered_by_related_card"
       }
     },
     {
@@ -14247,8 +14866,14 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
-        "assets": [],
+        "status": "saved",
+        "assets": [
+          {
+            "asset": "design/illustrations/production/assets/game.webp",
+            "status": "saved",
+            "source": "standalone-illustrations"
+          }
+        ],
         "has_review_material": false
       }
     },
@@ -14456,9 +15081,11 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
+        "status": "excluded",
         "assets": [],
-        "has_review_material": false
+        "has_review_material": false,
+        "retained_id": "he-355",
+        "reason": "covered_by_related_card"
       }
     },
     {
@@ -14562,9 +15189,11 @@
       "proposed_shared_scene": "scene-he-358",
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
+        "status": "excluded",
         "assets": [],
-        "has_review_material": false
+        "has_review_material": false,
+        "retained_id": "he-358",
+        "reason": "covered_by_related_card"
       }
     },
     {
@@ -14724,9 +15353,11 @@
       "proposed_shared_scene": "scene-he-361",
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
+        "status": "excluded",
         "assets": [],
-        "has_review_material": false
+        "has_review_material": false,
+        "retained_id": "he-171",
+        "reason": "everyday_variant_selected"
       }
     },
     {
@@ -14908,9 +15539,11 @@
       "proposed_shared_scene": "scene-he-401",
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
+        "status": "excluded",
         "assets": [],
-        "has_review_material": false
+        "has_review_material": false,
+        "retained_id": "he-401",
+        "reason": "covered_by_related_card"
       }
     },
     {
@@ -15102,9 +15735,11 @@
       "proposed_shared_scene": "scene-he-409",
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
+        "status": "excluded",
         "assets": [],
-        "has_review_material": false
+        "has_review_material": false,
+        "retained_id": "he-409",
+        "reason": "covered_by_related_card"
       }
     },
     {
@@ -15124,9 +15759,11 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
+        "status": "excluded",
         "assets": [],
-        "has_review_material": false
+        "has_review_material": false,
+        "retained_id": "he-410",
+        "reason": "covered_by_related_card"
       }
     },
     {
@@ -15168,9 +15805,11 @@
       "proposed_shared_scene": "scene-he-412",
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
+        "status": "excluded",
         "assets": [],
-        "has_review_material": false
+        "has_review_material": false,
+        "retained_id": "he-412",
+        "reason": "covered_by_related_card"
       }
     },
     {
@@ -15212,9 +15851,11 @@
       "proposed_shared_scene": null,
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
+        "status": "excluded",
         "assets": [],
-        "has_review_material": false
+        "has_review_material": false,
+        "retained_id": "he-414",
+        "reason": "covered_by_related_card"
       }
     },
     {
@@ -15334,9 +15975,11 @@
       "proposed_shared_scene": "scene-he-419",
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
+        "status": "excluded",
         "assets": [],
-        "has_review_material": false
+        "has_review_material": false,
+        "retained_id": "he-419",
+        "reason": "covered_by_related_card"
       }
     },
     {
@@ -15437,9 +16080,11 @@
       "proposed_shared_scene": "scene-he-452",
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
+        "status": "excluded",
         "assets": [],
-        "has_review_material": false
+        "has_review_material": false,
+        "retained_id": "he-452",
+        "reason": "covered_by_related_card"
       }
     },
     {
@@ -15766,9 +16411,11 @@
       "proposed_shared_scene": "scene-he-462",
       "context_example": null,
       "production": {
-        "status": "unclassified_without_asset",
+        "status": "excluded",
         "assets": [],
-        "has_review_material": false
+        "has_review_material": false,
+        "retained_id": "he-462",
+        "reason": "covered_by_related_card"
       }
     },
     {
@@ -19847,13 +20494,14 @@
   ],
   "production_snapshot": {
     "as_of": "2026-12-21",
-    "source_tree": "207ec1e4e268beee0e60dc8e168378edcd85ceb8",
-    "scope": "Production artwork inventory; original editorial fields and counts retained as historical baseline. Saved does not imply owner approval. Unclassified words are not automatically eligible for generation.",
+    "source_tree": "c1deaeb72cf10b8284908fdd1e48fd35654482ca",
+    "scope": "Current card production. Only unclassified_without_asset remains for review. Excluded IDs have no standalone card. retained_id identifies the retained card, not a synonym or automatic image assignment. Original editorial fields and counts are historical.",
     "counts": {
-      "saved": 327,
+      "saved": 422,
       "needs_review": 0,
       "text_only": 22,
-      "unclassified_without_asset": 331
+      "excluded": 38,
+      "unclassified_without_asset": 198
     },
     "words_with_review_material": 0,
     "review_files": [],
