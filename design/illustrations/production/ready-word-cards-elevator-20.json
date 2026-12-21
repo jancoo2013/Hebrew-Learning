@@ -396,22 +396,24 @@
       "pronunciation_ru": "меа́",
       "ru": "сто",
       "asset": "assets/word-cards/hundred-he-344.webp",
-      "git_blob": "0d78b9877639b8e6e22daab66ad3e0119bcb1cb2",
-      "sha256": "5b515c8495dfe89b580fa3105b2503bb964525dafae25c0227f6bb2ee5c67bf1",
+      "git_blob": "e908ab3e5a4c8c572be021ce1c45fb3073f1c137",
+      "sha256": "908e81501812f44996e1b10df2da88aee04d3c81237a73b09bc22c525a80ed47",
       "dimensions": [
-        716,
-        537
+        1200,
+        900
       ],
-      "card_type": "illustrated",
+      "card_type": "text",
       "example": {
         "he": "מאה שקלים",
         "ru": "Сто шекелей"
       },
       "captioned": {
         "file": "captioned/word-cards/hundred-he-344.webp",
-        "git_blob": "9c090227fbf21edfa5b67215cf194066d7bbde0d",
-        "sha256": "18a85e3dbeab7c8cdf9227e14e403af2d7c6ab44568e754086f61e301e1aaa57"
-      }
+        "git_blob": "cd0958ccc8b71a36524eb6c78d085e685858d638",
+        "sha256": "fb0b06e836dc7d8eabec95cd3125db31549934c973168dcbe07b266e73995afd"
+      },
+      "numeral": "100",
+      "background": "#63C9FF"
     },
     {
       "id": "he-345",
@@ -420,22 +422,24 @@
       "pronunciation_ru": "э́леф",
       "ru": "тысяча",
       "asset": "assets/word-cards/thousand-he-345.webp",
-      "git_blob": "67444a46291ea500b7fbedb1d597bf22bc13fb77",
-      "sha256": "f833a04b6b538ca41da2395444ba057f759133313f39d26106523136c5998ad5",
+      "git_blob": "4f0b95ce1847446983af1e470dc413f507b0f4f9",
+      "sha256": "1af13446138ca45f8f6f494857136b81c1ba94407e042b9328dc43a87a6e1d1d",
       "dimensions": [
-        716,
-        537
+        1200,
+        900
       ],
-      "card_type": "illustrated",
+      "card_type": "text",
       "example": {
         "he": "אלף שקלים",
         "ru": "Тысяча шекелей"
       },
       "captioned": {
         "file": "captioned/word-cards/thousand-he-345.webp",
-        "git_blob": "529b5d0b2a753a135ed464ab12aa1f3677b8ef87",
-        "sha256": "d416b43c8fa863c20d283439631768d497dca5d7ae6e05ccab69ee2e96d3eadd"
-      }
+        "git_blob": "173b59b81d0f40900c62ae6b980189fd6f27437a",
+        "sha256": "2e4f93afd412482560bd6aecad887ef66efa1517218641aeb4dcd0b289edd93b"
+      },
+      "numeral": "1000",
+      "background": "#63C9FF"
     },
     {
       "id": "he-369",
@@ -493,5 +497,32 @@
         "sha256": "95110fe1669f74f6efd39255e567694b928b10c1b1ee331c36d5fd3f2579ff7e"
       }
     }
-  ]
+  ],
+  "owner_review": {
+    "status": "approved",
+    "date": "2026-12-22",
+    "approved_count": 19,
+    "approved_ids": [
+      "he-331",
+      "he-340",
+      "he-043",
+      "he-123",
+      "he-230",
+      "he-231",
+      "he-284",
+      "he-285",
+      "he-213",
+      "he-239",
+      "he-260",
+      "he-341",
+      "he-323",
+      "he-324",
+      "he-370",
+      "he-374",
+      "he-344",
+      "he-345",
+      "he-369"
+    ],
+    "scope": "19 new cards including 100 and 1000 on solid backgrounds"
+  }
 }
