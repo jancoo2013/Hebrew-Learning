@@ -4,6 +4,13 @@
   "new_files": 17,
   "accepted": 17,
   "duplicates_skipped": 0,
+  "owner_review": {
+    "status": "approved",
+    "date": "2026-12-21",
+    "approved_count": 17,
+    "reviewed_commit": "8e3b026ce089f97ce55ef46e17333596ac3c8d43",
+    "scope": "All 17 cards, including artwork, text-only cards, captions and examples."
+  },
   "entries": [
     {
       "id": "he-269",
