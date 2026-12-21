@@ -1,0 +1,2473 @@
+[
+  {
+    "id": "he-005",
+    "he": "אתה",
+    "ru": "ты (м.)",
+    "status": "text_only",
+    "category": "communication"
+  },
+  {
+    "id": "he-006",
+    "he": "את",
+    "ru": "ты (ж.)",
+    "status": "text_only",
+    "category": "communication"
+  },
+  {
+    "id": "he-007",
+    "he": "הוא",
+    "ru": "он",
+    "status": "text_only",
+    "category": "communication"
+  },
+  {
+    "id": "he-008",
+    "he": "היא",
+    "ru": "она",
+    "status": "text_only",
+    "category": "communication"
+  },
+  {
+    "id": "he-010",
+    "he": "אתם",
+    "ru": "вы (м. или смешанная группа)",
+    "status": "text_only",
+    "category": "communication"
+  },
+  {
+    "id": "he-011",
+    "he": "אתן",
+    "ru": "вы (ж.)",
+    "status": "missing",
+    "category": "communication"
+  },
+  {
+    "id": "he-013",
+    "he": "הן",
+    "ru": "они (ж.)",
+    "status": "missing",
+    "category": "communication"
+  },
+  {
+    "id": "he-016",
+    "he": "אלה",
+    "ru": "эти",
+    "status": "text_only",
+    "category": "communication"
+  },
+  {
+    "id": "he-017",
+    "he": "מי",
+    "ru": "кто",
+    "status": "text_only",
+    "category": "communication"
+  },
+  {
+    "id": "he-018",
+    "he": "מה",
+    "ru": "что",
+    "status": "text_only",
+    "category": "communication"
+  },
+  {
+    "id": "he-021",
+    "he": "למה",
+    "ru": "почему; зачем",
+    "status": "text_only",
+    "category": "communication"
+  },
+  {
+    "id": "he-022",
+    "he": "איך",
+    "ru": "как",
+    "status": "text_only",
+    "category": "communication"
+  },
+  {
+    "id": "he-024",
+    "he": "כן",
+    "ru": "да",
+    "status": "text_only",
+    "category": "communication"
+  },
+  {
+    "id": "he-026",
+    "he": "יש",
+    "ru": "есть; имеется",
+    "status": "text_only",
+    "category": "communication"
+  },
+  {
+    "id": "he-028",
+    "he": "שלום",
+    "ru": "привет; мир",
+    "status": "missing",
+    "category": "communication"
+  },
+  {
+    "id": "he-030",
+    "he": "בבקשה",
+    "ru": "пожалуйста",
+    "status": "text_only",
+    "category": "communication"
+  },
+  {
+    "id": "he-031",
+    "he": "סליחה",
+    "ru": "извини; извините",
+    "status": "text_only",
+    "category": "communication"
+  },
+  {
+    "id": "he-032",
+    "he": "אולי",
+    "ru": "может быть",
+    "status": "missing",
+    "category": "communication"
+  },
+  {
+    "id": "he-033",
+    "he": "באמת",
+    "ru": "действительно",
+    "status": "missing",
+    "category": "communication"
+  },
+  {
+    "id": "he-034",
+    "he": "של",
+    "ru": "принадлежность; чей-то",
+    "status": "missing",
+    "category": "relations"
+  },
+  {
+    "id": "he-035",
+    "he": "עם",
+    "ru": "с; вместе с",
+    "status": "missing",
+    "category": "relations"
+  },
+  {
+    "id": "he-036",
+    "he": "בלי",
+    "ru": "без",
+    "status": "missing",
+    "category": "relations"
+  },
+  {
+    "id": "he-037",
+    "he": "על",
+    "ru": "на; о",
+    "status": "missing",
+    "category": "relations"
+  },
+  {
+    "id": "he-038",
+    "he": "אל",
+    "ru": "к",
+    "status": "missing",
+    "category": "relations"
+  },
+  {
+    "id": "he-039",
+    "he": "עד",
+    "ru": "до",
+    "status": "missing",
+    "category": "relations"
+  },
+  {
+    "id": "he-041",
+    "he": "אצל",
+    "ru": "у кого-то",
+    "status": "missing",
+    "category": "relations"
+  },
+  {
+    "id": "he-042",
+    "he": "ליד",
+    "ru": "рядом с",
+    "status": "missing",
+    "category": "relations"
+  },
+  {
+    "id": "he-043",
+    "he": "מול",
+    "ru": "напротив",
+    "status": "missing",
+    "category": "relations"
+  },
+  {
+    "id": "he-044",
+    "he": "לפני",
+    "ru": "перед; до",
+    "status": "missing",
+    "category": "relations"
+  },
+  {
+    "id": "he-045",
+    "he": "אחרי",
+    "ru": "после; за",
+    "status": "missing",
+    "category": "relations"
+  },
+  {
+    "id": "he-051",
+    "he": "גם",
+    "ru": "тоже",
+    "status": "text_only",
+    "category": "relations"
+  },
+  {
+    "id": "he-052",
+    "he": "רק",
+    "ru": "только",
+    "status": "missing",
+    "category": "relations"
+  },
+  {
+    "id": "he-053",
+    "he": "עוד",
+    "ru": "ещё",
+    "status": "missing",
+    "category": "relations"
+  },
+  {
+    "id": "he-054",
+    "he": "כבר",
+    "ru": "уже",
+    "status": "missing",
+    "category": "relations"
+  },
+  {
+    "id": "he-055",
+    "he": "תמיד",
+    "ru": "всегда",
+    "status": "missing",
+    "category": "relations"
+  },
+  {
+    "id": "he-056",
+    "he": "לפעמים",
+    "ru": "иногда",
+    "status": "missing",
+    "category": "relations"
+  },
+  {
+    "id": "he-057",
+    "he": "עכשיו",
+    "ru": "сейчас",
+    "status": "text_only",
+    "category": "relations"
+  },
+  {
+    "id": "he-058",
+    "he": "אז",
+    "ru": "тогда",
+    "status": "missing",
+    "category": "relations"
+  },
+  {
+    "id": "he-059",
+    "he": "אבל",
+    "ru": "но",
+    "status": "missing",
+    "category": "relations"
+  },
+  {
+    "id": "he-060",
+    "he": "כי",
+    "ru": "потому что",
+    "status": "missing",
+    "category": "relations"
+  },
+  {
+    "id": "he-061",
+    "he": "אם",
+    "ru": "если",
+    "status": "missing",
+    "category": "relations"
+  },
+  {
+    "id": "he-062",
+    "he": "או",
+    "ru": "или",
+    "status": "missing",
+    "category": "relations"
+  },
+  {
+    "id": "he-063",
+    "he": "לכן",
+    "ru": "поэтому",
+    "status": "missing",
+    "category": "relations"
+  },
+  {
+    "id": "he-064",
+    "he": "להיות",
+    "ru": "быть",
+    "status": "missing",
+    "category": "verbs_basic"
+  },
+  {
+    "id": "he-065",
+    "he": "לעשות",
+    "ru": "делать",
+    "status": "missing",
+    "category": "verbs_basic"
+  },
+  {
+    "id": "he-068",
+    "he": "לחזור",
+    "ru": "возвращаться",
+    "status": "missing",
+    "category": "verbs_basic"
+  },
+  {
+    "id": "he-069",
+    "he": "לצאת",
+    "ru": "выходить",
+    "status": "missing",
+    "category": "verbs_basic"
+  },
+  {
+    "id": "he-070",
+    "he": "להיכנס",
+    "ru": "входить",
+    "status": "missing",
+    "category": "verbs_basic"
+  },
+  {
+    "id": "he-071",
+    "he": "לראות",
+    "ru": "видеть",
+    "status": "missing",
+    "category": "verbs_basic"
+  },
+  {
+    "id": "he-074",
+    "he": "להגיד",
+    "ru": "сказать",
+    "status": "missing",
+    "category": "verbs_basic"
+  },
+  {
+    "id": "he-075",
+    "he": "לשאול",
+    "ru": "спрашивать",
+    "status": "missing",
+    "category": "verbs_basic"
+  },
+  {
+    "id": "he-077",
+    "he": "לדעת",
+    "ru": "знать",
+    "status": "missing",
+    "category": "verbs_basic"
+  },
+  {
+    "id": "he-078",
+    "he": "להבין",
+    "ru": "понимать",
+    "status": "missing",
+    "category": "verbs_basic"
+  },
+  {
+    "id": "he-082",
+    "he": "לשתות",
+    "ru": "пить",
+    "status": "missing",
+    "category": "verbs_basic"
+  },
+  {
+    "id": "he-084",
+    "he": "לקום",
+    "ru": "вставать",
+    "status": "missing",
+    "category": "verbs_basic"
+  },
+  {
+    "id": "he-085",
+    "he": "לשבת",
+    "ru": "сидеть",
+    "status": "missing",
+    "category": "verbs_basic"
+  },
+  {
+    "id": "he-086",
+    "he": "לעמוד",
+    "ru": "стоять",
+    "status": "missing",
+    "category": "verbs_basic"
+  },
+  {
+    "id": "he-092",
+    "he": "לסגור",
+    "ru": "закрывать",
+    "status": "missing",
+    "category": "verbs_basic"
+  },
+  {
+    "id": "he-095",
+    "he": "לקרוא",
+    "ru": "читать; звать",
+    "status": "missing",
+    "category": "verbs_daily"
+  },
+  {
+    "id": "he-096",
+    "he": "לכתוב",
+    "ru": "писать",
+    "status": "missing",
+    "category": "verbs_daily"
+  },
+  {
+    "id": "he-099",
+    "he": "לשלם",
+    "ru": "платить",
+    "status": "missing",
+    "category": "verbs_daily"
+  },
+  {
+    "id": "he-101",
+    "he": "לחכות",
+    "ru": "ждать",
+    "status": "missing",
+    "category": "verbs_daily"
+  },
+  {
+    "id": "he-102",
+    "he": "לחפש",
+    "ru": "искать",
+    "status": "missing",
+    "category": "verbs_daily"
+  },
+  {
+    "id": "he-107",
+    "he": "להשתמש",
+    "ru": "использовать",
+    "status": "missing",
+    "category": "verbs_daily"
+  },
+  {
+    "id": "he-109",
+    "he": "לנהוג",
+    "ru": "водить машину",
+    "status": "missing",
+    "category": "verbs_daily"
+  },
+  {
+    "id": "he-111",
+    "he": "לעבור",
+    "ru": "проходить; переходить",
+    "status": "missing",
+    "category": "verbs_daily"
+  },
+  {
+    "id": "he-112",
+    "he": "להישאר",
+    "ru": "оставаться",
+    "status": "missing",
+    "category": "verbs_daily"
+  },
+  {
+    "id": "he-113",
+    "he": "לגור",
+    "ru": "жить; проживать",
+    "status": "text_only",
+    "category": "verbs_daily"
+  },
+  {
+    "id": "he-114",
+    "he": "לחיות",
+    "ru": "жить; быть живым",
+    "status": "missing",
+    "category": "verbs_daily"
+  },
+  {
+    "id": "he-115",
+    "he": "לזכור",
+    "ru": "помнить",
+    "status": "missing",
+    "category": "verbs_daily"
+  },
+  {
+    "id": "he-121",
+    "he": "לשחק",
+    "ru": "играть",
+    "status": "missing",
+    "category": "verbs_daily"
+  },
+  {
+    "id": "he-122",
+    "he": "להתקשר",
+    "ru": "звонить; связываться",
+    "status": "missing",
+    "category": "verbs_daily"
+  },
+  {
+    "id": "he-123",
+    "he": "אדם",
+    "ru": "человек",
+    "status": "missing",
+    "category": "people_health"
+  },
+  {
+    "id": "he-131",
+    "he": "אח",
+    "ru": "брат",
+    "status": "text_only",
+    "category": "people_health"
+  },
+  {
+    "id": "he-137",
+    "he": "גוף",
+    "ru": "тело",
+    "status": "missing",
+    "category": "people_health"
+  },
+  {
+    "id": "he-138",
+    "he": "ראש",
+    "ru": "голова",
+    "status": "missing",
+    "category": "people_health"
+  },
+  {
+    "id": "he-139",
+    "he": "פנים",
+    "ru": "лицо",
+    "status": "missing",
+    "category": "people_health"
+  },
+  {
+    "id": "he-140",
+    "he": "עין",
+    "ru": "глаз",
+    "status": "missing",
+    "category": "people_health"
+  },
+  {
+    "id": "he-141",
+    "he": "אוזן",
+    "ru": "ухо",
+    "status": "missing",
+    "category": "people_health"
+  },
+  {
+    "id": "he-142",
+    "he": "אף",
+    "ru": "нос",
+    "status": "missing",
+    "category": "people_health"
+  },
+  {
+    "id": "he-144",
+    "he": "רגל",
+    "ru": "нога",
+    "status": "missing",
+    "category": "people_health"
+  },
+  {
+    "id": "he-145",
+    "he": "לב",
+    "ru": "сердце",
+    "status": "missing",
+    "category": "people_health"
+  },
+  {
+    "id": "he-146",
+    "he": "בטן",
+    "ru": "живот",
+    "status": "missing",
+    "category": "people_health"
+  },
+  {
+    "id": "he-147",
+    "he": "גב",
+    "ru": "спина",
+    "status": "missing",
+    "category": "people_health"
+  },
+  {
+    "id": "he-148",
+    "he": "שן",
+    "ru": "зуб",
+    "status": "missing",
+    "category": "people_health"
+  },
+  {
+    "id": "he-151",
+    "he": "בריאות",
+    "ru": "здоровье",
+    "status": "missing",
+    "category": "people_health"
+  },
+  {
+    "id": "he-152",
+    "he": "תרופה",
+    "ru": "лекарство",
+    "status": "missing",
+    "category": "people_health"
+  },
+  {
+    "id": "he-153",
+    "he": "דירה",
+    "ru": "квартира",
+    "status": "missing",
+    "category": "home_objects"
+  },
+  {
+    "id": "he-156",
+    "he": "חלון",
+    "ru": "окно",
+    "status": "missing",
+    "category": "home_objects"
+  },
+  {
+    "id": "he-157",
+    "he": "שולחן",
+    "ru": "стол",
+    "status": "missing",
+    "category": "home_objects"
+  },
+  {
+    "id": "he-158",
+    "he": "כיסא",
+    "ru": "стул",
+    "status": "missing",
+    "category": "home_objects"
+  },
+  {
+    "id": "he-159",
+    "he": "מיטה",
+    "ru": "кровать",
+    "status": "missing",
+    "category": "home_objects"
+  },
+  {
+    "id": "he-160",
+    "he": "מטבח",
+    "ru": "кухня",
+    "status": "missing",
+    "category": "home_objects"
+  },
+  {
+    "id": "he-161",
+    "he": "שירותים",
+    "ru": "туалет",
+    "status": "missing",
+    "category": "home_objects"
+  },
+  {
+    "id": "he-162",
+    "he": "מקלחת",
+    "ru": "душ",
+    "status": "missing",
+    "category": "home_objects"
+  },
+  {
+    "id": "he-163",
+    "he": "מפתח",
+    "ru": "ключ",
+    "status": "missing",
+    "category": "home_objects"
+  },
+  {
+    "id": "he-164",
+    "he": "אור",
+    "ru": "свет",
+    "status": "missing",
+    "category": "home_objects"
+  },
+  {
+    "id": "he-167",
+    "he": "מחשב",
+    "ru": "компьютер",
+    "status": "missing",
+    "category": "home_objects"
+  },
+  {
+    "id": "he-169",
+    "he": "תיק",
+    "ru": "сумка; портфель",
+    "status": "missing",
+    "category": "home_objects"
+  },
+  {
+    "id": "he-172",
+    "he": "חולצה",
+    "ru": "рубашка; футболка",
+    "status": "missing",
+    "category": "home_objects"
+  },
+  {
+    "id": "he-173",
+    "he": "מכנסיים",
+    "ru": "брюки",
+    "status": "missing",
+    "category": "home_objects"
+  },
+  {
+    "id": "he-174",
+    "he": "נעליים",
+    "ru": "обувь; туфли",
+    "status": "missing",
+    "category": "home_objects"
+  },
+  {
+    "id": "he-175",
+    "he": "כביסה",
+    "ru": "стирка; бельё",
+    "status": "missing",
+    "category": "home_objects"
+  },
+  {
+    "id": "he-176",
+    "he": "סבון",
+    "ru": "мыло",
+    "status": "missing",
+    "category": "home_objects"
+  },
+  {
+    "id": "he-177",
+    "he": "מגבת",
+    "ru": "полотенце",
+    "status": "missing",
+    "category": "home_objects"
+  },
+  {
+    "id": "he-178",
+    "he": "נייר",
+    "ru": "бумага",
+    "status": "missing",
+    "category": "home_objects"
+  },
+  {
+    "id": "he-179",
+    "he": "עט",
+    "ru": "ручка",
+    "status": "missing",
+    "category": "home_objects"
+  },
+  {
+    "id": "he-180",
+    "he": "שעון",
+    "ru": "часы",
+    "status": "missing",
+    "category": "home_objects"
+  },
+  {
+    "id": "he-181",
+    "he": "משקפיים",
+    "ru": "очки",
+    "status": "missing",
+    "category": "home_objects"
+  },
+  {
+    "id": "he-187",
+    "he": "סוכר",
+    "ru": "сахар",
+    "status": "missing",
+    "category": "food_drink"
+  },
+  {
+    "id": "he-188",
+    "he": "מלח",
+    "ru": "соль",
+    "status": "missing",
+    "category": "food_drink"
+  },
+  {
+    "id": "he-189",
+    "he": "ביצה",
+    "ru": "яйцо",
+    "status": "missing",
+    "category": "food_drink"
+  },
+  {
+    "id": "he-190",
+    "he": "בשר",
+    "ru": "мясо",
+    "status": "missing",
+    "category": "food_drink"
+  },
+  {
+    "id": "he-191",
+    "he": "עוף",
+    "ru": "птица; курица",
+    "status": "missing",
+    "category": "food_drink"
+  },
+  {
+    "id": "he-192",
+    "he": "דג",
+    "ru": "рыба",
+    "status": "missing",
+    "category": "food_drink"
+  },
+  {
+    "id": "he-193",
+    "he": "אורז",
+    "ru": "рис",
+    "status": "missing",
+    "category": "food_drink"
+  },
+  {
+    "id": "he-194",
+    "he": "ירק",
+    "ru": "овощ",
+    "status": "missing",
+    "category": "food_drink"
+  },
+  {
+    "id": "he-195",
+    "he": "פרי",
+    "ru": "фрукт; плод",
+    "status": "missing",
+    "category": "food_drink"
+  },
+  {
+    "id": "he-196",
+    "he": "תפוח",
+    "ru": "яблоко",
+    "status": "missing",
+    "category": "food_drink"
+  },
+  {
+    "id": "he-197",
+    "he": "בננה",
+    "ru": "банан",
+    "status": "missing",
+    "category": "food_drink"
+  },
+  {
+    "id": "he-198",
+    "he": "עגבנייה",
+    "ru": "помидор",
+    "status": "missing",
+    "category": "food_drink"
+  },
+  {
+    "id": "he-199",
+    "he": "מלפפון",
+    "ru": "огурец",
+    "status": "missing",
+    "category": "food_drink"
+  },
+  {
+    "id": "he-200",
+    "he": "גבינה",
+    "ru": "сыр",
+    "status": "missing",
+    "category": "food_drink"
+  },
+  {
+    "id": "he-201",
+    "he": "שמן",
+    "ru": "масло",
+    "status": "missing",
+    "category": "food_drink"
+  },
+  {
+    "id": "he-202",
+    "he": "מרק",
+    "ru": "суп",
+    "status": "missing",
+    "category": "food_drink"
+  },
+  {
+    "id": "he-203",
+    "he": "סלט",
+    "ru": "салат",
+    "status": "missing",
+    "category": "food_drink"
+  },
+  {
+    "id": "he-204",
+    "he": "כוס",
+    "ru": "стакан; чашка",
+    "status": "missing",
+    "category": "food_drink"
+  },
+  {
+    "id": "he-205",
+    "he": "צלחת",
+    "ru": "тарелка",
+    "status": "missing",
+    "category": "food_drink"
+  },
+  {
+    "id": "he-206",
+    "he": "כפית",
+    "ru": "чайная ложка",
+    "status": "missing",
+    "category": "food_drink"
+  },
+  {
+    "id": "he-207",
+    "he": "סכין",
+    "ru": "нож",
+    "status": "missing",
+    "category": "food_drink"
+  },
+  {
+    "id": "he-208",
+    "he": "מזלג",
+    "ru": "вилка",
+    "status": "missing",
+    "category": "food_drink"
+  },
+  {
+    "id": "he-209",
+    "he": "בקבוק",
+    "ru": "бутылка",
+    "status": "missing",
+    "category": "food_drink"
+  },
+  {
+    "id": "he-213",
+    "he": "מדינה",
+    "ru": "страна; государство",
+    "status": "missing",
+    "category": "city_work_services"
+  },
+  {
+    "id": "he-214",
+    "he": "דבר",
+    "ru": "вещь; дело",
+    "status": "missing",
+    "category": "city_work_services"
+  },
+  {
+    "id": "he-217",
+    "he": "שוק",
+    "ru": "рынок",
+    "status": "missing",
+    "category": "city_work_services"
+  },
+  {
+    "id": "he-218",
+    "he": "סופרמרקט",
+    "ru": "супермаркет",
+    "status": "missing",
+    "category": "city_work_services"
+  },
+  {
+    "id": "he-220",
+    "he": "מפעל",
+    "ru": "завод; предприятие",
+    "status": "missing",
+    "category": "city_work_services"
+  },
+  {
+    "id": "he-221",
+    "he": "משרד",
+    "ru": "офис; ведомство",
+    "status": "missing",
+    "category": "city_work_services"
+  },
+  {
+    "id": "he-222",
+    "he": "תחנה",
+    "ru": "станция; остановка",
+    "status": "missing",
+    "category": "city_work_services"
+  },
+  {
+    "id": "he-223",
+    "he": "אוטובוס",
+    "ru": "автобус",
+    "status": "missing",
+    "category": "city_work_services"
+  },
+  {
+    "id": "he-224",
+    "he": "רכבת",
+    "ru": "поезд",
+    "status": "missing",
+    "category": "city_work_services"
+  },
+  {
+    "id": "he-227",
+    "he": "כביש",
+    "ru": "шоссе; проезжая дорога",
+    "status": "missing",
+    "category": "city_work_services"
+  },
+  {
+    "id": "he-228",
+    "he": "בעיה",
+    "ru": "проблема",
+    "status": "missing",
+    "category": "city_work_services"
+  },
+  {
+    "id": "he-229",
+    "he": "כרטיס",
+    "ru": "билет; карточка",
+    "status": "missing",
+    "category": "city_work_services"
+  },
+  {
+    "id": "he-230",
+    "he": "מחיר",
+    "ru": "цена",
+    "status": "missing",
+    "category": "city_work_services"
+  },
+  {
+    "id": "he-231",
+    "he": "חשבון",
+    "ru": "счёт",
+    "status": "missing",
+    "category": "city_work_services"
+  },
+  {
+    "id": "he-232",
+    "he": "בנק",
+    "ru": "банк",
+    "status": "missing",
+    "category": "city_work_services"
+  },
+  {
+    "id": "he-233",
+    "he": "דואר",
+    "ru": "почта",
+    "status": "missing",
+    "category": "city_work_services"
+  },
+  {
+    "id": "he-235",
+    "he": "מסעדה",
+    "ru": "ресторан",
+    "status": "missing",
+    "category": "city_work_services"
+  },
+  {
+    "id": "he-236",
+    "he": "שפה",
+    "ru": "язык",
+    "status": "missing",
+    "category": "city_work_services"
+  },
+  {
+    "id": "he-238",
+    "he": "עברית",
+    "ru": "иврит",
+    "status": "text_only",
+    "category": "city_work_services"
+  },
+  {
+    "id": "he-239",
+    "he": "כתובת",
+    "ru": "адрес",
+    "status": "missing",
+    "category": "city_work_services"
+  },
+  {
+    "id": "he-240",
+    "he": "שאלה",
+    "ru": "вопрос",
+    "status": "missing",
+    "category": "city_work_services"
+  },
+  {
+    "id": "he-241",
+    "he": "אפס",
+    "ru": "ноль",
+    "status": "text_only",
+    "category": "time_numbers"
+  },
+  {
+    "id": "he-253",
+    "he": "לילה",
+    "ru": "ночь",
+    "status": "missing",
+    "category": "time_numbers"
+  },
+  {
+    "id": "he-260",
+    "he": "חודש",
+    "ru": "месяц",
+    "status": "missing",
+    "category": "time_numbers"
+  },
+  {
+    "id": "he-266",
+    "he": "רגע",
+    "ru": "момент; мгновение",
+    "status": "missing",
+    "category": "time_numbers"
+  },
+  {
+    "id": "he-267",
+    "he": "פעם",
+    "ru": "раз; однажды",
+    "status": "missing",
+    "category": "time_numbers"
+  },
+  {
+    "id": "he-268",
+    "he": "מוקדם",
+    "ru": "рано; ранний",
+    "status": "missing",
+    "category": "time_numbers"
+  },
+  {
+    "id": "he-269",
+    "he": "מאוחר",
+    "ru": "поздно; поздний",
+    "status": "missing",
+    "category": "time_numbers"
+  },
+  {
+    "id": "he-283",
+    "he": "יפה",
+    "ru": "красивый",
+    "status": "missing",
+    "category": "qualities_states"
+  },
+  {
+    "id": "he-284",
+    "he": "יקר",
+    "ru": "дорогой",
+    "status": "missing",
+    "category": "qualities_states"
+  },
+  {
+    "id": "he-285",
+    "he": "זול",
+    "ru": "дешёвый",
+    "status": "missing",
+    "category": "qualities_states"
+  },
+  {
+    "id": "he-289",
+    "he": "ריק",
+    "ru": "пустой",
+    "status": "missing",
+    "category": "qualities_states"
+  },
+  {
+    "id": "he-291",
+    "he": "מלוכלך",
+    "ru": "грязный",
+    "status": "text_only",
+    "category": "qualities_states"
+  },
+  {
+    "id": "he-297",
+    "he": "צריך",
+    "ru": "нужно; нуждается",
+    "status": "missing",
+    "category": "qualities_states"
+  },
+  {
+    "id": "he-298",
+    "he": "יכול",
+    "ru": "может; способен",
+    "status": "missing",
+    "category": "qualities_states"
+  },
+  {
+    "id": "he-299",
+    "he": "חשוב",
+    "ru": "важный",
+    "status": "missing",
+    "category": "qualities_states"
+  },
+  {
+    "id": "he-300",
+    "he": "נכון",
+    "ru": "правильный; верно",
+    "status": "missing",
+    "category": "qualities_states"
+  },
+  {
+    "id": "he-323",
+    "he": "דוד",
+    "ru": "дядя",
+    "status": "missing",
+    "category": "people_health"
+  },
+  {
+    "id": "he-324",
+    "he": "דודה",
+    "ru": "тётя",
+    "status": "missing",
+    "category": "people_health"
+  },
+  {
+    "id": "he-331",
+    "he": "מעלית",
+    "ru": "лифт",
+    "status": "missing",
+    "category": "city_work_services"
+  },
+  {
+    "id": "he-340",
+    "he": "רמזור",
+    "ru": "светофор",
+    "status": "missing",
+    "category": "city_work_services"
+  },
+  {
+    "id": "he-341",
+    "he": "שנייה",
+    "ru": "секунда",
+    "status": "missing",
+    "category": "time_numbers"
+  },
+  {
+    "id": "he-344",
+    "he": "מאה",
+    "ru": "сто",
+    "status": "missing",
+    "category": "time_numbers"
+  },
+  {
+    "id": "he-345",
+    "he": "אלף",
+    "ru": "тысяча",
+    "status": "missing",
+    "category": "time_numbers"
+  },
+  {
+    "id": "he-369",
+    "he": "הנחה",
+    "ru": "скидка",
+    "status": "missing",
+    "category": "city_work_services"
+  },
+  {
+    "id": "he-370",
+    "he": "משכורת",
+    "ru": "зарплата",
+    "status": "missing",
+    "category": "city_work_services"
+  },
+  {
+    "id": "he-374",
+    "he": "משמרת",
+    "ru": "смена на работе",
+    "status": "missing",
+    "category": "city_work_services"
+  },
+  {
+    "id": "he-384",
+    "he": "מבוגר",
+    "ru": "взрослый",
+    "status": "missing",
+    "category": "people_health"
+  },
+  {
+    "id": "he-391",
+    "he": "בערך",
+    "ru": "примерно",
+    "status": "missing",
+    "category": "relations"
+  },
+  {
+    "id": "he-392",
+    "he": "כמעט",
+    "ru": "почти",
+    "status": "missing",
+    "category": "relations"
+  },
+  {
+    "id": "he-393",
+    "he": "בדיוק",
+    "ru": "точно",
+    "status": "missing",
+    "category": "relations"
+  },
+  {
+    "id": "he-395",
+    "he": "לרוב",
+    "ru": "обычно; по большей части",
+    "status": "missing",
+    "category": "relations"
+  },
+  {
+    "id": "he-402",
+    "he": "להחליט",
+    "ru": "решать; принимать решение",
+    "status": "missing",
+    "category": "verbs_basic"
+  },
+  {
+    "id": "he-403",
+    "he": "להמשיך",
+    "ru": "продолжать",
+    "status": "missing",
+    "category": "verbs_basic"
+  },
+  {
+    "id": "he-405",
+    "he": "להצליח",
+    "ru": "добиваться успеха",
+    "status": "missing",
+    "category": "verbs_basic"
+  },
+  {
+    "id": "he-408",
+    "he": "להסכים",
+    "ru": "соглашаться",
+    "status": "missing",
+    "category": "verbs_basic"
+  },
+  {
+    "id": "he-425",
+    "he": "אישור",
+    "ru": "подтверждение; разрешение",
+    "status": "missing",
+    "category": "city_work_services"
+  },
+  {
+    "id": "he-427",
+    "he": "ביטוח",
+    "ru": "страхование",
+    "status": "missing",
+    "category": "city_work_services"
+  },
+  {
+    "id": "he-429",
+    "he": "חוב",
+    "ru": "долг",
+    "status": "missing",
+    "category": "city_work_services"
+  },
+  {
+    "id": "he-430",
+    "he": "תשלום",
+    "ru": "платёж",
+    "status": "missing",
+    "category": "city_work_services"
+  },
+  {
+    "id": "he-434",
+    "he": "עסק",
+    "ru": "бизнес; предприятие",
+    "status": "missing",
+    "category": "city_work_services"
+  },
+  {
+    "id": "he-437",
+    "he": "הזמנה",
+    "ru": "заказ; приглашение",
+    "status": "missing",
+    "category": "city_work_services"
+  },
+  {
+    "id": "he-439",
+    "he": "שינוי",
+    "ru": "изменение",
+    "status": "missing",
+    "category": "city_work_services"
+  },
+  {
+    "id": "he-440",
+    "he": "פתרון",
+    "ru": "решение проблемы",
+    "status": "missing",
+    "category": "city_work_services"
+  },
+  {
+    "id": "he-441",
+    "he": "למרות",
+    "ru": "несмотря на",
+    "status": "missing",
+    "category": "relations"
+  },
+  {
+    "id": "he-442",
+    "he": "בגלל",
+    "ru": "из-за",
+    "status": "missing",
+    "category": "relations"
+  },
+  {
+    "id": "he-443",
+    "he": "בזכות",
+    "ru": "благодаря",
+    "status": "missing",
+    "category": "relations"
+  },
+  {
+    "id": "he-444",
+    "he": "בינתיים",
+    "ru": "тем временем",
+    "status": "missing",
+    "category": "relations"
+  },
+  {
+    "id": "he-445",
+    "he": "בעיקר",
+    "ru": "главным образом",
+    "status": "missing",
+    "category": "relations"
+  },
+  {
+    "id": "he-447",
+    "he": "אפשרי",
+    "ru": "возможный",
+    "status": "missing",
+    "category": "qualities_states"
+  },
+  {
+    "id": "he-448",
+    "he": "מיותר",
+    "ru": "лишний; ненужный",
+    "status": "missing",
+    "category": "qualities_states"
+  },
+  {
+    "id": "he-449",
+    "he": "דחוף",
+    "ru": "срочный",
+    "status": "missing",
+    "category": "qualities_states"
+  },
+  {
+    "id": "he-450",
+    "he": "רגיל",
+    "ru": "обычный; привычный",
+    "status": "missing",
+    "category": "qualities_states"
+  },
+  {
+    "id": "he-451",
+    "he": "להשפיע",
+    "ru": "влиять",
+    "status": "missing",
+    "category": "verbs_basic"
+  },
+  {
+    "id": "he-453",
+    "he": "להתמודד",
+    "ru": "справляться; противостоять",
+    "status": "missing",
+    "category": "verbs_basic"
+  },
+  {
+    "id": "he-454",
+    "he": "להתפתח",
+    "ru": "развиваться",
+    "status": "missing",
+    "category": "verbs_basic"
+  },
+  {
+    "id": "he-455",
+    "he": "להשתפר",
+    "ru": "улучшаться",
+    "status": "missing",
+    "category": "verbs_basic"
+  },
+  {
+    "id": "he-456",
+    "he": "להתכוון",
+    "ru": "намереваться; иметь в виду",
+    "status": "missing",
+    "category": "verbs_basic"
+  },
+  {
+    "id": "he-457",
+    "he": "להתחשב",
+    "ru": "учитывать; считаться с",
+    "status": "missing",
+    "category": "verbs_basic"
+  },
+  {
+    "id": "he-458",
+    "he": "להעריך",
+    "ru": "оценивать; ценить",
+    "status": "missing",
+    "category": "verbs_basic"
+  },
+  {
+    "id": "he-459",
+    "he": "להוכיח",
+    "ru": "доказывать",
+    "status": "missing",
+    "category": "verbs_basic"
+  },
+  {
+    "id": "he-460",
+    "he": "להניח",
+    "ru": "предполагать; класть",
+    "status": "missing",
+    "category": "verbs_basic"
+  },
+  {
+    "id": "he-461",
+    "he": "להסיק",
+    "ru": "делать вывод",
+    "status": "missing",
+    "category": "verbs_basic"
+  },
+  {
+    "id": "he-463",
+    "he": "להתנגד",
+    "ru": "возражать; противостоять",
+    "status": "missing",
+    "category": "verbs_basic"
+  },
+  {
+    "id": "he-464",
+    "he": "לשכנע",
+    "ru": "убеждать",
+    "status": "missing",
+    "category": "verbs_basic"
+  },
+  {
+    "id": "he-465",
+    "he": "להתחייב",
+    "ru": "обязаться",
+    "status": "missing",
+    "category": "verbs_basic"
+  },
+  {
+    "id": "he-466",
+    "he": "אחריות",
+    "ru": "ответственность",
+    "status": "missing",
+    "category": "city_work_services"
+  },
+  {
+    "id": "he-467",
+    "he": "זכות",
+    "ru": "право; заслуга",
+    "status": "missing",
+    "category": "city_work_services"
+  },
+  {
+    "id": "he-468",
+    "he": "חובה",
+    "ru": "обязанность",
+    "status": "missing",
+    "category": "city_work_services"
+  },
+  {
+    "id": "he-469",
+    "he": "התחייבות",
+    "ru": "обязательство",
+    "status": "missing",
+    "category": "city_work_services"
+  },
+  {
+    "id": "he-470",
+    "he": "תנאי",
+    "ru": "условие",
+    "status": "missing",
+    "category": "city_work_services"
+  },
+  {
+    "id": "he-471",
+    "he": "דרישה",
+    "ru": "требование",
+    "status": "missing",
+    "category": "city_work_services"
+  },
+  {
+    "id": "he-472",
+    "he": "החלטה",
+    "ru": "решение",
+    "status": "missing",
+    "category": "city_work_services"
+  },
+  {
+    "id": "he-473",
+    "he": "הסכם",
+    "ru": "соглашение",
+    "status": "missing",
+    "category": "city_work_services"
+  },
+  {
+    "id": "he-474",
+    "he": "הצעה",
+    "ru": "предложение",
+    "status": "missing",
+    "category": "city_work_services"
+  },
+  {
+    "id": "he-476",
+    "he": "תוצאה",
+    "ru": "результат",
+    "status": "missing",
+    "category": "city_work_services"
+  },
+  {
+    "id": "he-477",
+    "he": "סיבה",
+    "ru": "причина",
+    "status": "missing",
+    "category": "city_work_services"
+  },
+  {
+    "id": "he-478",
+    "he": "השפעה",
+    "ru": "влияние",
+    "status": "missing",
+    "category": "city_work_services"
+  },
+  {
+    "id": "he-479",
+    "he": "תהליך",
+    "ru": "процесс",
+    "status": "missing",
+    "category": "city_work_services"
+  },
+  {
+    "id": "he-480",
+    "he": "ניסיון",
+    "ru": "опыт; попытка",
+    "status": "missing",
+    "category": "city_work_services"
+  },
+  {
+    "id": "he-481",
+    "he": "התפתחות",
+    "ru": "развитие",
+    "status": "missing",
+    "category": "city_work_services"
+  },
+  {
+    "id": "he-482",
+    "he": "הזדמנות",
+    "ru": "возможность; удобный случай",
+    "status": "missing",
+    "category": "city_work_services"
+  },
+  {
+    "id": "he-483",
+    "he": "יתרון",
+    "ru": "преимущество",
+    "status": "missing",
+    "category": "city_work_services"
+  },
+  {
+    "id": "he-484",
+    "he": "חיסרון",
+    "ru": "недостаток",
+    "status": "missing",
+    "category": "city_work_services"
+  },
+  {
+    "id": "he-485",
+    "he": "משמעות",
+    "ru": "значение; смысл",
+    "status": "missing",
+    "category": "communication"
+  },
+  {
+    "id": "he-486",
+    "he": "מידע",
+    "ru": "информация",
+    "status": "missing",
+    "category": "communication"
+  },
+  {
+    "id": "he-487",
+    "he": "נתון",
+    "ru": "данное; показатель",
+    "status": "missing",
+    "category": "city_work_services"
+  },
+  {
+    "id": "he-488",
+    "he": "ראיה",
+    "ru": "доказательство; свидетельство",
+    "status": "missing",
+    "category": "city_work_services"
+  },
+  {
+    "id": "he-489",
+    "he": "מסקנה",
+    "ru": "вывод",
+    "status": "missing",
+    "category": "city_work_services"
+  },
+  {
+    "id": "he-490",
+    "he": "הבדל",
+    "ru": "различие",
+    "status": "missing",
+    "category": "city_work_services"
+  },
+  {
+    "id": "he-491",
+    "he": "לפיכך",
+    "ru": "следовательно",
+    "status": "missing",
+    "category": "relations"
+  },
+  {
+    "id": "he-492",
+    "he": "אולם",
+    "ru": "однако",
+    "status": "missing",
+    "category": "relations"
+  },
+  {
+    "id": "he-493",
+    "he": "בנוסף",
+    "ru": "дополнительно",
+    "status": "missing",
+    "category": "relations"
+  },
+  {
+    "id": "he-494",
+    "he": "מנגד",
+    "ru": "напротив; с другой стороны",
+    "status": "missing",
+    "category": "relations"
+  },
+  {
+    "id": "he-495",
+    "he": "עקב",
+    "ru": "вследствие; по причине",
+    "status": "missing",
+    "category": "relations"
+  },
+  {
+    "id": "he-496",
+    "he": "מורכב",
+    "ru": "сложный; составной",
+    "status": "missing",
+    "category": "qualities_states"
+  },
+  {
+    "id": "he-497",
+    "he": "משמעותי",
+    "ru": "значимый; существенный",
+    "status": "missing",
+    "category": "qualities_states"
+  },
+  {
+    "id": "he-498",
+    "he": "הכרחי",
+    "ru": "необходимый",
+    "status": "missing",
+    "category": "qualities_states"
+  },
+  {
+    "id": "he-499",
+    "he": "יעיל",
+    "ru": "эффективный",
+    "status": "missing",
+    "category": "qualities_states"
+  },
+  {
+    "id": "he-500",
+    "he": "מדויק",
+    "ru": "точный",
+    "status": "missing",
+    "category": "qualities_states"
+  },
+  {
+    "id": "he-502",
+    "he": "לאן",
+    "ru": "куда",
+    "status": "missing",
+    "category": "communication"
+  },
+  {
+    "id": "he-508",
+    "he": "כאן",
+    "ru": "здесь; тут",
+    "status": "missing",
+    "category": "relations"
+  },
+  {
+    "id": "he-509",
+    "he": "לומר",
+    "ru": "сказать; говорить",
+    "status": "missing",
+    "category": "verbs_basic"
+  },
+  {
+    "id": "he-510",
+    "he": "דווקא",
+    "ru": "именно; как раз",
+    "status": "missing",
+    "category": "relations"
+  },
+  {
+    "id": "he-511",
+    "he": "קול",
+    "ru": "голос; звук",
+    "status": "missing",
+    "category": "communication"
+  },
+  {
+    "id": "he-512",
+    "he": "כל",
+    "ru": "весь; каждый",
+    "status": "missing",
+    "category": "relations"
+  },
+  {
+    "id": "he-513",
+    "he": "סיפור",
+    "ru": "рассказ; история",
+    "status": "missing",
+    "category": "communication"
+  },
+  {
+    "id": "he-514",
+    "he": "מעט",
+    "ru": "немного; мало",
+    "status": "missing",
+    "category": "relations"
+  },
+  {
+    "id": "he-516",
+    "he": "יותר",
+    "ru": "больше; более",
+    "status": "missing",
+    "category": "relations"
+  },
+  {
+    "id": "he-522",
+    "he": "למות",
+    "ru": "умирать; умереть",
+    "status": "missing",
+    "category": "verbs_basic"
+  },
+  {
+    "id": "he-526",
+    "he": "אכיל",
+    "ru": "съедобный",
+    "status": "missing",
+    "category": "qualities_states"
+  },
+  {
+    "id": "he-527",
+    "he": "מעשה",
+    "ru": "поступок; дело",
+    "status": "missing",
+    "category": "city_work_services"
+  },
+  {
+    "id": "he-528",
+    "he": "עשייה",
+    "ru": "деятельность; созидание",
+    "status": "missing",
+    "category": "city_work_services"
+  },
+  {
+    "id": "he-530",
+    "he": "מבוא",
+    "ru": "введение; предисловие",
+    "status": "missing",
+    "category": "city_work_services"
+  },
+  {
+    "id": "he-531",
+    "he": "הבאה",
+    "ru": "принесение; приведение",
+    "status": "missing",
+    "category": "city_work_services"
+  },
+  {
+    "id": "he-532",
+    "he": "חזרה",
+    "ru": "возвращение; повторение",
+    "status": "missing",
+    "category": "city_work_services"
+  },
+  {
+    "id": "he-533",
+    "he": "החזרה",
+    "ru": "возврат чего-либо",
+    "status": "missing",
+    "category": "city_work_services"
+  },
+  {
+    "id": "he-541",
+    "he": "מענה",
+    "ru": "ответ; отклик",
+    "status": "missing",
+    "category": "communication"
+  },
+  {
+    "id": "he-542",
+    "he": "ידע",
+    "ru": "знания",
+    "status": "missing",
+    "category": "communication"
+  },
+  {
+    "id": "he-543",
+    "he": "הבנה",
+    "ru": "понимание",
+    "status": "missing",
+    "category": "communication"
+  },
+  {
+    "id": "he-544",
+    "he": "מובן",
+    "ru": "понятный; ясный",
+    "status": "missing",
+    "category": "qualities_states"
+  },
+  {
+    "id": "he-545",
+    "he": "מחשבה",
+    "ru": "мысль",
+    "status": "missing",
+    "category": "communication"
+  },
+  {
+    "id": "he-546",
+    "he": "רצון",
+    "ru": "желание; воля",
+    "status": "missing",
+    "category": "city_work_services"
+  },
+  {
+    "id": "he-547",
+    "he": "רצוי",
+    "ru": "желательный",
+    "status": "missing",
+    "category": "qualities_states"
+  },
+  {
+    "id": "he-548",
+    "he": "אהבה",
+    "ru": "любовь",
+    "status": "missing",
+    "category": "city_work_services"
+  },
+  {
+    "id": "he-549",
+    "he": "אהוב",
+    "ru": "любимый",
+    "status": "missing",
+    "category": "qualities_states"
+  },
+  {
+    "id": "he-553",
+    "he": "קימה",
+    "ru": "вставание; подъём с места",
+    "status": "missing",
+    "category": "city_work_services"
+  },
+  {
+    "id": "he-555",
+    "he": "מושב",
+    "ru": "сиденье; место для сидения",
+    "status": "text_only",
+    "category": "city_work_services"
+  },
+  {
+    "id": "he-556",
+    "he": "עמידה",
+    "ru": "стояние; стойка",
+    "status": "missing",
+    "category": "city_work_services"
+  },
+  {
+    "id": "he-560",
+    "he": "נתינה",
+    "ru": "давание; дарение",
+    "status": "missing",
+    "category": "city_work_services"
+  },
+  {
+    "id": "he-561",
+    "he": "משימה",
+    "ru": "задание; задача",
+    "status": "missing",
+    "category": "city_work_services"
+  },
+  {
+    "id": "he-562",
+    "he": "סגירה",
+    "ru": "закрытие",
+    "status": "missing",
+    "category": "city_work_services"
+  },
+  {
+    "id": "he-565",
+    "he": "קריאה",
+    "ru": "чтение; призыв",
+    "status": "missing",
+    "category": "communication"
+  },
+  {
+    "id": "he-569",
+    "he": "מכירה",
+    "ru": "продажа",
+    "status": "missing",
+    "category": "city_work_services"
+  },
+  {
+    "id": "he-572",
+    "he": "מציאה",
+    "ru": "находка; выгодная покупка",
+    "status": "missing",
+    "category": "city_work_services"
+  },
+  {
+    "id": "he-574",
+    "he": "התחלה",
+    "ru": "начало",
+    "status": "missing",
+    "category": "city_work_services"
+  },
+  {
+    "id": "he-575",
+    "he": "התחלתי",
+    "ru": "начальный; первоначальный",
+    "status": "missing",
+    "category": "qualities_states"
+  },
+  {
+    "id": "he-579",
+    "he": "שימוש",
+    "ru": "использование",
+    "status": "missing",
+    "category": "city_work_services"
+  },
+  {
+    "id": "he-580",
+    "he": "שימושי",
+    "ru": "практичный; полезный",
+    "status": "missing",
+    "category": "qualities_states"
+  },
+  {
+    "id": "he-583",
+    "he": "נהיגה",
+    "ru": "вождение",
+    "status": "missing",
+    "category": "city_work_services"
+  },
+  {
+    "id": "he-588",
+    "he": "מגורים",
+    "ru": "проживание; жильё",
+    "status": "missing",
+    "category": "city_work_services"
+  },
+  {
+    "id": "he-589",
+    "he": "חיים",
+    "ru": "жизнь",
+    "status": "missing",
+    "category": "city_work_services"
+  },
+  {
+    "id": "he-590",
+    "he": "חי",
+    "ru": "живой",
+    "status": "missing",
+    "category": "qualities_states"
+  },
+  {
+    "id": "he-591",
+    "he": "זיכרון",
+    "ru": "память; воспоминание",
+    "status": "missing",
+    "category": "city_work_services"
+  },
+  {
+    "id": "he-593",
+    "he": "שכחה",
+    "ru": "забвение; потеря памяти",
+    "status": "missing",
+    "category": "city_work_services"
+  },
+  {
+    "id": "he-595",
+    "he": "הרגשה",
+    "ru": "ощущение; самочувствие",
+    "status": "missing",
+    "category": "city_work_services"
+  },
+  {
+    "id": "he-596",
+    "he": "רגש",
+    "ru": "чувство; эмоция",
+    "status": "missing",
+    "category": "city_work_services"
+  },
+  {
+    "id": "he-597",
+    "he": "רגיש",
+    "ru": "чувствительный",
+    "status": "missing",
+    "category": "qualities_states"
+  },
+  {
+    "id": "he-599",
+    "he": "הכרה",
+    "ru": "признание; сознание",
+    "status": "missing",
+    "category": "city_work_services"
+  },
+  {
+    "id": "he-600",
+    "he": "בחירה",
+    "ru": "выбор",
+    "status": "missing",
+    "category": "city_work_services"
+  },
+  {
+    "id": "he-601",
+    "he": "משחק",
+    "ru": "игра",
+    "status": "missing",
+    "category": "city_work_services"
+  },
+  {
+    "id": "he-603",
+    "he": "קשר",
+    "ru": "связь; контакт",
+    "status": "missing",
+    "category": "communication"
+  },
+  {
+    "id": "he-604",
+    "he": "התקשרות",
+    "ru": "установление связи; заключение договора",
+    "status": "missing",
+    "category": "communication"
+  },
+  {
+    "id": "he-609",
+    "he": "הורדה",
+    "ru": "снятие; опускание; скачивание",
+    "status": "missing",
+    "category": "city_work_services"
+  },
+  {
+    "id": "he-613",
+    "he": "בישול",
+    "ru": "приготовление пищи",
+    "status": "missing",
+    "category": "food_drink"
+  },
+  {
+    "id": "he-619",
+    "he": "לבוש",
+    "ru": "одежда; наряд",
+    "status": "missing",
+    "category": "home_objects"
+  },
+  {
+    "id": "he-625",
+    "he": "תקין",
+    "ru": "исправный; нормальный",
+    "status": "missing",
+    "category": "qualities_states"
+  },
+  {
+    "id": "he-626",
+    "he": "הסבר",
+    "ru": "объяснение",
+    "status": "missing",
+    "category": "communication"
+  },
+  {
+    "id": "he-627",
+    "he": "המשך",
+    "ru": "продолжение",
+    "status": "missing",
+    "category": "city_work_services"
+  },
+  {
+    "id": "he-628",
+    "he": "המשכיות",
+    "ru": "непрерывность; преемственность",
+    "status": "missing",
+    "category": "city_work_services"
+  },
+  {
+    "id": "he-631",
+    "he": "מוצלח",
+    "ru": "удачный; успешный",
+    "status": "missing",
+    "category": "qualities_states"
+  },
+  {
+    "id": "he-633",
+    "he": "הסכמה",
+    "ru": "согласие",
+    "status": "missing",
+    "category": "city_work_services"
+  },
+  {
+    "id": "he-634",
+    "he": "סירוב",
+    "ru": "отказ",
+    "status": "missing",
+    "category": "city_work_services"
+  },
+  {
+    "id": "he-635",
+    "he": "בקשה",
+    "ru": "просьба; заявление",
+    "status": "missing",
+    "category": "communication"
+  },
+  {
+    "id": "he-636",
+    "he": "מוזמן",
+    "ru": "приглашённый",
+    "status": "missing",
+    "category": "qualities_states"
+  },
+  {
+    "id": "he-637",
+    "he": "ביטול",
+    "ru": "отмена",
+    "status": "missing",
+    "category": "city_work_services"
+  },
+  {
+    "id": "he-638",
+    "he": "מבוטל",
+    "ru": "отменённый",
+    "status": "missing",
+    "category": "qualities_states"
+  },
+  {
+    "id": "he-639",
+    "he": "החלפה",
+    "ru": "замена; обмен",
+    "status": "missing",
+    "category": "city_work_services"
+  },
+  {
+    "id": "he-640",
+    "he": "תחליף",
+    "ru": "заменитель",
+    "status": "missing",
+    "category": "city_work_services"
+  },
+  {
+    "id": "he-642",
+    "he": "חתום",
+    "ru": "подписанный",
+    "status": "missing",
+    "category": "qualities_states"
+  },
+  {
+    "id": "he-644",
+    "he": "הכנה",
+    "ru": "подготовка",
+    "status": "missing",
+    "category": "city_work_services"
+  },
+  {
+    "id": "he-645",
+    "he": "מוכן",
+    "ru": "готовый",
+    "status": "missing",
+    "category": "qualities_states"
+  },
+  {
+    "id": "he-648",
+    "he": "השוואה",
+    "ru": "сравнение",
+    "status": "missing",
+    "category": "city_work_services"
+  },
+  {
+    "id": "he-649",
+    "he": "שווה",
+    "ru": "равный; равноценный",
+    "status": "missing",
+    "category": "qualities_states"
+  },
+  {
+    "id": "he-650",
+    "he": "התמודדות",
+    "ru": "преодоление трудностей; противостояние",
+    "status": "missing",
+    "category": "city_work_services"
+  },
+  {
+    "id": "he-652",
+    "he": "שיפור",
+    "ru": "улучшение",
+    "status": "missing",
+    "category": "city_work_services"
+  },
+  {
+    "id": "he-653",
+    "he": "משופר",
+    "ru": "улучшенный",
+    "status": "missing",
+    "category": "qualities_states"
+  },
+  {
+    "id": "he-654",
+    "he": "כוונה",
+    "ru": "намерение",
+    "status": "missing",
+    "category": "city_work_services"
+  },
+  {
+    "id": "he-655",
+    "he": "התחשבות",
+    "ru": "учёт чужих интересов; внимательность",
+    "status": "missing",
+    "category": "city_work_services"
+  },
+  {
+    "id": "he-656",
+    "he": "מתחשב",
+    "ru": "внимательный к другим",
+    "status": "missing",
+    "category": "qualities_states"
+  },
+  {
+    "id": "he-657",
+    "he": "הערכה",
+    "ru": "оценка; уважение",
+    "status": "missing",
+    "category": "city_work_services"
+  },
+  {
+    "id": "he-658",
+    "he": "ערך",
+    "ru": "ценность; значение",
+    "status": "missing",
+    "category": "city_work_services"
+  },
+  {
+    "id": "he-659",
+    "he": "הוכחה",
+    "ru": "доказательство",
+    "status": "missing",
+    "category": "city_work_services"
+  },
+  {
+    "id": "he-660",
+    "he": "מוכח",
+    "ru": "доказанный",
+    "status": "missing",
+    "category": "qualities_states"
+  },
+  {
+    "id": "he-661",
+    "he": "מונח",
+    "ru": "положенный; помещённый",
+    "status": "missing",
+    "category": "qualities_states"
+  },
+  {
+    "id": "he-662",
+    "he": "הבחנה",
+    "ru": "различение; распознавание",
+    "status": "missing",
+    "category": "city_work_services"
+  },
+  {
+    "id": "he-663",
+    "he": "אבחנה",
+    "ru": "диагноз; различение",
+    "status": "missing",
+    "category": "city_work_services"
+  },
+  {
+    "id": "he-664",
+    "he": "התנגדות",
+    "ru": "сопротивление; возражение",
+    "status": "missing",
+    "category": "city_work_services"
+  },
+  {
+    "id": "he-665",
+    "he": "מתנגד",
+    "ru": "противник",
+    "status": "missing",
+    "category": "people_health"
+  },
+  {
+    "id": "he-666",
+    "he": "שכנוע",
+    "ru": "убеждение; уговоры",
+    "status": "missing",
+    "category": "city_work_services"
+  },
+  {
+    "id": "he-667",
+    "he": "משכנע",
+    "ru": "убедительный",
+    "status": "missing",
+    "category": "qualities_states"
+  },
+  {
+    "id": "he-668",
+    "he": "אובדן",
+    "ru": "потеря; утрата",
+    "status": "missing",
+    "category": "city_work_services"
+  },
+  {
+    "id": "he-670",
+    "he": "מוביל",
+    "ru": "ведущий; перевозчик",
+    "status": "missing",
+    "category": "people_health"
+  },
+  {
+    "id": "he-671",
+    "he": "אמירה",
+    "ru": "высказывание",
+    "status": "missing",
+    "category": "communication"
+  },
+  {
+    "id": "he-672",
+    "he": "מאמר",
+    "ru": "статья",
+    "status": "missing",
+    "category": "communication"
+  },
+  {
+    "id": "he-673",
+    "he": "מוות",
+    "ru": "смерть",
+    "status": "missing",
+    "category": "city_work_services"
+  },
+  {
+    "id": "he-674",
+    "he": "מת",
+    "ru": "мёртвый",
+    "status": "missing",
+    "category": "qualities_states"
+  },
+  {
+    "id": "he-677",
+    "he": "את",
+    "ru": "(показатель определённого прямого дополнения)",
+    "status": "missing",
+    "category": "communication"
+  },
+  {
+    "id": "he-678",
+    "he": "שם",
+    "ru": "имя; название",
+    "status": "missing",
+    "category": "city_work_services"
+  },
+  {
+    "id": "he-679",
+    "he": "משהו",
+    "ru": "что-то; кое-что",
+    "status": "missing",
+    "category": "communication"
+  },
+  {
+    "id": "he-680",
+    "he": "הנחה",
+    "ru": "предположение; укладывание",
+    "status": "missing",
+    "category": "city_work_services"
+  }
+]

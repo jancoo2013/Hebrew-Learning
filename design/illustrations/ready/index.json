@@ -1,0 +1,1964 @@
+[
+  {
+    "id": "he-001",
+    "he": "בית",
+    "ru": "дом",
+    "file": "design/illustrations/ready/art_he_001.webp"
+  },
+  {
+    "id": "he-002",
+    "he": "מים",
+    "ru": "вода",
+    "file": "design/illustrations/ready/art_he_002.webp"
+  },
+  {
+    "id": "he-003",
+    "he": "לאכול",
+    "ru": "есть; кушать",
+    "file": "design/illustrations/ready/art_he_003.webp"
+  },
+  {
+    "id": "he-004",
+    "he": "אני",
+    "ru": "я",
+    "file": "design/illustrations/ready/art_he_004.webp"
+  },
+  {
+    "id": "he-009",
+    "he": "אנחנו",
+    "ru": "мы",
+    "file": "design/illustrations/ready/art_he_009.webp"
+  },
+  {
+    "id": "he-012",
+    "he": "הם",
+    "ru": "они (м. или смешанная группа)",
+    "file": "design/illustrations/ready/art_he_012.webp"
+  },
+  {
+    "id": "he-014",
+    "he": "זה",
+    "ru": "это; этот",
+    "file": "design/illustrations/ready/art_he_014.webp"
+  },
+  {
+    "id": "he-015",
+    "he": "זאת",
+    "ru": "эта",
+    "file": "design/illustrations/ready/art_he_015.webp"
+  },
+  {
+    "id": "he-019",
+    "he": "איפה",
+    "ru": "где",
+    "file": "design/illustrations/ready/art_he_019.webp"
+  },
+  {
+    "id": "he-020",
+    "he": "מתי",
+    "ru": "когда",
+    "file": "design/illustrations/ready/art_he_020.webp"
+  },
+  {
+    "id": "he-023",
+    "he": "כמה",
+    "ru": "сколько",
+    "file": "design/illustrations/ready/art_he_023.webp"
+  },
+  {
+    "id": "he-025",
+    "he": "לא",
+    "ru": "нет; не",
+    "file": "design/illustrations/ready/art_he_025.webp"
+  },
+  {
+    "id": "he-027",
+    "he": "אין",
+    "ru": "нет; отсутствует",
+    "file": "design/illustrations/ready/art_he_027.webp"
+  },
+  {
+    "id": "he-029",
+    "he": "תודה",
+    "ru": "спасибо",
+    "file": "design/illustrations/ready/art_he_029.webp"
+  },
+  {
+    "id": "he-040",
+    "he": "בין",
+    "ru": "между",
+    "file": "design/illustrations/ready/between-he-040.webp"
+  },
+  {
+    "id": "he-046",
+    "he": "בתוך",
+    "ru": "внутри",
+    "file": "design/illustrations/ready/inside-he-046.webp"
+  },
+  {
+    "id": "he-047",
+    "he": "מעל",
+    "ru": "над",
+    "file": "design/illustrations/ready/above-he-047.webp"
+  },
+  {
+    "id": "he-048",
+    "he": "מתחת",
+    "ru": "под",
+    "file": "design/illustrations/ready/under-he-048.webp"
+  },
+  {
+    "id": "he-049",
+    "he": "פה",
+    "ru": "здесь",
+    "file": "design/illustrations/ready/art_he_049.webp"
+  },
+  {
+    "id": "he-050",
+    "he": "שם",
+    "ru": "там",
+    "file": "design/illustrations/ready/art_he_050.webp"
+  },
+  {
+    "id": "he-066",
+    "he": "ללכת",
+    "ru": "идти",
+    "file": "design/illustrations/ready/art_he_066.webp"
+  },
+  {
+    "id": "he-067",
+    "he": "לבוא",
+    "ru": "приходить",
+    "file": "design/illustrations/ready/art_he_067.webp"
+  },
+  {
+    "id": "he-072",
+    "he": "לשמוע",
+    "ru": "слышать",
+    "file": "design/illustrations/ready/hear-he-072.webp"
+  },
+  {
+    "id": "he-073",
+    "he": "לדבר",
+    "ru": "говорить",
+    "file": "design/illustrations/ready/art_he_073.webp"
+  },
+  {
+    "id": "he-076",
+    "he": "לענות",
+    "ru": "отвечать",
+    "file": "design/illustrations/ready/answer-he-076.webp"
+  },
+  {
+    "id": "he-079",
+    "he": "לחשוב",
+    "ru": "думать",
+    "file": "design/illustrations/ready/think-he-079.webp"
+  },
+  {
+    "id": "he-080",
+    "he": "לרצות",
+    "ru": "хотеть",
+    "file": "design/illustrations/ready/art_he_080.webp"
+  },
+  {
+    "id": "he-081",
+    "he": "לאהוב",
+    "ru": "любить",
+    "file": "design/illustrations/ready/art_he_081.webp"
+  },
+  {
+    "id": "he-083",
+    "he": "לישון",
+    "ru": "спать",
+    "file": "design/illustrations/ready/art_he_083.webp"
+  },
+  {
+    "id": "he-087",
+    "he": "לקחת",
+    "ru": "брать",
+    "file": "design/illustrations/ready/art_he_087.webp"
+  },
+  {
+    "id": "he-088",
+    "he": "לתת",
+    "ru": "давать",
+    "file": "design/illustrations/ready/give-he-088.webp"
+  },
+  {
+    "id": "he-089",
+    "he": "להביא",
+    "ru": "приносить",
+    "file": "design/illustrations/ready/bring-he-089.webp"
+  },
+  {
+    "id": "he-090",
+    "he": "לשים",
+    "ru": "класть; ставить",
+    "file": "design/illustrations/ready/put-he-090.webp"
+  },
+  {
+    "id": "he-091",
+    "he": "לפתוח",
+    "ru": "открывать",
+    "file": "design/illustrations/ready/art_he_091.webp"
+  },
+  {
+    "id": "he-093",
+    "he": "לעבוד",
+    "ru": "работать",
+    "file": "design/illustrations/ready/art_he_093.webp"
+  },
+  {
+    "id": "he-094",
+    "he": "ללמוד",
+    "ru": "учиться; изучать",
+    "file": "design/illustrations/ready/art_he_094.webp"
+  },
+  {
+    "id": "he-097",
+    "he": "לקנות",
+    "ru": "покупать",
+    "file": "design/illustrations/ready/art_he_097.webp"
+  },
+  {
+    "id": "he-098",
+    "he": "למכור",
+    "ru": "продавать",
+    "file": "design/illustrations/ready/sell-he-098.webp"
+  },
+  {
+    "id": "he-100",
+    "he": "לקבל",
+    "ru": "получать",
+    "file": "design/illustrations/ready/receive-he-100.webp"
+  },
+  {
+    "id": "he-103",
+    "he": "למצוא",
+    "ru": "находить",
+    "file": "design/illustrations/ready/find-he-103.webp"
+  },
+  {
+    "id": "he-104",
+    "he": "להתחיל",
+    "ru": "начинать",
+    "file": "design/illustrations/ready/begin-he-104.webp"
+  },
+  {
+    "id": "he-105",
+    "he": "לסיים",
+    "ru": "заканчивать",
+    "file": "design/illustrations/ready/finish-he-105.webp"
+  },
+  {
+    "id": "he-106",
+    "he": "לעזור",
+    "ru": "помогать",
+    "file": "design/illustrations/ready/art_he_106.webp"
+  },
+  {
+    "id": "he-108",
+    "he": "לנסוע",
+    "ru": "ехать",
+    "file": "design/illustrations/ready/ride-he-108.webp"
+  },
+  {
+    "id": "he-110",
+    "he": "להגיע",
+    "ru": "прибывать; добираться",
+    "file": "design/illustrations/ready/arrive-he-110.webp"
+  },
+  {
+    "id": "he-116",
+    "he": "לשכוח",
+    "ru": "забывать",
+    "file": "design/illustrations/ready/forget-he-116.webp"
+  },
+  {
+    "id": "he-117",
+    "he": "להרגיש",
+    "ru": "чувствовать",
+    "file": "design/illustrations/ready/feel-he-117.webp"
+  },
+  {
+    "id": "he-118",
+    "he": "להכיר",
+    "ru": "знать; быть знакомым",
+    "file": "design/illustrations/ready/know-he-118.webp"
+  },
+  {
+    "id": "he-119",
+    "he": "להראות",
+    "ru": "показывать",
+    "file": "design/illustrations/ready/show-he-119.webp"
+  },
+  {
+    "id": "he-120",
+    "he": "לבחור",
+    "ru": "выбирать",
+    "file": "design/illustrations/ready/choose-he-120.webp"
+  },
+  {
+    "id": "he-124",
+    "he": "איש",
+    "ru": "мужчина; человек",
+    "file": "design/illustrations/ready/art_he_124.webp"
+  },
+  {
+    "id": "he-125",
+    "he": "אישה",
+    "ru": "женщина; жена",
+    "file": "design/illustrations/ready/art_he_125.webp"
+  },
+  {
+    "id": "he-126",
+    "he": "ילד",
+    "ru": "мальчик; ребёнок",
+    "file": "design/illustrations/ready/art_he_126.webp"
+  },
+  {
+    "id": "he-127",
+    "he": "ילדה",
+    "ru": "девочка",
+    "file": "design/illustrations/ready/art_he_127.webp"
+  },
+  {
+    "id": "he-128",
+    "he": "משפחה",
+    "ru": "семья",
+    "file": "design/illustrations/ready/art_he_128.webp"
+  },
+  {
+    "id": "he-129",
+    "he": "אמא",
+    "ru": "мама",
+    "file": "design/illustrations/ready/art_he_129.webp"
+  },
+  {
+    "id": "he-130",
+    "he": "אבא",
+    "ru": "папа",
+    "file": "design/illustrations/ready/art_he_130.webp"
+  },
+  {
+    "id": "he-132",
+    "he": "אחות",
+    "ru": "сестра; медсестра",
+    "file": "design/illustrations/ready/nurse-he-132.webp"
+  },
+  {
+    "id": "he-133",
+    "he": "בן",
+    "ru": "сын",
+    "file": "design/illustrations/ready/art_he_133.webp"
+  },
+  {
+    "id": "he-134",
+    "he": "בת",
+    "ru": "дочь",
+    "file": "design/illustrations/ready/art_he_134.webp"
+  },
+  {
+    "id": "he-135",
+    "he": "חבר",
+    "ru": "друг",
+    "file": "design/illustrations/ready/art_he_135.webp"
+  },
+  {
+    "id": "he-136",
+    "he": "חברה",
+    "ru": "подруга",
+    "file": "design/illustrations/ready/friend-female-he-136.webp"
+  },
+  {
+    "id": "he-143",
+    "he": "יד",
+    "ru": "рука",
+    "file": "design/illustrations/ready/art_he_143.webp"
+  },
+  {
+    "id": "he-149",
+    "he": "רופא",
+    "ru": "врач",
+    "file": "design/illustrations/ready/art_he_149.webp"
+  },
+  {
+    "id": "he-150",
+    "he": "כאב",
+    "ru": "боль",
+    "file": "design/illustrations/ready/approved-he-150.webp"
+  },
+  {
+    "id": "he-154",
+    "he": "חדר",
+    "ru": "комната",
+    "file": "design/illustrations/ready/art_he_154.webp"
+  },
+  {
+    "id": "he-155",
+    "he": "דלת",
+    "ru": "дверь",
+    "file": "design/illustrations/ready/art_he_155.webp"
+  },
+  {
+    "id": "he-165",
+    "he": "חשמל",
+    "ru": "электричество",
+    "file": "design/illustrations/ready/electricity-he-165.webp"
+  },
+  {
+    "id": "he-166",
+    "he": "טלפון",
+    "ru": "телефон",
+    "file": "design/illustrations/ready/art_he_166.webp"
+  },
+  {
+    "id": "he-168",
+    "he": "ספר",
+    "ru": "книга",
+    "file": "design/illustrations/ready/art_he_168.webp"
+  },
+  {
+    "id": "he-170",
+    "he": "כסף",
+    "ru": "деньги",
+    "file": "design/illustrations/ready/art_he_170.webp"
+  },
+  {
+    "id": "he-171",
+    "he": "בגדים",
+    "ru": "одежда",
+    "file": "design/illustrations/ready/clothes-he-171.webp"
+  },
+  {
+    "id": "he-182",
+    "he": "אוכל",
+    "ru": "еда",
+    "file": "design/illustrations/ready/art_he_182.webp"
+  },
+  {
+    "id": "he-183",
+    "he": "לחם",
+    "ru": "хлеб",
+    "file": "design/illustrations/ready/art_he_183.webp"
+  },
+  {
+    "id": "he-184",
+    "he": "חלב",
+    "ru": "молоко",
+    "file": "design/illustrations/ready/art_he_184.webp"
+  },
+  {
+    "id": "he-185",
+    "he": "קפה",
+    "ru": "кофе",
+    "file": "design/illustrations/ready/art_he_185.webp"
+  },
+  {
+    "id": "he-186",
+    "he": "תה",
+    "ru": "чай",
+    "file": "design/illustrations/ready/art_he_186.webp"
+  },
+  {
+    "id": "he-210",
+    "he": "ארוחה",
+    "ru": "приём пищи",
+    "file": "design/illustrations/ready/meal-he-210.webp"
+  },
+  {
+    "id": "he-211",
+    "he": "רחוב",
+    "ru": "улица",
+    "file": "design/illustrations/ready/art_he_211.webp"
+  },
+  {
+    "id": "he-212",
+    "he": "עיר",
+    "ru": "город",
+    "file": "design/illustrations/ready/art_he_212.webp"
+  },
+  {
+    "id": "he-215",
+    "he": "מקום",
+    "ru": "место",
+    "file": "design/illustrations/ready/approved-he-215.webp"
+  },
+  {
+    "id": "he-216",
+    "he": "חנות",
+    "ru": "магазин",
+    "file": "design/illustrations/ready/art_he_216.webp"
+  },
+  {
+    "id": "he-219",
+    "he": "עבודה",
+    "ru": "работа",
+    "file": "design/illustrations/ready/art_he_093.webp"
+  },
+  {
+    "id": "he-225",
+    "he": "מכונית",
+    "ru": "автомобиль",
+    "file": "design/illustrations/ready/art_he_225.webp"
+  },
+  {
+    "id": "he-226",
+    "he": "דרך",
+    "ru": "путь; дорога; способ",
+    "file": "design/illustrations/ready/road-he-226.webp"
+  },
+  {
+    "id": "he-234",
+    "he": "מרפאה",
+    "ru": "поликлиника",
+    "file": "design/illustrations/ready/clinic-he-234.webp"
+  },
+  {
+    "id": "he-237",
+    "he": "ים",
+    "ru": "море",
+    "file": "design/illustrations/ready/art_he_237.webp"
+  },
+  {
+    "id": "he-242",
+    "he": "אחד",
+    "ru": "один (м.)",
+    "file": "design/illustrations/ready/art_he_242.webp"
+  },
+  {
+    "id": "he-243",
+    "he": "שניים",
+    "ru": "два (м.)",
+    "file": "design/illustrations/ready/art_he_243.webp"
+  },
+  {
+    "id": "he-244",
+    "he": "שלושה",
+    "ru": "три (м.)",
+    "file": "design/illustrations/ready/art_he_244.webp"
+  },
+  {
+    "id": "he-245",
+    "he": "ארבעה",
+    "ru": "четыре (м.)",
+    "file": "design/illustrations/ready/art_he_245.webp"
+  },
+  {
+    "id": "he-246",
+    "he": "חמישה",
+    "ru": "пять (м.)",
+    "file": "design/illustrations/ready/art_he_246.webp"
+  },
+  {
+    "id": "he-247",
+    "he": "שישה",
+    "ru": "шесть (м.)",
+    "file": "design/illustrations/ready/art_he_247.webp"
+  },
+  {
+    "id": "he-248",
+    "he": "שבעה",
+    "ru": "семь (м.)",
+    "file": "design/illustrations/ready/art_he_248.webp"
+  },
+  {
+    "id": "he-249",
+    "he": "שמונה",
+    "ru": "восемь (м.)",
+    "file": "design/illustrations/ready/art_he_249.webp"
+  },
+  {
+    "id": "he-250",
+    "he": "תשעה",
+    "ru": "девять (м.)",
+    "file": "design/illustrations/ready/art_he_250.webp"
+  },
+  {
+    "id": "he-251",
+    "he": "עשרה",
+    "ru": "десять (м.)",
+    "file": "design/illustrations/ready/art_he_251.webp"
+  },
+  {
+    "id": "he-252",
+    "he": "יום",
+    "ru": "день",
+    "file": "design/illustrations/ready/art_he_252.webp"
+  },
+  {
+    "id": "he-254",
+    "he": "בוקר",
+    "ru": "утро",
+    "file": "design/illustrations/ready/art_he_254.webp"
+  },
+  {
+    "id": "he-255",
+    "he": "ערב",
+    "ru": "вечер",
+    "file": "design/illustrations/ready/art_he_255.webp"
+  },
+  {
+    "id": "he-256",
+    "he": "צהריים",
+    "ru": "полдень",
+    "file": "design/illustrations/ready/noon-he-256.webp"
+  },
+  {
+    "id": "he-257",
+    "he": "שעה",
+    "ru": "час",
+    "file": "design/illustrations/ready/art_he_257.webp"
+  },
+  {
+    "id": "he-258",
+    "he": "דקה",
+    "ru": "минута",
+    "file": "design/illustrations/ready/art_he_258.webp"
+  },
+  {
+    "id": "he-259",
+    "he": "שבוע",
+    "ru": "неделя",
+    "file": "design/illustrations/ready/art_he_259.webp"
+  },
+  {
+    "id": "he-261",
+    "he": "שנה",
+    "ru": "год",
+    "file": "design/illustrations/ready/art_he_261.webp"
+  },
+  {
+    "id": "he-262",
+    "he": "היום",
+    "ru": "сегодня",
+    "file": "design/illustrations/ready/art_he_262.webp"
+  },
+  {
+    "id": "he-263",
+    "he": "אתמול",
+    "ru": "вчера",
+    "file": "design/illustrations/ready/art_he_263.webp"
+  },
+  {
+    "id": "he-264",
+    "he": "מחר",
+    "ru": "завтра",
+    "file": "design/illustrations/ready/art_he_264.webp"
+  },
+  {
+    "id": "he-265",
+    "he": "זמן",
+    "ru": "время",
+    "file": "design/illustrations/ready/art_he_265.webp"
+  },
+  {
+    "id": "he-270",
+    "he": "חופש",
+    "ru": "свобода; отпуск",
+    "file": "design/illustrations/ready/vacation-he-270.webp"
+  },
+  {
+    "id": "he-271",
+    "he": "טוב",
+    "ru": "хороший; хорошо",
+    "file": "design/illustrations/ready/art_he_271.webp"
+  },
+  {
+    "id": "he-272",
+    "he": "רע",
+    "ru": "плохой",
+    "file": "design/illustrations/ready/art_he_272.webp"
+  },
+  {
+    "id": "he-273",
+    "he": "גדול",
+    "ru": "большой",
+    "file": "design/illustrations/ready/art_he_273.webp"
+  },
+  {
+    "id": "he-274",
+    "he": "קטן",
+    "ru": "маленький",
+    "file": "design/illustrations/ready/art_he_274.webp"
+  },
+  {
+    "id": "he-275",
+    "he": "חדש",
+    "ru": "новый",
+    "file": "design/illustrations/ready/art_he_275.webp"
+  },
+  {
+    "id": "he-276",
+    "he": "ישן",
+    "ru": "старый",
+    "file": "design/illustrations/ready/old-he-276.webp"
+  },
+  {
+    "id": "he-277",
+    "he": "חם",
+    "ru": "горячий; тёплый",
+    "file": "design/illustrations/ready/art_he_277.webp"
+  },
+  {
+    "id": "he-278",
+    "he": "קר",
+    "ru": "холодный",
+    "file": "design/illustrations/ready/art_he_278.webp"
+  },
+  {
+    "id": "he-279",
+    "he": "קל",
+    "ru": "лёгкий",
+    "file": "design/illustrations/ready/light-weight-he-279.webp"
+  },
+  {
+    "id": "he-280",
+    "he": "קשה",
+    "ru": "трудный; твёрдый",
+    "file": "design/illustrations/ready/hard-he-280.webp"
+  },
+  {
+    "id": "he-281",
+    "he": "מהיר",
+    "ru": "быстрый",
+    "file": "design/illustrations/ready/fast-he-281.webp"
+  },
+  {
+    "id": "he-282",
+    "he": "איטי",
+    "ru": "медленный",
+    "file": "design/illustrations/ready/slow-he-282.webp"
+  },
+  {
+    "id": "he-286",
+    "he": "פתוח",
+    "ru": "открытый",
+    "file": "design/illustrations/ready/open-he-286.webp"
+  },
+  {
+    "id": "he-287",
+    "he": "סגור",
+    "ru": "закрытый",
+    "file": "design/illustrations/ready/closed-he-287.webp"
+  },
+  {
+    "id": "he-288",
+    "he": "מלא",
+    "ru": "полный",
+    "file": "design/illustrations/ready/full-he-288.webp"
+  },
+  {
+    "id": "he-290",
+    "he": "נקי",
+    "ru": "чистый",
+    "file": "design/illustrations/ready/approved-he-290.webp"
+  },
+  {
+    "id": "he-292",
+    "he": "שמח",
+    "ru": "радостный",
+    "file": "design/illustrations/ready/happy-he-292.webp"
+  },
+  {
+    "id": "he-293",
+    "he": "עצוב",
+    "ru": "грустный",
+    "file": "design/illustrations/ready/sad-he-293.webp"
+  },
+  {
+    "id": "he-294",
+    "he": "עייף",
+    "ru": "уставший",
+    "file": "design/illustrations/ready/approved-he-294.png"
+  },
+  {
+    "id": "he-295",
+    "he": "רעב",
+    "ru": "голодный",
+    "file": "design/illustrations/ready/approved-he-295.webp"
+  },
+  {
+    "id": "he-296",
+    "he": "צמא",
+    "ru": "испытывающий жажду",
+    "file": "design/illustrations/ready/thirsty-he-296.webp"
+  },
+  {
+    "id": "he-301",
+    "he": "מקרר",
+    "ru": "холодильник",
+    "file": "design/illustrations/ready/refrigerator-he-301.webp"
+  },
+  {
+    "id": "he-302",
+    "he": "תנור",
+    "ru": "духовка; печь",
+    "file": "design/illustrations/ready/oven-he-302.webp"
+  },
+  {
+    "id": "he-303",
+    "he": "ארון",
+    "ru": "шкаф",
+    "file": "design/illustrations/ready/wardrobe-he-303.webp"
+  },
+  {
+    "id": "he-304",
+    "he": "מראה",
+    "ru": "зеркало",
+    "file": "design/illustrations/ready/mirror-he-304.webp"
+  },
+  {
+    "id": "he-305",
+    "he": "שמיכה",
+    "ru": "одеяло",
+    "file": "design/illustrations/ready/blanket-he-305.webp"
+  },
+  {
+    "id": "he-306",
+    "he": "כרית",
+    "ru": "подушка",
+    "file": "design/illustrations/ready/pillow-he-306.webp"
+  },
+  {
+    "id": "he-307",
+    "he": "ספה",
+    "ru": "диван",
+    "file": "design/illustrations/ready/sofa-he-307.webp"
+  },
+  {
+    "id": "he-308",
+    "he": "רצפה",
+    "ru": "пол",
+    "file": "design/illustrations/ready/floor-he-308.webp"
+  },
+  {
+    "id": "he-309",
+    "he": "קיר",
+    "ru": "стена",
+    "file": "design/illustrations/ready/wall-he-309.webp"
+  },
+  {
+    "id": "he-310",
+    "he": "תקרה",
+    "ru": "потолок",
+    "file": "design/illustrations/ready/ceiling-he-310.webp"
+  },
+  {
+    "id": "he-311",
+    "he": "תפוז",
+    "ru": "апельсин",
+    "file": "design/illustrations/ready/orange-he-311.webp"
+  },
+  {
+    "id": "he-312",
+    "he": "לימון",
+    "ru": "лимон",
+    "file": "design/illustrations/ready/lemon-he-312.webp"
+  },
+  {
+    "id": "he-313",
+    "he": "ענבים",
+    "ru": "виноград",
+    "file": "design/illustrations/ready/grapes-he-313.webp"
+  },
+  {
+    "id": "he-314",
+    "he": "בצל",
+    "ru": "лук репчатый",
+    "file": "design/illustrations/ready/onion-he-314.webp"
+  },
+  {
+    "id": "he-315",
+    "he": "גזר",
+    "ru": "морковь",
+    "file": "design/illustrations/ready/carrot-he-315.webp"
+  },
+  {
+    "id": "he-316",
+    "he": "אגס",
+    "ru": "груша",
+    "file": "design/illustrations/ready/pear-he-316.webp"
+  },
+  {
+    "id": "he-317",
+    "he": "קמח",
+    "ru": "мука",
+    "file": "design/illustrations/ready/flour-he-317.webp"
+  },
+  {
+    "id": "he-318",
+    "he": "דבש",
+    "ru": "мёд",
+    "file": "design/illustrations/ready/honey-he-318.webp"
+  },
+  {
+    "id": "he-319",
+    "he": "עוגה",
+    "ru": "торт; пирог",
+    "file": "design/illustrations/ready/cake-he-319.webp"
+  },
+  {
+    "id": "he-320",
+    "he": "מיץ",
+    "ru": "сок",
+    "file": "design/illustrations/ready/juice-he-320.webp"
+  },
+  {
+    "id": "he-321",
+    "he": "סבא",
+    "ru": "дедушка",
+    "file": "design/illustrations/ready/grandfather-he-321.webp"
+  },
+  {
+    "id": "he-322",
+    "he": "סבתא",
+    "ru": "бабушка",
+    "file": "design/illustrations/ready/grandmother-he-322.webp"
+  },
+  {
+    "id": "he-325",
+    "he": "כתף",
+    "ru": "плечо",
+    "file": "design/illustrations/ready/shoulder-he-325.webp"
+  },
+  {
+    "id": "he-326",
+    "he": "אצבע",
+    "ru": "палец",
+    "file": "design/illustrations/ready/finger-he-326.webp"
+  },
+  {
+    "id": "he-327",
+    "he": "צוואר",
+    "ru": "шея",
+    "file": "design/illustrations/ready/neck-he-327.webp"
+  },
+  {
+    "id": "he-328",
+    "he": "שיער",
+    "ru": "волосы",
+    "file": "design/illustrations/ready/hair-he-328.webp"
+  },
+  {
+    "id": "he-329",
+    "he": "חום",
+    "ru": "жар; повышенная температура",
+    "file": "design/illustrations/ready/fever-he-329.webp"
+  },
+  {
+    "id": "he-330",
+    "he": "חולה",
+    "ru": "больной",
+    "file": "design/illustrations/ready/sick-he-330.webp"
+  },
+  {
+    "id": "he-332",
+    "he": "מדרגות",
+    "ru": "ступени; лестница",
+    "file": "design/illustrations/ready/stairs-he-332.webp"
+  },
+  {
+    "id": "he-333",
+    "he": "כניסה",
+    "ru": "вход",
+    "file": "design/illustrations/ready/entrance-he-333.webp"
+  },
+  {
+    "id": "he-334",
+    "he": "יציאה",
+    "ru": "выход",
+    "file": "design/illustrations/ready/exit-he-334.webp"
+  },
+  {
+    "id": "he-335",
+    "he": "חוף",
+    "ru": "берег; пляж",
+    "file": "design/illustrations/ready/beach-he-335.webp"
+  },
+  {
+    "id": "he-336",
+    "he": "פארק",
+    "ru": "парк",
+    "file": "design/illustrations/ready/park-he-336.webp"
+  },
+  {
+    "id": "he-337",
+    "he": "גן",
+    "ru": "сад",
+    "file": "design/illustrations/ready/garden-he-337.webp"
+  },
+  {
+    "id": "he-338",
+    "he": "כיתה",
+    "ru": "класс; учебная комната",
+    "file": "design/illustrations/ready/classroom-he-338.webp"
+  },
+  {
+    "id": "he-339",
+    "he": "מונית",
+    "ru": "такси",
+    "file": "design/illustrations/ready/taxi-he-339.webp"
+  },
+  {
+    "id": "he-342",
+    "he": "חצי",
+    "ru": "половина",
+    "file": "design/illustrations/ready/half-he-342.webp"
+  },
+  {
+    "id": "he-343",
+    "he": "רבע",
+    "ru": "четверть",
+    "file": "design/illustrations/ready/quarter-he-343.webp"
+  },
+  {
+    "id": "he-346",
+    "he": "רטוב",
+    "ru": "мокрый",
+    "file": "design/illustrations/ready/wet-he-346.webp"
+  },
+  {
+    "id": "he-347",
+    "he": "יבש",
+    "ru": "сухой",
+    "file": "design/illustrations/ready/dry-he-347.webp"
+  },
+  {
+    "id": "he-348",
+    "he": "מתוק",
+    "ru": "сладкий",
+    "file": "design/illustrations/ready/sweet-he-348.webp"
+  },
+  {
+    "id": "he-349",
+    "he": "מלוח",
+    "ru": "солёный",
+    "file": "design/illustrations/ready/salty-he-349.webp"
+  },
+  {
+    "id": "he-350",
+    "he": "טעים",
+    "ru": "вкусный",
+    "file": "design/illustrations/ready/tasty-he-350.webp"
+  },
+  {
+    "id": "he-351",
+    "he": "לרוץ",
+    "ru": "бежать",
+    "file": "design/illustrations/ready/run-he-351.webp"
+  },
+  {
+    "id": "he-352",
+    "he": "לקפוץ",
+    "ru": "прыгать",
+    "file": "design/illustrations/ready/jump-he-352.webp"
+  },
+  {
+    "id": "he-353",
+    "he": "ליפול",
+    "ru": "падать",
+    "file": "design/illustrations/ready/fall-he-353.webp"
+  },
+  {
+    "id": "he-354",
+    "he": "להרים",
+    "ru": "поднимать",
+    "file": "design/illustrations/ready/lift-he-354.webp"
+  },
+  {
+    "id": "he-355",
+    "he": "להוריד",
+    "ru": "опускать; снимать",
+    "file": "design/illustrations/ready/take-down-he-355.webp"
+  },
+  {
+    "id": "he-356",
+    "he": "לשטוף",
+    "ru": "мыть; ополаскивать",
+    "file": "design/illustrations/ready/rinse-he-356.webp"
+  },
+  {
+    "id": "he-357",
+    "he": "לנקות",
+    "ru": "чистить; убирать",
+    "file": "design/illustrations/ready/clean-he-357.webp"
+  },
+  {
+    "id": "he-358",
+    "he": "לבשל",
+    "ru": "готовить пищу",
+    "file": "design/illustrations/ready/cook-he-358.webp"
+  },
+  {
+    "id": "he-359",
+    "he": "לאפות",
+    "ru": "печь; выпекать",
+    "file": "design/illustrations/ready/bake-he-359.webp"
+  },
+  {
+    "id": "he-360",
+    "he": "לחתוך",
+    "ru": "резать",
+    "file": "design/illustrations/ready/cut-he-360.webp"
+  },
+  {
+    "id": "he-361",
+    "he": "ללבוש",
+    "ru": "надевать одежду",
+    "file": "design/illustrations/ready/approved-he-361.png"
+  },
+  {
+    "id": "he-362",
+    "he": "לנעול",
+    "ru": "надевать обувь; запирать",
+    "file": "design/illustrations/ready/approved-he-362.png"
+  },
+  {
+    "id": "he-363",
+    "he": "להדליק",
+    "ru": "включать; зажигать",
+    "file": "design/illustrations/ready/light-candle-he-363.webp"
+  },
+  {
+    "id": "he-364",
+    "he": "לכבות",
+    "ru": "выключать; гасить",
+    "file": "design/illustrations/ready/extinguish-candle-he-364.webp"
+  },
+  {
+    "id": "he-365",
+    "he": "לתקן",
+    "ru": "ремонтировать; исправлять",
+    "file": "design/illustrations/ready/repair-he-365.webp"
+  },
+  {
+    "id": "he-366",
+    "he": "תור",
+    "ru": "очередь",
+    "file": "design/illustrations/ready/queue-he-366.webp"
+  },
+  {
+    "id": "he-367",
+    "he": "קבלה",
+    "ru": "квитанция; приём",
+    "file": "design/illustrations/ready/receipt-he-367.webp"
+  },
+  {
+    "id": "he-368",
+    "he": "מזומן",
+    "ru": "наличные",
+    "file": "design/illustrations/ready/cash-he-368.webp"
+  },
+  {
+    "id": "he-371",
+    "he": "מנהל",
+    "ru": "руководитель",
+    "file": "design/illustrations/ready/manager-he-371.webp"
+  },
+  {
+    "id": "he-372",
+    "he": "עובד",
+    "ru": "работник",
+    "file": "design/illustrations/ready/worker-he-372.webp"
+  },
+  {
+    "id": "he-373",
+    "he": "לקוח",
+    "ru": "клиент",
+    "file": "design/illustrations/ready/client-he-373.webp"
+  },
+  {
+    "id": "he-375",
+    "he": "כלי",
+    "ru": "инструмент; сосуд",
+    "file": "design/illustrations/ready/tools-he-375.webp"
+  },
+  {
+    "id": "he-376",
+    "he": "מכונה",
+    "ru": "машина; станок",
+    "file": "design/illustrations/ready/machine-he-376.webp"
+  },
+  {
+    "id": "he-377",
+    "he": "חלק",
+    "ru": "часть; деталь",
+    "file": "design/illustrations/ready/part-he-377.webp"
+  },
+  {
+    "id": "he-378",
+    "he": "תקלה",
+    "ru": "неисправность",
+    "file": "design/illustrations/ready/malfunction-he-378.webp"
+  },
+  {
+    "id": "he-379",
+    "he": "חניה",
+    "ru": "парковка",
+    "file": "design/illustrations/ready/parking-he-379.webp"
+  },
+  {
+    "id": "he-380",
+    "he": "כיוון",
+    "ru": "направление",
+    "file": "design/illustrations/ready/direction-he-380.webp"
+  },
+  {
+    "id": "he-381",
+    "he": "שכן",
+    "ru": "сосед",
+    "file": "design/illustrations/ready/neighbor-he-381.webp"
+  },
+  {
+    "id": "he-382",
+    "he": "אורח",
+    "ru": "гость",
+    "file": "design/illustrations/ready/guest-he-382.webp"
+  },
+  {
+    "id": "he-383",
+    "he": "תינוק",
+    "ru": "младенец",
+    "file": "design/illustrations/ready/baby-he-383.webp"
+  },
+  {
+    "id": "he-385",
+    "he": "פצע",
+    "ru": "рана",
+    "file": "design/illustrations/ready/wound-he-385.webp"
+  },
+  {
+    "id": "he-386",
+    "he": "דם",
+    "ru": "кровь",
+    "file": "design/illustrations/ready/blood-he-386.webp"
+  },
+  {
+    "id": "he-387",
+    "he": "שיעול",
+    "ru": "кашель",
+    "file": "design/illustrations/ready/cough-he-387.webp"
+  },
+  {
+    "id": "he-388",
+    "he": "בדיקה",
+    "ru": "проверка; обследование",
+    "file": "design/illustrations/ready/examination-he-388.webp"
+  },
+  {
+    "id": "he-389",
+    "he": "מרשם",
+    "ru": "рецепт врача",
+    "file": "design/illustrations/ready/prescription-he-389.webp"
+  },
+  {
+    "id": "he-390",
+    "he": "חיסון",
+    "ru": "прививка; вакцинация",
+    "file": "design/illustrations/ready/vaccination-he-390.webp"
+  },
+  {
+    "id": "he-394",
+    "he": "פתאום",
+    "ru": "внезапно",
+    "file": "design/illustrations/ready/suddenly-he-394.webp"
+  },
+  {
+    "id": "he-396",
+    "he": "מסוכן",
+    "ru": "опасный",
+    "file": "design/illustrations/ready/dangerous-he-396.webp"
+  },
+  {
+    "id": "he-397",
+    "he": "בטוח",
+    "ru": "безопасный; уверенный",
+    "file": "design/illustrations/ready/safe-he-397.webp"
+  },
+  {
+    "id": "he-398",
+    "he": "נוח",
+    "ru": "удобный",
+    "file": "design/illustrations/ready/comfortable-he-398.webp"
+  },
+  {
+    "id": "he-399",
+    "he": "שקט",
+    "ru": "тихий; спокойный",
+    "file": "design/illustrations/ready/quiet-he-399.webp"
+  },
+  {
+    "id": "he-400",
+    "he": "רועש",
+    "ru": "шумный",
+    "file": "design/illustrations/ready/noisy-he-400.webp"
+  },
+  {
+    "id": "he-401",
+    "he": "להסביר",
+    "ru": "объяснять",
+    "file": "design/illustrations/ready/explain-he-401.webp"
+  },
+  {
+    "id": "he-404",
+    "he": "להפסיק",
+    "ru": "прекращать",
+    "file": "design/illustrations/ready/stop-he-404.webp"
+  },
+  {
+    "id": "he-406",
+    "he": "לנסות",
+    "ru": "пытаться; пробовать",
+    "file": "design/illustrations/ready/try-he-406.webp"
+  },
+  {
+    "id": "he-407",
+    "he": "להציע",
+    "ru": "предлагать",
+    "file": "design/illustrations/ready/offer-he-407.webp"
+  },
+  {
+    "id": "he-409",
+    "he": "לסרב",
+    "ru": "отказываться",
+    "file": "design/illustrations/ready/refuse-he-409.webp"
+  },
+  {
+    "id": "he-410",
+    "he": "לבקש",
+    "ru": "просить",
+    "file": "design/illustrations/ready/request-he-410.webp"
+  },
+  {
+    "id": "he-411",
+    "he": "להזמין",
+    "ru": "заказывать; приглашать",
+    "file": "design/illustrations/ready/order-he-411.webp"
+  },
+  {
+    "id": "he-412",
+    "he": "לבטל",
+    "ru": "отменять",
+    "file": "design/illustrations/ready/cancel-he-412.webp"
+  },
+  {
+    "id": "he-413",
+    "he": "לבדוק",
+    "ru": "проверять",
+    "file": "design/illustrations/ready/approved-he-413.webp"
+  },
+  {
+    "id": "he-414",
+    "he": "להחליף",
+    "ru": "заменять; обменивать",
+    "file": "design/illustrations/ready/approved-he-414.webp"
+  },
+  {
+    "id": "he-415",
+    "he": "להחזיר",
+    "ru": "возвращать что-либо",
+    "file": "design/illustrations/ready/return-item-he-415.webp"
+  },
+  {
+    "id": "he-416",
+    "he": "לשלוח",
+    "ru": "отправлять",
+    "file": "design/illustrations/ready/approved-he-416.webp"
+  },
+  {
+    "id": "he-417",
+    "he": "לחתום",
+    "ru": "подписывать",
+    "file": "design/illustrations/ready/sign-he-417.webp"
+  },
+  {
+    "id": "he-418",
+    "he": "למלא",
+    "ru": "заполнять",
+    "file": "design/illustrations/ready/fill-he-418.webp"
+  },
+  {
+    "id": "he-419",
+    "he": "להכין",
+    "ru": "подготавливать",
+    "file": "design/illustrations/ready/prepare-he-419.webp"
+  },
+  {
+    "id": "he-420",
+    "he": "לשמור",
+    "ru": "хранить; охранять",
+    "file": "design/illustrations/ready/guard-home-he-420.webp"
+  },
+  {
+    "id": "he-421",
+    "he": "מסמך",
+    "ru": "документ",
+    "file": "design/illustrations/ready/document-he-421.webp"
+  },
+  {
+    "id": "he-422",
+    "he": "טופס",
+    "ru": "бланк; форма",
+    "file": "design/illustrations/ready/approved-he-422.webp"
+  },
+  {
+    "id": "he-423",
+    "he": "חתימה",
+    "ru": "подпись",
+    "file": "design/illustrations/ready/signature-he-423.webp"
+  },
+  {
+    "id": "he-424",
+    "he": "רישיון",
+    "ru": "лицензия; удостоверение",
+    "file": "design/illustrations/ready/drivers-license-he-424.webp"
+  },
+  {
+    "id": "he-426",
+    "he": "חשמלאי",
+    "ru": "электрик",
+    "file": "design/illustrations/ready/electrician-he-426.webp"
+  },
+  {
+    "id": "he-428",
+    "he": "חוזה",
+    "ru": "договор",
+    "file": "design/illustrations/ready/contract-he-428.webp"
+  },
+  {
+    "id": "he-431",
+    "he": "הודעה",
+    "ru": "сообщение; уведомление",
+    "file": "design/illustrations/ready/notification-he-431.webp"
+  },
+  {
+    "id": "he-432",
+    "he": "משלוח",
+    "ru": "доставка; отправление",
+    "file": "design/illustrations/ready/delivery-he-432.webp"
+  },
+  {
+    "id": "he-433",
+    "he": "כתבה",
+    "ru": "статья; репортаж",
+    "file": "design/illustrations/ready/reportage-he-433.webp"
+  },
+  {
+    "id": "he-435",
+    "he": "פגישה",
+    "ru": "встреча",
+    "file": "design/illustrations/ready/meeting-he-435.webp"
+  },
+  {
+    "id": "he-436",
+    "he": "שירות",
+    "ru": "услуга; обслуживание",
+    "file": "design/illustrations/ready/service-he-436.webp"
+  },
+  {
+    "id": "he-438",
+    "he": "תיקון",
+    "ru": "ремонт; исправление",
+    "file": "design/illustrations/ready/renovation-he-438.webp"
+  },
+  {
+    "id": "he-446",
+    "he": "מתאים",
+    "ru": "подходящий",
+    "file": "design/illustrations/ready/suitable-he-446.webp"
+  },
+  {
+    "id": "he-452",
+    "he": "להשוות",
+    "ru": "сравнивать",
+    "file": "design/illustrations/ready/compare-he-452.webp"
+  },
+  {
+    "id": "he-462",
+    "he": "להבחין",
+    "ru": "различать; замечать",
+    "file": "design/illustrations/ready/notice-he-462.webp"
+  },
+  {
+    "id": "he-475",
+    "he": "מטרה",
+    "ru": "цель",
+    "file": "design/illustrations/ready/target-he-475.webp"
+  },
+  {
+    "id": "he-501",
+    "he": "ללכת לאיבוד",
+    "ru": "потеряться; заблудиться",
+    "file": "design/illustrations/ready/lost-he-501.webp"
+  },
+  {
+    "id": "he-503",
+    "he": "אבוד",
+    "ru": "потерянный; затерянный",
+    "file": "design/illustrations/ready/lost-he-503.webp"
+  },
+  {
+    "id": "he-504",
+    "he": "מפה",
+    "ru": "карта (местности)",
+    "file": "design/illustrations/ready/approved-he-504.png"
+  },
+  {
+    "id": "he-505",
+    "he": "חלום",
+    "ru": "сон; мечта",
+    "file": "design/illustrations/ready/dream-he-505.webp"
+  },
+  {
+    "id": "he-506",
+    "he": "חורבה",
+    "ru": "руина; развалина",
+    "file": "design/illustrations/ready/ruins-he-506.webp"
+  },
+  {
+    "id": "he-507",
+    "he": "להוביל",
+    "ru": "вести; направлять",
+    "file": "design/illustrations/ready/lead-he-507.webp"
+  },
+  {
+    "id": "he-515",
+    "he": "לספר",
+    "ru": "рассказывать",
+    "file": "design/illustrations/ready/tell-he-515.webp"
+  },
+  {
+    "id": "he-517",
+    "he": "לבד",
+    "ru": "один; в одиночестве",
+    "file": "design/illustrations/ready/alone-he-517.webp"
+  },
+  {
+    "id": "he-518",
+    "he": "מדבר",
+    "ru": "пустыня",
+    "file": "design/illustrations/ready/desert-he-518.webp"
+  },
+  {
+    "id": "he-519",
+    "he": "סוחר",
+    "ru": "торговец",
+    "file": "design/illustrations/ready/merchant-he-519.webp"
+  },
+  {
+    "id": "he-520",
+    "he": "שיירה",
+    "ru": "караван; колонна",
+    "file": "design/illustrations/ready/caravan-he-520.webp"
+  },
+  {
+    "id": "he-521",
+    "he": "סופה",
+    "ru": "буря; шторм",
+    "file": "design/illustrations/ready/storm-he-521.webp"
+  },
+  {
+    "id": "he-523",
+    "he": "להסתתר",
+    "ru": "прятаться; укрываться",
+    "file": "design/illustrations/ready/approved-he-523.png"
+  },
+  {
+    "id": "he-524",
+    "he": "ארוך",
+    "ru": "длинный",
+    "file": "design/illustrations/ready/long-he-524.webp"
+  },
+  {
+    "id": "he-525",
+    "he": "מאכל",
+    "ru": "блюдо; кушанье",
+    "file": "design/illustrations/ready/dish-he-525.webp"
+  },
+  {
+    "id": "he-529",
+    "he": "הליכה",
+    "ru": "ходьба; ходьба пешком",
+    "file": "design/illustrations/ready/art_he_066.webp"
+  },
+  {
+    "id": "he-534",
+    "he": "כנס",
+    "ru": "конференция; съезд",
+    "file": "design/illustrations/ready/conference-he-534.webp"
+  },
+  {
+    "id": "he-535",
+    "he": "ראייה",
+    "ru": "зрение",
+    "file": "design/illustrations/ready/vision-he-535.webp"
+  },
+  {
+    "id": "he-536",
+    "he": "שמיעה",
+    "ru": "слух (способность слышать)",
+    "file": "design/illustrations/ready/hearing-he-536.webp"
+  },
+  {
+    "id": "he-537",
+    "he": "שמועה",
+    "ru": "слух; молва",
+    "file": "design/illustrations/ready/rumor-he-537.webp"
+  },
+  {
+    "id": "he-538",
+    "he": "דיבור",
+    "ru": "речь; говорение",
+    "file": "design/illustrations/ready/art_he_073.webp"
+  },
+  {
+    "id": "he-539",
+    "he": "דובר",
+    "ru": "официальный представитель; говорящий",
+    "file": "design/illustrations/ready/spokesperson-he-539.webp"
+  },
+  {
+    "id": "he-540",
+    "he": "אגדה",
+    "ru": "сказка; легенда",
+    "file": "design/illustrations/ready/fairy-tale-he-540.webp"
+  },
+  {
+    "id": "he-550",
+    "he": "שתייה",
+    "ru": "питьё; напитки",
+    "file": "design/illustrations/ready/art_he_550.webp"
+  },
+  {
+    "id": "he-551",
+    "he": "שינה",
+    "ru": "сон",
+    "file": "design/illustrations/ready/art_he_083.webp"
+  },
+  {
+    "id": "he-552",
+    "he": "ישנוני",
+    "ru": "сонный",
+    "file": "design/illustrations/ready/sleepy-he-552.webp"
+  },
+  {
+    "id": "he-554",
+    "he": "ישיבה",
+    "ru": "сидение; заседание",
+    "file": "design/illustrations/ready/meeting-session-he-554.webp"
+  },
+  {
+    "id": "he-557",
+    "he": "עמוד",
+    "ru": "столб; страница",
+    "file": "design/illustrations/ready/page-he-557.webp"
+  },
+  {
+    "id": "he-558",
+    "he": "לקיחה",
+    "ru": "взятие",
+    "file": "design/illustrations/ready/art_he_087.webp"
+  },
+  {
+    "id": "he-559",
+    "he": "מתנה",
+    "ru": "подарок",
+    "file": "design/illustrations/ready/art_he_559.webp"
+  },
+  {
+    "id": "he-563",
+    "he": "לימוד",
+    "ru": "изучение; обучение",
+    "file": "design/illustrations/ready/art_he_094.webp"
+  },
+  {
+    "id": "he-564",
+    "he": "תלמיד",
+    "ru": "ученик",
+    "file": "design/illustrations/ready/art_he_094.webp"
+  },
+  {
+    "id": "he-566",
+    "he": "קורא",
+    "ru": "читатель",
+    "file": "design/illustrations/ready/reader-he-566.webp"
+  },
+  {
+    "id": "he-567",
+    "he": "קנייה",
+    "ru": "покупка",
+    "file": "design/illustrations/ready/art_he_097.webp"
+  },
+  {
+    "id": "he-568",
+    "he": "קונה",
+    "ru": "покупатель",
+    "file": "design/illustrations/ready/art_he_097.webp"
+  },
+  {
+    "id": "he-570",
+    "he": "מוכר",
+    "ru": "продавец",
+    "file": "design/illustrations/ready/seller-he-570.webp"
+  },
+  {
+    "id": "he-571",
+    "he": "חיפוש",
+    "ru": "поиск",
+    "file": "design/illustrations/ready/search-he-571.webp"
+  },
+  {
+    "id": "he-573",
+    "he": "ממצא",
+    "ru": "результат исследования; находка",
+    "file": "design/illustrations/ready/discovery-he-573.webp"
+  },
+  {
+    "id": "he-576",
+    "he": "סיום",
+    "ru": "завершение; окончание",
+    "file": "design/illustrations/ready/finish-he-576.webp"
+  },
+  {
+    "id": "he-577",
+    "he": "עזרה",
+    "ru": "помощь",
+    "file": "design/illustrations/ready/art_he_106.webp"
+  },
+  {
+    "id": "he-578",
+    "he": "עוזר",
+    "ru": "помощник",
+    "file": "design/illustrations/ready/assistant-he-578.webp"
+  },
+  {
+    "id": "he-581",
+    "he": "נסיעה",
+    "ru": "поездка",
+    "file": "design/illustrations/ready/journey-he-581.webp"
+  },
+  {
+    "id": "he-582",
+    "he": "נוסע",
+    "ru": "пассажир",
+    "file": "design/illustrations/ready/passenger-he-582.webp"
+  },
+  {
+    "id": "he-584",
+    "he": "נהג",
+    "ru": "водитель",
+    "file": "design/illustrations/ready/driver-he-584.webp"
+  },
+  {
+    "id": "he-585",
+    "he": "הגעה",
+    "ru": "прибытие",
+    "file": "design/illustrations/ready/arrival-he-585.webp"
+  },
+  {
+    "id": "he-586",
+    "he": "מעבר",
+    "ru": "переход; проход",
+    "file": "design/illustrations/ready/crossing-he-586.webp"
+  },
+  {
+    "id": "he-587",
+    "he": "שארית",
+    "ru": "остаток",
+    "file": "design/illustrations/ready/remainder-he-587.webp"
+  },
+  {
+    "id": "he-592",
+    "he": "מזכרת",
+    "ru": "сувенир; памятная вещь",
+    "file": "design/illustrations/ready/souvenir-he-592.webp"
+  },
+  {
+    "id": "he-594",
+    "he": "נשכח",
+    "ru": "забытый",
+    "file": "design/illustrations/ready/forgotten-he-594.webp"
+  },
+  {
+    "id": "he-598",
+    "he": "היכרות",
+    "ru": "знакомство",
+    "file": "design/illustrations/ready/introduction-he-598.webp"
+  },
+  {
+    "id": "he-602",
+    "he": "שחקן",
+    "ru": "игрок; актёр",
+    "file": "design/illustrations/ready/actor-he-602.webp"
+  },
+  {
+    "id": "he-605",
+    "he": "ריצה",
+    "ru": "бег",
+    "file": "design/illustrations/ready/running-he-605.webp"
+  },
+  {
+    "id": "he-606",
+    "he": "קפיצה",
+    "ru": "прыжок",
+    "file": "design/illustrations/ready/jump-event-he-606.webp"
+  },
+  {
+    "id": "he-607",
+    "he": "נפילה",
+    "ru": "падение",
+    "file": "design/illustrations/ready/falling-he-607.webp"
+  },
+  {
+    "id": "he-608",
+    "he": "הרמה",
+    "ru": "подъём; поднятие",
+    "file": "design/illustrations/ready/lifting-he-608.webp"
+  },
+  {
+    "id": "he-610",
+    "he": "ירידה",
+    "ru": "спуск; снижение",
+    "file": "design/illustrations/ready/descent-he-610.webp"
+  },
+  {
+    "id": "he-611",
+    "he": "שטיפה",
+    "ru": "мытьё; ополаскивание",
+    "file": "design/illustrations/ready/car-wash-he-611.webp"
+  },
+  {
+    "id": "he-612",
+    "he": "ניקיון",
+    "ru": "чистота; уборка",
+    "file": "design/illustrations/ready/housekeeping-he-612.webp"
+  },
+  {
+    "id": "he-614",
+    "he": "מבושל",
+    "ru": "варёный; приготовленный",
+    "file": "design/illustrations/ready/boiled-he-614.webp"
+  },
+  {
+    "id": "he-615",
+    "he": "אפייה",
+    "ru": "выпекание",
+    "file": "design/illustrations/ready/baking-he-615.webp"
+  },
+  {
+    "id": "he-616",
+    "he": "מאפה",
+    "ru": "печёное изделие",
+    "file": "design/illustrations/ready/approved-he-616.png"
+  },
+  {
+    "id": "he-617",
+    "he": "חיתוך",
+    "ru": "резка; разрезание",
+    "file": "design/illustrations/ready/cutting-he-617.webp"
+  },
+  {
+    "id": "he-618",
+    "he": "חתיכה",
+    "ru": "кусок",
+    "file": "design/illustrations/ready/piece-he-618.webp"
+  },
+  {
+    "id": "he-620",
+    "he": "מנעול",
+    "ru": "замок",
+    "file": "design/illustrations/ready/padlock-he-620.webp"
+  },
+  {
+    "id": "he-621",
+    "he": "הדלקה",
+    "ru": "включение; зажигание",
+    "file": "design/illustrations/ready/ignition-he-621.webp"
+  },
+  {
+    "id": "he-622",
+    "he": "דלוק",
+    "ru": "включённый; горящий",
+    "file": "design/illustrations/ready/lit-he-622.webp"
+  },
+  {
+    "id": "he-623",
+    "he": "כיבוי",
+    "ru": "выключение; тушение",
+    "file": "design/illustrations/ready/firefighting-he-623.webp"
+  },
+  {
+    "id": "he-624",
+    "he": "כבוי",
+    "ru": "выключенный; погасший",
+    "file": "design/illustrations/ready/extinguished-he-624.webp"
+  },
+  {
+    "id": "he-629",
+    "he": "הפסקה",
+    "ru": "перерыв; прекращение",
+    "file": "design/illustrations/ready/break-he-629.webp"
+  },
+  {
+    "id": "he-630",
+    "he": "הצלחה",
+    "ru": "успех",
+    "file": "design/illustrations/ready/approved-he-630.webp"
+  },
+  {
+    "id": "he-632",
+    "he": "ניסוי",
+    "ru": "эксперимент",
+    "file": "design/illustrations/ready/experiment-he-632.webp"
+  },
+  {
+    "id": "he-641",
+    "he": "שליח",
+    "ru": "курьер; посланник",
+    "file": "design/illustrations/ready/approved-he-641.png"
+  },
+  {
+    "id": "he-643",
+    "he": "מילוי",
+    "ru": "заполнение; наполнение",
+    "file": "design/illustrations/ready/filling-he-643.webp"
+  },
+  {
+    "id": "he-646",
+    "he": "שמירה",
+    "ru": "охрана; хранение",
+    "file": "design/illustrations/ready/security-he-646.webp"
+  },
+  {
+    "id": "he-647",
+    "he": "שומר",
+    "ru": "охранник; сторож",
+    "file": "design/illustrations/ready/guard-he-647.webp"
+  },
+  {
+    "id": "he-651",
+    "he": "מתמודד",
+    "ru": "участник соревнования; претендент",
+    "file": "design/illustrations/ready/competitor-he-651.webp"
+  },
+  {
+    "id": "he-669",
+    "he": "הובלה",
+    "ru": "перевозка; ведение",
+    "file": "design/illustrations/ready/transportation-he-669.webp"
+  },
+  {
+    "id": "he-675",
+    "he": "מסתור",
+    "ru": "укрытие",
+    "file": "design/illustrations/ready/shelter-he-675.webp"
+  },
+  {
+    "id": "he-676",
+    "he": "נסתר",
+    "ru": "скрытый",
+    "file": "design/illustrations/ready/hidden-he-676.webp"
+  }
+]
