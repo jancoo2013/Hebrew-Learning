@@ -71,16 +71,16 @@
       "pronunciation_ru": "лэhатхи́ль",
       "category": "verbs_daily",
       "asset": "assets/word-cards/begin-he-104.webp",
-      "git_blob": "91c926d3012209766430158e51d2d23e44faa4de",
-      "sha256": "1d237773ca326ca2e9af61d4e6cb5afe64b162ab1b1179dc76e9c188221d2ee7",
-      "pixel_sha256": "9b48fef1de58c5aa8ebc68d496240d4e1f876a9e1a6a6f7b98a8c0c99ae5be62",
-      "final_png_sha256": "f8ba52c3293c4e45e7b4854ea541d639d5a5ec2340d206b070c516188ac5019b",
+      "git_blob": "2439cd0bf21d5d458c0836511874d82583befaab",
+      "sha256": "0378889d0949d59960d6a9c233a61188095a23f81fd8f899efa9a3e1e5b1ba85",
+      "pixel_sha256": "e5f4ea4ff1cd21a22d67fc3c3b23e26aaa604a86d5d96d619df8385529e4d3db",
+      "final_png_sha256": "a95c1037cb1cb92d2c9a46c562d50ae86f93e02f02a7251b2efef4e577cd8ae4",
       "dimensions": [
         1448,
         1086
       ],
       "lossless_pixel_check": true,
-      "action": "add_missing_asset",
+      "action": "replace_existing_asset",
       "sheet": 85,
       "status": "accepted",
       "source_review_status": "APPROVED",
@@ -100,10 +100,10 @@
         540
       ],
       "additional_review": "Owner requested replacement. Source QA, source PNG hash and raw region refer only to the superseded diving scene.",
-      "revised_sheet_sha256": "8be7bfde9f6b4fb6fab85b3898bb3ae13cddbc49e25dd916c9481713d9911289",
+      "revised_sheet_sha256": "da137453f2afb58511940d31b8ed510e8c94e4343e37ce186e54bbe273e21988",
       "final_review": {
-        "literal": "Ребёнок открывает учебник на первой странице.",
-        "first_reading": "Начало занятия",
+        "literal": "Ребёнок открывает учебник на первой странице с крупным заголовком «פרק 1» («Глава 1»).",
+        "first_reading": "Начало первой главы",
         "meaning": "начинать",
         "accepted": true
       }
