@@ -125,10 +125,12 @@ class LearningCardDataTest {
             414, 416, 422, 504, 523, 555, 616, 630, 641).map { "he-$it" }
         assertEquals(existing.map { it.text("id") }.toSet() + ownerIds, mapped.toSet())
         assertEquals(166, textCardExamples.size)
+        assertEquals("бли сука́р", textCardExamples.getValue("he-036").pronunciation)
         assertEquals(15, textCardExamples.values.count { it.numeral != null })
         for ((id, example) in textCardExamples) {
             assertTrue(id, words.getValue(id).hebrew in example.hebrew)
             assertNull(id, learningCardArt(id))
+            assertTrue(id, example.pronunciation.any { it in 'а'..'я' })
             assertTrue(id, example.hebrew.isNotBlank() && example.russian.isNotBlank())
         }
         assertNull(learningCardArt("he-001"))

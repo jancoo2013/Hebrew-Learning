@@ -97,6 +97,7 @@ internal fun TransparentWordCard(
             BackdropLine(word.translation, 25, bold = true)
             Column(Modifier.fillMaxWidth().padding(top = 8.dp)) {
                 BackdropLine(example.hebrew, 23, rtl = true)
+                BackdropLine(example.pronunciation, 19, bold = true)
                 BackdropLine("(" + example.russian + ")", 18)
             }
             for (member in primary) {

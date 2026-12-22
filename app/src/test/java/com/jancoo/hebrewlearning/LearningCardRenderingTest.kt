@@ -129,7 +129,8 @@ class LearningCardRenderingTest {
         }
         compose.onNodeWithText("сейчас").assertDoesNotExist()
         compose.onNodeWithText("עכשיו או מחר?").assertDoesNotExist()
-        for (key in listOf("he-057", "he-650", "he-345", "he-342", "he-010")) {
+        compose.onNodeWithText("ахша́в о маха́р?").assertDoesNotExist()
+        for (key in listOf("he-036", "he-057", "he-650", "he-345", "he-342", "he-010")) {
             compose.runOnIdle { id = key; show = true }
             val word = catalog.entries.first { it.id == key }
             val example = textCardExamples.getValue(key)
@@ -137,6 +138,7 @@ class LearningCardRenderingTest {
             assertCardText(word.hebrew, hebrew = true)
             assertCardText(word.translation)
             assertCardText(example.hebrew, hebrew = true)
+            assertCardText(example.pronunciation)
             example.numeral?.let { compose.onNodeWithText(it).assertExists() }
         }
     }
