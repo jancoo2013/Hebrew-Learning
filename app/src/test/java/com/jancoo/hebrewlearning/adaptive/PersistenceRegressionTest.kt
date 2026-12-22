@@ -81,9 +81,9 @@ class PersistenceRegressionTest {
         assertEquals(submission.result, store.readPlacementResult())
         assertEquals(before + v2.evidence, store.read())
         assertEquals(17, store.read().size)
-        val calibratedIds = (21..25).toList().toIntArray()
-        val calibratedBands = calibratedIds.associate { AdaptivePlacement.wordId(it) to 1 }
-        val calibrated = AdaptivePlacementSubmission.calibrated(2, calibratedIds, intArrayOf(1,0,2,0,1),
+        val calibratedIds = (21..30).toList().toIntArray()
+        val calibratedBands = calibratedIds.associate { AdaptivePlacement.wordId(it) to (if (it <= 25) it - 20 else 2) }
+        val calibrated = AdaptivePlacementSubmission.calibrated(2, calibratedIds, intArrayOf(1,0,2,0,1, 1,1,1,1,0),
             calibratedBands, calibratedBands.keys, 400)
         assertNull(store.readCalibratedPlacement())
         val oldHistory = store.read()
