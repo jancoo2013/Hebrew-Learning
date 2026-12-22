@@ -107,7 +107,7 @@ internal fun RootPersonalLessonScreen(catalog: Catalog, runtime: RootRuntime, sp
                     val ready = StoryReadiness.refresh(context, ids, history)
                     val viewed = ids.mapNotNull { id -> prefs.getLong("viewed_" + id, -1).takeIf { it >= 0 }?.let { id to it } }.toMap()
                     val next = RootLessonPlanner.plan(runtime.curriculum, band, history, viewed, now,
-                        StoryPolicy.focus(ids, history, ready, now))
+                        StoryPolicy.focus(ids, history, ready, now), availableCards = ids.filter(::hasLearningCard).toSet())
                     check(next.steps.isNotEmpty()) { "No eligible lesson steps" }
                     val newId = UUID.randomUUID().toString()
                     check(prefs.edit().putString(ROOT_QUEUE, RootLessonQueueCodec.encode(next))

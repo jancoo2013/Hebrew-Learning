@@ -79,6 +79,46 @@ abstract class PackageCatalog @Inject constructor(
     }
 }
 
+// Only original, uncaptioned WebPs from saved records enter the offline app.
+// Related words may point to the same file. Name it after the first stable ID.
+abstract class PackageWordArt : DefaultTask() {
+    @get:InputFile
+    @get:PathSensitive(PathSensitivity.RELATIVE)
+    abstract val inventory: RegularFileProperty
+
+    @get:InputDirectory
+    @get:PathSensitive(PathSensitivity.RELATIVE)
+    abstract val originals: DirectoryProperty
+
+    @get:OutputDirectory
+    abstract val outputDirectory: DirectoryProperty
+
+    @TaskAction
+    fun prepareArt() {
+        val root = originals.get().asFile.canonicalFile
+        val target = outputDirectory.dir("drawable-nodpi").get().asFile
+        target.deleteRecursively()
+        check(target.mkdirs())
+        val records = JsonSlurper().parse(inventory.get().asFile) as Map<*, *>
+        // Existing owner artwork, approved reference images and text numerals take priority.
+        val localOverrides = setOf(82, 96, 131, 148, 150, 163, 196, 215, 223, 241, 242, 243, 244, 245, 246, 247, 248, 249, 250, 251, 253, 290, 291, 295, 342, 343, 344, 345, 413, 414, 416, 422, 555, 630)
+        val copied = mutableSetOf<File>()
+        for (row in (records["words"] as List<*>).filterIsInstance<Map<*, *>>().sortedBy { it["id"].toString() }) {
+            val id = row["id"].toString().removePrefix("he-")
+            if (id.toInt() in localOverrides) continue
+            val production = row["production"] as Map<*, *>
+            if (production["status"] != "saved") continue
+            val record = (production["assets"] as List<*>).single() as Map<*, *>
+            val path = record["asset"].toString()
+            if (!path.endsWith(".webp")) continue
+            val file = root.resolve(path.removePrefix("design/illustrations/production/assets/")).canonicalFile
+            check(file.startsWith(root) && file.isFile && file.length() > 12) { "Missing artwork: $path" }
+            if (copied.add(file)) file.copyTo(target.resolve("heb_ready_$id.webp"))
+        }
+        logger.lifecycle("Packaged ${copied.size} distinct word illustrations")
+    }
+}
+
 abstract class PackageSpeech @Inject constructor(
     private val files: FileSystemOperations,
 ) : DefaultTask() {
@@ -177,6 +217,13 @@ androidComponents {
         }
 
         variant.sources.assets?.addGeneratedSourceDirectory(assets, PackageCatalog::outputDirectory)
+
+        val wordArt = tasks.register<PackageWordArt>("package${variant.name.replaceFirstChar(Char::uppercaseChar)}WordArt") {
+            inventory.set(rootProject.layout.projectDirectory.file("design/illustrations/inventory.json"))
+            originals.set(rootProject.layout.projectDirectory.dir("design/illustrations/production/assets"))
+            outputDirectory.set(layout.buildDirectory.dir("generated/wordArt/${variant.name}"))
+        }
+        variant.sources.res?.addGeneratedSourceDirectory(wordArt, PackageWordArt::outputDirectory)
 
         val speech = tasks.register<PackageSpeech>(
             "package${variant.name.replaceFirstChar(Char::uppercaseChar)}Speech",

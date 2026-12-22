@@ -119,11 +119,14 @@ class LearningCardDataTest {
                 })
             }
         }
-        val existing = records(inventory, "words").filter { it.getValue("asset") != JsonNull }
+        val saved = records(inventory, "words").filter {
+            it.getValue("production").jsonObject.text("status") == "saved"
+        }.map { it.text("id") }.toSet()
         val mapped = words.keys.filter { learningCardArt(it) != null }
-        val ownerIds = listOf(131, 150, 215, 290, 291, 294, 295, 361, 362, 413,
-            414, 416, 422, 504, 523, 555, 616, 630, 641).map { "he-$it" }
-        assertEquals(existing.map { it.text("id") }.toSet() + ownerIds, mapped.toSet())
+        assertEquals(627, saved.size)
+        assertEquals(saved, words.keys.filter(::hasLearningCard).toSet())
+        assertEquals(saved - textCardExamples.keys, mapped.toSet())
+        assertEquals(461, mapped.size)
         assertEquals(166, textCardExamples.size)
         assertEquals("бли сука́р", textCardExamples.getValue("he-036").pronunciation)
         assertEquals(15, textCardExamples.values.count { it.numeral != null })
@@ -133,7 +136,8 @@ class LearningCardDataTest {
             assertTrue(id, example.pronunciation.any { it in 'а'..'я' })
             assertTrue(id, example.hebrew.isNotBlank() && example.russian.isNotBlank())
         }
-        assertNull(learningCardArt("he-001"))
+        assertNotNull(learningCardArt("he-001"))
+        assertNotNull(learningCardArt("he-104"))
         assertNull(learningCardArt("he-999"))
         val manifests = source.resolve("../app/src").walkTopDown().filter { it.name == "AndroidManifest.xml" }.toList()
         assertTrue(manifests.isNotEmpty())

@@ -319,7 +319,7 @@ internal fun StudySession(
             } else {
                 val bandForQueue = level.getOrThrow()
                 val preferred = difficultyBands.filterValues { it == bandForQueue }.keys
-                val originalOrder = entries.sortedBy {
+                val originalOrder = entries.filter { hasLearningCard(it.id) }.sortedBy {
                     when { it.id in preferred -> 0; it.id in cardReferences -> 1; else -> 2 }
                 }.map { it.id }
                 val planned = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {

@@ -160,6 +160,7 @@ internal object RootLessonPlanner {
         viewedAt: Map<String, Long>,
         now: Long,
         storyFocus: Set<String> = emptySet(),
+        availableCards: Set<String> = curriculum.eligibleIds,
     ): RootLessonPlan {
         require(band in 1..6 && now >= 0 && viewedAt.values.all { it >= 0 })
         val eligible = curriculum.eligibleIds
@@ -182,7 +183,7 @@ internal object RootLessonPlanner {
         }.map { it.wordId }.toSet()
         val budget = PersonalLessonPlanner.newBudget(safeHistory.filter { it.wordId in eligible })
         val known = eligible.filter { it in exposedAt }
-        val fresh = eligible - known.toSet()
+        val fresh = (eligible - known.toSet()).intersect(availableCards)
         val review = known.map { id ->
             val exposure = exposedAt.getValue(id)
             val recognition = states[id to Skill.RECOGNITION]
@@ -204,7 +205,7 @@ internal object RootLessonPlanner {
         val selectedNew = selectNew(curriculum, fresh, exposedAt.keys, band, allowance, storyFocus)
         val early = selectedReview.isEmpty() && selectedNew.isEmpty() && review.isNotEmpty()
         val old = if (early) review.take(5) else selectedReview
-        val introductions = pack(curriculum, selectedNew, exposedAt.keys, band)
+        val introductions = pack(curriculum, selectedNew, exposedAt.keys.intersect(availableCards), band)
         val reviewModes = old.associate { item ->
             val modes = mutableListOf<RootExerciseMode>()
             val recognitionDue = if (early) item.recognitionDue == item.due || item.recallCooldown > now
