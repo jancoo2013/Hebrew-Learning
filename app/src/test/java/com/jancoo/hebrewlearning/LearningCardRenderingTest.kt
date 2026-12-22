@@ -89,7 +89,10 @@ class LearningCardRenderingTest {
                 assertCardText(it.pronunciation)
                 assertCardText(it.translation)
             }
-            if (learningCardArt(target) == null) {
+            if (isTextOnlyLearningCard(target)) {
+                compose.onNodeWithTag("transparent-learning-card").assertExists()
+                compose.onNodeWithTag("learning-card-art-missing").assertDoesNotExist()
+            } else if (learningCardArt(target) == null) {
                 compose.onNodeWithTag("learning-card-art-missing").assertExists()
             } else {
                 compose.waitUntil(10_000) {
@@ -110,6 +113,32 @@ class LearningCardRenderingTest {
         compose.onNodeWithText(family.anchor.translation).assertExists()
         compose.onNodeWithText(family.primary.first().hebrew).assertExists()
         compose.onNodeWithText(family.primary.last().hebrew).assertDoesNotExist()
+    }
+
+    @Test fun transparentCardsKeepAnswersHiddenUntilReveal() {
+        var show by mutableStateOf(false)
+        var id by mutableStateOf("he-057")
+        compose.setContent {
+            val entry = catalog.entries.first { it.id == id }
+            val category = catalog.categories.first { it.id == entry.categoryId }
+            MaterialTheme(colorScheme = appColorScheme(true)) {
+                Column(Modifier.width(270.dp).verticalScroll(rememberScrollState())) {
+                    WordCard(entry, category, show)
+                }
+            }
+        }
+        compose.onNodeWithText("сейчас").assertDoesNotExist()
+        compose.onNodeWithText("עכשיו או מחר?").assertDoesNotExist()
+        for (key in listOf("he-057", "he-650", "he-345", "he-342", "he-010")) {
+            compose.runOnIdle { id = key; show = true }
+            val word = catalog.entries.first { it.id == key }
+            val example = textCardExamples.getValue(key)
+            compose.onNodeWithTag("learning-card-art-missing").assertDoesNotExist()
+            assertCardText(word.hebrew, hebrew = true)
+            assertCardText(word.translation)
+            assertCardText(example.hebrew, hebrew = true)
+            example.numeral?.let { compose.onNodeWithText(it).assertExists() }
+        }
     }
 
     private fun assertCardText(text: String, hebrew: Boolean = false) {

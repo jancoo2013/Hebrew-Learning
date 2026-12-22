@@ -121,9 +121,16 @@ class LearningCardDataTest {
         }
         val existing = records(inventory, "words").filter { it.getValue("asset") != JsonNull }
         val mapped = words.keys.filter { learningCardArt(it) != null }
-        assertEquals(existing.map { it.text("id") }.toSet(), mapped.toSet())
-        assertEquals(10, mapped.size)
-        assertEquals(2, loadLearningCardFamilies(snapshot).keys.count { it in mapped })
+        val ownerIds = listOf(131, 150, 215, 290, 291, 294, 295, 361, 362, 413,
+            414, 416, 422, 504, 523, 555, 616, 630, 641).map { "he-$it" }
+        assertEquals(existing.map { it.text("id") }.toSet() + ownerIds, mapped.toSet())
+        assertEquals(166, textCardExamples.size)
+        assertEquals(15, textCardExamples.values.count { it.numeral != null })
+        for ((id, example) in textCardExamples) {
+            assertTrue(id, words.getValue(id).hebrew in example.hebrew)
+            assertNull(id, learningCardArt(id))
+            assertTrue(id, example.hebrew.isNotBlank() && example.russian.isNotBlank())
+        }
         assertNull(learningCardArt("he-001"))
         assertNull(learningCardArt("he-999"))
         val manifests = source.resolve("../app/src").walkTopDown().filter { it.name == "AndroidManifest.xml" }.toList()

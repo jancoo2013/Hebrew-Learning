@@ -36,6 +36,9 @@ import kotlinx.coroutines.withContext
 // One local PNG or WebP resource may be explicitly assigned to multiple approved vocabulary IDs.
 // Families currently use the anchor assignment. Candidate groups in the editorial inventory are not mappings.
 private val cardArtById = mapOf(
+    "he-131" to R.drawable.heb_owner_131,
+    "he-291" to R.drawable.heb_owner_291,
+    "he-555" to R.drawable.heb_owner_555,
     "he-150" to R.drawable.heb_owner_150,
     "he-215" to R.drawable.heb_owner_215,
     "he-290" to R.drawable.heb_owner_290,
@@ -64,9 +67,7 @@ private val cardArtById = mapOf(
     "he-289" to R.drawable.heb_289,
 )
 
-private val textOnlyCardIds = setOf("he-005", "he-006", "he-007", "he-008", "he-010", "he-016", "he-017", "he-018", "he-021", "he-022", "he-024", "he-026", "he-030", "he-031", "he-051", "he-057", "he-113", "he-131", "he-238", "he-241", "he-291", "he-555")
-
-internal fun isTextOnlyLearningCard(wordId: String): Boolean = wordId in textOnlyCardIds
+internal fun isTextOnlyLearningCard(wordId: String): Boolean = wordId in textCardExamples
 
 internal fun learningCardArt(wordId: String): Int? = if (isTextOnlyLearningCard(wordId)) null else cardArtById[wordId]
 

@@ -234,6 +234,14 @@ internal fun PlacementResultScreen(result: AdaptivePlacementResult, onContinue: 
 @Composable
 internal fun DictionaryDetail(entry: VocabularyEntry, category: VocabularyCategory) {
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        val example = textCardExamples[entry.id]
+        if (example != null) {
+            TransparentWordCard(LearningCardWord.from(entry), example, revealed = true)
+            DesignPanel {
+                Text("Озвучивание образца пока недоступно.", style = MaterialTheme.typography.bodySmall)
+            }
+            return@Column
+        }
         val ref = cardReferences[entry.id]
         val art = learningCardArt(entry.id)
         val shape = RoundedCornerShape(24.dp)
