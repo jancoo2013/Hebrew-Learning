@@ -112,7 +112,7 @@ internal fun PlacementScreen(entries: List<VocabularyEntry>, difficultyBands: Ma
             if (onCancel != null) TextButton(onClick = onCancel) { Text("Отменить проверку") }
             DesignPanel {
                 Text("Какой у тебя уровень иврита?", Modifier.fillMaxWidth(), style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
-                Text("Выбери свой примерный уровень. Затем проверим слова от простых к сложным и подберём стартовую сложность. Это не экзамен ульпана.", color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text("Выбери свой примерный уровень. Первые 5 вопросов помогут оценить словарный запас, ещё 5 уточнят стартовую сложность.", color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             OutlinedButton(onClick = { exampleIndices = Placement.newExampleIndices(exampleIndices) }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) { Text("Перезагрузить тест") }
             AdaptivePlacement.labels.forEachIndexed { n, label ->
@@ -143,9 +143,9 @@ internal fun PlacementScreen(entries: List<VocabularyEntry>, difficultyBands: Ma
             val entry = question?.let { entriesById[it.id] }
             TextButton(onClick = { reset() }) { Text("Выбор уровня") }
             Text("Начальная проверка", style = MaterialTheme.typography.headlineSmall)
-            Text("Сложность " + (completedIds.size / 5 + 1) + " из 6 · до 30 вопросов",
+            Text(if (completedIds.size < 5) "Оцениваем словарный запас" else "Уточняем стартовую сложность",
                 style = MaterialTheme.typography.bodySmall)
-            LessonProgress(index, 5, continuous = true)
+            LessonProgress(completedIds.size, PlacementCalibration.MAX_QUESTIONS, label = "Вопрос", continuous = true)
             if (unavailable || questions.size != 5 || question == null || entry == null) {
                 Text("Данные проверки недоступны. Можно начать базовое обучение без оценки.")
                 Button(onClick = { onComplete(0, intArrayOf(), intArrayOf()) }) { Text("Начать обучение") }
@@ -209,16 +209,15 @@ internal fun PlacementResultScreen(result: AdaptivePlacementResult, onContinue: 
                 fontWeight = FontWeight.Bold, style = MaterialTheme.typography.headlineLarge)
             Text(when {
                 result.answered == 0 -> "Проверка пропущена. Начнём с самых простых слов."
-                result.confirmedBand == null -> "Первый диапазон пока не подтверждён. Начнём с основных слов."
-                result.suggestedBand == 6 -> "Все шесть диапазонов пройдены в короткой проверке."
-                else -> "Диапазоны с 1 по " + result.confirmedBand + " пройдены. Следующий диапазон пока не подтверждён."
+                result.confirmedBand == null -> "Это предварительная рекомендация. Уточним её во время обучения."
+                else -> "Проверка подтвердила сложность " + result.confirmedBand + " из 6."
             })
         }
         if (result.answered > 0) DesignPanel {
             Text("Правильных ответов: " + result.correct + " из " + result.answered)
             Text("Неверных ответов: " + (result.answered - result.correct - result.unknown))
             Text("Ответов «Не знаю»: " + result.unknown)
-            Text("Для перехода к следующему диапазону нужно не менее 4 правильных ответов из 5.",
+            Text("Для подтверждения сложности нужно правильно ответить хотя бы на 4 из 5 уточняющих вопросов.",
                 style = MaterialTheme.typography.bodySmall)
         }
         DesignPanel {

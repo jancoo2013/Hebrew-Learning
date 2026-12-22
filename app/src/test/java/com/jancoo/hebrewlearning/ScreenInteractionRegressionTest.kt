@@ -209,8 +209,8 @@ class ScreenInteractionRegressionTest {
         val bank = RecognitionBank.questions(catalog.entries)
         val chosen = mutableListOf<String>()
         for (i in 0..9) {
-            val position = i % 5 + 1
-            compose.onNodeWithText("Слово " + position + " из 5").assertIsDisplayed()
+            val position = i + 1
+            compose.onNodeWithText("Вопрос " + position + " из 10").assertIsDisplayed()
             compose.onAllNodes(isSelectable()).assertCountEquals(4)
             val visibleTexts = compose.onAllNodes(hasText("", substring = true), useUnmergedTree = true)
                 .fetchSemanticsNodes().flatMap { node ->
@@ -220,7 +220,7 @@ class ScreenInteractionRegressionTest {
                 bank.getValue(it.id).options.all { option -> option in visibleTexts } }
             assertEquals("Expected one matching visible prompt", 1, words.size)
             val word = words.single()
-            assertEquals(if (i < 5) 1 else 2, catalog.difficultyBands.getValue(word.id))
+            assertEquals(if (i < 5) i + 1 else 6, catalog.difficultyBands.getValue(word.id))
             assertFalse(word.id in chosen)
             chosen.add(word.id)
             val question = bank.getValue(word.id)
@@ -245,9 +245,9 @@ class ScreenInteractionRegressionTest {
             }
             compose.waitForIdle()
             if (i < 9) {
-                val next = (i + 1) % 5 + 1
+                val next = i + 2
                 compose.waitUntil(5_000) {
-                    compose.onAllNodesWithText("Слово " + next + " из 5").fetchSemanticsNodes().size == 1
+                    compose.onAllNodesWithText("Вопрос " + next + " из 10").fetchSemanticsNodes().size == 1
                 }
             }
         }
@@ -258,8 +258,8 @@ class ScreenInteractionRegressionTest {
             assertArrayEquals(IntArray(10) { if (it < 5) 1 else if (it == 9) PlacementCalibration.UNKNOWN else 0 }, submitted.third)
             val evaluated = AdaptivePlacementSubmission.calibrated(submitted.first, submitted.second,
                 submitted.third, catalog.difficultyBands, bank.keys, 100)
-            assertEquals(1, evaluated.result.suggestedBand)
-            assertEquals(1, evaluated.result.confirmedBand)
+            assertEquals(5, evaluated.result.suggestedBand)
+            assertNull(evaluated.result.confirmedBand)
             assertEquals(1, evaluated.result.unknown)
             assertEquals(10, evaluated.result.answered)
         }

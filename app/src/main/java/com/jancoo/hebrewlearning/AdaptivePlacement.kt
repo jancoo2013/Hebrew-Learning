@@ -153,11 +153,10 @@ internal data class AdaptivePlacementSubmission private constructor(
     }
 }
 
-/** Calibrated v3: self-report never bypasses easier vocabulary. Five independent
- * translations per tier, at least four correct, stop at the first failed tier.
- * The result is a starting recommendation, not an ulpan certificate. */
+/** Five screening items followed by five new words at the first missed
+ * band (or band six). Self-report alone never confirms a band. */
 internal object PlacementCalibration {
-    const val MAX_QUESTIONS = 30
+    const val MAX_QUESTIONS = 10
     const val UNKNOWN = 2
     fun feedbackMs(correct: Boolean): Long = if (correct) 2000L else 3000L
 
@@ -171,30 +170,19 @@ internal object PlacementCalibration {
             require(ids.isEmpty())
             return PlacementDecision.Done(AdaptivePlacementResult(0, 0, 1, null, 0))
         }
-        var passed = 0
-        var totalCorrect = 0
-        var totalUnknown = 0
-        val rounds = ids.indices.chunked(5)
-        for ((index, positions) in rounds.withIndex()) {
-            val band = index + 1
-            require(passed == index) { "Answers after completion" }
-            positions.forEach { i ->
-                val id = AdaptivePlacement.wordId(ids[i])
-                require(id in eligible && bands[id] == band) { "Unknown or out-of-order placement word: " + id }
-            }
-            val correct = positions.count { results[it] == 1 }
-            totalCorrect += correct
-            totalUnknown += positions.count { results[it] == UNKNOWN }
-            if (correct < 4) {
-                require(index == rounds.lastIndex) { "Answers after failed band" }
-                return PlacementDecision.Done(AdaptivePlacementResult(level, totalCorrect,
-                    passed.coerceAtLeast(1), passed.takeIf { it > 0 }, ids.size, totalUnknown))
-            }
-            passed++
+        val screening = (1..5).toList()
+        if (ids.isEmpty()) return PlacementDecision.Probe(screening, screening = true)
+        val target = (0..4).firstOrNull { results[it] != 1 }?.plus(1) ?: 6
+        ids.forEachIndexed { i, number ->
+            val id = AdaptivePlacement.wordId(number)
+            val expected = if (i < 5) screening[i] else target
+            require(id in eligible && bands[id] == expected) { "Unexpected placement word: " + id }
         }
-        return if (passed == 6) PlacementDecision.Done(AdaptivePlacementResult(level,
-            totalCorrect, 6, 6, ids.size, totalUnknown))
-        else PlacementDecision.Probe(List(5) { passed + 1 })
+        if (ids.size == 5) return PlacementDecision.Probe(List(5) { target })
+        val confirmed = target.takeIf { results.drop(5).count { it == 1 } >= 4 }
+        val suggested = confirmed ?: (target - 1).coerceAtLeast(1)
+        return PlacementDecision.Done(AdaptivePlacementResult(level, results.count { it == 1 },
+            suggested, confirmed, ids.size, results.count { it == UNKNOWN }))
     }
 
     fun start(level: Int): PlacementDecision = replay(level, IntArray(0), IntArray(0), emptyMap(), emptySet())
