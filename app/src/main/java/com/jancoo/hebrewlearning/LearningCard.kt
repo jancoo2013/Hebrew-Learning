@@ -16,8 +16,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.shadow
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
@@ -62,13 +60,8 @@ internal fun LearningCard(
     Column(
         Modifier.fillMaxWidth()
             .testTag(if (family) "root-family-card" else "standalone-learning-card")
-            .shadow(5.dp, shape, clip = false)
             .clip(shape)
-            .background(Brush.verticalGradient(listOf(
-                Color(0xFFE8EAED).copy(alpha = 0.30f),
-                Color(0xFFDDE1E5).copy(alpha = 0.30f),
-            )))
-            .border(1.dp, Color(0xFFB9C3CD), shape)
+            .border(1.dp, Color(0xFF63C9FF), shape)
             .padding(14.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(8.dp),
