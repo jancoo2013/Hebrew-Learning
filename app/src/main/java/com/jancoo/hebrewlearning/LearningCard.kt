@@ -19,7 +19,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.SpanStyle
@@ -57,26 +56,20 @@ internal fun LearningCard(
         return
     }
     val shape = RoundedCornerShape(22.dp)
-    val chipShape = RoundedCornerShape(9.dp)
     Column(
         Modifier.fillMaxWidth()
             .testTag(if (family) "root-family-card" else "standalone-learning-card")
             .shadow(5.dp, shape, clip = false)
             .clip(shape)
-            .background(Brush.verticalGradient(listOf(Color(0xFFF5F7F9), Color(0xFFE5EAF0))))
+            .background(Brush.verticalGradient(listOf(
+                Color(0xFFE8EAED).copy(alpha = 0.70f),
+                Color(0xFFDDE1E5).copy(alpha = 0.70f),
+            )))
             .border(1.dp, Color(0xFFB9C3CD), shape)
             .padding(14.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        Text(
-            category.title, color = CardInk, textAlign = TextAlign.Center,
-            style = MaterialTheme.typography.labelMedium,
-            modifier = Modifier.clip(chipShape)
-                .background(lerp(Color(0xFFF8FAFC), Color(category.backgroundColor), 0.18f))
-                .border(1.dp, lerp(Color(0xFFC9D1D9), Color(category.borderColor), 0.30f), chipShape)
-                .padding(horizontal = 10.dp, vertical = 4.dp),
-        )
         LearningCardIllustration(anchor.id)
         LearningWordText(anchor, revealed)
         if (revealed && primary.isNotEmpty()) RelatedWords(primary)

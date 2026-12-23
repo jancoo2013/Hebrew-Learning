@@ -81,6 +81,8 @@ class LearningCardRenderingTest {
             val word = catalog.entries.first { it.id == target }
             val family = families[target]?.takeIf { target in familyTargets }
             compose.onNodeWithTag(if (family == null) "standalone-learning-card" else "root-family-card").assertExists()
+            val categoryTitle = catalog.categories.first { it.id == word.categoryId }.title
+            compose.onNodeWithText(categoryTitle).assertDoesNotExist()
             assertCardText(word.hebrew, hebrew = true)
             assertCardText(word.pronunciation)
             assertCardText(word.translation)
