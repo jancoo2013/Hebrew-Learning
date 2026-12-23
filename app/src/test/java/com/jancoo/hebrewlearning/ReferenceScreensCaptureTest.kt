@@ -103,7 +103,8 @@ class ReferenceScreensCaptureTest {
             compose.onNodeWithText("Самостоятельное обучение по категориям").performScrollTo().performClick()
             waitFor("Категории слов")
             compose.onNodeWithText("Еда и напитки").performScrollTo().performClick()
-            waitFor("Показать перевод")
+            compose.waitUntil(30_000) { compose.onAllNodesWithTag("study-swipe-card").fetchSemanticsNodes().size == 1 }
+            compose.onNodeWithText("Показать перевод").assertDoesNotExist()
             screenshot(scenario, prefix + "04-learning")
             compose.onNodeWithText("Назад").performClick()
             compose.waitUntil(30_000) {
@@ -155,7 +156,7 @@ class ReferenceScreensCaptureTest {
         }
     }
 
-    @Test fun actualCategoryStudyRevealsFamilyAndKeepsControlsReachable() {
+    @Test fun actualCategoryStudyShowsTranslationsAndSwipesBothWays() {
         val context = RuntimeEnvironment.getApplication()
         val prefs = context.getSharedPreferences("heb_ui", Context.MODE_PRIVATE)
         assertTrue(prefs.edit().clear().putBoolean("placement_complete", true).putInt("placement_band", 2)
@@ -168,21 +169,34 @@ class ReferenceScreensCaptureTest {
                 .load() as com.jancoo.hebrewlearning.data.CatalogState.Ready).catalog
             val title = catalog.categories.single { it.id == "verbs_daily" }.title
             compose.onNodeWithText(title).performScrollTo().performClick()
-            waitFor("Показать перевод")
-            compose.onNodeWithTag("standalone-learning-card").assertExists()
-            compose.onNodeWithText("учиться; изучать").assertDoesNotExist()
-            compose.onNodeWithText("Показать перевод").performScrollTo().assertIsDisplayed()
-            screenshot(scenario, "HEB-09A-category-hidden")
-            compose.onNodeWithText("Показать перевод").performClick()
             waitFor("учиться; изучать")
             compose.onNodeWithTag("root-family-card").assertExists()
-            assertTrue(prefs.getBoolean("study_reveal_verbs_daily", false))
-            compose.onNodeWithText("Слово 1 из 2").performScrollTo()
+            compose.onNodeWithText("Показать перевод").assertDoesNotExist()
+            compose.onNodeWithText("Следующее слово").assertDoesNotExist()
+            compose.onNodeWithTag("study-swipe-card").performScrollTo()
             screenshot(scenario, "HEB-09A-category-revealed")
-            compose.onNodeWithText("Следующее слово").performScrollTo().assertIsDisplayed().performClick()
+            compose.onNodeWithTag("study-swipe-card").performTouchInput { swipeRight() }
+            assertEquals(0, prefs.getInt("study_pos_verbs_daily", 0))
+            compose.onNodeWithTag("study-swipe-card").performTouchInput { swipeUp() }
+            assertEquals(0, prefs.getInt("study_pos_verbs_daily", 0))
+            compose.onNodeWithTag("study-swipe-card").performScrollTo().performTouchInput { swipeLeft() }
             waitFor("Слово 2 из 2")
-            compose.onNodeWithText("работать").assertDoesNotExist()
-            assertFalse(prefs.getBoolean("study_reveal_verbs_daily", true))
+            waitFor("работать")
+            assertEquals(1, prefs.getInt("study_pos_verbs_daily", 0))
+            val firstViewedAt = prefs.getLong("viewed_he-094", -1L)
+            assertTrue(firstViewedAt >= 0)
+            assertFalse(prefs.contains("study_reveal_verbs_daily"))
+            compose.onNodeWithTag("study-swipe-card").performScrollTo().performTouchInput { swipeRight() }
+            waitFor("Слово 1 из 2")
+            waitFor("учиться; изучать")
+            assertEquals(0, prefs.getInt("study_pos_verbs_daily", -1))
+            assertEquals(firstViewedAt, prefs.getLong("viewed_he-094", -1L))
+            assertFalse(prefs.contains("viewed_he-093"))
+            compose.onNodeWithTag("study-swipe-card").performScrollTo().performTouchInput { swipeLeft() }
+            waitFor("Слово 2 из 2")
+            compose.onNodeWithTag("study-swipe-card").performScrollTo().performTouchInput { swipeLeft() }
+            waitFor("Занятие завершено")
+            assertEquals(2, prefs.getInt("study_pos_verbs_daily", -1))
             compose.onNodeWithText("Назад").assertIsDisplayed()
         }
     }
@@ -212,7 +226,7 @@ class ReferenceScreensCaptureTest {
             waitFor("Новое слово")
             compose.onNodeWithText(word.translation).assertExists()
             screenshot(scenario, prefix + "11-personal-intro")
-            compose.onNodeWithText("Далее").performScrollTo().performClick()
+            compose.onNodeWithTag("study-swipe-card").performScrollTo().performTouchInput { swipeLeft() }
             waitFor("Выбери перевод")
             screenshot(scenario, prefix + "12-personal-forward")
             compose.onNode(hasText(forward.options[forward.correct]) and isSelectable()).performScrollTo().performClick()

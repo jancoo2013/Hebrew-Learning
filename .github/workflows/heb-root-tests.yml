@@ -36,7 +36,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          bash ./gradlew :app:testDebugUnitTest --tests 'com.jancoo.hebrewlearning.LearningCardRenderingTest.approvedCardsAndEdgeCasesRenderThroughProductionComponents' -PhebModelBundle="$RUNNER_TEMP/heb-test/zipformer" --stacktrace --no-daemon
+          bash ./gradlew :app:testDebugUnitTest --tests 'com.jancoo.hebrewlearning.ReferenceScreensCaptureTest.actualCategoryStudyShowsTranslationsAndSwipesBothWays' --tests 'com.jancoo.hebrewlearning.ReferenceScreensCaptureTest.actualDarkPersonalLessonFlow' --tests 'com.jancoo.hebrewlearning.AppNavigationRegressionTest.legacyPersonalLessonResumesAfterUpgradeAndBack' --tests 'com.jancoo.hebrewlearning.AppNavigationRegressionTest.personalLessonStartsWithoutCategoryAndResumesAfterBack' -PhebModelBundle="$RUNNER_TEMP/heb-test/zipformer" --stacktrace --no-daemon
       - name: Upload test reports
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

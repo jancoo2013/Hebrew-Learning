@@ -7,6 +7,7 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.lerp
@@ -27,6 +28,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.semantics.CustomAccessibilityAction
+import androidx.compose.ui.semantics.customActions
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDirection
@@ -272,6 +278,47 @@ internal fun DictionaryDetail(entry: VocabularyEntry, category: VocabularyCatego
     }
 }
 
+/** Only the study card accepts horizontal paging; vertical scrolling and speech controls stay independent. */
+@Composable
+internal fun StudyCardSwipe(
+    onNext: () -> Unit,
+    onPrevious: (() -> Unit)? = null,
+    content: @Composable () -> Unit,
+) {
+    val next by rememberUpdatedState(onNext)
+    val previous by rememberUpdatedState(onPrevious)
+    Box(Modifier.fillMaxWidth().testTag("study-swipe-card")
+        .semantics {
+            customActions = buildList {
+                add(CustomAccessibilityAction("Следующее слово") { next(); true })
+                if (previous != null) add(CustomAccessibilityAction("Предыдущее слово") {
+                    previous?.invoke(); true
+                })
+            }
+        }
+        .pointerInput(Unit) {
+            val threshold = 56.dp.toPx()
+            var distance = 0f
+            detectHorizontalDragGestures(
+                onDragStart = { distance = 0f },
+                onDragCancel = { distance = 0f },
+                onDragEnd = {
+                    when {
+                        distance <= -threshold -> next()
+                        distance >= threshold -> previous?.invoke()
+                    }
+                    distance = 0f
+                },
+                onHorizontalDrag = { change, amount ->
+                    change.consume()
+                    distance += amount
+                },
+            )
+        }) {
+        content()
+    }
+}
+
 @Composable
 internal fun StudySession(
     category: VocabularyCategory,
@@ -297,7 +344,6 @@ internal fun StudySession(
     val revealKey = "study_reveal_" + category.id
     var ids by rememberSaveable { mutableStateOf(arrayListOf<String>()) }
     var index by rememberSaveable { mutableIntStateOf(0) }
-    var revealed by rememberSaveable { mutableStateOf(false) }
     var error by remember { mutableStateOf(false) }
     var retry by rememberSaveable { mutableIntStateOf(0) }
 
@@ -314,7 +360,6 @@ internal fun StudySession(
             val saved = prefs.getString(sessionKey, null)?.split(',')?.filter { it in byId }.orEmpty()
             if (saved.isNotEmpty()) {
                 index = prefs.getInt(positionKey, 0).coerceIn(0, saved.size)
-                revealed = prefs.getBoolean(revealKey, false)
                 ids = ArrayList(saved)
             } else {
                 val bandForQueue = level.getOrThrow()
@@ -344,8 +389,8 @@ internal fun StudySession(
                 }
                 if (planned.isSuccess && planned.getOrThrow().isNotEmpty()) {
                     val next = planned.getOrThrow()
-                    if (prefs.edit().putString(sessionKey, next.joinToString(",")).putInt(positionKey, 0).putBoolean(revealKey, false).commit()) {
-                        index = 0; revealed = false; ids = ArrayList(next)
+                    if (prefs.edit().putString(sessionKey, next.joinToString(",")).putInt(positionKey, 0).remove(revealKey).commit()) {
+                        index = 0; ids = ArrayList(next)
                     } else error = true
                 } else error = true
             }
@@ -374,19 +419,22 @@ internal fun StudySession(
         LessonProgress(index, ids.size)
         Text("Текущая сложность: " + currentBand + " из 6", style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant)
-        LearningWordCard(entry, category, revealed)
-        ReferenceButton(onClick = {
-            if (!revealed) {
-                if (prefs.edit().putBoolean(revealKey, true).commit()) revealed = true else error = true
-            } else {
-                speech.cancel()
-                if (prefs.edit().putLong("viewed_" + entry.id, System.currentTimeMillis())
-                    .putString("study_last_" + category.id, entry.id)
-                    .putInt(positionKey, index + 1).putBoolean(revealKey, false).commit()) {
-                    index++; revealed = false
-                } else error = true
+        fun move(delta: Int) {
+            // Ignore a stale gesture or a boundary swipe; only forward navigation records exposure.
+            if (ids.getOrNull(index) != entry.id || error) return
+            val target = (index + delta).coerceIn(0, ids.size)
+            if (target == index) return
+            speech.cancel()
+            val editor = prefs.edit().putInt(positionKey, target).remove(revealKey)
+            if (delta > 0) editor.putLong("viewed_" + entry.id, System.currentTimeMillis())
+                .putString("study_last_" + category.id, entry.id)
+            if (editor.commit()) index = target else error = true
+        }
+        key(entry.id) {
+            StudyCardSwipe(onNext = { move(1) }, onPrevious = if (index > 0) ({ move(-1) }) else null) {
+                LearningWordCard(entry, category, revealed = true)
             }
-        }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) { Text(if (revealed) "Следующее слово" else "Показать перевод") }
+        }
         key(entry.id) { DesignPanel { StudySpeech(speech, canRecord) } }
     }
 }
