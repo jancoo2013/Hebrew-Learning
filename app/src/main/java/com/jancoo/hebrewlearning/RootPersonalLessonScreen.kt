@@ -39,7 +39,7 @@ internal fun RootChoiceContent(question: RootChoiceQuestion, finish: (Outcome) -
         RootExerciseMode.CONTEXT_RECOGNITION -> "Выбери значение выделенного слова"
         RootExerciseMode.REVERSE -> "Выбери слово на иврите"
         else -> "Выбери перевод"
-    }, style = MaterialTheme.typography.titleMedium)
+    }, modifier = Modifier.fillMaxWidth(), textAlign = TextAlign.Center, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
     if (question.mode == RootExerciseMode.CONTEXT_RECOGNITION) {
         val start = requireNotNull(question.targetStart)
         val end = start + requireNotNull(question.targetLength)
@@ -55,9 +55,11 @@ internal fun RootChoiceContent(question: RootChoiceQuestion, finish: (Outcome) -
                 style = MaterialTheme.typography.headlineSmall.copy(textDirection = TextDirection.Rtl))
         }
     } else ReferenceWordPrompt(question.prompt)
-    question.options.forEach { option ->
-        DesignAnswer(option.text, selected == option.id, option.id == correct.id, selected != null) {
-            if (selected == null) selected = option.id
+    Column(verticalArrangement = Arrangement.spacedBy(18.dp)) {
+        question.options.forEach { option ->
+            DesignAnswer(option.text, selected == option.id, option.id == correct.id, selected != null) {
+                if (selected == null) selected = option.id
+            }
         }
     }
     if (selected != null) {
@@ -66,7 +68,10 @@ internal fun RootChoiceContent(question: RootChoiceQuestion, finish: (Outcome) -
             kotlinx.coroutines.delay(2000L)
             finish(if (selected == correct.id) Outcome.CORRECT else Outcome.INCORRECT)
         }
-    } else AssessmentSkipButton(onClick = { finish(Outcome.SKIPPED) })
+    } else {
+        Spacer(Modifier.height(24.dp))
+        AssessmentSkipButton(onClick = { finish(Outcome.SKIPPED) })
+    }
 }
 
 @Composable
@@ -199,7 +204,7 @@ internal fun RootPersonalLessonScreen(catalog: Catalog, runtime: RootRuntime, sp
             return@Column
         }
         if (index >= lesson.steps.size) {
-            Text("Занятие завершено", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
+            Text("Занятие завершено", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Normal)
             val history = result
             if (history == null) { CircularProgressIndicator(); return@Column }
             DesignPanel {

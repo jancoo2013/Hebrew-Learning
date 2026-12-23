@@ -86,7 +86,7 @@ private fun RelatedWords(words: List<LearningCardWord>) {
                         LearningWordText(
                             word, revealed = true, compact = true,
                             modifier = Modifier.weight(1f).clip(RoundedCornerShape(panelCorner))
-                                .background(sandstoneSurface(dark)).border(1.dp, sandstoneBorder(dark), RoundedCornerShape(panelCorner))
+                                .background(skyNeutralSurface(dark)).openCorner(skyAccent(dark), 1f)
                                 .padding(horizontal = 7.dp, vertical = 5.dp),
                         )
                     }
@@ -123,7 +123,7 @@ private fun LearningWordText(
             fontSize = (if (compact) 23 else 36).sp,
             lineHeight = (if (compact) 29 else 44).sp,
             fontWeight = FontWeight.Bold, textAlign = TextAlign.Center,
-            style = MaterialTheme.typography.titleLarge.copy(textDirection = TextDirection.Rtl),
+            style = MaterialTheme.typography.titleLarge.copy(textDirection = TextDirection.Rtl, fontFamily = androidx.compose.ui.text.font.FontFamily.Default),
         )
         Text(
             word.pronunciation, Modifier.fillMaxWidth(), color = secondaryInk, textAlign = TextAlign.Center,
@@ -132,7 +132,7 @@ private fun LearningWordText(
         if (revealed) {
             Text(
                 word.translation, Modifier.fillMaxWidth(), color = ink, textAlign = TextAlign.Center,
-                fontWeight = FontWeight.SemiBold,
+                fontWeight = FontWeight.Normal,
                 style = if (compact) MaterialTheme.typography.bodyMedium else MaterialTheme.typography.titleLarge,
             )
         }

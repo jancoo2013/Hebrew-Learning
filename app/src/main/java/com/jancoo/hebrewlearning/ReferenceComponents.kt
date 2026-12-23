@@ -24,6 +24,9 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Shadow
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.luminance
@@ -66,7 +69,7 @@ internal val skyPromptInk = Color(0xFF182026)
 
 @Composable
 internal fun referenceSurfaceBrush(accent: Color = Color.Unspecified): Brush =
-    SolidColor(sandstoneSurface(referenceDark()))
+    SolidColor(skyNeutralSurface(referenceDark()))
 
 /** Software- and hardware-visible glow, independent of elevation shadows. */
 internal fun Modifier.referenceGlow(accent: Color, radius: Dp, strength: Float = .60f): Modifier =
@@ -107,7 +110,7 @@ internal fun ReferenceButton(onClick: () -> Unit, modifier: Modifier = Modifier,
     val ink = if (gold && enabled) Color(0xFF28241F) else MaterialTheme.colorScheme.onSurface
     Button(onClick = onClick, enabled = enabled,
         modifier = modifier.heightIn(min = 48.dp)
-            .clip(shape).background(fill).border(1.dp, sandstoneBorder(dark).copy(alpha = if (enabled) 1f else .45f), shape),
+            .background(if (gold && enabled) fill else skyNeutralSurface(dark)).openCorner(if (gold && enabled) answerGold(dark) else skyAccent(dark), 1f),
         shape = shape, colors = ButtonDefaults.buttonColors(containerColor = Color.Transparent,
             contentColor = ink, disabledContainerColor = Color.Transparent,
             disabledContentColor = sandstoneSecondaryText(dark).copy(alpha = .7f)),
@@ -134,32 +137,36 @@ internal fun ReferenceMic(label: String, enabled: Boolean = true, recording: Boo
             else Icon(painterResource(R.drawable.ic_assessment), null,
                 modifier = Modifier.size(57.dp), tint = if (enabled) Color.White else Color(0xFF8A969E))
         }
-        Text(label, color = MaterialTheme.colorScheme.onSurface, fontWeight = FontWeight.SemiBold, textAlign = TextAlign.Center)
+        Text(label, color = MaterialTheme.colorScheme.onSurface, fontWeight = FontWeight.Normal, textAlign = TextAlign.Center)
     }
 }
 
 @Composable
 internal fun ReferenceWordPrompt(word: String) {
     val dark = referenceDark()
-    val shape = RoundedCornerShape(panelCorner)
-    Box(Modifier.fillMaxWidth()
-        .clip(shape).background(skyPromptSurface(dark))
-        .border(1.dp, skyNeutralBorder(dark), shape)
-        .padding(vertical = 17.dp, horizontal = 8.dp)) {
-        HebrewText(word, Modifier.fillMaxWidth(), 40, skyPromptInk)
+    val hebrew = word.any { it in '\u0590'..'\u05FF' }
+    val ink = if (dark) Color(0xFFFFE6AC) else Color(0xFF7B500C)
+    Box(Modifier.fillMaxWidth().heightIn(min = 116.dp).padding(horizontal = 6.dp, vertical = 8.dp),
+        contentAlignment = Alignment.Center) {
+        Text(word, Modifier.fillMaxWidth(), color = ink, fontSize = 48.sp, textAlign = TextAlign.Center,
+            fontFamily = if (hebrew) FontFamily.Default else russianUiFont, fontWeight = FontWeight.Normal,
+            style = MaterialTheme.typography.titleLarge.copy(
+                textDirection = if (hebrew) TextDirection.Rtl else TextDirection.Ltr,
+                shadow = if (dark) Shadow(Color(0xDDF3B03C), Offset.Zero, 12f) else null),
+            lineHeight = 58.sp)
     }
 }
 
-/** Keep the skip action visibly interactive without changing its semantics. */
 @Composable
 internal fun AssessmentSkipButton(onClick: () -> Unit) {
     val dark = referenceDark()
-    OutlinedButton(onClick = onClick, modifier = Modifier.heightIn(min = 48.dp),
-        shape = RoundedCornerShape(panelCorner),
-        border = BorderStroke(1.dp, skyNeutralBorder(dark)),
-        colors = ButtonDefaults.outlinedButtonColors(containerColor = skyNeutralSurface(dark),
-            contentColor = skyAccent(dark))) {
-        Text("Пропустить")
+    Row(Modifier.heightIn(min = 48.dp).background(skyNeutralSurface(dark))
+        .openCorner(skyAccent(dark), 1f)
+        .clickable(role = Role.Button, onClick = onClick)
+        .padding(horizontal = 14.dp, vertical = 12.dp),
+        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+        Text("Пропустить", fontSize = 16.sp, color = answerSky(dark), fontWeight = FontWeight.Normal)
+        Text("→", fontSize = 19.sp, color = answerSky(dark))
     }
 }
 
@@ -189,9 +196,9 @@ internal fun WelcomeScreen(initialName: String, onContinue: (String) -> Unit) {
             horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Spacer(Modifier.height(20.dp))
             HebrewText("ברוכים הבאים", Modifier.fillMaxWidth(), 32)
-            Text("Добро пожаловать!", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
+            Text("Добро пожаловать!", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Normal)
             Spacer(Modifier.height((screenHeight * .24f).coerceAtMost(180.dp)))
-            Text("Введите своё имя", fontWeight = FontWeight.SemiBold)
+            Text("Введите своё имя", fontWeight = FontWeight.Normal)
             OutlinedTextField(name, { name = it.take(60) }, Modifier.fillMaxWidth(),
                 singleLine = true, label = { Text("Имя (необязательно)") },
                 shape = RoundedCornerShape(26.dp),
@@ -199,7 +206,7 @@ internal fun WelcomeScreen(initialName: String, onContinue: (String) -> Unit) {
                     focusedContainerColor = colors.surface, unfocusedContainerColor = colors.surface))
             Spacer(Modifier.height(14.dp))
             ReferenceButton(onClick = { onContinue(name.trim()) }, modifier = Modifier.fillMaxWidth(.78f), gold = true) {
-                Text("Начать", fontWeight = FontWeight.Bold); Spacer(Modifier.width(12.dp)); Text("›", fontSize = 23.sp)
+                Text("Начать", fontWeight = FontWeight.Normal); Spacer(Modifier.width(12.dp)); Text("›", fontSize = 23.sp)
             }
             Text("Имя хранится только на этом устройстве.", style = MaterialTheme.typography.bodySmall, textAlign = TextAlign.Center)
         }

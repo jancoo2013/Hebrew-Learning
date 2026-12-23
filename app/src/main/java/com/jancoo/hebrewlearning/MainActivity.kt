@@ -61,7 +61,7 @@ class MainActivity : ComponentActivity() {
         getSharedPreferences("heb_ui", MODE_PRIVATE).edit().putInt("theme", 2).apply()
         val repository = CatalogRepository(applicationContext.assets::open, expanded = true)
         setContent {
-            MaterialTheme(colorScheme = appColorScheme(true)) {
+            MaterialTheme(colorScheme = appColorScheme(true), typography = appTypography()) {
                 HebrewLearningApp(repository, speech, { lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED) }, 2) {}
             }
         }
@@ -85,10 +85,10 @@ internal fun appColorScheme(dark: Boolean): ColorScheme = if (dark) darkColorSch
         secondary = Color(0xFF486888), outline = Color(0xFF7B8DA5))
 
 private enum class Destination(val label: Int, val icon: Int, val accent: Long) {
-    Study(R.string.tab_study, R.drawable.heb_nav_study, 0xFF249BDD),
-    Assessment(R.string.tab_assessment, R.drawable.heb_nav_assessment, 0xFFFFE02B),
+    Study(R.string.tab_study, R.drawable.heb_nav_study, 0xFF45B7F5),
+    Assessment(R.string.tab_assessment, R.drawable.heb_nav_assessment, 0xFFFFD45B),
     // Retain the serialized enum name for compatibility with saved navigation state.
-    Dictionary(R.string.tab_progress, R.drawable.heb_nav_progress, 0xFF8853F5),
+    Dictionary(R.string.tab_progress, R.drawable.heb_nav_progress, 0xFFAA84FF),
     Settings(R.string.tab_settings, R.drawable.heb_nav_settings, 0xFFB5C4D2),
 }
 
@@ -278,7 +278,9 @@ internal fun HebrewLearningApp(repository: CatalogRepository, speech: SpeechAtte
         return
     }
     val learningHome = destination == Destination.Study && categoryId == null && !personalOpen && !diagnosticsOpen
-    Scaffold(containerColor = MaterialTheme.colorScheme.background,
+    Box(Modifier.fillMaxSize()) {
+    JerusalemBackdrop(Modifier.matchParentSize(), showFoliage = false)
+    Scaffold(containerColor = Color.Transparent,
         topBar = {
             if (!learningHome) TopAppBar(title = {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -287,7 +289,7 @@ internal fun HebrewLearningApp(repository: CatalogRepository, speech: SpeechAtte
                         diagnosticsOpen -> "Свободное распознавание речи"
                         destination == Destination.Dictionary && dictionaryOpen -> "Словарь"
                         else -> stringResource(destination.label)
-                    }, fontWeight = FontWeight.Bold)
+                    }, fontWeight = FontWeight.Normal)
                 }
             }, navigationIcon = {
                 if (personalOpen || categoryId != null || dictionaryOpen || dictionaryId != null || diagnosticsOpen) TextButton(onClick = { back() }) { Text("Назад") }
@@ -309,8 +311,7 @@ internal fun HebrewLearningApp(repository: CatalogRepository, speech: SpeechAtte
         }
     ) { padding ->
         Box(Modifier.fillMaxSize().padding(padding)) {
-            if (!learningHome) JerusalemBackdrop(Modifier.matchParentSize())
-            else ReferenceFoliage(Modifier.align(Alignment.TopStart))
+            ReferenceFoliage(Modifier.align(Alignment.TopStart))
             destinationState.SaveableStateProvider(destination.name) {
                 when {
                     diagnosticsOpen -> SpeechDiagnosticScreen(speech, canRecord) { back() }
@@ -359,47 +360,44 @@ internal fun HebrewLearningApp(repository: CatalogRepository, speech: SpeechAtte
             }
         }
     }
+    }
 }
 
 @Composable
 private fun SquareNavigation(destination: Destination, onSelect: (Destination) -> Unit) {
     val colors = MaterialTheme.colorScheme
-    val dark = colors.background.luminance() < 0.2f
-    val shape = RoundedCornerShape(22.dp)
-    Surface(
-        modifier = Modifier.fillMaxWidth().shadow(9.dp, shape, clip = false)
-            .border(1.dp, colors.outline.copy(alpha = if (dark) 0.55f else 0.20f), shape),
-        shape = shape, color = if (dark) Color(0xFF171C22) else colors.surface, tonalElevation = 0.dp,
-    ) {
-        Row(Modifier.fillMaxWidth().navigationBarsPadding().selectableGroup()
-            .padding(horizontal = 5.dp, vertical = if (dark) 3.dp else 6.dp),
-            horizontalArrangement = Arrangement.spacedBy(3.dp)) {
-            Destination.entries.forEach { tab ->
-                val selected = destination == tab
-                val accent = Color(tab.accent)
-                Column(Modifier.weight(1f).heightIn(min = if (dark) 60.dp else 70.dp)
-                    .clip(RoundedCornerShape(15.dp))
-                    .background(if (selected && !dark) lerp(colors.surface, accent, .10f) else Color.Transparent)
-                    .selectable(selected = selected, role = Role.Tab, onClick = { onSelect(tab) })
-                    .padding(horizontal = 1.dp, vertical = 4.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    if (dark) {
-                        val art = when (tab) {
-                            Destination.Study -> R.drawable.heb_r8_nav_home
-                            Destination.Assessment -> R.drawable.heb_r8_nav_check
-                            Destination.Dictionary -> R.drawable.heb_r8_nav_progress
-                            Destination.Settings -> R.drawable.heb_r8_nav_settings
-                        }
+    val dark = referenceDark()
+    Row(Modifier.fillMaxWidth().navigationBarsPadding().selectableGroup()
+        .padding(horizontal = 5.dp, vertical = 4.dp),
+        horizontalArrangement = Arrangement.spacedBy(3.dp)) {
+        Destination.entries.forEach { tab ->
+            val selected = destination == tab
+            val accent = Color(tab.accent)
+            Column(Modifier.weight(1f).heightIn(min = 72.dp)
+                .selectable(selected = selected, role = Role.Tab, onClick = { onSelect(tab) })
+                .padding(horizontal = 1.dp, vertical = 3.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                if (dark) {
+                    val art = when (tab) {
+                        Destination.Study -> R.drawable.heb_r8_nav_home
+                        Destination.Assessment -> R.drawable.heb_r8_nav_check
+                        Destination.Dictionary -> R.drawable.heb_r8_nav_progress
+                        Destination.Settings -> R.drawable.heb_r8_nav_settings
+                    }
+                    Box(Modifier.size(48.dp, 42.dp)
+                        .then(if (selected) Modifier.referenceGlow(accent, 12.dp, 1.5f) else Modifier),
+                        contentAlignment = Alignment.Center) {
                         androidx.compose.foundation.Image(painterResource(art), null,
-                            Modifier.size(48.dp, 42.dp).then(if (selected) Modifier.referenceGlow(accent, 12.dp, .65f) else Modifier).alpha(if (selected) 1f else .90f),
+                            Modifier.fillMaxSize().clip(RoundedCornerShape(11.dp)),
                             contentScale = androidx.compose.ui.layout.ContentScale.Fit)
-                    } else Icon(painterResource(tab.icon), null, tint = Color.Unspecified,
-                        modifier = Modifier.size(41.dp).alpha(if (selected) 1f else .85f))
-                    Text(stringResource(tab.label), color = if (selected) colors.onSurface else colors.onSurfaceVariant,
-                        fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
-                        fontSize = 11.sp, textAlign = TextAlign.Center)
-                }
+                    }
+                } else Icon(painterResource(tab.icon), null, tint = Color.Unspecified,
+                    modifier = Modifier.size(41.dp))
+                Text(stringResource(tab.label), color = if (selected) {
+                    if (dark) accent else accent.copy(alpha = 1f)
+                } else colors.onSurface,
+                    fontWeight = FontWeight.Normal, fontSize = 11.sp, textAlign = TextAlign.Center)
             }
         }
     }
@@ -432,7 +430,7 @@ internal fun DictionaryList(catalog: Catalog, learnedIds: Set<String>, onOpen: (
     }
     Column(Modifier.fillMaxSize().padding(horizontal = 10.dp, vertical = 5.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
         Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(5.dp)) {
-            Text("Словарь иврита", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+            Text("Словарь иврита", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Normal)
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 FilterChip(selected = !allWords, onClick = { allWords = false },
                     label = { Text("Изученные (${learnedIds.size})") }, modifier = Modifier.weight(1f))
@@ -461,7 +459,7 @@ internal fun DictionaryList(catalog: Catalog, learnedIds: Set<String>, onOpen: (
             Text("${filtered.size} слов", style = MaterialTheme.typography.bodySmall)
         }
         if (filtered.isEmpty()) DesignPanel {
-            Text(if (!allWords && learnedIds.isEmpty()) "Пока нет изученных слов" else "Слова не найдены", fontWeight = FontWeight.SemiBold)
+            Text(if (!allWords && learnedIds.isEmpty()) "Пока нет изученных слов" else "Слова не найдены", fontWeight = FontWeight.Normal)
             Text(if (!allWords && learnedIds.isEmpty()) "Слова появятся здесь по мере обучения." else "Измени запрос или сбрось фильтр.")
             if (!allWords) TextButton(onClick = { allWords = true; query = ""; selected = "" }) { Text("Открыть все слова") }
             else TextButton(onClick = { query = ""; selected = "" }) { Text("Очистить поиск") }
@@ -503,14 +501,14 @@ internal fun DictionaryList(catalog: Catalog, learnedIds: Set<String>, onOpen: (
                     }
                     Column(Modifier.weight(1f)) {
                         HebrewText(entry.hebrew, Modifier, 22)
-                        Text(entry.translation, fontWeight = FontWeight.SemiBold)
+                        Text(entry.translation, fontWeight = FontWeight.Normal)
                         Text(entry.pronunciation, style = MaterialTheme.typography.bodySmall)
                     }
                     Box(Modifier.size(22.dp).clip(CircleShape)
                         .background(if (entry.id in learnedIds) Color(0xFF4E9829) else Color.Transparent)
                         .border(1.dp, if (entry.id in learnedIds) Color(0xFFA4E66A) else MaterialTheme.colorScheme.outline, CircleShape),
                         contentAlignment = Alignment.Center) {
-                        if (entry.id in learnedIds) Text("✓", color = Color.White, fontWeight = FontWeight.Bold)
+                        if (entry.id in learnedIds) Text("✓", color = Color.White, fontWeight = FontWeight.Normal)
                     }
                 }
             }
@@ -524,7 +522,7 @@ private fun SettingsContent(openDiagnostics: () -> Unit, onRetest: (() -> Unit)?
         val placementPrefs = LocalContext.current.getSharedPreferences("heb_ui", android.content.Context.MODE_PRIVATE)
         val dark = referenceDark()
         if (placementPrefs.getBoolean("placement_v3_complete", false)) DesignPanel(neutral = true) {
-            Text("Начальная проверка словаря", color = skyAccent(dark), fontWeight = FontWeight.Bold)
+            Text("Начальная проверка словаря", color = skyAccent(dark), fontWeight = FontWeight.Normal)
             val recommended = placementPrefs.getInt("placement_band", 1).coerceIn(1, 6)
             val confirmed = placementPrefs.getInt("placement_confirmed_band", 0)
             Text("Рекомендуемая стартовая сложность: " + recommended + " из 6")
@@ -536,14 +534,14 @@ private fun SettingsContent(openDiagnostics: () -> Unit, onRetest: (() -> Unit)?
             Text("Текущую сложность можно выбрать на главной странице.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
         if (onRetest != null) DesignPanel(neutral = true) {
-            Text("Начальная проверка", color = skyAccent(dark), fontWeight = FontWeight.Bold)
+            Text("Начальная проверка", color = skyAccent(dark), fontWeight = FontWeight.Normal)
             Text("Новая проверка уточнит стартовую сложность. История обучения сохранится.", style = MaterialTheme.typography.bodySmall)
             Button(onClick = onRetest, modifier = Modifier.fillMaxWidth()) { Text("Пройти проверку") }
         }
         Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            Text("Звук и озвучка", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+            Text("Звук и озвучка", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Normal)
             Row(Modifier.fillMaxWidth().heightIn(min = 56.dp).clip(RoundedCornerShape(panelCorner))
-                .background(skyNeutralSurface(dark)).border(1.dp, skyNeutralBorder(dark), RoundedCornerShape(panelCorner))
+                .background(skyNeutralSurface(dark)).openCorner(skyAccent(dark), leftFraction = 1f)
                 .clickable(role = Role.Button, onClick = openDiagnostics).padding(horizontal = 10.dp, vertical = 8.dp),
                 verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 Box(Modifier.size(44.dp).background(skyIconSurface(dark), RoundedCornerShape(panelCorner)),
@@ -551,7 +549,7 @@ private fun SettingsContent(openDiagnostics: () -> Unit, onRetest: (() -> Unit)?
                     Icon(painterResource(R.drawable.ic_assessment), null, tint = skyAccent(dark))
                 }
                 Column(Modifier.weight(1f)) {
-                    Text("Свободное распознавание речи", fontWeight = FontWeight.SemiBold)
+                    Text("Свободное распознавание речи", fontWeight = FontWeight.Normal)
                     Text("Запись, текст и диагностика", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
                 Text("›", color = skyAccent(dark), style = MaterialTheme.typography.titleLarge)

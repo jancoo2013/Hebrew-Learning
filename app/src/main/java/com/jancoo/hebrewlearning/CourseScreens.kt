@@ -193,7 +193,7 @@ internal fun CourseStudyScreen(
         val lesson = current.lessons[scope]
         if (lesson == null || lesson.finished) {
             Text(if (lesson?.finished == true) "Урок завершён" else "Новых слов больше нет",
-                style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
+                style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Normal)
             if (lesson?.finished == true) Text("Изучено слов: " + lesson.ids.size)
             Text("Слов для проверки: " + current.pending.size)
             if (current.pending.isNotEmpty() || current.learned.isNotEmpty()) {
@@ -309,12 +309,8 @@ internal fun CourseAssessmentScreen(catalog: Catalog, speech: SpeechAttempt, can
             return@Column
         }
         val oral = quiz.cursor % 2 == 1 && words.canRecall(id)
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            Column(Modifier.weight(1f)) {
-                LessonProgress(quiz.cursor, quiz.ids.size, label = "Вопрос", continuous = true)
-                Text("Сложность для следующего урока: " + band + " из 6", style = MaterialTheme.typography.bodySmall)
-            }
-            DifficultyWheel(band, !bandBusy, onChange = { requested ->
+        AssessmentProgress(quiz.cursor, quiz.ids.size)
+        DifficultyWheel(band, !bandBusy, onChange = { requested ->
                 if (!bandBusy) {
                     bandBusy = true
                     scope.launch {
@@ -324,7 +320,7 @@ internal fun CourseAssessmentScreen(catalog: Catalog, speech: SpeechAttempt, can
                     }
                 }
             }, compact = true)
-        }
+        Spacer(Modifier.height(12.dp))
         fun finish(outcome: Outcome) {
             if (busy || state != current) return
             speech.cancel()

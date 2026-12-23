@@ -166,7 +166,7 @@ private fun LegacyPersonalLessonScreen(catalog: Catalog, speech: SpeechAttempt, 
             return@Column
         }
         if (index >= steps.size) {
-            Text("Занятие завершено", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
+            Text("Занятие завершено", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Normal)
             val history = result
             if (history == null) { CircularProgressIndicator(); return@Column }
             DesignPanel {

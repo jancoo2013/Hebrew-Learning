@@ -119,7 +119,7 @@ internal fun LearningHome(catalog: Catalog, onOpen: (String) -> Unit, onSettings
                     Row(Modifier.padding(14.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                         Icon(painterResource(categoryIcon(lesson.category.id)), null, tint = sandstoneAccent(dark), modifier = Modifier.size(30.dp))
                         Column(Modifier.weight(1f)) {
-                            Text("Продолжить занятие по категории", fontWeight = FontWeight.Bold)
+                            Text("Продолжить занятие по категории", fontWeight = FontWeight.Normal)
                             Text(lesson.category.title + " · " + lesson.completed + "/" + lesson.total, style = MaterialTheme.typography.bodySmall)
                         }
                         Text("›", color = sandstoneAccent(dark), fontSize = 28.sp)
@@ -127,7 +127,7 @@ internal fun LearningHome(catalog: Catalog, onOpen: (String) -> Unit, onSettings
                 }
             }
             Column(Modifier.bringIntoViewRequester(categoriesRequester), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                Text("Категории слов", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+                Text("Категории слов", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Normal)
                 Text("Проверено переводом / всего слов", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             BoxWithConstraints(Modifier.fillMaxWidth()) {
@@ -172,7 +172,7 @@ private fun CategoryTile(category: VocabularyCategory, tested: Int?, dark: Boole
             spotColor = if (dark) source.copy(alpha = 0.55f) else Color(0xFF6788AA).copy(alpha = 0.30f))
         .clip(shape)
         .background(Brush.linearGradient(stops))
-        .border(1.dp, if (dark) source.copy(alpha = 0.42f) else border.copy(alpha = 0.30f), shape)
+        .openCorner(if (dark) source else border, .85f)
         .clickable(role = Role.Button, onClick = onClick)
         .padding(horizontal = 12.dp, vertical = 10.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(7.dp)) {
@@ -180,9 +180,9 @@ private fun CategoryTile(category: VocabularyCategory, tested: Int?, dark: Boole
                 Icon(painterResource(categoryIcon(category.id)), null, tint = foreground, modifier = Modifier.size(23.dp))
             }
             Text(if (tested == null) "—/" + category.wordCount else tested.toString() + "/" + category.wordCount,
-                color = foreground, fontWeight = FontWeight.Medium, style = MaterialTheme.typography.bodySmall)
+                color = foreground, fontWeight = FontWeight.Normal, style = MaterialTheme.typography.bodySmall)
         }
-        Text(categoryShortTitle(category), color = foreground, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleSmall)
+        Text(categoryShortTitle(category), color = foreground, fontWeight = FontWeight.Normal, style = MaterialTheme.typography.titleSmall)
         if (tested != null && category.wordCount > 0) {
             Box(Modifier.fillMaxWidth().height(3.dp).clip(CircleShape).background(foreground.copy(alpha = 0.20f))) {
                 Box(Modifier.fillMaxHeight().fillMaxWidth((tested.toFloat() / category.wordCount).coerceIn(0f, 1f)).background(foreground.copy(alpha = 0.86f)))

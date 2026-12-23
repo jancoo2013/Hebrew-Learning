@@ -70,6 +70,10 @@ class ReferenceScreensCaptureTest {
             assertTrue(prefs.getBoolean("welcome_complete", false))
             assertEquals("Ученик", prefs.getString("learner_name", null))
             assertFalse(prefs.getBoolean("placement_complete", false))
+            compose.onNodeWithText(PlacementCalibration.experienceLabels[1]).performScrollTo().performClick()
+            compose.onNodeWithText("Начать проверку").performScrollTo().performClick()
+            waitFor("Выбери перевод")
+            screenshot(scenario, prefix + "02a-placement-question")
         }
     }
 
@@ -105,6 +109,7 @@ class ReferenceScreensCaptureTest {
             compose.onNodeWithContentDescription("Прогресс до следующей главы").assertExists()
             compose.onNodeWithText("Самостоятельное обучение по категориям").performScrollTo().performClick()
             waitFor("Категории слов")
+            screenshot(scenario, prefix + "03a-categories")
             compose.onNodeWithText("Еда и напитки").performScrollTo().performClick()
             compose.waitUntil(30_000) { compose.onAllNodesWithTag("study-swipe-card").fetchSemanticsNodes().size == 1 }
             compose.onNodeWithText("Показать перевод").assertDoesNotExist()
@@ -114,18 +119,18 @@ class ReferenceScreensCaptureTest {
                 compose.onAllNodes(hasTestTag("journey-start") and isEnabled()).fetchSemanticsNodes().size == 1
             }
             compose.onNodeWithText("Проверка").performClick()
-            waitFor("Вопрос 1 из 2")
+            waitFor("ВОПРОС 01 / 02")
             compose.onNodeWithContentDescription("Повысить сложность на один уровень").assertIsDisplayed()
             compose.onNodeWithContentDescription("Понизить сложность на один уровень").assertIsDisplayed()
             var recognitionCaptured = false
             var recallCaptured = false
             for (i in 1..2) {
-                waitFor("Вопрос " + i + " из 2")
+                waitFor("ВОПРОС 0" + i + " / 02")
                 compose.waitUntil(30_000) {
                     compose.onAllNodesWithText("Выбери перевод").fetchSemanticsNodes().isNotEmpty() ||
                         compose.onAllNodesWithText("Скажи на иврите").fetchSemanticsNodes().isNotEmpty()
                 }
-                compose.onNodeWithText("Вопрос " + i + " из 2").performScrollTo()
+                compose.onNodeWithText("ВОПРОС 0" + i + " / 02").performScrollTo()
                 if (!recognitionCaptured &&
                     compose.onAllNodesWithText("Выбери перевод").fetchSemanticsNodes().isNotEmpty()) {
                     screenshot(scenario, prefix + "05-assessment")
@@ -156,6 +161,9 @@ class ReferenceScreensCaptureTest {
             compose.onNodeWithText("Свободное распознавание речи").assertExists()
             compose.onNodeWithText("Светлая").assertDoesNotExist()
             screenshot(scenario, prefix + "10-settings")
+            compose.onNodeWithText("Свободное распознавание речи").performScrollTo().performClick()
+            waitFor("Свободное распознавание речи")
+            screenshot(scenario, prefix + "10a-speech-diagnostics")
         }
     }
 
@@ -259,7 +267,7 @@ class ReferenceScreensCaptureTest {
             waitFor("Урок завершён")
             screenshot(scenario, prefix + "14-personal-summary")
             compose.onNodeWithText("Проверка знаний").performScrollTo().performClick()
-            waitFor("Вопрос 1 из 5")
+            waitFor("ВОПРОС 01 / 05")
             screenshot(scenario, prefix + "12-personal-forward")
             repeat(5) { i ->
                 waitFor("Пропустить")

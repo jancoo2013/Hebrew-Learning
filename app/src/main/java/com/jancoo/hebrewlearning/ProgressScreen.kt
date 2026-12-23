@@ -69,30 +69,30 @@ internal fun ProgressSection(catalog: Catalog, dictionaryOpen: Boolean, dictiona
     val ratio = if (total == 0) 0f else overview.tested.size.toFloat() / total
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        Text("Мой прогресс", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
+        Text("Мой прогресс", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Normal)
         ReferenceProgressRoute(onDictionary)
         DesignPanel {
-            Text("Статистика", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
-            Text("Текущий этап: Слова", fontWeight = FontWeight.SemiBold)
+            Text("Статистика", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Normal)
+            Text("Текущий этап: Слова", fontWeight = FontWeight.Normal)
             Text("Самооценка: " + (selfAssessment?.let { AdaptivePlacement.labels[it] } ?: "не указана"),
                 style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             Text("Текущая сложность: " + band + " из 6", color = MaterialTheme.colorScheme.primary,
-                fontWeight = FontWeight.SemiBold)
+                fontWeight = FontWeight.Normal)
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
                 Box(Modifier.size(86.dp), contentAlignment = Alignment.Center) {
                     CircularProgressIndicator(progress = { ratio.coerceIn(0f, 1f) }, modifier = Modifier.fillMaxSize(),
                         strokeWidth = 8.dp, trackColor = MaterialTheme.colorScheme.surfaceVariant)
-                    Text((ratio * 100).toInt().toString() + "%", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+                    Text((ratio * 100).toInt().toString() + "%", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Normal)
                 }
                 Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    Text("Проверено переводом", fontWeight = FontWeight.SemiBold)
+                    Text("Проверено переводом", fontWeight = FontWeight.Normal)
                     Text("${overview.tested.size} из $total слов", color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.titleMedium)
                     Text("Это охват проверки, не процент знания.", style = MaterialTheme.typography.bodySmall)
                 }
             }
         }
         DesignPanel {
-            Text("История обучения", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+            Text("История обучения", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Normal)
             ProgressMetric("Просмотрено в обучении", overview.viewed.size)
             ProgressMetric("Узнано дважды с интервалом", overview.confirmed.size)
             ProgressMetric("Слов с совпадением устного ответа", overview.spokenMatches.size)
@@ -100,14 +100,14 @@ internal fun ProgressSection(catalog: Catalog, dictionaryOpen: Boolean, dictiona
             Text("Распознавание речи не подтверждает качество произношения.", style = MaterialTheme.typography.bodySmall)
         }
         DesignPanel {
-            Text("Изученные слова", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+            Text("Изученные слова", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Normal)
             Text("${overview.learnedWords.size} слов: просмотренные в обучении и когда-либо подтверждённо знакомые по переводу.")
             Button(onClick = onDictionary, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
                 Text("Открыть словарь  ›")
             }
         }
         DesignPanel {
-            Text("По категориям", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+            Text("По категориям", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Normal)
             Text("Проверено переводом / всего", style = MaterialTheme.typography.bodySmall)
             catalog.categories.forEach { category ->
                 val ids = catalog.entries.filter { it.categoryId == category.id }.map { it.id }.toSet()
@@ -115,7 +115,7 @@ internal fun ProgressSection(catalog: Catalog, dictionaryOpen: Boolean, dictiona
                 val coverage = if (ids.isEmpty()) 0f else count.toFloat() / ids.size
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(category.title, Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
-                    Text("$count/${ids.size}", fontWeight = FontWeight.Medium)
+                    Text("$count/${ids.size}", fontWeight = FontWeight.Normal)
                 }
                 Box(Modifier.fillMaxWidth().height(7.dp).clip(RoundedCornerShape(5.dp))
                     .background(MaterialTheme.colorScheme.surfaceVariant)) {
@@ -133,6 +133,6 @@ private fun ProgressMetric(label: String, value: Int) {
         horizontalArrangement = Arrangement.spacedBy(10.dp)) {
         Text(label, Modifier.weight(1f))
         Text(value.toString(), color = MaterialTheme.colorScheme.primary,
-            fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleLarge)
+            fontWeight = FontWeight.Normal, style = MaterialTheme.typography.titleLarge)
     }
 }

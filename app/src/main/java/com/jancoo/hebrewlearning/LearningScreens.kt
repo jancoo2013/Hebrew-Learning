@@ -61,7 +61,7 @@ internal fun answerFeedback(correct: Boolean, selected: Boolean, answered: Boole
 @Composable
 internal fun HebrewText(text: String, modifier: Modifier = Modifier, size: Int = 24, color: Color = MaterialTheme.colorScheme.onSurface) {
     Text(text, modifier, color = color, fontSize = size.sp, textAlign = TextAlign.Center,
-        style = MaterialTheme.typography.titleLarge.copy(textDirection = TextDirection.Rtl), lineHeight = (size + 8).sp)
+        style = MaterialTheme.typography.titleLarge.copy(textDirection = TextDirection.Rtl, fontFamily = androidx.compose.ui.text.font.FontFamily.Default), lineHeight = (size + 8).sp)
 }
 
 @Composable
@@ -122,7 +122,7 @@ internal fun PlacementScreen(entries: List<VocabularyEntry>, difficultyBands: Ma
         if (!testing) {
             if (onCancel != null) TextButton(onClick = onCancel) { Text("Отменить проверку") }
             DesignPanel {
-                Text("Как долго ты изучаешь иврит?", Modifier.fillMaxWidth(), style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
+                Text("Как долго ты изучаешь иврит?", Modifier.fillMaxWidth(), style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Normal, textAlign = TextAlign.Center)
                 Text("Укажи свой опыт. Если ещё не изучал иврит, начнём сразу с первого урока. Для остальных — 10 вопросов, чтобы подобрать сложность.", color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             PlacementCalibration.experienceLabels.forEachIndexed { n, label ->
@@ -131,19 +131,19 @@ internal fun PlacementScreen(entries: List<VocabularyEntry>, difficultyBands: Ma
                 Surface(shape = shape, color = Color.Transparent,
                     modifier = Modifier.fillMaxWidth().selectable(selected = n == level, role = Role.RadioButton, onClick = { level = n })) {
                     Row(Modifier.heightIn(min = 48.dp).clip(shape)
-                        .background(if (n == level) androidx.compose.ui.graphics.SolidColor(sandstoneIconSurface(dark)) else referenceSurfaceBrush())
-                        .border(if (n == level) 2.dp else 1.dp, if (n == level) sandstoneAccent(dark) else sandstoneBorder(dark), shape)
+                        .background(skyNeutralSurface(dark))
+                        .openCorner(if (n == level) answerGold(dark) else skyAccent(dark), 1f)
                         .padding(8.dp), verticalAlignment = Alignment.CenterVertically) {
                         val badgeColor = listOf(Color(0xFF549A2D), Color(0xFF8463B6), Color(0xFF168ED0), Color(0xFF70A828), Color(0xFFD39321), Color(0xFF9B6450), Color(0xFF727F91))[n.coerceIn(0,6)]
                         Box(Modifier.size(44.dp).clip(RoundedCornerShape(12.dp))
                             .background(Brush.verticalGradient(listOf(lerp(badgeColor, Color.White, .24f), badgeColor)))
                             .border(1.dp, badgeColor, RoundedCornerShape(12.dp)), contentAlignment = Alignment.Center) {
-                            Text(listOf("0", "½", "1", "2", "2+")[n], color = Color.White, fontSize = 23.sp, fontWeight = FontWeight.Bold)
+                            Text(listOf("0", "½", "1", "2", "2+")[n], color = Color.White, fontSize = 23.sp, fontWeight = FontWeight.Normal)
                         }
                         Spacer(Modifier.width(10.dp))
-                        Text(label, Modifier.weight(1f), fontWeight = if (n == level) FontWeight.Bold else FontWeight.Medium)
+                        Text(label, Modifier.weight(1f), fontWeight = FontWeight.Normal)
                         RadioButton(n == level, onClick = null, modifier = Modifier.padding(start = 5.dp),
-                            colors = RadioButtonDefaults.colors(selectedColor = sandstoneAccent(dark)))
+                            colors = RadioButtonDefaults.colors(selectedColor = answerGold(dark)))
                     }
                 }
             }
@@ -214,10 +214,10 @@ internal fun PlacementResultScreen(result: AdaptivePlacementResult, onContinue: 
         verticalArrangement = Arrangement.spacedBy(12.dp)) {
         DesignPanel {
             Text("Результат начальной проверки", style = MaterialTheme.typography.headlineSmall,
-                fontWeight = FontWeight.Bold)
+                fontWeight = FontWeight.Normal)
             Text("Рекомендуемая стартовая сложность", style = MaterialTheme.typography.titleMedium)
             Text(result.suggestedBand.toString() + " из 6", color = MaterialTheme.colorScheme.primary,
-                fontWeight = FontWeight.Bold, style = MaterialTheme.typography.headlineLarge)
+                fontWeight = FontWeight.Normal, style = MaterialTheme.typography.headlineLarge)
             Text(when {
                 result.answered == 0 -> "Проверка пропущена. Начнём с самых простых слов."
                 result.confirmedBand == null -> "Это предварительная рекомендация. Уточним её во время обучения."
@@ -232,7 +232,7 @@ internal fun PlacementResultScreen(result: AdaptivePlacementResult, onContinue: 
                 style = MaterialTheme.typography.bodySmall)
         }
         DesignPanel {
-            Text("Что это значит", fontWeight = FontWeight.Bold)
+            Text("Что это значит", fontWeight = FontWeight.Normal)
             Text("Это оценка стартовой сложности слов, а не официальный уровень иврита. Приложение будет уточнять её по результатам обучения.")
         }
         ReferenceButton(onClick = onContinue, modifier = Modifier.fillMaxWidth(), gold = true) {
@@ -268,11 +268,11 @@ internal fun DictionaryDetail(entry: VocabularyEntry, category: VocabularyCatego
             }
         }
         DesignPanel {
-            Text("Перевод", fontWeight = FontWeight.SemiBold)
+            Text("Перевод", fontWeight = FontWeight.Normal)
             Text(entry.translation, style = MaterialTheme.typography.headlineSmall)
             if (ref != null) {
                 HorizontalDivider()
-                Text("Пример", fontWeight = FontWeight.SemiBold)
+                Text("Пример", fontWeight = FontWeight.Normal)
                 HebrewText(ref.example, Modifier.fillMaxWidth(), 23)
                 Text(ref.pronunciation, style = MaterialTheme.typography.bodySmall)
                 Text(ref.russian)
@@ -466,7 +466,7 @@ internal fun StudySession(
         if (currentBand == 0 || ids.isEmpty()) { CircularProgressIndicator(); return@Column }
         if (index >= ids.size) {
             DesignPanel {
-                Text("Занятие завершено", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
+                Text("Занятие завершено", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Normal)
                 LessonProgress(ids.size - 1, ids.size)
                 Text("Просмотрено " + ids.size + " слов.")
             }
