@@ -51,6 +51,7 @@ private fun LegacyPersonalLessonScreen(catalog: Catalog, speech: SpeechAttempt, 
     var steps by remember { mutableStateOf<List<LessonStep>>(emptyList()) }
     var session by remember { mutableStateOf("") }
     var index by remember { mutableIntStateOf(0) }
+    var reviewIndex by remember(session) { mutableIntStateOf(-1) }
     var error by remember { mutableStateOf(false) }
     var busy by remember { mutableStateOf(false) }
     var retry by remember { mutableIntStateOf(0) }
@@ -186,16 +187,25 @@ private fun LegacyPersonalLessonScreen(catalog: Catalog, speech: SpeechAttempt, 
             }, modifier = Modifier.fillMaxWidth()) { Text("Вернуться к обучению") }
             return@Column
         }
-        val step = current ?: return@Column
+        val displayIndex = reviewIndex.takeIf { it in 0 until index && steps[it].mode == LessonMode.INTRO } ?: index
+        val step = steps.getOrNull(displayIndex) ?: return@Column
         val entry = byId.getValue(step.wordId)
-        LessonProgress(index, steps.size, continuous = true)
-        key(session, index) {
+        LessonProgress(displayIndex, steps.size, continuous = true)
+        key(session, displayIndex) {
             Column(Modifier.fillMaxWidth().testTag("personal-step-" + step.key), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             when (step.mode) {
                 LessonMode.INTRO -> {
                     Text("Новое слово", style = MaterialTheme.typography.titleLarge)
-                    LearningWordCard(entry, catalog.categories.first { it.id == entry.categoryId }, true)
-                    ReferenceButton(onClick = { advance("INTRO") }, modifier = Modifier.fillMaxWidth(), gold = true) { Text("Далее") }
+                    StudyCardSwipe(
+                        onNext = {
+                            if (displayIndex < index) reviewIndex = if (displayIndex + 1 < index) displayIndex + 1 else -1
+                            else advance("INTRO")
+                        },
+                        onPrevious = if (steps.getOrNull(displayIndex - 1)?.mode == LessonMode.INTRO)
+                            ({ reviewIndex = displayIndex - 1 }) else null,
+                    ) {
+                        LearningWordCard(entry, catalog.categories.first { it.id == entry.categoryId }, true)
+                    }
                 }
                 LessonMode.FORWARD -> RecognitionQuestion(entry, bank.getValue(entry.id), session.hashCode() + index) { advance(it.name) }
                 LessonMode.REVERSE -> {

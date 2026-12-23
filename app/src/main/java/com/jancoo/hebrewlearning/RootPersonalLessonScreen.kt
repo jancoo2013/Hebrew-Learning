@@ -81,6 +81,7 @@ internal fun RootPersonalLessonScreen(catalog: Catalog, runtime: RootRuntime, sp
     var plan by remember { mutableStateOf<RootLessonPlan?>(null) }
     var session by remember { mutableStateOf("") }
     var index by remember { mutableIntStateOf(0) }
+    var reviewIndex by remember(session) { mutableIntStateOf(-1) }
     var error by remember { mutableStateOf(false) }
     var busy by remember { mutableStateOf(false) }
     var retry by remember { mutableIntStateOf(0) }
@@ -218,20 +219,30 @@ internal fun RootPersonalLessonScreen(catalog: Catalog, runtime: RootRuntime, sp
             }, modifier = Modifier.fillMaxWidth()) { Text("Вернуться к обучению") }
             return@Column
         }
-        val step = current ?: return@Column
-        LessonProgress(index, lesson.steps.size, continuous = true)
-        key(session, index) {
-            Column(Modifier.fillMaxWidth().testTag("personal-root-step-" + index),
+        val displayIndex = reviewIndex.takeIf { it in 0 until index && lesson.steps[it] is RootLessonStep.Introduction } ?: index
+        val step = lesson.steps.getOrNull(displayIndex) ?: return@Column
+        LessonProgress(displayIndex, lesson.steps.size, continuous = true)
+        key(session, displayIndex) {
+            Column(Modifier.fillMaxWidth().testTag("personal-root-step-" + displayIndex),
                 verticalArrangement = Arrangement.spacedBy(10.dp)) {
             when (step) {
                 is RootLessonStep.Introduction -> {
                     val entry = byId.getValue(step.visibleIds.first())
                     val category = categories.getValue(entry.categoryId)
                     Text(if (step.targetIds.size == 1) "Новое слово" else "Новые слова", style = MaterialTheme.typography.titleLarge)
-                    if (step.presentationId.startsWith("root-card-")) {
-                        LearningWordCard(entry, category, true, step.visibleIds.toSet())
-                    } else {
-                        WordCard(entry, category, true)
+                    StudyCardSwipe(
+                        onNext = {
+                            if (displayIndex < index) reviewIndex = if (displayIndex + 1 < index) displayIndex + 1 else -1
+                            else advance("INTRO")
+                        },
+                        onPrevious = if (lesson.steps.getOrNull(displayIndex - 1) is RootLessonStep.Introduction)
+                            ({ reviewIndex = displayIndex - 1 }) else null,
+                    ) {
+                        if (step.presentationId.startsWith("root-card-")) {
+                            LearningWordCard(entry, category, true, step.visibleIds.toSet())
+                        } else {
+                            WordCard(entry, category, true)
+                        }
                     }
                     step.targetIds.mapNotNull { runtime.bank.items[it] }
                         .filter { it.mode == RootExerciseMode.CONTEXT_RECOGNITION }.forEach { item ->
@@ -241,7 +252,6 @@ internal fun RootPersonalLessonScreen(catalog: Catalog, runtime: RootRuntime, sp
                                 Text(item.options.first().text)
                             }
                         }
-                    ReferenceButton(onClick = { advance("INTRO") }, modifier = Modifier.fillMaxWidth(), gold = true) { Text("Далее") }
                 }
                 is RootLessonStep.Exercise -> {
                     if (step.mode == RootExerciseMode.RECALL) {

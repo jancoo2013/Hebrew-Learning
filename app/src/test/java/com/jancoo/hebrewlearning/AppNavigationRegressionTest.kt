@@ -91,7 +91,7 @@ class AppNavigationRegressionTest {
             when (first.mode) {
                 LessonMode.INTRO -> {
                     compose.onNodeWithText("Новое слово").assertExists()
-                    compose.onNodeWithText("Далее").performScrollTo().performClick()
+                    compose.onNodeWithTag("study-swipe-card").performScrollTo().performTouchInput { swipeLeft() }
                 }
                 LessonMode.FORWARD, LessonMode.REVERSE -> {
                     val question = (if (first.mode == LessonMode.FORWARD) bank else reverse).getValue(first.wordId)
@@ -173,7 +173,7 @@ class AppNavigationRegressionTest {
             val intro = first as RootLessonStep.Introduction
             val viewedBefore = catalog.entries.filter { prefs.contains("viewed_" + it.id) }.map { it.id }.toSet()
             compose.onNodeWithText(if (intro.targetIds.size == 1) "Новое слово" else "Новые слова").assertExists()
-            compose.onNodeWithText("Далее").performScrollTo().performClick()
+            compose.onNodeWithTag("study-swipe-card").performScrollTo().performTouchInput { swipeLeft() }
             val next = waitForRootStep(prefs, runtime, 1)
             assertEquals(plan.steps[1], next)
             val viewedAfter = catalog.entries.filter { prefs.contains("viewed_" + it.id) }.map { it.id }.toSet()
@@ -190,9 +190,17 @@ class AppNavigationRegressionTest {
 
             var position = 1
             var current = next
+            if (current is RootLessonStep.Introduction) {
+                compose.onNodeWithTag("study-swipe-card").performScrollTo().performTouchInput { swipeRight() }
+                compose.onNodeWithTag("personal-root-step-0").assertExists()
+                assertEquals(1, prefs.getInt("personal_cursor_v2", -1))
+                assertTrue(store.readSession(session).isEmpty())
+                compose.onNodeWithTag("study-swipe-card").performScrollTo().performTouchInput { swipeLeft() }
+                assertEquals(next, waitForRootStep(prefs, runtime, 1))
+            }
             while (current is RootLessonStep.Introduction) {
                 val taught = current.targetIds
-                compose.onNodeWithText("Далее").performScrollTo().performClick()
+                compose.onNodeWithTag("study-swipe-card").performScrollTo().performTouchInput { swipeLeft() }
                 position++
                 current = waitForRootStep(prefs, runtime, position)
                 assertTrue(taught.all { prefs.contains("viewed_" + it) })

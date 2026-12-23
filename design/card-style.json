@@ -67,7 +67,7 @@
     "family_layout": "Use one illustration, no separate root heading; highlight only the actual root letters inside each word using audited indices. A compact two-column layout is preferred for two relatives when legible; adapt for narrow screens and longer translations.",
     "example_panel": "No additional sentence/example panel on learning cards, including root-family cards. Preserve the source phrases for other explicitly authorized learning uses.",
     "text_rendering": "Render Hebrew RTL, Russian text and backgrounds independently of illustration assets; no niqqud on learning cards. Use verified vocabulary and linguistic metadata, never copy generated typography as source data.",
-    "interactive_modes": "Preserve existing learning, reveal and assessment behavior; do not add visual clutter. Continue using real Compose controls, not a rasterized screen.",
+    "interactive_modes": "In learning cards, show the translation immediately. Swipe left for next card, right for previous card; no paging or reveal buttons. Preserve vertical scrolling, speech controls, saved learning progress and existing assessment/recall reveal behavior. Continue using real Compose controls, not a rasterized screen.",
     "avoid": [
       "yellow or cream card surfaces",
       "large saturated category-color card fills",
