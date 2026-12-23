@@ -7,13 +7,17 @@ import android.os.Looper
 import android.speech.tts.TextToSpeech
 import android.speech.tts.UtteranceProgressListener
 import android.speech.tts.Voice
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.width
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.LifecycleOwner
@@ -202,11 +206,13 @@ internal fun spokenHebrew(entry: VocabularyEntry): String =
 @Composable
 internal fun PronunciationButton(entry: VocabularyEntry, speaker: OfflineHebrewSpeaker) {
     val state = speaker.state
-    ReferenceButton(onClick = {
-        if (state == OfflineHebrewSpeaker.State.SPEAKING) speaker.stop() else speaker.speak(spokenHebrew(entry))
-    }, enabled = state != OfflineHebrewSpeaker.State.PREPARING,
-        modifier = Modifier.fillMaxWidth().testTag("study-pronounce")) {
-        Text(if (state == OfflineHebrewSpeaker.State.SPEAKING) "Остановить озвучку" else "Озвучить")
+    Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+        ReferenceButton(onClick = {
+            if (state == OfflineHebrewSpeaker.State.SPEAKING) speaker.stop() else speaker.speak(spokenHebrew(entry))
+        }, enabled = state != OfflineHebrewSpeaker.State.PREPARING,
+            modifier = Modifier.width(144.dp).testTag("study-pronounce")) {
+            Text(if (state == OfflineHebrewSpeaker.State.SPEAKING) "Стоп" else "Озвучить")
+        }
     }
     when (state) {
         OfflineHebrewSpeaker.State.PREPARING -> Text("Подготовка озвучки…", style = MaterialTheme.typography.bodySmall)

@@ -241,7 +241,12 @@ class ReferenceScreensCaptureTest {
             compose.onNodeWithText("Записать").assertDoesNotExist()
             compose.onNodeWithText("Прослушать запись").assertDoesNotExist()
             screenshot(scenario, prefix + "11-personal-intro")
-            compose.onNodeWithTag("study-pronounce").performScrollTo().performClick()
+            val pronounce = compose.onNodeWithTag("study-pronounce").performScrollTo()
+            val buttonWidth = pronounce.fetchSemanticsNode().boundsInRoot.width
+            val studyWidth = compose.onNodeWithTag("course-study-screen").fetchSemanticsNode().boundsInRoot.width
+            assertTrue("Pronunciation button should occupy less than half the study width", buttonWidth > 0f && buttonWidth < studyWidth / 2)
+            screenshot(scenario, prefix + "11a-compact-pronunciation")
+            pronounce.performClick()
             assertEquals(0, CourseCodec.decode(requireNotNull(prefs.getString(COURSE_PREF, null))).lessons.getValue(PERSONAL_COURSE).cursor)
             repeat(5) { i ->
                 compose.onNodeWithTag("study-swipe-card").performScrollTo().performTouchInput { swipeLeft() }
