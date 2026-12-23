@@ -63,7 +63,9 @@ class ReferenceScreensCaptureTest {
             waitFor("Добро пожаловать!")
             screenshot(scenario, prefix + "01-welcome")
             compose.onNodeWithText("Начать").performScrollTo().performClick()
-            waitFor("Какой у тебя уровень иврита?")
+            waitFor("Как долго ты изучаешь иврит?")
+            PlacementCalibration.experienceLabels.forEach { compose.onNodeWithText(it).assertExists() }
+            listOf("Алеф", "Бет", "Гимель", "Далет", "Хе", "Вав").forEach { compose.onNodeWithText(it).assertDoesNotExist() }
             screenshot(scenario, prefix + "02-placement")
             assertTrue(prefs.getBoolean("welcome_complete", false))
             assertEquals("Ученик", prefs.getString("learner_name", null))

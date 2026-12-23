@@ -115,36 +115,51 @@ class AdaptivePlacementTest {
         assertEquals(PlacementDecision.Probe(List(5) { 5 }), next)
     }
 
-    @Test fun placementStopsAtTenForAllScreeningPatternsAndConfirmationScores() {
+    @Test fun placementByDurationStopsAtTenForAllScreeningPatternsAndConfirmationScores() {
+        // Use the actual expanded application catalog and its isolated recognition bank.
+        val assets = File(checkNotNull(System.getProperty("catalogAssetsDir")))
+        val expanded = (CatalogRepository({ File(assets, it).inputStream() }, expanded = true)
+            .load() as CatalogState.Ready).catalog
+        val eligible = placementQuestions(expanded.entries, expanded.rootRuntime).keys
+        val bands = expanded.difficultyBands
         val rng = Random(91)
         assertTrue(PlacementCalibration.start(0) is PlacementDecision.Done)
-        for (self in 1..5) for (mask in 0..31) {
+        assertEquals(5, PlacementCalibration.experienceLabels.size)
+        val expected = listOf(listOf(1,1,2,2,3), listOf(1,2,2,3,3), List(5) { 4 }, listOf(5,5,5,6,6))
+        for (self in 1..4) for (mask in 0..31) {
             val first = PlacementCalibration.start(self) as PlacementDecision.Probe
-            assertEquals((1..5).toList(), first.tiers)
-            val words = AdaptivePlacement.pick(first, catalog.entries, bands, bank.keys,
+            assertEquals(expected[self - 1], first.tiers)
+            val words = AdaptivePlacement.pick(first, expanded.entries, bands, eligible,
                 emptySet(), emptySet(), rng)
             val ids = words.map { it.removePrefix("he-").toInt() }.toIntArray()
             val answers = IntArray(5) { if ((mask and (1 shl it)) != 0) 1 else 2 }
-            val target = answers.takeWhile { it == 1 }.size + 1
-            val next = PlacementCalibration.replay(self, ids, answers, bands, bank.keys) as PlacementDecision.Probe
+            val correct = answers.count { it == 1 }
+            val target = when (self) {
+                1, 2 -> if (correct >= 4) 3 else if (correct >= 2) 2 else 1
+                3 -> if (correct >= 4) 4 else if (correct >= 2) 3 else 2
+                else -> if (correct >= 4 && answers[3] == 1 && answers[4] == 1) 6
+                    else if (correct >= 3) 5 else if (correct == 2) 4 else 2
+            }
+            val next = PlacementCalibration.replay(self, ids, answers, bands, eligible) as PlacementDecision.Probe
             assertEquals(List(5) { target }, next.tiers)
-            val extra = AdaptivePlacement.pick(next, catalog.entries, bands, bank.keys,
+            val extra = AdaptivePlacement.pick(next, expanded.entries, bands, eligible,
                 words.toSet(), emptySet(), rng)
             val all = ids + extra.map { it.removePrefix("he-").toInt() }.toIntArray()
             assertEquals(10, all.toSet().size)
             for (score in 0..5) {
                 val results = answers + IntArray(5) { if (it < score) 1 else 0 }
-                val submission = AdaptivePlacementSubmission.calibrated(self, all, results, bands, bank.keys, 100)
+                val submission = AdaptivePlacementSubmission.calibrated(self, all, results, bands, eligible, 100)
                 val result = submission.result
                 assertEquals(10, result.answered)
                 assertEquals(10, submission.evidence.size)
-                assertEquals(if (score >= 4) target else (target - 1).coerceAtLeast(1), result.suggestedBand)
+                assertEquals(if (score >= 4) target else (target - if (score <= 1) 2 else 1).coerceAtLeast(1),
+                    result.suggestedBand)
                 assertEquals(target.takeIf { score >= 4 }, result.confirmedBand)
                 assertEquals(results.count { it == 2 }, result.unknown)
                 assertEquals(results.count { it == 1 }, result.correct)
             }
             assertTrue(runCatching {
-                PlacementCalibration.replay(self, all + ids, IntArray(15), bands, bank.keys)
+                PlacementCalibration.replay(self, all + ids, IntArray(15), bands, eligible)
             }.isFailure)
         }
     }
