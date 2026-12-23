@@ -1,7 +1,7 @@
-name: HEB expanded curriculum tests
+name: HEB card preview (no APK)
 on:
   push:
-    branches: [feat/heb-story-alef-vocabulary]
+    branches: [preview/heb-09c-card-surface]
   workflow_dispatch:
 permissions:
   contents: read
@@ -36,15 +36,16 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          bash ./gradlew :app:testDebugUnitTest -PhebModelBundle="$RUNNER_TEMP/heb-test/zipformer" --stacktrace --no-daemon
+          bash ./gradlew :app:testDebugUnitTest --tests 'com.jancoo.hebrewlearning.LearningCardRenderingTest.approvedCardsAndEdgeCasesRenderThroughProductionComponents' -PhebModelBundle="$RUNNER_TEMP/heb-test/zipformer" --stacktrace --no-daemon
       - name: Upload test reports
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: heb-root-test-reports
+          name: heb-card-preview
           path: |
             app/build/test-results/testDebugUnitTest/
             app/build/reports/tests/testDebugUnitTest/
+            app/build/reports/reference-screens/
           if-no-files-found: warn
           retention-days: 7
       - name: Confirm no APK output
