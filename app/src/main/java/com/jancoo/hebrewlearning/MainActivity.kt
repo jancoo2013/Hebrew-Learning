@@ -523,8 +523,8 @@ private fun SettingsContent(openDiagnostics: () -> Unit, onRetest: (() -> Unit)?
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         val placementPrefs = LocalContext.current.getSharedPreferences("heb_ui", android.content.Context.MODE_PRIVATE)
         val dark = referenceDark()
-        if (placementPrefs.getBoolean("placement_v3_complete", false)) DesignPanel {
-            Text("Начальная проверка словаря", color = sandstoneAccent(dark), fontWeight = FontWeight.Bold)
+        if (placementPrefs.getBoolean("placement_v3_complete", false)) DesignPanel(neutral = true) {
+            Text("Начальная проверка словаря", color = skyAccent(dark), fontWeight = FontWeight.Bold)
             val recommended = placementPrefs.getInt("placement_band", 1).coerceIn(1, 6)
             val confirmed = placementPrefs.getInt("placement_confirmed_band", 0)
             Text("Рекомендуемая стартовая сложность: " + recommended + " из 6")
@@ -532,29 +532,29 @@ private fun SettingsContent(openDiagnostics: () -> Unit, onRetest: (() -> Unit)?
                 placementPrefs.getInt("placement_answered", 0))
             Text(if (confirmed == recommended) "Подтверждена короткой проверкой слов от простых к сложным."
                 else "Предварительная рекомендация, не подтверждённый диапазон.",
-                style = MaterialTheme.typography.bodySmall, color = sandstoneSecondaryText(dark))
-            Text("Текущую сложность можно выбрать на главной странице.", style = MaterialTheme.typography.bodySmall, color = sandstoneSecondaryText(dark))
+                style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text("Текущую сложность можно выбрать на главной странице.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
-        if (onRetest != null) DesignPanel {
-            Text("Начальная проверка", color = sandstoneAccent(dark), fontWeight = FontWeight.Bold)
+        if (onRetest != null) DesignPanel(neutral = true) {
+            Text("Начальная проверка", color = skyAccent(dark), fontWeight = FontWeight.Bold)
             Text("Новая проверка уточнит стартовую сложность. История обучения сохранится.", style = MaterialTheme.typography.bodySmall)
             Button(onClick = onRetest, modifier = Modifier.fillMaxWidth()) { Text("Пройти проверку") }
         }
         Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Text("Звук и озвучка", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
             Row(Modifier.fillMaxWidth().heightIn(min = 56.dp).clip(RoundedCornerShape(panelCorner))
-                .background(referenceSurfaceBrush()).border(1.dp, sandstoneBorder(dark), RoundedCornerShape(panelCorner))
+                .background(skyNeutralSurface(dark)).border(1.dp, skyNeutralBorder(dark), RoundedCornerShape(panelCorner))
                 .clickable(role = Role.Button, onClick = openDiagnostics).padding(horizontal = 10.dp, vertical = 8.dp),
                 verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                Box(Modifier.size(44.dp).background(sandstoneIconSurface(dark), RoundedCornerShape(panelCorner)),
+                Box(Modifier.size(44.dp).background(skyIconSurface(dark), RoundedCornerShape(panelCorner)),
                     contentAlignment = Alignment.Center) {
-                    Icon(painterResource(R.drawable.ic_assessment), null, tint = sandstoneAccent(dark))
+                    Icon(painterResource(R.drawable.ic_assessment), null, tint = skyAccent(dark))
                 }
                 Column(Modifier.weight(1f)) {
                     Text("Свободное распознавание речи", fontWeight = FontWeight.SemiBold)
-                    Text("Запись, текст и диагностика", style = MaterialTheme.typography.bodySmall, color = sandstoneSecondaryText(dark))
+                    Text("Запись, текст и диагностика", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
-                Text("›", color = sandstoneAccent(dark), style = MaterialTheme.typography.titleLarge)
+                Text("›", color = skyAccent(dark), style = MaterialTheme.typography.titleLarge)
             }
         }
     }

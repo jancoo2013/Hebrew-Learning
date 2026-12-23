@@ -205,7 +205,7 @@ internal fun AssessmentScreen(
                 return@Column
             }
             val (current, history) = data
-            DesignPanel {
+            DesignPanel(neutral = true) {
                 Text("Текущая сложность: " + shared!!.band + " из 6",
                     style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
                 Text("Уровень сохранён для обучения и следующей проверки.", style = MaterialTheme.typography.bodySmall)
@@ -216,7 +216,7 @@ internal fun AssessmentScreen(
             val revealed = current.count { it.outcome == Outcome.REVEALED }
             val skipped = current.count { it.outcome == Outcome.SKIPPED }
             val technical = current.count { it.outcome == Outcome.TECHNICAL_RETRY }
-            DesignPanel {
+            DesignPanel(neutral = true) {
                 Text("Сохранено результатов: " + current.size + " из " + keys.size, fontWeight = FontWeight.SemiBold)
                 LessonProgress(keys.size - 1, keys.size)
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -238,12 +238,12 @@ internal fun AssessmentScreen(
             val weak = current.filter { it.outcome == Outcome.INCORRECT || it.outcome == Outcome.REVEALED }
                 .mapNotNull { byId[it.wordId] }.distinctBy { it.id }
             if (weak.isNotEmpty()) {
-                DesignPanel(accent = MaterialTheme.colorScheme.error) {
+                DesignPanel(accent = MaterialTheme.colorScheme.error, neutral = true) {
                     Text("Слова для повторения", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
                     weak.forEach { item -> Text(item.hebrew + " — " + item.translation) }
                 }
             }
-            DesignPanel {
+            DesignPanel(neutral = true) {
                 Text("Общий прогресс", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
                 Text("Сохранено ответов за всё время: " + history.size)
                 Text("Слов с оценкой знания: " + history.filter {
@@ -311,7 +311,7 @@ internal fun RecognitionQuestion(entry: VocabularyEntry, question: PlacementQues
             kotlinx.coroutines.delay(2000L)
             finish(if (selected == correct) Outcome.CORRECT else Outcome.INCORRECT)
         }
-    } else OutlinedButton(onClick = { finish(Outcome.SKIPPED) }) { Text("Пропустить") }
+    } else AssessmentSkipButton(onClick = { finish(Outcome.SKIPPED) })
 }
 
 /** Score the first completed recording once. A decoder failure is not proof of
@@ -414,7 +414,7 @@ internal fun RecallQuestion(entry: VocabularyEntry, speech: SpeechAttempt, canRe
             }, modifier = Modifier.fillMaxWidth()) { Text("Следующее задание") }
         } else {
             OutlinedButton(onClick = { firstOutcome = Outcome.REVEALED.name }) { Text("Показать ответ") }
-            OutlinedButton(onClick = { finish(Outcome.SKIPPED) }) { Text("Пропустить") }
+            AssessmentSkipButton(onClick = { finish(Outcome.SKIPPED) })
         }
     }
 }

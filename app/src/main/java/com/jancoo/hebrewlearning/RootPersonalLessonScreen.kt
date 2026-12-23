@@ -43,10 +43,11 @@ internal fun RootChoiceContent(question: RootChoiceQuestion, finish: (Outcome) -
     if (question.mode == RootExerciseMode.CONTEXT_RECOGNITION) {
         val start = requireNotNull(question.targetStart)
         val end = start + requireNotNull(question.targetLength)
-        DesignPanel {
+        val highlight = skyAccent(referenceDark())
+        DesignPanel(neutral = true) {
             Text(buildAnnotatedString {
                 append(question.prompt.substring(0, start))
-                withStyle(SpanStyle(color = Color(0xFFFFD28A), fontWeight = FontWeight.Bold)) {
+                withStyle(SpanStyle(color = highlight, fontWeight = FontWeight.Bold)) {
                     append(question.prompt.substring(start, end))
                 }
                 append(question.prompt.substring(end))
@@ -65,7 +66,7 @@ internal fun RootChoiceContent(question: RootChoiceQuestion, finish: (Outcome) -
             kotlinx.coroutines.delay(2000L)
             finish(if (selected == correct.id) Outcome.CORRECT else Outcome.INCORRECT)
         }
-    } else OutlinedButton(onClick = { finish(Outcome.SKIPPED) }) { Text("Пропустить") }
+    } else AssessmentSkipButton(onClick = { finish(Outcome.SKIPPED) })
 }
 
 @Composable

@@ -226,7 +226,7 @@ private fun LegacyPersonalLessonScreen(catalog: Catalog, speech: SpeechAttempt, 
                             kotlinx.coroutines.delay(2000L)
                             advance(if (selected == correct) Outcome.CORRECT.name else Outcome.INCORRECT.name)
                         }
-                    } else OutlinedButton(onClick = { advance(Outcome.SKIPPED.name) }) { Text("Пропустить") }
+                    } else AssessmentSkipButton(onClick = { advance(Outcome.SKIPPED.name) })
                 }
                 LessonMode.RECALL -> RecallQuestion(entry, speech, canRecord) { advance(it.name) }
             }

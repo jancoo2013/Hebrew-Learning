@@ -1,6 +1,7 @@
 package com.jancoo.hebrewlearning
 
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -54,6 +55,14 @@ internal fun sandstoneAccent(dark: Boolean) = if (dark) Color(0xFFE8C78C) else C
 internal fun sandstoneBorder(dark: Boolean) = if (dark) Color(0xFF9D804E) else Color(0xFFB39A65)
 internal fun sandstoneIconSurface(dark: Boolean) = if (dark) Color(0xFF3C3224) else Color(0xFFF0E1C5)
 internal fun sandstoneSecondaryText(dark: Boolean) = if (dark) Color(0xFFD6CFC2) else Color(0xFF544937)
+
+/** Neutral settings/assessment panels and a single saturated sky-blue accent. */
+internal fun skyAccent(dark: Boolean) = if (dark) Color(0xFF45B7F5) else Color(0xFF0C6096)
+internal fun skyNeutralSurface(dark: Boolean) = if (dark) Color(0xE325282B) else Color(0xEBEEF0F2)
+internal fun skyNeutralBorder(dark: Boolean) = skyAccent(dark).copy(alpha = if (dark) .58f else .65f)
+internal fun skyIconSurface(dark: Boolean) = if (dark) Color(0xFF35393D) else Color(0xFFDCE7EF)
+internal fun skyPromptSurface(dark: Boolean) = if (dark) Color(0xBFE5E7E8) else Color(0xEBF0F2F3)
+internal val skyPromptInk = Color(0xFF182026)
 
 @Composable
 internal fun referenceSurfaceBrush(accent: Color = Color.Unspecified): Brush =
@@ -131,15 +140,26 @@ internal fun ReferenceMic(label: String, enabled: Boolean = true, recording: Boo
 
 @Composable
 internal fun ReferenceWordPrompt(word: String) {
-    if (!referenceDark()) {
-        DesignPanel { HebrewText(word, Modifier.fillMaxWidth().padding(vertical = 18.dp), 40) }
-    } else {
-        val shape = RoundedCornerShape(panelCorner)
-        Box(Modifier.fillMaxWidth()
-            .clip(shape).background(Color(0xFFF0D8AA))
-            .border(1.dp, sandstoneBorder(true), shape).padding(vertical = 17.dp, horizontal = 8.dp)) {
-            HebrewText(word, Modifier.fillMaxWidth(), 40, Color(0xFF1F2526))
-        }
+    val dark = referenceDark()
+    val shape = RoundedCornerShape(panelCorner)
+    Box(Modifier.fillMaxWidth()
+        .clip(shape).background(skyPromptSurface(dark))
+        .border(1.dp, skyNeutralBorder(dark), shape)
+        .padding(vertical = 17.dp, horizontal = 8.dp)) {
+        HebrewText(word, Modifier.fillMaxWidth(), 40, skyPromptInk)
+    }
+}
+
+/** Keep the skip action visibly interactive without changing its semantics. */
+@Composable
+internal fun AssessmentSkipButton(onClick: () -> Unit) {
+    val dark = referenceDark()
+    OutlinedButton(onClick = onClick, modifier = Modifier.heightIn(min = 48.dp),
+        shape = RoundedCornerShape(panelCorner),
+        border = BorderStroke(1.dp, skyNeutralBorder(dark)),
+        colors = ButtonDefaults.outlinedButtonColors(containerColor = skyNeutralSurface(dark),
+            contentColor = skyAccent(dark))) {
+        Text("Пропустить")
     }
 }
 
