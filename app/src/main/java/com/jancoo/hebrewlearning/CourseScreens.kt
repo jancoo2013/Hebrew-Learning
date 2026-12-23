@@ -164,6 +164,7 @@ internal fun CourseStudyScreen(
     onDone: () -> Unit,
 ) {
     val context = LocalContext.current.applicationContext
+    val speaker = rememberOfflineHebrewSpeaker()
     val prefs = remember(context) { context.getSharedPreferences("heb_ui", Context.MODE_PRIVATE) }
     val words = remember(catalog) { CourseWords(catalog) }
     val storage = remember(prefs, words) { CoursePreferences(prefs, words.eligible) }
@@ -218,16 +219,17 @@ internal fun CourseStudyScreen(
             val next = current.move(scope, delta)
             if (next == current) return
             speech.cancel()
+            speaker.stop()
             if (storage.save(next, if (delta == 1) entry.id else null)) state = next else error = true
         }
-        key(entry.id) {
-            StudyCardSwipe(onNext = { move(1) }, onPrevious = if (lesson.cursor > 0) ({ move(-1) }) else null) {
+        StudyCardSwipe(onNext = { move(1) }, onPrevious = if (lesson.cursor > 0) ({ move(-1) }) else null) {
+            key(entry.id) {
                 // Only the current new word counts; already studied relatives may provide context.
                 LearningWordCard(entry, words.categories.getValue(entry.categoryId), true,
                     (current.learned + lesson.ids.take(lesson.cursor + 1)).toSet())
             }
-            if (scope != PERSONAL_COURSE) DesignPanel { StudySpeech(speech, canRecord) }
         }
+        PronunciationButton(entry, speaker)
     }
 }
 

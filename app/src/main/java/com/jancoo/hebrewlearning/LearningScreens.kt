@@ -5,9 +5,12 @@ import android.content.pm.PackageManager
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.animation.core.animate
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.lerp
@@ -26,6 +29,9 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.layout.onSizeChanged
+import kotlinx.coroutines.launch
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
@@ -276,7 +282,8 @@ internal fun DictionaryDetail(entry: VocabularyEntry, category: VocabularyCatego
     }
 }
 
-/** Only the study card accepts horizontal paging; vertical scrolling and speech controls stay independent. */
+/** Horizontal paging follows the finger. A rejected drag returns smoothly; a valid
+ * drag slides the old card out and the next card in without adding extra gestures. */
 @Composable
 internal fun StudyCardSwipe(
     onNext: () -> Unit,
@@ -285,35 +292,89 @@ internal fun StudyCardSwipe(
 ) {
     val next by rememberUpdatedState(onNext)
     val previous by rememberUpdatedState(onPrevious)
-    Box(Modifier.fillMaxWidth().testTag("study-swipe-card")
+    val scope = rememberCoroutineScope()
+    var offset by remember { mutableFloatStateOf(0f) }
+    var widthPx by remember { mutableIntStateOf(0) }
+    var settling by remember { mutableStateOf(false) }
+
+    suspend fun glide(target: Float, duration: Int) {
+        animate(offset, target, animationSpec = tween(durationMillis = duration)) { value, _ ->
+            offset = value
+        }
+    }
+
+    fun settle(direction: Int, width: Int) {
+        if (settling) return
+        settling = true
+        scope.launch {
+            try {
+                if (direction == 0 || width <= 0) glide(0f, 180)
+                else {
+                    val edge = width.toFloat() * direction
+                    glide(edge, 170)
+                    // Recompose the card at the opposite edge, then animate it in.
+                    if (direction < 0) next() else previous?.invoke()
+                    offset = -edge
+                    withFrameNanos { }
+                    glide(0f, 190)
+                }
+            } finally {
+                offset = 0f
+                settling = false
+            }
+        }
+    }
+
+    Box(Modifier.fillMaxWidth().clipToBounds().onSizeChanged { widthPx = it.width }.testTag("study-swipe-card")
         .semantics {
             customActions = buildList {
-                add(CustomAccessibilityAction("Следующее слово") { next(); true })
+                add(CustomAccessibilityAction("Следующее слово") {
+                    if (!settling) settle(-1, widthPx)
+                    true
+                })
                 if (previous != null) add(CustomAccessibilityAction("Предыдущее слово") {
-                    previous?.invoke(); true
+                    if (!settling) settle(1, widthPx)
+                    true
                 })
             }
         }
         .pointerInput(Unit) {
-            val threshold = 56.dp.toPx()
+            val minimum = 56.dp.toPx()
             var distance = 0f
+            var accepted = false
             detectHorizontalDragGestures(
-                onDragStart = { distance = 0f },
-                onDragCancel = { distance = 0f },
-                onDragEnd = {
-                    when {
-                        distance <= -threshold -> next()
-                        distance >= threshold -> previous?.invoke()
-                    }
+                onDragStart = {
+                    accepted = !settling
                     distance = 0f
+                    if (accepted) offset = 0f
+                },
+                onDragCancel = {
+                    if (accepted) settle(0, size.width)
+                    accepted = false
+                },
+                onDragEnd = {
+                    if (accepted) {
+                        val threshold = maxOf(minimum, size.width * .18f)
+                        val direction = when {
+                            distance <= -threshold -> -1
+                            distance >= threshold && previous != null -> 1
+                            else -> 0
+                        }
+                        settle(direction, size.width)
+                    }
+                    accepted = false
                 },
                 onHorizontalDrag = { change, amount ->
                     change.consume()
-                    distance += amount
+                    if (accepted) {
+                        distance += amount
+                        val damped = if (distance > 0f && previous == null) distance * .24f else distance
+                        offset = damped.coerceIn(-size.width.toFloat(), size.width.toFloat())
+                    }
                 },
             )
         }) {
-        content()
+        Box(Modifier.fillMaxWidth().graphicsLayer { translationX = offset }) { content() }
     }
 }
 
@@ -329,6 +390,7 @@ internal fun StudySession(
 ) {
     if (entries.isEmpty()) { Text("Нет слов в категории"); return }
     val context = LocalContext.current
+    val speaker = rememberOfflineHebrewSpeaker()
     val prefs = remember { context.getSharedPreferences("heb_ui", android.content.Context.MODE_PRIVATE) }
     val store = remember(context.applicationContext) { com.jancoo.hebrewlearning.adaptive.ProgressStore(context.applicationContext) }
     val difficultyStore = remember(context.applicationContext) {
@@ -423,17 +485,16 @@ internal fun StudySession(
             val target = (index + delta).coerceIn(0, ids.size)
             if (target == index) return
             speech.cancel()
+            speaker.stop()
             val editor = prefs.edit().putInt(positionKey, target).remove(revealKey)
             if (delta > 0) editor.putLong("viewed_" + entry.id, System.currentTimeMillis())
                 .putString("study_last_" + category.id, entry.id)
             if (editor.commit()) index = target else error = true
         }
-        key(entry.id) {
-            StudyCardSwipe(onNext = { move(1) }, onPrevious = if (index > 0) ({ move(-1) }) else null) {
-                LearningWordCard(entry, category, revealed = true)
-            }
+        StudyCardSwipe(onNext = { move(1) }, onPrevious = if (index > 0) ({ move(-1) }) else null) {
+            key(entry.id) { LearningWordCard(entry, category, revealed = true) }
         }
-        key(entry.id) { DesignPanel { StudySpeech(speech, canRecord) } }
+        PronunciationButton(entry, speaker)
     }
 }
 
