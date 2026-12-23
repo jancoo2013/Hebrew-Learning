@@ -202,7 +202,7 @@ class ScreenInteractionRegressionTest {
                 }
             }
         }
-        compose.onNodeWithText("Бет").performScrollTo().performClick()
+        compose.onNodeWithText("Два года и более").performScrollTo().performClick()
         compose.onNodeWithText("Начать проверку").performScrollTo().performClick()
         compose.waitForIdle()
         compose.onNodeWithText("Начальная проверка").assertExists()
@@ -220,7 +220,7 @@ class ScreenInteractionRegressionTest {
                 bank.getValue(it.id).options.all { option -> option in visibleTexts } }
             assertEquals("Expected one matching visible prompt", 1, words.size)
             val word = words.single()
-            assertEquals(if (i < 5) i + 1 else 6, catalog.difficultyBands.getValue(word.id))
+            assertEquals(if (i < 5) listOf(5,5,5,6,6)[i] else 6, catalog.difficultyBands.getValue(word.id))
             assertFalse(word.id in chosen)
             chosen.add(word.id)
             val question = bank.getValue(word.id)
@@ -253,12 +253,12 @@ class ScreenInteractionRegressionTest {
         }
         compose.runOnIdle {
             val submitted = requireNotNull(result)
-            assertEquals(2, submitted.first)
+            assertEquals(4, submitted.first)
             assertEquals(chosen, submitted.second.map(AdaptivePlacement::wordId))
             assertArrayEquals(IntArray(10) { if (it < 5) 1 else if (it == 9) PlacementCalibration.UNKNOWN else 0 }, submitted.third)
             val evaluated = AdaptivePlacementSubmission.calibrated(submitted.first, submitted.second,
                 submitted.third, catalog.difficultyBands, bank.keys, 100)
-            assertEquals(5, evaluated.result.suggestedBand)
+            assertEquals(4, evaluated.result.suggestedBand)
             assertNull(evaluated.result.confirmedBand)
             assertEquals(1, evaluated.result.unknown)
             assertEquals(10, evaluated.result.answered)

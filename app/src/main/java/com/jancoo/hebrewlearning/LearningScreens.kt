@@ -65,7 +65,6 @@ internal fun PlacementScreen(entries: List<VocabularyEntry>, difficultyBands: Ma
                              runtime: RootRuntime? = null,
                              onComplete: (Int, IntArray, IntArray) -> Unit) {
     var level by rememberSaveable { mutableIntStateOf(0) }
-    var exampleIndices by rememberSaveable { mutableStateOf(Placement.newExampleIndices()) }
     var testing by rememberSaveable { mutableStateOf(false) }
     var index by rememberSaveable { mutableIntStateOf(0) }
     var answer by rememberSaveable { mutableIntStateOf(-1) }
@@ -117,11 +116,10 @@ internal fun PlacementScreen(entries: List<VocabularyEntry>, difficultyBands: Ma
         if (!testing) {
             if (onCancel != null) TextButton(onClick = onCancel) { Text("Отменить проверку") }
             DesignPanel {
-                Text("Какой у тебя уровень иврита?", Modifier.fillMaxWidth(), style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
-                Text("Выбери свой примерный уровень. Первые 5 вопросов помогут оценить словарный запас, ещё 5 уточнят стартовую сложность.", color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text("Как долго ты изучаешь иврит?", Modifier.fillMaxWidth(), style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
+                Text("Укажи свой опыт. Если ещё не изучал иврит, начнём сразу с первого урока. Для остальных — 10 вопросов, чтобы подобрать сложность.", color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
-            OutlinedButton(onClick = { exampleIndices = Placement.newExampleIndices(exampleIndices) }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) { Text("Перезагрузить тест") }
-            AdaptivePlacement.labels.forEachIndexed { n, label ->
+            PlacementCalibration.experienceLabels.forEachIndexed { n, label ->
                 Surface(shape = RoundedCornerShape(17.dp),
                     color = if (referenceDark()) Color.Transparent else if (n == level) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surface,
                     shadowElevation = if (n == level) 5.dp else 2.dp,
@@ -134,10 +132,10 @@ internal fun PlacementScreen(entries: List<VocabularyEntry>, difficultyBands: Ma
                         Box(Modifier.size(44.dp).clip(RoundedCornerShape(12.dp))
                             .background(Brush.verticalGradient(listOf(lerp(badgeColor, Color.White, .24f), badgeColor)))
                             .border(1.dp, badgeColor, RoundedCornerShape(12.dp)), contentAlignment = Alignment.Center) {
-                            Text(when (n) { 0 -> "✦"; 5 -> "?"; else -> listOf("א", "ב", "ג", "ד")[n-1] }, color = Color.White, fontSize = 25.sp, fontWeight = FontWeight.Bold)
+                            Text(listOf("0", "½", "1", "2", "2+")[n], color = Color.White, fontSize = 23.sp, fontWeight = FontWeight.Bold)
                         }
                         Spacer(Modifier.width(10.dp))
-                        Column(Modifier.weight(1f)) { Text(label, fontWeight = if (n == level) FontWeight.Bold else FontWeight.Medium); if (n in 1..4) HebrewText("(${Placement.examplePools[n][exampleIndices[n]]})", Modifier.fillMaxWidth(), 17) }
+                        Text(label, Modifier.weight(1f), fontWeight = if (n == level) FontWeight.Bold else FontWeight.Medium)
                         RadioButton(n == level, onClick = null, modifier = Modifier.padding(start = 5.dp))
                     }
                 }
@@ -147,7 +145,7 @@ internal fun PlacementScreen(entries: List<VocabularyEntry>, difficultyBands: Ma
         } else {
             val question = questions.getOrNull(index)
             val entry = question?.let { entriesById[it.id] }
-            TextButton(onClick = { reset() }) { Text("Выбор уровня") }
+            TextButton(onClick = { reset() }) { Text("Изменить опыт") }
             Text("Начальная проверка", style = MaterialTheme.typography.headlineSmall)
             Text(if (completedIds.size < 5) "Оцениваем словарный запас" else "Уточняем стартовую сложность",
                 style = MaterialTheme.typography.bodySmall)

@@ -153,16 +153,53 @@ internal data class AdaptivePlacementSubmission private constructor(
     }
 }
 
-/** Five screening items followed by five new words at the first missed
- * band (or band six). Self-report alone never confirms a band. */
+/** Self-reported study duration only seeds the initial questions. Actual answers
+ * determine the next group and the recommended internal difficulty (not ulpan level).
+ * Keep the stored selection integer and existing result schema for older installations. */
 internal object PlacementCalibration {
     const val MAX_QUESTIONS = 10
     const val UNKNOWN = 2
+    val experienceLabels = listOf(
+        "Совсем не изучаю",
+        "До полугода",
+        "От полугода до года",
+        "От года до двух лет",
+        "Два года и более",
+    )
+    private val probes = mapOf(
+        1 to listOf(1, 1, 2, 2, 3),
+        2 to listOf(1, 2, 2, 3, 3),
+        3 to List(5) { 4 },
+        4 to listOf(5, 5, 5, 6, 6),
+    )
     fun feedbackMs(correct: Boolean): Long = if (correct) 2000L else 3000L
+
+    private fun confirmationBand(experience: Int, first: IntArray): Int {
+        val score = first.take(5).count { it == 1 }
+        return when (experience) {
+            1, 2 -> when (score) {
+                4, 5 -> 3
+                2, 3 -> 2
+                else -> 1
+            }
+            3 -> when (score) {
+                4, 5 -> 4
+                2, 3 -> 3
+                else -> 2
+            }
+            4 -> when {
+                score >= 4 && first[3] == 1 && first[4] == 1 -> 6
+                score >= 3 -> 5
+                score == 2 -> 4
+                else -> 2
+            }
+            else -> error("Unexpected study experience")
+        }
+    }
 
     fun replay(level: Int, ids: IntArray, results: IntArray, bands: Map<String, Int>,
                eligible: Set<String>): PlacementDecision {
-        require(level in AdaptivePlacement.labels.indices)
+        require(level in experienceLabels.indices)
         require(ids.size == results.size && ids.size <= MAX_QUESTIONS && ids.size % 5 == 0)
         require(ids.toSet().size == ids.size && ids.all { it in 1..999 })
         require(results.all { it in 0..UNKNOWN })
@@ -170,17 +207,18 @@ internal object PlacementCalibration {
             require(ids.isEmpty())
             return PlacementDecision.Done(AdaptivePlacementResult(0, 0, 1, null, 0))
         }
-        val screening = (1..5).toList()
+        val screening = probes.getValue(level)
         if (ids.isEmpty()) return PlacementDecision.Probe(screening, screening = true)
-        val target = (0..4).firstOrNull { results[it] != 1 }?.plus(1) ?: 6
+        val target = confirmationBand(level, results)
         ids.forEachIndexed { i, number ->
             val id = AdaptivePlacement.wordId(number)
             val expected = if (i < 5) screening[i] else target
             require(id in eligible && bands[id] == expected) { "Unexpected placement word: " + id }
         }
         if (ids.size == 5) return PlacementDecision.Probe(List(5) { target })
-        val confirmed = target.takeIf { results.drop(5).count { it == 1 } >= 4 }
-        val suggested = confirmed ?: (target - 1).coerceAtLeast(1)
+        val score = results.drop(5).count { it == 1 }
+        val confirmed = target.takeIf { score >= 4 }
+        val suggested = confirmed ?: (target - if (score <= 1) 2 else 1).coerceAtLeast(1)
         return PlacementDecision.Done(AdaptivePlacementResult(level, results.count { it == 1 },
             suggested, confirmed, ids.size, results.count { it == UNKNOWN }))
     }

@@ -58,8 +58,8 @@ class AppNavigationRegressionTest {
         val prefs = context.getSharedPreferences("heb_ui", Context.MODE_PRIVATE)
         assertTrue(prefs.edit().clear().putBoolean("welcome_complete", true).commit())
         ActivityScenario.launch(MainActivity::class.java).use {
-            compose.waitUntil(30_000) { compose.onAllNodesWithText("Совсем не знаю").fetchSemanticsNodes().isNotEmpty() }
-            compose.onNodeWithText("Совсем не знаю").performScrollTo().performClick()
+            compose.waitUntil(30_000) { compose.onAllNodesWithText("Совсем не изучаю").fetchSemanticsNodes().isNotEmpty() }
+            compose.onNodeWithText("Совсем не изучаю").performScrollTo().performClick()
             compose.onNodeWithText("Начать обучение").performScrollTo().performClick()
             waitForCourse()
             compose.onNodeWithText("Результат начальной проверки").assertDoesNotExist()
