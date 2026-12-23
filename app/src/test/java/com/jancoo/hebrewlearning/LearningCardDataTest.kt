@@ -86,6 +86,31 @@ class LearningCardDataTest {
         assertEquals(listOf(1, 2, 4), families.getValue("he-094").anchor.rootIndices)
     }
 
+    @Test fun courseShowsAtLeastTwoRelatedFormsForAllVerbFamiliesWithoutAddingStudyTargets() {
+        val families = loadLearningCardFamilies(snapshot)
+        val extras = loadStudyFamilyExtras(main.resolve("assets/root-card-study-extras.json").readText(), families)
+        assertEquals(116, families.size)
+        for ((id, family) in families) {
+            val display = family.studyPrimary(extras[id].orEmpty(), emptySet())
+            assertTrue("$id: expected 2–3 relatives", display.size in 2..3)
+            assertEquals(display.size, display.map { it.hebrew }.distinct().size)
+            assertTrue(display.none { it.id == id || it.hebrew == family.anchor.hebrew })
+            for (form in extras[id].orEmpty()) {
+                assertTrue(validRootIndices(form.hebrew, family.root, form.rootIndices))
+                if (form.id.startsWith("form-")) {
+                    assertFalse(words.containsKey(form.id))
+                } else {
+                    assertEquals(words.getValue(form.id), form.copy(rootIndices = emptyList()))
+                }
+            }
+        }
+        val improve = families.getValue("he-455")
+        assertEquals(listOf("שיפור", "משופר"), improve.studyPrimary(extras["he-455"].orEmpty(), emptySet()).map { it.hebrew })
+        val learned = setOf("he-652")
+        assertEquals("משופר", improve.studyPrimary(extras["he-455"].orEmpty(), learned).first().hebrew)
+        assertFalse(extras.values.flatten().any { it.id == "he-573" })
+    }
+
     @Test fun radicalValidationHandlesWeakRootsFinalFormsAndWrongIndices() {
         assertTrue(validRootIndices("לקחת", "לקח", listOf(1, 2)))
         assertTrue(validRootIndices("מלך", "מלכ", listOf(0, 1, 2)))

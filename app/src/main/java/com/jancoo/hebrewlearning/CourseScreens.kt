@@ -224,9 +224,9 @@ internal fun CourseStudyScreen(
         }
         StudyCardSwipe(onNext = { move(1) }, onPrevious = if (lesson.cursor > 0) ({ move(-1) }) else null) {
             key(entry.id) {
-                // Only the current new word counts; already studied relatives may provide context.
+                // Only the current word counts. Show unstudied relatives first as memory context.
                 LearningWordCard(entry, words.categories.getValue(entry.categoryId), true,
-                    (current.learned + lesson.ids.take(lesson.cursor + 1)).toSet())
+                    studyContext = (current.learned + lesson.ids.take(lesson.cursor)).toSet())
             }
         }
         PronunciationButton(entry, speaker)

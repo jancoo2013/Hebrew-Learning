@@ -117,6 +117,30 @@ class LearningCardRenderingTest {
         compose.onNodeWithText(family.primary.last().hebrew).assertDoesNotExist()
     }
 
+    @Test fun courseCardShowsUnstudiedRelativesImmediatelyAndWeakVerbForms() {
+        var id by mutableStateOf("he-455")
+        var known by mutableStateOf(emptySet<String>())
+        lateinit var view: View
+        compose.setContent {
+            view = LocalView.current.rootView
+            val entry = catalog.entries.first { it.id == id }
+            val category = catalog.categories.first { it.id == entry.categoryId }
+            MaterialTheme(colorScheme = appColorScheme(true)) {
+                Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp)) {
+                    LearningWordCard(entry, category, revealed = true, studyContext = known)
+                }
+            }
+        }
+        compose.onNodeWithText("להשתפר").assertExists()
+        compose.onNodeWithText("שיפור").assertExists()
+        compose.onNodeWithText("משופר").assertExists()
+        saveScreenshot(view, "HEB-study-family-he-455")
+        compose.runOnIdle { known = setOf("he-652"); id = "he-101" }
+        compose.onNodeWithText("לחכות").assertExists()
+        compose.onNodeWithText("מחכה").assertExists()
+        compose.onNodeWithText("חיכיתי").assertExists()
+    }
+
     @Test fun transparentCardsKeepAnswersHiddenUntilReveal() {
         var show by mutableStateOf(false)
         var id by mutableStateOf("he-057")

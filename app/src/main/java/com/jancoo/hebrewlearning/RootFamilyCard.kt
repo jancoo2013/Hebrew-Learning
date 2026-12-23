@@ -34,6 +34,11 @@ internal data class LearningCardFamily(
 ) {
     fun visiblePrimary(visibleIds: Set<String>?): List<LearningCardWord> =
         if (visibleIds == null) primary else primary.filter { it.id in visibleIds }
+
+    /** Relatives provide context, not independent study targets. New forms come first. */
+    fun studyPrimary(extras: List<LearningCardWord>, studiedIds: Set<String>): List<LearningCardWord> =
+        (primary + extras).filter { it.id != anchor.id && it.hebrew != anchor.hebrew }
+            .distinctBy { it.hebrew }.sortedBy { it.id in studiedIds }.take(3)
 }
 
 private fun Char.radical(): Char = when (this) {
@@ -78,12 +83,41 @@ internal fun loadLearningCardFamilies(text: String): Map<String, LearningCardFam
     require(size == 116)
 }
 
+/** Supplementary words and inflected forms are presentation-only, not new dictionary
+ * entries or quiz targets. The original validated curriculum stays unchanged. */
+internal fun loadStudyFamilyExtras(text: String, families: Map<String, LearningCardFamily>): Map<String, List<LearningCardWord>> =
+    Json.parseToJsonElement(text).jsonObject.mapValues { (id, raw) ->
+        val family = families.getValue(id)
+        raw.jsonArray.map { item ->
+            val word = item.jsonObject
+            fun string(key: String) = word.getValue(key).jsonPrimitive.content
+            val hebrew = string("he")
+            val indices = word.getValue("indices").jsonArray.map { it.jsonPrimitive.int }
+            require(validRootIndices(hebrew, family.root, indices))
+            LearningCardWord(string("id"), hebrew, string("pronunciation"), string("ru"), indices)
+        }
+    }
+
+internal fun findStudyFamily(entry: VocabularyEntry, families: Map<String, LearningCardFamily>,
+                              extras: Map<String, List<LearningCardWord>>): LearningCardFamily? {
+    families[entry.id]?.let { return it }
+    // A standalone noun/adjective can display an explicitly related verb and other
+    // members of the same audited family. Don't infer a family just from spelling.
+    val matches = families.values.filter { f -> (f.primary + extras[f.anchor.id].orEmpty()).any { it.id == entry.id } }
+    if (matches.map { it.root }.distinct().size != 1) return null
+    val members = matches.flatMap { f -> listOf(f.anchor) + f.primary + extras[f.anchor.id].orEmpty() }
+        .distinctBy { it.id }
+    val anchor = members.firstOrNull { it.id == entry.id } ?: return null
+    return LearningCardFamily(matches.first().root, anchor, members.filter { it.id != entry.id })
+}
+
 @Composable
 internal fun LearningWordCard(
     entry: VocabularyEntry,
     category: VocabularyCategory,
     revealed: Boolean,
     visibleIds: Set<String>? = null,
+    studyContext: Set<String>? = null,
 ) {
     val context = LocalContext.current.applicationContext
     val families = remember(context) {
@@ -96,9 +130,19 @@ internal fun LearningWordCard(
             emptyMap()
         }
     }
-    val family = families[entry.id]?.takeIf { revealed }
+    val extras = remember(context, families) {
+        runCatching {
+            context.assets.open("root-card-study-extras.json").bufferedReader(Charsets.UTF_8)
+                .use { loadStudyFamilyExtras(it.readText(), families) }
+        }.getOrElse {
+            Log.e("LearningCards", "Study family supplements unavailable", it)
+            emptyMap()
+        }
+    }
+    val family = (if (studyContext != null) findStudyFamily(entry, families, extras) else families[entry.id])?.takeIf { revealed }
     LearningCard(
         category, family?.anchor ?: LearningCardWord.from(entry), revealed,
-        primary = family?.visiblePrimary(visibleIds).orEmpty(), family = family != null,
+        primary = if (studyContext != null) family?.studyPrimary(extras[entry.id].orEmpty(), studyContext).orEmpty()
+            else family?.visiblePrimary(visibleIds).orEmpty(), family = family != null,
     )
 }
