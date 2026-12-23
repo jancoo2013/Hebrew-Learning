@@ -172,11 +172,19 @@ class ReferenceScreensCaptureTest {
             val title = catalog.categories.single { it.id == "verbs_daily" }.title
             compose.onNodeWithText(title).performScrollTo().performClick()
             waitFor("учиться; изучать")
+            compose.onNodeWithTag("study-pronounce").assertExists()
+            compose.onNodeWithText("Озвучить").assertExists()
+            compose.onNodeWithText("Записать").assertDoesNotExist()
+            compose.onNodeWithText("Прослушать запись").assertDoesNotExist()
             compose.onNodeWithTag("root-family-card").assertExists()
             compose.onNodeWithText("Показать перевод").assertDoesNotExist()
             compose.onNodeWithText("Следующее слово").assertDoesNotExist()
             compose.onNodeWithTag("study-swipe-card").performScrollTo()
             screenshot(scenario, "HEB-09A-category-revealed")
+            compose.onNodeWithTag("study-swipe-card").performTouchInput {
+                swipe(center, center.copy(x = center.x - 24f), durationMillis = 200)
+            }
+            assertEquals(0, CourseCodec.decode(requireNotNull(prefs.getString(COURSE_PREF, null))).lessons.getValue("verbs_daily").cursor)
             compose.onNodeWithTag("study-swipe-card").performTouchInput { swipeRight() }
             assertEquals(0, CourseCodec.decode(requireNotNull(prefs.getString(COURSE_PREF, null))).lessons.getValue("verbs_daily").cursor)
             compose.onNodeWithTag("study-swipe-card").performTouchInput { swipeUp() }
@@ -228,7 +236,13 @@ class ReferenceScreensCaptureTest {
             if (!isTextOnlyLearningCard(word.id)) compose.waitUntil(10_000) {
                 compose.onAllNodesWithTag("learning-card-art").fetchSemanticsNodes().size == 1
             }
+            compose.onNodeWithTag("study-pronounce").assertExists()
+            compose.onNodeWithText("Озвучить").assertExists()
+            compose.onNodeWithText("Записать").assertDoesNotExist()
+            compose.onNodeWithText("Прослушать запись").assertDoesNotExist()
             screenshot(scenario, prefix + "11-personal-intro")
+            compose.onNodeWithTag("study-pronounce").performScrollTo().performClick()
+            assertEquals(0, CourseCodec.decode(requireNotNull(prefs.getString(COURSE_PREF, null))).lessons.getValue(PERSONAL_COURSE).cursor)
             repeat(5) { i ->
                 compose.onNodeWithTag("study-swipe-card").performScrollTo().performTouchInput { swipeLeft() }
                 compose.waitUntil(30_000) {
