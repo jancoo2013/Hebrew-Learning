@@ -12,12 +12,12 @@
 
 ## Owner update — 2026-12-23
 
-The illustrated learning-card background is light gray with about 30% transparency (70% opacity). Remove the category label and its chip from the card. Preserve the category data and palette elsewhere. The existing visual references are historical for these two details; verification on Galaxy A55 is pending.
+The illustrated learning-card background is light gray with about 70% transparency (30% opacity), with light text for contrast. Remove the category label and its chip from the card. Preserve the category data and palette elsewhere. The existing visual references are historical for these two details; verification on Galaxy A55 is pending.
 
 ## Mandatory design
 
 - Existing dark application theme, Jerusalem background, top bar, progress indicator and four-tab navigation remain unchanged.
-- Portrait learning card, neutral light-gray surface with about 30% transparency, without yellow/cream tint, rounded corners, thin neutral outline, soft restrained shadow and subtle depth. The illustration is a separate asset; no category tag on the card.
+- Portrait learning card, neutral light-gray surface with about 70% transparency (30% opacity), without yellow/cream tint, rounded corners, thin neutral outline, soft restrained shadow and subtle depth. The illustration is a separate asset; no category tag on the card.
 - Illustration: clean, expressive softly volumetric 2D, natural colors, controlled details, soft shadows, visible central subject and breathing room; preserve the original approved apple art style. Every newly generated illustration must be landscape **4:3 (width:height)**, for example 1200 × 900 px. Verify the dimensions of each individual asset, including assets generated on a batch sheet. Preserve the original geometry of legacy artwork.
 - Standalone card: illustration, large Hebrew word **without niqqud**, Russian pronunciation with stress, Russian translation. No extra phrase panel (including “У меня есть яблоко”).
 - Root-family card: same surface and hierarchy, one shared illustration, anchor word and translation followed by compact related-word blocks with their own unpointed Hebrew, Russian transcription and translation. For two relatives, use the side-by-side compact layout if legible; allow responsive wrapping/stacking if needed. No separate root heading or example sentence.

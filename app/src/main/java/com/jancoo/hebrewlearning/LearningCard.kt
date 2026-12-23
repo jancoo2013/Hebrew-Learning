@@ -34,6 +34,9 @@ import com.jancoo.hebrewlearning.data.VocabularyEntry
 private val CardInk = Color(0xFF101820)
 private val SecondaryInk = Color(0xFF344453)
 private val RootBlue = Color(0xFF1459A8)
+private val TranslucentCardInk = Color(0xFFF7F8FA)
+private val TranslucentSecondaryInk = Color(0xFFE1E6EB)
+private val TranslucentRootBlue = Color(0xFF8FCBFF)
 
 @Composable
 internal fun WordCard(entry: VocabularyEntry, category: VocabularyCategory, revealed: Boolean) {
@@ -62,8 +65,8 @@ internal fun LearningCard(
             .shadow(5.dp, shape, clip = false)
             .clip(shape)
             .background(Brush.verticalGradient(listOf(
-                Color(0xFFE8EAED).copy(alpha = 0.70f),
-                Color(0xFFDDE1E5).copy(alpha = 0.70f),
+                Color(0xFFE8EAED).copy(alpha = 0.30f),
+                Color(0xFFDDE1E5).copy(alpha = 0.30f),
             )))
             .border(1.dp, Color(0xFFB9C3CD), shape)
             .padding(14.dp),
@@ -98,10 +101,10 @@ private fun RelatedWords(words: List<LearningCardWord>) {
     }
 }
 
-internal fun annotatedLearningHebrew(word: LearningCardWord) = buildAnnotatedString {
+internal fun annotatedLearningHebrew(word: LearningCardWord, rootColor: Color = RootBlue) = buildAnnotatedString {
     append(word.hebrew)
     for (index in word.rootIndices) {
-        addStyle(SpanStyle(color = RootBlue), index, index + 1)
+        addStyle(SpanStyle(color = rootColor), index, index + 1)
     }
 }
 
@@ -112,23 +115,27 @@ private fun LearningWordText(
     compact: Boolean = false,
     modifier: Modifier = Modifier,
 ) {
-    val hebrew = remember(word) { annotatedLearningHebrew(word) }
+    val hebrew = remember(word, compact) {
+        annotatedLearningHebrew(word, if (compact) RootBlue else TranslucentRootBlue)
+    }
+    val ink = if (compact) CardInk else TranslucentCardInk
+    val secondaryInk = if (compact) SecondaryInk else TranslucentSecondaryInk
     Column(modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(2.dp)) {
         Text(
-            hebrew, Modifier.fillMaxWidth(), color = CardInk,
+            hebrew, Modifier.fillMaxWidth(), color = ink,
             fontSize = (if (compact) 23 else 36).sp,
             lineHeight = (if (compact) 29 else 44).sp,
             fontWeight = FontWeight.Bold, textAlign = TextAlign.Center,
             style = MaterialTheme.typography.titleLarge.copy(textDirection = TextDirection.Rtl),
         )
         Text(
-            word.pronunciation, Modifier.fillMaxWidth(), color = SecondaryInk, textAlign = TextAlign.Center,
+            word.pronunciation, Modifier.fillMaxWidth(), color = secondaryInk, textAlign = TextAlign.Center,
             style = if (compact) MaterialTheme.typography.bodySmall else MaterialTheme.typography.titleMedium,
         )
         if (revealed) {
             Text(
-                word.translation, Modifier.fillMaxWidth(), color = CardInk, textAlign = TextAlign.Center,
+                word.translation, Modifier.fillMaxWidth(), color = ink, textAlign = TextAlign.Center,
                 fontWeight = FontWeight.SemiBold,
                 style = if (compact) MaterialTheme.typography.bodyMedium else MaterialTheme.typography.titleLarge,
             )
