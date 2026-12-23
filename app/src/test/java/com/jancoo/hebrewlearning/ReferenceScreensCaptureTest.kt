@@ -78,7 +78,7 @@ class ReferenceScreensCaptureTest {
     private fun captureMainScreens(theme: Int, prefix: String) {
         val context = RuntimeEnvironment.getApplication()
         val prefs = context.getSharedPreferences("heb_ui", Context.MODE_PRIVATE)
-        assertTrue(prefs.edit().clear().putBoolean("placement_complete", true).putInt("placement_band", 2).putInt("placement_level", 2)
+        assertTrue(prefs.edit().clear().putBoolean("placement_complete", true).putBoolean("placement_v3_complete", true).putInt("placement_band", 2).putInt("placement_level", 2)
             .putInt("theme", theme).putLong("viewed_he-196", 1L)
             .putString(COURSE_PREF, CourseCodec.encode(CourseState(
                 learned = listOf("he-196", "he-001"), pending = listOf("he-196", "he-001")))).commit())
@@ -152,6 +152,8 @@ class ReferenceScreensCaptureTest {
             screenshot(scenario, prefix + "08-word-detail")
             compose.onNode(hasText("Настройки") and isSelectable()).performClick()
             waitFor("Звук и озвучка")
+            compose.onNodeWithText("Начальная проверка словаря").assertExists()
+            compose.onNodeWithText("Свободное распознавание речи").assertExists()
             compose.onNodeWithText("Светлая").assertDoesNotExist()
             screenshot(scenario, prefix + "10-settings")
         }

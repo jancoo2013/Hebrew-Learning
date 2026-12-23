@@ -469,14 +469,13 @@ internal fun DictionaryList(catalog: Catalog, learnedIds: Set<String>, onOpen: (
         LazyColumn(verticalArrangement = Arrangement.spacedBy(4.dp), contentPadding = PaddingValues(top = 3.dp, bottom = 12.dp)) {
             items(filtered, key = VocabularyEntry::id) { entry ->
                 val category = catalog.categories.firstOrNull { it.id == entry.categoryId }
-                val shape = RoundedCornerShape(17.dp)
+                val shape = RoundedCornerShape(panelCorner)
                 val accent = category?.let { Color(it.borderColor) } ?: MaterialTheme.colorScheme.primary
                 val dark = MaterialTheme.colorScheme.background.luminance() < 0.2f
                 Row(Modifier.fillMaxWidth().heightIn(min = 58.dp)
-                    .shadow(4.dp, shape, clip = false, spotColor = accent.copy(alpha = 0.34f), ambientColor = accent.copy(alpha = 0.22f))
                     .clip(shape)
                     .background(referenceSurfaceBrush(accent))
-                    .border(1.dp, accent.copy(alpha = if (dark) 0.35f else 0.20f), shape)
+                    .border(1.dp, sandstoneBorder(dark), shape)
                     .clickable(role = Role.Button) { onOpen(entry.id) }
                     .padding(horizontal = 12.dp, vertical = 10.dp),
                     verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -523,8 +522,9 @@ internal fun DictionaryList(catalog: Catalog, learnedIds: Set<String>, onOpen: (
 private fun SettingsContent(openDiagnostics: () -> Unit, onRetest: (() -> Unit)?) {
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         val placementPrefs = LocalContext.current.getSharedPreferences("heb_ui", android.content.Context.MODE_PRIVATE)
+        val dark = referenceDark()
         if (placementPrefs.getBoolean("placement_v3_complete", false)) DesignPanel {
-            Text("Начальная проверка словаря", fontWeight = FontWeight.Bold)
+            Text("Начальная проверка словаря", color = sandstoneAccent(dark), fontWeight = FontWeight.Bold)
             val recommended = placementPrefs.getInt("placement_band", 1).coerceIn(1, 6)
             val confirmed = placementPrefs.getInt("placement_confirmed_band", 0)
             Text("Рекомендуемая стартовая сложность: " + recommended + " из 6")
@@ -532,29 +532,29 @@ private fun SettingsContent(openDiagnostics: () -> Unit, onRetest: (() -> Unit)?
                 placementPrefs.getInt("placement_answered", 0))
             Text(if (confirmed == recommended) "Подтверждена короткой проверкой слов от простых к сложным."
                 else "Предварительная рекомендация, не подтверждённый диапазон.",
-                style = MaterialTheme.typography.bodySmall)
-            Text("Текущую сложность можно выбрать на главной странице.", style = MaterialTheme.typography.bodySmall)
+                style = MaterialTheme.typography.bodySmall, color = sandstoneSecondaryText(dark))
+            Text("Текущую сложность можно выбрать на главной странице.", style = MaterialTheme.typography.bodySmall, color = sandstoneSecondaryText(dark))
         }
         if (onRetest != null) DesignPanel {
-            Text("Начальная проверка", fontWeight = FontWeight.Bold)
+            Text("Начальная проверка", color = sandstoneAccent(dark), fontWeight = FontWeight.Bold)
             Text("Новая проверка уточнит стартовую сложность. История обучения сохранится.", style = MaterialTheme.typography.bodySmall)
             Button(onClick = onRetest, modifier = Modifier.fillMaxWidth()) { Text("Пройти проверку") }
         }
         Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Text("Звук и озвучка", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
-            Row(Modifier.fillMaxWidth().heightIn(min = 56.dp).clip(RoundedCornerShape(13.dp))
-                .background(referenceSurfaceBrush()).border(1.dp, MaterialTheme.colorScheme.outline, RoundedCornerShape(13.dp))
+            Row(Modifier.fillMaxWidth().heightIn(min = 56.dp).clip(RoundedCornerShape(panelCorner))
+                .background(referenceSurfaceBrush()).border(1.dp, sandstoneBorder(dark), RoundedCornerShape(panelCorner))
                 .clickable(role = Role.Button, onClick = openDiagnostics).padding(horizontal = 10.dp, vertical = 8.dp),
                 verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                Box(Modifier.size(44.dp).background(MaterialTheme.colorScheme.primaryContainer, RoundedCornerShape(13.dp)),
+                Box(Modifier.size(44.dp).background(sandstoneIconSurface(dark), RoundedCornerShape(panelCorner)),
                     contentAlignment = Alignment.Center) {
-                    Icon(painterResource(R.drawable.ic_assessment), null, tint = MaterialTheme.colorScheme.primary)
+                    Icon(painterResource(R.drawable.ic_assessment), null, tint = sandstoneAccent(dark))
                 }
                 Column(Modifier.weight(1f)) {
                     Text("Свободное распознавание речи", fontWeight = FontWeight.SemiBold)
-                    Text("Запись, текст и диагностика", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text("Запись, текст и диагностика", style = MaterialTheme.typography.bodySmall, color = sandstoneSecondaryText(dark))
                 }
-                Text("›", color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.titleLarge)
+                Text("›", color = sandstoneAccent(dark), style = MaterialTheme.typography.titleLarge)
             }
         }
     }

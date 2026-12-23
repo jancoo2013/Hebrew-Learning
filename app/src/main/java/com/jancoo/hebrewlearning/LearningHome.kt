@@ -1,6 +1,7 @@
 package com.jancoo.hebrewlearning
 
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -110,18 +111,18 @@ internal fun LearningHome(catalog: Catalog, onOpen: (String) -> Unit, onSettings
             current?.resume?.let { lesson ->
                 Surface(
                     onClick = { onOpen(lesson.category.id) },
-                    shape = RoundedCornerShape(20.dp),
-                    color = MaterialTheme.colorScheme.surface,
-                    shadowElevation = 4.dp,
+                    shape = RoundedCornerShape(panelCorner),
+                    color = sandstoneSurface(dark),
+                    border = BorderStroke(1.dp, sandstoneBorder(dark)),
                     modifier = Modifier.fillMaxWidth(),
                 ) {
                     Row(Modifier.padding(14.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                        Icon(painterResource(categoryIcon(lesson.category.id)), null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(30.dp))
+                        Icon(painterResource(categoryIcon(lesson.category.id)), null, tint = sandstoneAccent(dark), modifier = Modifier.size(30.dp))
                         Column(Modifier.weight(1f)) {
                             Text("Продолжить занятие по категории", fontWeight = FontWeight.Bold)
                             Text(lesson.category.title + " · " + lesson.completed + "/" + lesson.total, style = MaterialTheme.typography.bodySmall)
                         }
-                        Text("›", color = MaterialTheme.colorScheme.primary, fontSize = 28.sp)
+                        Text("›", color = sandstoneAccent(dark), fontSize = 28.sp)
                     }
                 }
             }
@@ -151,7 +152,7 @@ internal fun LearningHome(catalog: Catalog, onOpen: (String) -> Unit, onSettings
 
 @Composable
 private fun CategoryTile(category: VocabularyCategory, tested: Int?, dark: Boolean, modifier: Modifier, onClick: () -> Unit) {
-    val shape = RoundedCornerShape(19.dp)
+    val shape = RoundedCornerShape(panelCorner)
     val source = Color(category.backgroundColor)
     val border = Color(category.borderColor)
     // Keep the approved category identity, but give bright colors depth.

@@ -31,20 +31,16 @@ import androidx.compose.ui.unit.sp
 @Composable
 internal fun DesignPanel(
     modifier: Modifier = Modifier,
-    accent: Color = MaterialTheme.colorScheme.primary,
+    accent: Color = Color.Unspecified,
     content: @Composable ColumnScope.() -> Unit,
 ) {
-    val colors = MaterialTheme.colorScheme
-    val dark = colors.background.luminance() < 0.2f
-    val shape = RoundedCornerShape(20.dp)
-    val top = if (dark) lerp(colors.surface, Color.White, 0.09f) else lerp(colors.surface, accent, 0.035f)
+    val dark = referenceDark()
+    val shape = RoundedCornerShape(panelCorner)
+    val border = if (accent == Color.Unspecified) sandstoneBorder(dark) else accent.copy(alpha = .8f)
     Column(modifier.fillMaxWidth()
-        .shadow(if (dark) 7.dp else 5.dp, shape, clip = false,
-            ambientColor = accent.copy(alpha = if (dark) 0.32f else 0.16f),
-            spotColor = accent.copy(alpha = if (dark) 0.36f else 0.20f))
         .clip(shape)
-        .background(if (dark) referenceSurfaceBrush(accent) else Brush.verticalGradient(listOf(top, colors.surface)))
-        .border(1.dp, if (dark) Color(0xFF929A9F) else accent.copy(alpha = 0.13f), shape)
+        .background(referenceSurfaceBrush())
+        .border(1.dp, border, shape)
         .padding(14.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp), content = content)
 }
@@ -89,23 +85,20 @@ internal fun DesignAnswer(
     val accent = when {
         success -> if (dark) Color(0xFFA4D66B) else Color(0xFF20864D)
         failure -> if (dark) Color(0xFFFFA0A8) else Color(0xFFBA4156)
-        else -> colors.primary
+        else -> sandstoneAccent(dark)
     }
     val foreground = if (dark && (success || failure)) Color.White else if (success || failure) accent else colors.onSurface
     val base = if (success || failure) lerp(colors.surface, accent, if (dark) 0.14f else 0.10f) else colors.surface
-    val shape = RoundedCornerShape(17.dp)
+    val shape = RoundedCornerShape(panelCorner)
     Row(Modifier.fillMaxWidth().heightIn(min = 52.dp)
-        .then(if (dark && success) Modifier.referenceGlow(Color(0xFFA8F43A), 17.dp, .8f) else Modifier)
-        .shadow(if (dark && (success || failure)) 6.dp else 3.dp, shape, clip = false,
-            ambientColor = accent.copy(alpha = 0.25f), spotColor = accent.copy(alpha = 0.32f))
         .clip(shape)
         .background(when {
-            dark && success -> Brush.verticalGradient(listOf(Color(0xFF99DB1F), Color(0xFF519B06), Color(0xFF265C03)))
-            dark && failure -> Brush.verticalGradient(listOf(Color(0xFF914247), Color(0xFF54272B)))
-            dark -> referenceSurfaceBrush()
-            else -> Brush.verticalGradient(listOf(lerp(base, accent, .06f), base))
+            dark && success -> androidx.compose.ui.graphics.SolidColor(Color(0xFF344A27))
+            dark && failure -> androidx.compose.ui.graphics.SolidColor(Color(0xFF54272B))
+            success || failure -> androidx.compose.ui.graphics.SolidColor(base)
+            else -> referenceSurfaceBrush()
         })
-        .border(1.dp, if (dark && !success && !failure) Color(0xFF727477) else accent.copy(alpha = if (success || failure) 0.8f else 0.23f), shape)
+        .border(1.dp, if (!success && !failure) sandstoneBorder(dark) else accent.copy(alpha = .8f), shape)
         .selectable(selected = selected, enabled = !answered, role = Role.RadioButton, onClick = onClick)
         .padding(horizontal = 14.dp, vertical = 11.dp),
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -128,13 +121,11 @@ internal fun DifficultyWheel(level: Int, enabled: Boolean, onChange: (Int) -> Un
     val current = level.coerceIn(1, 6)
     val currentCallback by rememberUpdatedState(onChange)
     val threshold = with(LocalDensity.current) { 20.dp.toPx() }
-    val shape = RoundedCornerShape(18.dp)
+    val shape = RoundedCornerShape(panelCorner)
     Column(modifier.width(64.dp)
-        .shadow(5.dp, shape, clip = false, ambientColor = colors.primary.copy(alpha = 0.3f),
-            spotColor = colors.primary.copy(alpha = 0.4f))
         .clip(shape)
         .background(referenceSurfaceBrush())
-        .border(1.dp, colors.primary.copy(alpha = 0.55f), shape)
+        .border(1.dp, sandstoneBorder(dark), shape)
         .padding(vertical = 6.dp), horizontalAlignment = Alignment.CenterHorizontally) {
         if (!compact) Text("Сложность", fontSize = 10.sp, color = colors.onSurfaceVariant, textAlign = TextAlign.Center)
         TextButton(onClick = { onChange(current + 1) }, enabled = enabled && current < 6,

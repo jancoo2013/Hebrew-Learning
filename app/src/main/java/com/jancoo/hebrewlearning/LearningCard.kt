@@ -74,6 +74,7 @@ internal fun LearningCard(
 
 @Composable
 private fun RelatedWords(words: List<LearningCardWord>) {
+    val dark = referenceDark()
     BoxWithConstraints(Modifier.fillMaxWidth().padding(top = 2.dp)) {
         // Allow two compact columns only when both labels have room at the current font scale.
         val columns = if (maxWidth >= (280 * LocalDensity.current.fontScale).dp) 2 else 1
@@ -84,8 +85,9 @@ private fun RelatedWords(words: List<LearningCardWord>) {
                     for (word in row) {
                         LearningWordText(
                             word, revealed = true, compact = true,
-                            modifier = Modifier.weight(1f).clip(RoundedCornerShape(12.dp))
-                                .background(Color(0xFFDCE4EC)).padding(horizontal = 7.dp, vertical = 5.dp),
+                            modifier = Modifier.weight(1f).clip(RoundedCornerShape(panelCorner))
+                                .background(sandstoneSurface(dark)).border(1.dp, sandstoneBorder(dark), RoundedCornerShape(panelCorner))
+                                .padding(horizontal = 7.dp, vertical = 5.dp),
                         )
                     }
                 }
@@ -108,11 +110,12 @@ private fun LearningWordText(
     compact: Boolean = false,
     modifier: Modifier = Modifier,
 ) {
-    val hebrew = remember(word, compact) {
-        annotatedLearningHebrew(word, if (compact) RootBlue else TranslucentRootBlue)
+    val dark = referenceDark()
+    val hebrew = remember(word, compact, dark) {
+        annotatedLearningHebrew(word, if (compact && !dark) RootBlue else TranslucentRootBlue)
     }
-    val ink = if (compact) CardInk else TranslucentCardInk
-    val secondaryInk = if (compact) SecondaryInk else TranslucentSecondaryInk
+    val ink = if (compact && !dark) CardInk else TranslucentCardInk
+    val secondaryInk = if (compact && !dark) SecondaryInk else TranslucentSecondaryInk
     Column(modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(2.dp)) {
         Text(

@@ -72,15 +72,15 @@ internal fun JourneyHeader(band: Int?, onSettings: () -> Unit, onDifficulty: (()
         horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(5.dp)) {
         Text("Мой путь в иврите", Modifier.fillMaxWidth(), style = MaterialTheme.typography.headlineSmall,
             fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
-        val shape = RoundedCornerShape(28.dp)
+        val shape = RoundedCornerShape(panelCorner)
         Row(Modifier.clip(shape).background(referenceSurfaceBrush())
-            .border(1.dp, colors.outline, shape).semantics { contentDescription = "Ручная регулировка сложности" }
+            .border(1.dp, sandstoneBorder(dark), shape).semantics { contentDescription = "Ручная регулировка сложности" }
             .clickable(role = Role.Button, onClick = onDifficulty ?: onSettings)
             .heightIn(min = 40.dp).padding(horizontal = 16.dp, vertical = 6.dp),
             verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(7.dp)) {
             Text("🏆", fontSize = 19.sp)
             Text(if (band == null) "Сложность —" else "Сложность " + band + " из 6",
-                color = if (dark) Color(0xFFFFD237) else colors.primary, fontWeight = FontWeight.Bold)
+                color = sandstoneAccent(dark), fontWeight = FontWeight.Bold)
             Text("›", color = colors.onSurface, fontSize = 23.sp)
         }
         JourneyChapterScale(chapter)

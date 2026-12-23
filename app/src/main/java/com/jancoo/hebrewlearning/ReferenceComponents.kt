@@ -23,6 +23,7 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.layout.ContentScale
@@ -45,13 +46,18 @@ internal fun ReferenceFoliage(modifier: Modifier = Modifier) {
         modifier.size(78.dp, 82.dp), contentScale = ContentScale.Fit)
 }
 
+/** Shared matte panels: the approved Sandstone & Gold concept. The landscape
+ * remains visible through a modest alpha; foreground text and border stay opaque. */
+internal val panelCorner = 4.dp
+internal fun sandstoneSurface(dark: Boolean) = if (dark) Color(0xDB28241F) else Color(0xEBF7F1E5)
+internal fun sandstoneAccent(dark: Boolean) = if (dark) Color(0xFFE8C78C) else Color(0xFF765316)
+internal fun sandstoneBorder(dark: Boolean) = if (dark) Color(0xFF9D804E) else Color(0xFFB39A65)
+internal fun sandstoneIconSurface(dark: Boolean) = if (dark) Color(0xFF3C3224) else Color(0xFFF0E1C5)
+internal fun sandstoneSecondaryText(dark: Boolean) = if (dark) Color(0xFFD6CFC2) else Color(0xFF544937)
+
 @Composable
-internal fun referenceSurfaceBrush(accent: Color = Color.Unspecified): Brush {
-    val colors = MaterialTheme.colorScheme
-    return if (referenceDark()) Brush.verticalGradient(listOf(
-        Color(0xFF666C71), Color(0xFF353B40), Color(0xFF1A1E22), Color(0xFF252A2F)))
-    else Brush.verticalGradient(listOf(colors.surface, if (accent == Color.Unspecified) colors.surfaceVariant else lerp(colors.surface, accent, .08f)))
-}
+internal fun referenceSurfaceBrush(accent: Color = Color.Unspecified): Brush =
+    SolidColor(sandstoneSurface(referenceDark()))
 
 /** Software- and hardware-visible glow, independent of elevation shadows. */
 internal fun Modifier.referenceGlow(accent: Color, radius: Dp, strength: Float = .60f): Modifier =
@@ -86,22 +92,16 @@ internal fun DifficultyDialog(band: Int, enabled: Boolean, onChange: (Int) -> Un
 internal fun ReferenceButton(onClick: () -> Unit, modifier: Modifier = Modifier,
                              enabled: Boolean = true, gold: Boolean = false,
                              content: @Composable RowScope.() -> Unit) {
-    if (!referenceDark()) {
-        Button(onClick = onClick, modifier = modifier.heightIn(min = 48.dp), enabled = enabled, content = content)
-        return
-    }
-    val shape = RoundedCornerShape(28.dp)
-    val accent = if (gold) Color(0xFFFFC947) else Color(0xFF9CA6AC)
-    val brush = if (gold && enabled) Brush.verticalGradient(listOf(Color(0xFFFFF0A3), Color(0xFFFFC53E), Color(0xFFDB8D05)))
-        else referenceSurfaceBrush()
+    val dark = referenceDark()
+    val shape = RoundedCornerShape(panelCorner)
+    val fill = if (gold && enabled) Color(0xFFE8C78C) else sandstoneSurface(dark)
+    val ink = if (gold && enabled) Color(0xFF28241F) else MaterialTheme.colorScheme.onSurface
     Button(onClick = onClick, enabled = enabled,
-        modifier = modifier.heightIn(min = 48.dp).then(if (gold && enabled) Modifier.referenceGlow(accent, 28.dp, .65f) else Modifier)
-            .shadow(if (enabled) 7.dp else 0.dp, shape, clip = false,
-            ambientColor = accent.copy(alpha = .5f), spotColor = accent.copy(alpha = .65f))
-            .clip(shape).background(brush).border(1.dp, accent.copy(alpha = if (enabled) .9f else .35f), shape),
+        modifier = modifier.heightIn(min = 48.dp)
+            .clip(shape).background(fill).border(1.dp, sandstoneBorder(dark).copy(alpha = if (enabled) 1f else .45f), shape),
         shape = shape, colors = ButtonDefaults.buttonColors(containerColor = Color.Transparent,
-            contentColor = if (gold) Color(0xFF201600) else Color.White,
-            disabledContainerColor = Color.Transparent, disabledContentColor = Color(0xFF9EA2A5)),
+            contentColor = ink, disabledContainerColor = Color.Transparent,
+            disabledContentColor = sandstoneSecondaryText(dark).copy(alpha = .7f)),
         content = content)
 }
 
@@ -134,12 +134,10 @@ internal fun ReferenceWordPrompt(word: String) {
     if (!referenceDark()) {
         DesignPanel { HebrewText(word, Modifier.fillMaxWidth().padding(vertical = 18.dp), 40) }
     } else {
-        val shape = RoundedCornerShape(23.dp)
-        val glow = Color(0xFFFFCF80)
-        Box(Modifier.fillMaxWidth().referenceGlow(glow, 23.dp, .65f)
-            .shadow(9.dp, shape, clip = false, ambientColor = glow, spotColor = glow)
-            .clip(shape).background(Brush.radialGradient(listOf(Color(0xFFFFF4DE), Color(0xFFFFD39A), Color(0xFFE5AB64))))
-            .border(1.5.dp, Color(0xFFFFE0AD), shape).padding(vertical = 17.dp, horizontal = 8.dp)) {
+        val shape = RoundedCornerShape(panelCorner)
+        Box(Modifier.fillMaxWidth()
+            .clip(shape).background(Color(0xFFF0D8AA))
+            .border(1.dp, sandstoneBorder(true), shape).padding(vertical = 17.dp, horizontal = 8.dp)) {
             HebrewText(word, Modifier.fillMaxWidth(), 40, Color(0xFF1F2526))
         }
     }

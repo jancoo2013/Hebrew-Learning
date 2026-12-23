@@ -126,8 +126,11 @@ class LearningCardRenderingTest {
             val entry = catalog.entries.first { it.id == id }
             val category = catalog.categories.first { it.id == entry.categoryId }
             MaterialTheme(colorScheme = appColorScheme(true)) {
-                Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp)) {
-                    LearningWordCard(entry, category, revealed = true, studyContext = known)
+                Box(Modifier.fillMaxSize()) {
+                    JerusalemBackdrop(Modifier.matchParentSize())
+                    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp)) {
+                        LearningWordCard(entry, category, revealed = true, studyContext = known)
+                    }
                 }
             }
         }
