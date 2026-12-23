@@ -440,7 +440,7 @@ internal fun StudySession(
 }
 
 @Composable
-private fun StudySpeech(speech: SpeechAttempt, canRecord: () -> Boolean) {
+internal fun StudySpeech(speech: SpeechAttempt, canRecord: () -> Boolean) {
     var state by remember { mutableStateOf<SpeechAttempt.State?>(null) }
     var pending by remember { mutableStateOf(false) }
     var denied by remember { mutableStateOf(false) }

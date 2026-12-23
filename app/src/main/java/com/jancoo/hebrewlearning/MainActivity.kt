@@ -114,6 +114,13 @@ internal fun HebrewLearningApp(repository: CatalogRepository, speech: SpeechAtte
     val state by produceState<CatalogState>(CatalogState.Loading, repository, loadAttempt) {
         value = withContext(Dispatchers.IO) { repository.load() }
     }
+    var destination by rememberSaveable { mutableStateOf(Destination.Study) }
+    var diagnosticsOpen by rememberSaveable { mutableStateOf(false) }
+    var categoryId by rememberSaveable { mutableStateOf<String?>(null) }
+    var personalOpen by rememberSaveable { mutableStateOf(prefs.getBoolean("course_auto_open_pending", false)) }
+    var dictionaryId by rememberSaveable { mutableStateOf<String?>(null) }
+    var dictionaryOpen by rememberSaveable { mutableStateOf(false) }
+    var quizReturnCategory by rememberSaveable { mutableStateOf<String?>(null) }
     LaunchedEffect(placed, placementPending, placementRetry, state) {
         if (placed) return@LaunchedEffect
         val pending = placementPending
@@ -141,7 +148,8 @@ internal fun HebrewLearningApp(repository: CatalogRepository, speech: SpeechAtte
                         .putBoolean("placement_v2_complete", true)
                         .putBoolean("placement_v3_complete", true)
                         .putBoolean("placement_complete", true)
-                        .putBoolean("placement_summary_pending_v3", true)
+                        .putBoolean("placement_summary_pending_v3", result.selectedLevel != 0)
+                        .putBoolean("course_auto_open_pending", result.selectedLevel == 0)
                         .putInt("difficulty_current", result.suggestedBand)
                     // An explicit new assessment replaces the starting difficulty, not the learning history.
                     editor.putInt("difficulty_since", progressStore.read().size).putInt("difficulty_catalog_version", 2)
@@ -151,20 +159,50 @@ internal fun HebrewLearningApp(repository: CatalogRepository, speech: SpeechAtte
             }
         }
         if (saved.isSuccess) {
-            if (saved.getOrNull() != null) {
+            val completed = saved.getOrNull()
+            if (completed != null) {
                 placementPending = null; retakingPlacement = false
-                placementSummaryPending = true; placed = true
+                placementSummaryPending = completed.selectedLevel != 0
+                if (completed.selectedLevel == 0) {
+                    destination = Destination.Study
+                    categoryId = null
+                    personalOpen = true
+                }
+                placed = true
             }
             else placementChecked = true
         } else placementError = true
     }
-    var destination by rememberSaveable { mutableStateOf(Destination.Study) }
-    var diagnosticsOpen by rememberSaveable { mutableStateOf(false) }
-    var categoryId by rememberSaveable { mutableStateOf<String?>(null) }
-    var personalOpen by rememberSaveable { mutableStateOf(false) }
-    var dictionaryId by rememberSaveable { mutableStateOf<String?>(null) }
-    var dictionaryOpen by rememberSaveable { mutableStateOf(false) }
     val destinationState = rememberSaveableStateHolder()
+    // Recover installations that already skipped placement but were left on its summary.
+    val skippedPending = placed && placementSummaryPending &&
+        prefs.getInt("placement_level", -1) == 0 && prefs.getInt("placement_answered", -1) == 0
+    LaunchedEffect(skippedPending) {
+        if (skippedPending && prefs.edit().putBoolean("placement_summary_pending_v3", false)
+                .putBoolean("course_auto_open_pending", true).commit()) {
+            placementSummaryPending = false
+            destination = Destination.Study
+            categoryId = null
+            personalOpen = true
+        }
+    }
+    LaunchedEffect(placed, personalOpen) {
+        if (placed && personalOpen && prefs.getBoolean("course_auto_open_pending", false))
+            prefs.edit().remove("course_auto_open_pending").commit()
+    }
+    fun openCourseCheck() {
+        speech.cancel()
+        quizReturnCategory = categoryId
+        personalOpen = false
+        categoryId = null
+        destination = Destination.Assessment
+    }
+    fun returnToCourse() {
+        destination = Destination.Study
+        categoryId = quizReturnCategory
+        personalOpen = categoryId == null
+        quizReturnCategory = null
+    }
     fun back() {
         speech.cancel()
         when {
@@ -186,7 +224,7 @@ internal fun HebrewLearningApp(repository: CatalogRepository, speech: SpeechAtte
         }
     }
     BackHandler(enabled = !placed && retakingPlacement && placementPending == null) { cancelRetest() }
-    if (placementSummaryPending && placed) {
+    if (placementSummaryPending && placed && !skippedPending) {
         val result = AdaptivePlacementResult(
             prefs.getInt("placement_level", 0), prefs.getInt("placement_score", 0),
             prefs.getInt("placement_band", 1), prefs.getInt("placement_confirmed_band", 0).takeIf { it != 0 },
@@ -198,6 +236,8 @@ internal fun HebrewLearningApp(repository: CatalogRepository, speech: SpeechAtte
                     if (prefs.edit().putBoolean("placement_summary_pending_v3", false).commit()) {
                         placementSummaryPending = false
                         destination = Destination.Study
+                        categoryId = null
+                        personalOpen = true
                     }
                 }
             }
@@ -262,6 +302,7 @@ internal fun HebrewLearningApp(repository: CatalogRepository, speech: SpeechAtte
                     dictionaryOpen = false
                     categoryId = null
                     personalOpen = false
+                    quizReturnCategory = null
                     destination = tab
                 }
             }
@@ -291,7 +332,8 @@ internal fun HebrewLearningApp(repository: CatalogRepository, speech: SpeechAtte
                             when (destination) {
                                 Destination.Study -> {
                                     val category = catalog.categories.firstOrNull { it.id == categoryId }
-                                    if (personalOpen) PersonalLessonScreen(catalog, speech, canRecord) { personalOpen = false }
+                                    if (personalOpen) CourseStudyScreen(catalog, PERSONAL_COURSE, speech, canRecord,
+                                        onCheck = { openCourseCheck() }, onDone = { personalOpen = false })
                                     else if (category == null) LearningHome(
                                         catalog = catalog,
                                         onOpen = { categoryId = it },
@@ -299,15 +341,11 @@ internal fun HebrewLearningApp(repository: CatalogRepository, speech: SpeechAtte
                                         onPersonal = { personalOpen = true },
                                     )
                                     else key(category.id) {
-                                        StudySession(
-                                            category, catalog.entries.filter { it.categoryId == category.id },
-                                            speech, canRecord, catalog.difficultyBands, catalog.entries.map { it.id }.toSet(),
-                                        ) { categoryId = null }
+                                        CourseStudyScreen(catalog, category.id, speech, canRecord,
+                                            onCheck = { openCourseCheck() }, onDone = { categoryId = null })
                                     }
                                 }
-                                Destination.Assessment -> if (catalog.rootRuntime != null) key("expanded-assessment-v2") {
-                                    AssessmentScreen(catalog.entries, speech, canRecord, catalog.difficultyBands, catalog.rootRuntime)
-                                } else AssessmentScreen(catalog.entries, speech, canRecord, catalog.difficultyBands)
+                                Destination.Assessment -> CourseAssessmentScreen(catalog, speech, canRecord) { returnToCourse() }
                                 Destination.Dictionary -> ProgressSection(
                                     catalog, dictionaryOpen || dictionaryId != null, dictionaryId,
                                     onDictionary = { dictionaryOpen = true },
