@@ -7,6 +7,8 @@ import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.*
 import androidx.compose.ui.test.*
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.junit4.createComposeRule
 import com.jancoo.hebrewlearning.data.*
@@ -28,6 +30,44 @@ class ScreenInteractionRegressionTest {
     private val catalog by lazy {
         val assets = File(checkNotNull(System.getProperty("catalogAssetsDir")))
         (CatalogRepository { File(assets, it).inputStream() }.load() as CatalogState.Ready).catalog
+    }
+
+    @Test fun spokenFeedbackAlwaysShowsTargetAndOffersCompactListeningOnlyOnFailure() {
+        val entry = VocabularyEntry("he-001", "home_objects", "בית", "ба́йит", "дом", "בַּיִת")
+        var outcome by mutableStateOf(com.jancoo.hebrewlearning.adaptive.Outcome.INCORRECT)
+        var dark by mutableStateOf(false)
+        var taps = 0
+        compose.setContent {
+            MaterialTheme(colorScheme = if (dark) darkColorScheme() else lightColorScheme()) {
+                val speaker = rememberOfflineHebrewSpeaker()
+                Column(Modifier.fillMaxSize().testTag("recall-test-container")) {
+                    RecallAnswerFeedback(entry, outcome, speaker) { taps++ }
+                }
+            }
+        }
+        for (theme in listOf(false, true)) {
+            compose.runOnIdle { dark = theme; outcome = com.jancoo.hebrewlearning.adaptive.Outcome.INCORRECT }
+            val correctWord = compose.onNodeWithTag("recall-correct-word")
+            correctWord.assertTextEquals("בַּיִת")
+            correctWord.assert(SemanticsMatcher.expectValue(androidx.compose.ui.semantics.SemanticsProperties.StateDescription, "Ответ не подтверждён"))
+            compose.onNodeWithText("בת").assertDoesNotExist()
+            val listen = compose.onNodeWithTag("recall-listen")
+            listen.assertExists()
+            assertTrue(listen.fetchSemanticsNode().boundsInRoot.width <
+                compose.onNodeWithTag("recall-test-container").fetchSemanticsNode().boundsInRoot.width / 2)
+            compose.runOnIdle { outcome = com.jancoo.hebrewlearning.adaptive.Outcome.TECHNICAL_RETRY }
+            correctWord.assertTextEquals("בַּיִת")
+            listen.assertExists()
+            compose.runOnIdle { outcome = com.jancoo.hebrewlearning.adaptive.Outcome.ASR_MATCH }
+            correctWord.assertTextEquals("בַּיִת")
+            correctWord.assert(SemanticsMatcher.expectValue(androidx.compose.ui.semantics.SemanticsProperties.StateDescription, "Ответ совпал"))
+            listen.assertDoesNotExist()
+        }
+        compose.runOnIdle { outcome = com.jancoo.hebrewlearning.adaptive.Outcome.INCORRECT }
+        compose.onNodeWithTag("recall-listen").performClick()
+        compose.onNodeWithTag("recall-correct-word").assert(SemanticsMatcher.expectValue(
+            androidx.compose.ui.semantics.SemanticsProperties.StateDescription, "Ответ не подтверждён"))
+        compose.runOnIdle { assertEquals(1, taps) }
     }
 
     @Test fun difficultyWheelTapsAndSwipesRespectLimitsAndDisableState() {

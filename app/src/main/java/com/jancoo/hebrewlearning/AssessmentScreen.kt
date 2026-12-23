@@ -18,11 +18,13 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.unit.dp
 import com.jancoo.hebrewlearning.adaptive.*
 import com.jancoo.hebrewlearning.asr.AnswerAssessment
@@ -231,6 +233,7 @@ internal fun AssessmentScreen(
                 Text("Устные ответы: совпадений " + matched)
                 Text("Ответ открыт: " + revealed + " · Пропущено: " + skipped)
                 Text("Распознавание не подтвердило ответ: " + technical)
+                Text("Всего ошибок и неподтверждённых ответов: " + (incorrect + technical))
             }
             val weak = current.filter { it.outcome == Outcome.INCORRECT || it.outcome == Outcome.REVEALED }
                 .mapNotNull { byId[it.wordId] }.distinctBy { it.id }
@@ -311,31 +314,48 @@ internal fun RecognitionQuestion(entry: VocabularyEntry, question: PlacementQues
     } else OutlinedButton(onClick = { finish(Outcome.SKIPPED) }) { Text("Пропустить") }
 }
 
+/** Score the first completed recording once. A decoder failure is not proof of
+ * lack of knowledge, but is an unsuccessful answer in the session. */
+internal fun recallAttemptOutcome(result: Recognition.Result?, approved: Set<String>): Outcome =
+    when {
+        result?.let { AnswerAssessment.spokenOutcome(it, approved) } == SpokenOutcome.MATCH -> Outcome.ASR_MATCH
+        result?.status == Recognition.Status.TRANSCRIPT && !result.text.isNullOrBlank() -> Outcome.INCORRECT
+        else -> Outcome.TECHNICAL_RETRY
+    }
+
+@Composable
+internal fun RecallAnswerFeedback(entry: VocabularyEntry, outcome: Outcome, speaker: OfflineHebrewSpeaker,
+                                  beforeListen: () -> Unit = {}) {
+    val matched = outcome == Outcome.ASR_MATCH
+    HebrewText(spokenHebrew(entry), Modifier.fillMaxWidth().testTag("recall-correct-word")
+        .semantics {
+            liveRegion = LiveRegionMode.Polite
+            stateDescription = if (matched) "Ответ совпал" else "Ответ не подтверждён"
+        }, 30, color = if (matched) Color(0xFF269E58) else MaterialTheme.colorScheme.error)
+    if (!matched) {
+        PronunciationButton(entry, speaker, label = "Прослушать", tag = "recall-listen", beforePlay = beforeListen)
+    }
+}
+
 @Composable
 internal fun RecallQuestion(entry: VocabularyEntry, speech: SpeechAttempt, canRecord: () -> Boolean, finish: (Outcome) -> Unit) {
     var state by remember { mutableStateOf<SpeechAttempt.State?>(null) }
-    var attempts by rememberSaveable { mutableIntStateOf(0) }
-    var matched by rememberSaveable { mutableStateOf(false) }
-    var uncertain by rememberSaveable { mutableStateOf(false) }
-    var revealed by rememberSaveable { mutableStateOf(false) }
+    var firstOutcome by rememberSaveable { mutableStateOf<String?>(null) }
     var pendingPermission by remember { mutableStateOf(false) }
     var denied by rememberSaveable { mutableStateOf(false) }
     var manualStop by rememberSaveable { mutableStateOf(false) }
     var showMeasurements by rememberSaveable { mutableStateOf(false) }
+    val speaker = rememberOfflineHebrewSpeaker()
     val context = LocalContext.current
     val approved = remember(entry) { setOfNotNull(entry.hebrew, entry.hebrewWithNiqqud) + entry.validatedSpokenAnswers }
     val permission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
         pendingPermission = false; denied = !granted
-        if (!granted) uncertain = true
-        if (granted && canRecord() && !revealed && !matched) speech.startAssessment(!manualStop)
+        if (granted && canRecord() && firstOutcome == null) speech.startAssessment(!manualStop)
     }
     DisposableEffect(speech, entry.id) {
         speech.observe { updated ->
-            if (updated.phase == SpeechAttempt.Phase.FINISHED && state?.phase != SpeechAttempt.Phase.FINISHED) {
-                matched = updated.result?.let { AnswerAssessment.spokenOutcome(it, approved) } == SpokenOutcome.MATCH
-                // A silent/failed decoder result does not consume a knowledge attempt.
-                if (updated.result?.status == Recognition.Status.TRANSCRIPT && !updated.result?.text.isNullOrBlank()) attempts++
-                if (!matched) uncertain = true
+            if (updated.phase == SpeechAttempt.Phase.FINISHED && firstOutcome == null) {
+                firstOutcome = recallAttemptOutcome(updated.result, approved).name
             }
             state = updated
         }
@@ -343,34 +363,21 @@ internal fun RecallQuestion(entry: VocabularyEntry, speech: SpeechAttempt, canRe
     }
     val phase = state?.phase ?: SpeechAttempt.Phase.IDLE
     val busy = phase == SpeechAttempt.Phase.LOADING || phase == SpeechAttempt.Phase.RECORDING || phase == SpeechAttempt.Phase.RECOGNIZING
+    val outcome = firstOutcome?.let(Outcome::valueOf)
     Text(stringResource(R.string.assessment_prompt), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
     ReferenceWordPrompt(entry.translation)
     val message = when (phase) {
         SpeechAttempt.Phase.LOADING -> "Подготовка микрофона"
         SpeechAttempt.Phase.RECORDING -> "Идёт запись"
         SpeechAttempt.Phase.RECOGNIZING -> "Распознаём речь"
-        else -> when {
-            matched -> "Распознанный ответ совпал. Это не оценка произношения."
-            denied -> "Микрофон недоступен. Можно открыть ответ."
-            uncertain -> when (state?.result?.status) {
-                Recognition.Status.NO_SPEECH, Recognition.Status.MICROPHONE_SILENCE,
-                Recognition.Status.INSUFFICIENT_SIGNAL -> "Речь не обнаружена или сигнал слишком слабый. Можно повторить запись."
-                Recognition.Status.EMPTY_DECODER_OUTPUT -> "Запись не распознана: декодер не вернул текст. Можно повторить."
-                Recognition.Status.MICROPHONE -> "Не удалось получить звук с микрофона. Можно повторить."
-                Recognition.Status.TIMEOUT -> "Время распознавания истекло. Можно повторить."
-                Recognition.Status.ENGINE_ERROR, Recognition.Status.MODEL_MISSING,
-                Recognition.Status.MODEL_CORRUPT -> "Ошибка распознавания. Можно повторить."
-                else -> "Ответ не подтверждён. Ошибка знания не засчитывается."
-            }
-            else -> null
-        }
+        else -> if (denied && outcome == null) "Микрофон недоступен. Можно открыть ответ." else null
     }
-    if (message != null) DesignPanel(accent = if (matched) Color(0xFF269E58) else MaterialTheme.colorScheme.primary) {
-        Text(message, Modifier.semantics { liveRegion = LiveRegionMode.Polite })
+    if (message != null) Text(message, Modifier.semantics { liveRegion = LiveRegionMode.Polite })
+    if (outcome != null) {
+        RecallAnswerFeedback(entry, outcome, speaker, beforeListen = speech::stopPlayback)
     }
-    state?.result?.text?.takeIf { it.isNotBlank() }?.let { HebrewText(it, Modifier.fillMaxWidth(), 20) }
-    if (!busy && !matched && !revealed) {
-        Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
+    if (!busy && outcome == null) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
             Checkbox(checked = manualStop, onCheckedChange = { manualStop = it }, enabled = !pendingPermission)
             Text("Останавливать запись вручную")
         }
@@ -378,43 +385,36 @@ internal fun RecallQuestion(entry: VocabularyEntry, speech: SpeechAttempt, canRe
     when {
         phase == SpeechAttempt.Phase.RECORDING -> ReferenceMic("Остановить запись", recording = true, onClick = speech::stop)
         busy -> CircularProgressIndicator()
-        !matched && !revealed && attempts < AnswerAssessment.MAX_SPOKEN_ATTEMPTS ->
-            ReferenceMic(label = if (attempts == 0) "Записать ответ" else "Повторить запись",
-                enabled = !pendingPermission && state?.playing != true, onClick = {
+        outcome == null ->
+            ReferenceMic(label = "Записать ответ", enabled = !pendingPermission, onClick = {
                 denied = false
                 if (context.checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) {
                     if (canRecord()) speech.startAssessment(!manualStop)
                 } else { pendingPermission = true; permission.launch(Manifest.permission.RECORD_AUDIO) }
             })
     }
-    RecordingPlayback(speech, state, alwaysVisible = true)
-    if (phase == SpeechAttempt.Phase.FINISHED && state?.hasRecording != true) {
-        Text("Аудиозапись не получена. Прослушивать нечего.", style = MaterialTheme.typography.bodySmall)
-    }
     val measurements = state?.measurements.orEmpty()
-    if (measurements.isNotEmpty()) {
-        TextButton(onClick = { showMeasurements = !showMeasurements }) {
-            Text(if (showMeasurements) "Скрыть диагностику" else "Диагностика записи")
+    if (outcome != null && (measurements.isNotEmpty() || state?.hasRecording == true)) {
+        TextButton(onClick = {
+            if (showMeasurements) speech.stopPlayback()
+            showMeasurements = !showMeasurements
+        }) { Text(if (showMeasurements) "Скрыть диагностику" else "Диагностика записи") }
+        if (showMeasurements) {
+            if (speaker.state != OfflineHebrewSpeaker.State.SPEAKING &&
+                speaker.state != OfflineHebrewSpeaker.State.PREPARING) RecordingPlayback(speech, state)
+            if (measurements.isNotEmpty()) Text(measurements.replace(" | ", "\n"), style = MaterialTheme.typography.bodySmall)
         }
-        if (showMeasurements) Text(measurements.replace(" | ", "\n"), style = MaterialTheme.typography.bodySmall)
     }
     if (busy) OutlinedButton(onClick = speech::cancel) { Text("Отменить") }
     else if (!pendingPermission) {
-        when {
-            matched -> Button(onClick = { finish(Outcome.ASR_MATCH) }, modifier = Modifier.fillMaxWidth()) { Text("Следующее задание") }
-            revealed -> {
-                DesignPanel {
-                    HebrewText(entry.hebrewWithNiqqud ?: entry.hebrew, Modifier.fillMaxWidth(), 30)
-                    Text(entry.pronunciation, Modifier.fillMaxWidth(), textAlign = TextAlign.Center)
-                }
-                Button(onClick = { finish(if (uncertain) Outcome.TECHNICAL_RETRY else Outcome.REVEALED) },
-                    modifier = Modifier.fillMaxWidth()) { Text("Следующее задание") }
-            }
-            else -> {
-                Text("Аудиоподсказка пока недоступна", style = MaterialTheme.typography.bodySmall)
-                OutlinedButton(onClick = { speech.stopPlayback(); revealed = true }) { Text("Показать ответ") }
-                OutlinedButton(onClick = { finish(if (uncertain) Outcome.TECHNICAL_RETRY else Outcome.SKIPPED) }) { Text("Пропустить") }
-            }
+        if (outcome != null) {
+            Button(onClick = {
+                speaker.stop()
+                finish(outcome)
+            }, modifier = Modifier.fillMaxWidth()) { Text("Следующее задание") }
+        } else {
+            OutlinedButton(onClick = { firstOutcome = Outcome.REVEALED.name }) { Text("Показать ответ") }
+            OutlinedButton(onClick = { finish(Outcome.SKIPPED) }) { Text("Пропустить") }
         }
     }
 }

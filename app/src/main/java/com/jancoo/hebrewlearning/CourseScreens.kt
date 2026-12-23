@@ -285,6 +285,15 @@ internal fun CourseAssessmentScreen(catalog: Catalog, speech: SpeechAttempt, can
             Text("Проверка завершена", style = MaterialTheme.typography.headlineSmall)
             Text("Верных переводов: " + quiz.correct)
             Text("Устных совпадений: " + quiz.matched)
+            val sessionResults by produceState<List<Evidence>?>(null, quiz.session) {
+                value = withContext(Dispatchers.IO) { runCatching { progress.readSession(quiz.session) }.getOrNull() }
+            }
+            sessionResults?.let { results ->
+                val errors = results.count { it.outcome == Outcome.INCORRECT || it.outcome == Outcome.TECHNICAL_RETRY }
+                Text("Ошибок и неподтверждённых ответов: " + errors)
+                Text("Ответ открыт: " + results.count { it.outcome == Outcome.REVEALED } +
+                    " · Пропущено: " + results.count { it.outcome == Outcome.SKIPPED })
+            }
             Text("Проверено слов: " + quiz.ids.size)
             ReferenceButton(onClick = {
                 if (storage.save(current.copy(quiz = null))) onLearn() else error = true

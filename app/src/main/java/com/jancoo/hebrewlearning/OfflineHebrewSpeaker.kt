@@ -204,14 +204,19 @@ internal fun spokenHebrew(entry: VocabularyEntry): String =
     entry.hebrewWithNiqqud?.takeIf { it.isNotBlank() } ?: entry.hebrew
 
 @Composable
-internal fun PronunciationButton(entry: VocabularyEntry, speaker: OfflineHebrewSpeaker) {
+internal fun PronunciationButton(entry: VocabularyEntry, speaker: OfflineHebrewSpeaker,
+                                 label: String = "Озвучить", tag: String = "study-pronounce",
+                                 beforePlay: () -> Unit = {}) {
     val state = speaker.state
     Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
         ReferenceButton(onClick = {
-            if (state == OfflineHebrewSpeaker.State.SPEAKING) speaker.stop() else speaker.speak(spokenHebrew(entry))
+            if (state == OfflineHebrewSpeaker.State.SPEAKING) speaker.stop() else {
+                beforePlay()
+                speaker.speak(spokenHebrew(entry))
+            }
         }, enabled = state != OfflineHebrewSpeaker.State.PREPARING,
-            modifier = Modifier.width(144.dp).testTag("study-pronounce")) {
-            Text(if (state == OfflineHebrewSpeaker.State.SPEAKING) "Стоп" else "Озвучить")
+            modifier = Modifier.width(144.dp).testTag(tag)) {
+            Text(if (state == OfflineHebrewSpeaker.State.SPEAKING) "Стоп" else label)
         }
     }
     when (state) {
