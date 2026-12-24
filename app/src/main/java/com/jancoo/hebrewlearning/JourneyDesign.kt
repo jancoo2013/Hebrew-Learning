@@ -45,32 +45,30 @@ internal fun JerusalemBackdrop(modifier: Modifier = Modifier, route: Boolean = f
 
 @Composable
 internal fun JourneyHeader(band: Int?, onSettings: () -> Unit, onDifficulty: (() -> Unit)? = null, chapter: ChapterProgress? = null) {
-    val colors = MaterialTheme.colorScheme
-    val dark = referenceDark()
     Column(Modifier.fillMaxWidth().statusBarsPadding().padding(top = 6.dp),
-        horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(5.dp)) {
-        UiText("Мой путь в иврите", Modifier.fillMaxWidth(), style = MaterialTheme.typography.headlineSmall,
-            fontWeight = FontWeight.Normal, textAlign = TextAlign.Center)
-        val shape = RoundedCornerShape(panelCorner)
-        Row(Modifier.clip(shape).background(skyNeutralSurface(dark))
-            .openCorner(skyAccent(dark), 1f).semantics { contentDescription = "Ручная регулировка сложности" }
-            .clickable(role = Role.Button, onClick = onDifficulty ?: onSettings)
-            .heightIn(min = 40.dp).padding(horizontal = 16.dp, vertical = 6.dp),
-            verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(7.dp)) {
-            OnGradientSurface(skyNeutralSurface(dark).copy(alpha = 1f)) {
-                UiText("🏆", fontSize = 19.sp)
-                UiText(if (band == null) "Сложность —" else "Сложность " + band + " из 6",
-                    color = skyAccent(dark), fontWeight = FontWeight.Normal)
-                UiText("›", color = colors.onSurface, fontSize = 23.sp)
+        horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        UiText("Мой путь в иврите", Modifier.fillMaxWidth(), color = Color.White,
+            style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Normal, textAlign = TextAlign.Center)
+        Spacer(Modifier.height(26.dp))
+        LayeredPanel(Modifier.fillMaxWidth().testTag("layered-home-progress"), blue = true, corner = 10.dp) {
+            Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp),
+                verticalArrangement = Arrangement.spacedBy(5.dp)) {
+                Row(Modifier.fillMaxWidth().semantics { contentDescription = "Ручная регулировка сложности" }
+                    .clickable(role = Role.Button, onClick = onDifficulty ?: onSettings)
+                    .heightIn(min = 44.dp), verticalAlignment = Alignment.CenterVertically) {
+                    UiText("Сложность", Modifier.weight(1f), fontSize = 19.sp, color = Color.White)
+                    Text(if (band == null) "—" else "$band из 6", fontSize = 21.sp, color = layerGold)
+                    Text(" ›", fontSize = 23.sp, color = layerGold)
+                }
+                JourneyChapterScale(chapter, onBlue = true)
             }
         }
-        JourneyChapterScale(chapter)
     }
 }
 
 /** Measured chapter progress, independent of self-assessed ulpan level. */
 @Composable
-internal fun JourneyChapterScale(chapter: ChapterProgress?) {
+internal fun JourneyChapterScale(chapter: ChapterProgress?, onBlue: Boolean = false) {
     val colors = MaterialTheme.colorScheme
     val shape = RoundedCornerShape(8.dp)
     val percent = chapter?.percent
@@ -81,61 +79,82 @@ internal fun JourneyChapterScale(chapter: ChapterProgress?) {
                 chapter == null -> "Следующая глава истории"
                 chapter.nextEpisode == null -> "Все главы открыты"
                 else -> "Следующая глава: " + chapter.nextEpisode + " из 5"
-            }, Modifier.weight(1f), style = MaterialTheme.typography.labelMedium, color = colors.onSurfaceVariant)
-            UiText(if (percent == null) "—" else "$percent%", color = colors.primary, fontWeight = FontWeight.Normal)
+            }, Modifier.weight(1f), style = MaterialTheme.typography.labelMedium, color = if (onBlue) Color(0xFFE7F4FA) else colors.onSurfaceVariant)
+            UiText(if (percent == null) "—" else "$percent%", color = if (onBlue) layerGold else colors.primary, fontWeight = FontWeight.Normal)
         }
-        Box(Modifier.fillMaxWidth().height(10.dp).clip(shape).background(colors.surfaceVariant)
-            .border(1.dp, colors.outline, shape).padding(1.dp)) {
-            Box(Modifier.fillMaxHeight().fillMaxWidth((percent ?: 0) / 100f).clip(shape).background(colors.primary))
+        Box(Modifier.fillMaxWidth().height(5.dp).clip(shape).background(if (onBlue) Color(0xFF467F99) else colors.surfaceVariant)) {
+            Box(Modifier.fillMaxHeight().fillMaxWidth((percent ?: 0) / 100f).clip(shape).background(if (onBlue) layerGold else colors.primary))
         }
     }
 }
 
-/** Owner-approved route art. Fixed stage names/statuses are part of the illustrations.
- * The hit areas and accessible names are live; no dynamic user data is baked into this asset.
- * Never overlay a scrim, retouch, or redraw the stone path or its lights.
- */
+/** Three real stages; the locked sections never acquire a click action. */
 @Composable
 internal fun JourneyScene(onWords: () -> Unit, startEnabled: Boolean = true, dictionaryAction: Boolean = false) {
-    val dark = referenceDark()
-    val fontScale = LocalDensity.current.fontScale
-    BoxWithConstraints(Modifier.fillMaxWidth()) {
-        if (!dark || fontScale > 1.15f || maxWidth < 280.dp) {
-            LegacyJourneyScene(onWords, startEnabled, dictionaryAction)
-        } else {
-            val w = maxWidth
-            val h = w * (845f / 941f)
-            Box(Modifier.fillMaxWidth().height(h).testTag("learning-route")) {
-                Image(painterResource(R.drawable.heb_r8_journey), null, Modifier.matchParentSize(),
-                    contentScale = ContentScale.FillBounds)
-                ArtworkStage("Живой диалог", "Скоро в следующих версиях",
-                    Modifier.offset(x = w * .50f, y = h * .015f).width(w * .46f).height(h * .33f))
-                ArtworkStage("Фразы", "Скоро в следующих версиях",
-                    Modifier.offset(x = w * .19f, y = h * .31f).width(w * .45f).height(h * .31f))
-                ArtworkStage("Слова", if (dictionaryAction) "Открыть изученные слова" else "Активный этап",
-                    Modifier.offset(x = w * .075f, y = h * .62f).width(w * .40f).height(h * .33f),
-                    if (dictionaryAction) onWords else null)
-                // Preserve the approved art and place the compact control beside the cards.
-                if (!dictionaryAction) JourneyStartButton(onWords, startEnabled,
-                    Modifier.offset(x = w * .47f, y = h * .645f).width(w * .32f))
+    Box(Modifier.fillMaxWidth().testTag("learning-route")) {
+        Canvas(Modifier.matchParentSize()) {
+            val x = 4.dp.toPx()
+            val route = Path().apply {
+                moveTo(x+8.dp.toPx(), 4.dp.toPx())
+                quadraticBezierTo(-x, size.height*.2f, x+8.dp.toPx(), size.height*.34f)
+                quadraticBezierTo(-x, size.height*.48f, x+8.dp.toPx(), size.height*.62f)
+                quadraticBezierTo(-x, size.height*.73f, x+8.dp.toPx(), size.height*.80f)
+            }
+            drawPath(route, layerGoldEdge, style = Stroke(width = 1.6.dp.toPx(),
+                cap = StrokeCap.Round, pathEffect = androidx.compose.ui.graphics.PathEffect.dashPathEffect(floatArrayOf(3.dp.toPx(), 6.dp.toPx()))))
+        }
+        Column(Modifier.fillMaxWidth().padding(start = 9.dp), horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(9.dp)) {
+            LayeredJourneyStage("Слова", "מילים",
+                if (dictionaryAction) "Открыть изученные слова" else "Доступно сейчас",
+                Color(0xFF137EAF), layerBlueBack, R.drawable.ic_study,
+                active = true, onClick = if (dictionaryAction) onWords else null)
+            LayeredJourneyStage("Фразы", "משפטים", "Скоро в следующих версиях",
+                Color(0xFF497C61), Color(0xFF739A7F), R.drawable.heb_cat_communication)
+            LayeredJourneyStage("Живой диалог", "שיחה", "Скоро в следующих версиях",
+                Color(0xFF9C6B22), Color(0xFFBB9450), R.drawable.heb_cat_people_health)
+            if (!dictionaryAction) {
+                Spacer(Modifier.height(3.dp))
+                JourneyStartButton(onWords, startEnabled, Modifier.fillMaxWidth(.72f))
             }
         }
     }
 }
 
-/** Accessible fallback for the statistics route, never a lesson launch. */
+@Composable
+private fun LayeredJourneyStage(title: String, hebrew: String, detail: String, ink: Color, backing: Color,
+    icon: Int, active: Boolean = false, onClick: (() -> Unit)? = null) {
+    LayeredPanel(Modifier.fillMaxWidth(), backing = backing, depth = 6.dp,
+        frontModifier = if (onClick != null) Modifier.semantics { contentDescription = detail }
+            .clickable(role = Role.Button, onClick = onClick) else Modifier) {
+        Row(Modifier.fillMaxWidth().heightIn(min = 63.dp).padding(start = 13.dp, end = 12.dp, top = 12.dp, bottom = 7.dp),
+            verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            Icon(painterResource(icon), null, modifier = Modifier.size(32.dp), tint = ink)
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                Text(title, fontSize = 19.sp, fontWeight = FontWeight.Normal, color = Color(0xFF344953))
+                Text(detail, fontSize = 12.sp, lineHeight = 14.sp,
+                    color = if (active) Color(0xFF36734C) else Color(0xFF56666F))
+            }
+            Column(horizontalAlignment = Alignment.End) {
+                Text(hebrew, color = ink, fontSize = 17.sp, fontFamily = androidx.compose.ui.text.font.FontFamily.Default)
+                Text(if (active) "✓" else "🔒", color = if (active) Color(0xFF389A44) else Color(0xFF7B858A), fontSize = 14.sp)
+            }
+        }
+    }
+}
+
+/** Accessible identical route in statistics, opens the dictionary instead of starting a lesson. */
 @Composable
 internal fun ProgressJourneyScene(onWords: () -> Unit) {
     JourneyScene(onWords, startEnabled = false, dictionaryAction = true)
 }
 
-/** The only primary learning action, with the stage-one cyan accent and shared theme. */
 @Composable
 private fun JourneyStartButton(onClick: () -> Unit, enabled: Boolean, modifier: Modifier) {
     ReferenceButton(onClick = onClick, enabled = enabled,
-        modifier = modifier.testTag("journey-start").heightIn(min = 48.dp), surfaceAlpha = .80f,
+        modifier = modifier.testTag("journey-start").heightIn(min = 48.dp),
         contentPadding = PaddingValues(horizontal = 8.dp, vertical = 6.dp)) {
-        UiText("Обучение", fontSize = 20.sp, lineHeight = 24.sp,
+        UiText("Начать обучение", fontSize = 20.sp, lineHeight = 24.sp,
             textAlign = TextAlign.Center, fontWeight = FontWeight.Normal)
     }
 }
@@ -151,66 +170,3 @@ internal fun ArtworkStage(title: String, description: String, modifier: Modifier
     Box(modifier.then(semantics).then(action))
 }
 
-@Composable
-private fun LegacyJourneyScene(onWords: () -> Unit, startEnabled: Boolean, dictionaryAction: Boolean = false) {
-    val dark = MaterialTheme.colorScheme.background.luminance() < 0.2f
-    val shape = RoundedCornerShape(22.dp)
-    Box(Modifier.fillMaxWidth().testTag("learning-route").clip(shape).border(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.48f), shape)) {
-        JerusalemBackdrop(Modifier.matchParentSize(), route = true)
-        Canvas(Modifier.matchParentSize()) {
-            val w = size.width
-            val h = size.height
-            val route = Path().apply {
-                moveTo(w * 0.20f, h * 0.91f)
-                cubicTo(w * 0.95f, h * 0.78f, w * 0.90f, h * 0.65f, w * 0.50f, h * 0.57f)
-                cubicTo(w * 0.08f, h * 0.47f, w * 0.22f, h * 0.33f, w * 0.77f, h * 0.16f)
-            }
-            val baseWidth = 38.dp.toPx()
-            drawPath(route, Color(0xFF362E26), style = Stroke(baseWidth + 6.dp.toPx(), cap = StrokeCap.Round))
-            drawPath(route, Color(0xFF7D6850), style = Stroke(baseWidth, cap = StrokeCap.Round))
-            drawPath(route, Color(0xFFD1AB72), style = Stroke(baseWidth - 5.dp.toPx(), cap = StrokeCap.Round))
-            drawPath(route, Color(0xFF9F815C), style = Stroke(2.dp.toPx(), cap = StrokeCap.Round))
-            val lights = listOf(.31f to .87f,.46f to .83f,.62f to .78f,.73f to .73f,.74f to .68f,.67f to .63f,
-                .47f to .56f,.34f to .52f,.27f to .46f,.31f to .39f,.40f to .33f,.55f to .25f,.66f to .21f)
-            lights.forEachIndexed { i, (x,y) ->
-                val p = Offset(w*x,h*y)
-                val tint = if (i < 5) Color(0xFF83D8E6) else Color(0xFFF0C878)
-                drawCircle(tint.copy(alpha = 0.26f), 7.dp.toPx(), p)
-                drawCircle(tint, 3.dp.toPx(), p)
-            }
-        }
-        Column(Modifier.fillMaxWidth().padding(12.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
-            JourneyStage("Живой диалог", "שיחה", "Скоро в следующих версиях", Color(0xFFB6A06C),
-                Modifier.align(Alignment.End).fillMaxWidth(0.77f), null)
-            JourneyStage("Фразы", "משפטים", "Скоро в следующих версиях", Color(0xFF85B66A),
-                Modifier.align(Alignment.CenterHorizontally).fillMaxWidth(0.77f), null)
-            if (!dictionaryAction) JourneyStartButton(onWords, startEnabled, Modifier.align(Alignment.Start).widthIn(min = 96.dp, max = 128.dp))
-            JourneyStage("Слова", "מילים", "Активный этап", Color(0xFF63B9DF),
-                Modifier.align(Alignment.Start).fillMaxWidth(0.77f),
-                if (dictionaryAction) onWords else null,
-                actionLabel = if (dictionaryAction) "Открыть изученные слова" else "", activeStage = true)
-        }
-    }
-}
-
-@Composable
-private fun JourneyStage(title: String, hebrew: String, detail: String, accent: Color, modifier: Modifier,
-                         onClick: (() -> Unit)?, actionLabel: String = "", activeStage: Boolean = onClick != null) {
-    val shape = RoundedCornerShape(panelCorner)
-    val active = activeStage
-    val click = if (onClick != null) Modifier.semantics { contentDescription = actionLabel }.clickable(role = Role.Button) { onClick?.invoke() } else Modifier
-    Column(modifier.shadow(7.dp, shape, clip = false, ambientColor = accent.copy(alpha = 0.4f), spotColor = accent.copy(alpha = 0.5f))
-        .clip(shape).background(Brush.verticalGradient(if (active) listOf(Color(0xFF245D75), Color(0xFF173542))
-            else listOf(Color(0xFF424344), Color(0xFF272829))))
-        .openCorner(accent.copy(alpha = if (active) 0.95f else 0.60f), 1f)
-        .then(click).padding(12.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-        OnGradientSurface(Color(0xFF27383D)) {
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            UiText(title, Modifier.weight(1f), color = Color(0xFFF0F0F0), fontWeight = FontWeight.Normal, style = MaterialTheme.typography.titleMedium)
-            UiText(if (active) "›" else "🔒", color = accent, fontSize = 18.sp)
-        }
-        HebrewText(hebrew, Modifier.fillMaxWidth(), 23, Color(0xFFF0F0F0))
-        UiText(detail, color = Color(0xFFDDDEDF), style = MaterialTheme.typography.labelSmall)
-        }
-    }
-}

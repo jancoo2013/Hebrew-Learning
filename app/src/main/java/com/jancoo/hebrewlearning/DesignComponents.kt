@@ -41,13 +41,10 @@ internal fun DesignPanel(
     neutral: Boolean = false,
     content: @Composable ColumnScope.() -> Unit,
 ) {
-    val dark = referenceDark()
-    val surface = skyNeutralSurface(dark)
-    Column(modifier.fillMaxWidth()
-        .clip(RoundedCornerShape(panelCorner)).background(surface)
-        .openCorner(if (accent == Color.Unspecified) skyAccent(dark) else accent, 1f)
-        .padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        OnGradientSurface(surface.copy(alpha = 1f)) { content() }
+    LayeredPanel(modifier.fillMaxWidth(), backing = if (accent == Color.Unspecified) layerBlueBack else accent,
+        depth = 5.dp) {
+        Column(Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 12.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp)) { content() }
     }
 }
 
@@ -100,32 +97,34 @@ internal fun DesignAnswer(
     label: String, selected: Boolean, correct: Boolean, answered: Boolean,
     showFeedback: Boolean = true, onClick: () -> Unit,
 ) {
-    val dark = referenceDark()
     val success = showFeedback && answered && correct
     val failure = showFeedback && answered && selected && !correct
-    // All answer choices need the same visual treatment: per-row tone shifts
-    // would look like correctness feedback before the learner has answered.
-    val gradient = LocalGradientHeight.current > 0f
-    val accent = when {
-        success -> if (gradient) Color(0xFF082F1B) else if (dark) Color(0xFFA4D66B) else Color(0xFF20864D)
-        failure -> if (gradient) Color(0xFF611026) else if (dark) Color(0xFFFFA0A8) else Color(0xFFBA4156)
-        else -> if (gradient) Color(0xFF032746) else answerSky(dark)
+    val ink = when {
+        success -> Color(0xFF164D2A)
+        failure -> Color(0xFF7F1C2D)
+        else -> layerInk
     }
-    val edge = if (gradient && !success && !failure) Color(0xFF42B6EE) else accent
-    val density = LocalDensity.current
-    val shadow = if (gradient) androidx.compose.ui.graphics.Shadow(
-        Color(0x84DBE7EF), Offset(0f, with(density) { .7.dp.toPx() }),
-        with(density) { .95.dp.toPx() }) else null
-    val style = MaterialTheme.typography.bodyLarge.copy(shadow = shadow)
-    Row(Modifier.fillMaxWidth().heightIn(min = 68.dp).clip(RoundedCornerShape(panelCorner))
-        .openCorner(edge, .75f)
-        .selectable(selected = selected, enabled = !answered, role = Role.RadioButton, onClick = onClick)
-        .padding(horizontal = 21.dp, vertical = 12.dp),
-        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        Text(label, color = accent, fontSize = 23.sp, fontWeight = FontWeight.Normal,
-            fontFamily = if (label.any { it in '\u0590'..'\u05FF' }) FontFamily.Default else russianUiFont,
-            lineHeight = 29.sp, modifier = Modifier.weight(1f), style = style)
-        if (success || failure) Text(if (success) "✓" else "×", color = accent, fontSize = 22.sp, style = style)
+    val surface = when {
+        success -> Color(0xFFCCEDBD)
+        failure -> Color(0xFFF7D0D3)
+        else -> null
+    }
+    val backing = when {
+        success -> Color(0xFF65BB4F)
+        failure -> Color(0xFFCA5B68)
+        else -> layerBlueBack
+    }
+    LayeredPanel(Modifier.fillMaxWidth().padding(horizontal = 4.dp), backing = backing,
+        surface = surface, mark = !success && !failure,
+        frontModifier = Modifier.selectable(selected = selected, enabled = !answered,
+            role = Role.RadioButton, onClick = onClick)) {
+        Row(Modifier.fillMaxWidth().heightIn(min = 58.dp).padding(horizontal = 16.dp, vertical = 10.dp),
+            verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text(label, color = ink, fontSize = 23.sp, fontWeight = FontWeight.Normal,
+                fontFamily = if (label.any { it in '\u0590'..'\u05FF' }) FontFamily.Default else russianUiFont,
+                lineHeight = 29.sp, modifier = Modifier.weight(1f), textAlign = TextAlign.Center)
+            if (success || failure) Text(if (success) "✓" else "×", color = ink, fontSize = 22.sp)
+        }
     }
 }
 

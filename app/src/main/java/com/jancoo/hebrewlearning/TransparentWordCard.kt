@@ -85,29 +85,25 @@ internal fun TransparentWordCard(
     revealed: Boolean,
     primary: List<LearningCardWord> = emptyList(),
 ) {
-    Column(
-        Modifier.fillMaxWidth().testTag("transparent-learning-card")
-            .padding(horizontal = 8.dp, vertical = 22.dp),
+    Column(Modifier.fillMaxWidth().testTag("transparent-learning-card").padding(vertical = 8.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(9.dp),
-    ) {
-        HaloWord(word)
-        BackdropLine(word.pronunciation, 24, bold = true)
-        if (revealed) {
-            example.numeral?.let { BackdropLine(it, 32, bold = true) }
-            BackdropLine(word.translation, 25, bold = true)
-            Column(Modifier.fillMaxWidth().padding(top = 8.dp)) {
-                BackdropLine(example.hebrew, 23, rtl = true)
-                BackdropLine(example.pronunciation, 19, bold = true)
-                BackdropLine("(" + example.russian + ")", 18)
+        verticalArrangement = Arrangement.spacedBy(9.dp)) {
+        LayeredPanel(Modifier.fillMaxWidth(.94f), blue = true, corner = 10.dp) {
+            Column(Modifier.fillMaxWidth().padding(18.dp),
+                horizontalAlignment = Alignment.CenterHorizontally) {
+                LearningWordText(word, revealed, onBlue = true)
+                if (revealed) example.numeral?.let { BackdropLine(it, 32, bold = true) }
             }
-            for (member in primary) {
-                Column(Modifier.fillMaxWidth().padding(top = 8.dp)) {
-                    BackdropLine(member.hebrew, 24, rtl = true, bold = true)
-                    BackdropLine(member.pronunciation, 17)
-                    BackdropLine(member.translation, 18)
+        }
+        if (revealed) {
+            LayeredPanel(Modifier.fillMaxWidth(), depth = 5.dp) {
+                Column(Modifier.fillMaxWidth().padding(12.dp)) {
+                    BackdropLine(example.hebrew, 23, rtl = true)
+                    BackdropLine(example.pronunciation, 19)
+                    BackdropLine("(" + example.russian + ")", 18)
                 }
             }
+            if (primary.isNotEmpty()) RelatedWords(primary)
         }
     }
 }

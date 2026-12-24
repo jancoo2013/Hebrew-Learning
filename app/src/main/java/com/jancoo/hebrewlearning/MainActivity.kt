@@ -286,7 +286,8 @@ private fun HebrewLearningAppContent(repository: CatalogRepository, speech: Spee
     }
     val learningHome = destination == Destination.Study && categoryId == null && !personalOpen && !diagnosticsOpen
     Box(Modifier.fillMaxSize()) {
-    JerusalemBackdrop(Modifier.matchParentSize(), showFoliage = false)
+    if (learningHome) HomeLayeredBackdrop(Modifier.matchParentSize())
+    else JerusalemBackdrop(Modifier.matchParentSize(), showFoliage = false)
     Scaffold(containerColor = Color.Transparent, contentColor = MaterialTheme.colorScheme.onBackground,
         topBar = {
             if (!learningHome) TopAppBar(title = {
@@ -303,7 +304,7 @@ private fun HebrewLearningAppContent(repository: CatalogRepository, speech: Spee
             }, colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent))
         },
         bottomBar = {
-            OnGradientSurface(gradientStops.last().second) { SquareNavigation(destination) { tab ->
+            OnGradientSurface(if (learningHome) homeGraphite else gradientStops.last().second) { SquareNavigation(destination) { tab ->
                 if (destination != tab || personalOpen || diagnosticsOpen || (tab == Destination.Dictionary && dictionaryOpen)) {
                     speech.cancel()
                     diagnosticsOpen = false
@@ -341,12 +342,12 @@ private fun HebrewLearningAppContent(repository: CatalogRepository, speech: Spee
                                     val category = catalog.categories.firstOrNull { it.id == categoryId }
                                     if (personalOpen) CourseStudyScreen(catalog, PERSONAL_COURSE, speech, canRecord,
                                         onCheck = { openCourseCheck() }, onDone = { personalOpen = false })
-                                    else if (category == null) LearningHome(
+                                    else if (category == null) CompositionLocalProvider(LocalHomeGraphite provides true) { LearningHome(
                                         catalog = catalog,
                                         onOpen = { categoryId = it },
                                         onSettings = { speech.cancel(); destination = Destination.Settings },
                                         onPersonal = { personalOpen = true },
-                                    )
+                                    ) }
                                     else key(category.id) {
                                         CourseStudyScreen(catalog, category.id, speech, canRecord,
                                             onCheck = { openCourseCheck() }, onDone = { categoryId = null })
@@ -479,18 +480,15 @@ internal fun DictionaryList(catalog: Catalog, learnedIds: Set<String>, onOpen: (
             if (!allWords) TextButton(onClick = { allWords = true; query = ""; selected = "" }) { UiText("Открыть все слова") }
             else TextButton(onClick = { query = ""; selected = "" }) { UiText("Очистить поиск") }
         }
-        LazyColumn(verticalArrangement = Arrangement.spacedBy(4.dp), contentPadding = PaddingValues(top = 3.dp, bottom = 12.dp)) {
+        LazyColumn(verticalArrangement = Arrangement.spacedBy(6.dp), contentPadding = PaddingValues(top = 3.dp, bottom = 12.dp)) {
             items(filtered, key = VocabularyEntry::id) { entry ->
                 val category = catalog.categories.firstOrNull { it.id == entry.categoryId }
                 val shape = RoundedCornerShape(panelCorner)
                 val accent = category?.let { Color(it.borderColor) } ?: MaterialTheme.colorScheme.primary
                 val dark = MaterialTheme.colorScheme.background.luminance() < 0.2f
-                Row(Modifier.fillMaxWidth().heightIn(min = 58.dp)
-                    .clip(shape)
-                    .background(referenceSurfaceBrush(accent))
-                    .border(1.dp, sandstoneBorder(dark), shape)
-                    .clickable(role = Role.Button) { onOpen(entry.id) }
-                    .padding(horizontal = 12.dp, vertical = 10.dp),
+                LayeredPanel(Modifier.fillMaxWidth(), backing = accent, depth = 4.dp,
+                    frontModifier = Modifier.clickable(role = Role.Button) { onOpen(entry.id) }) {
+                Row(Modifier.fillMaxWidth().heightIn(min = 58.dp).padding(horizontal = 12.dp, vertical = 10.dp),
                     verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                     if (category != null) {
                         Box(Modifier.size(38.dp).clip(RoundedCornerShape(11.dp)).background(Color(category.backgroundColor)),
@@ -515,11 +513,9 @@ internal fun DictionaryList(catalog: Catalog, learnedIds: Set<String>, onOpen: (
                         }
                     }
                     Column(Modifier.weight(1f)) {
-                        OnGradientSurface(skyNeutralSurface(dark).copy(alpha = 1f)) {
-                            HebrewText(entry.hebrew, Modifier, 22)
-                            UiText(entry.translation, fontWeight = FontWeight.Normal)
-                            UiText(entry.pronunciation, style = MaterialTheme.typography.bodySmall)
-                        }
+                        HebrewText(entry.hebrew, Modifier, 22, layerInk)
+                        UiText(entry.translation, fontWeight = FontWeight.Normal)
+                        UiText(entry.pronunciation, style = MaterialTheme.typography.bodySmall)
                     }
                     Box(Modifier.size(22.dp).clip(CircleShape)
                         .background(if (entry.id in learnedIds) Color(0xFF4E9829) else Color.Transparent)
@@ -527,6 +523,7 @@ internal fun DictionaryList(catalog: Catalog, learnedIds: Set<String>, onOpen: (
                         contentAlignment = Alignment.Center) {
                         if (entry.id in learnedIds) Text("✓", color = Color.White, fontWeight = FontWeight.Normal)
                     }
+                }
                 }
             }
         }
@@ -557,21 +554,19 @@ private fun SettingsContent(openDiagnostics: () -> Unit, onRetest: (() -> Unit)?
         }
         Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             UiText("Звук и озвучка", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Normal)
-            Row(Modifier.fillMaxWidth().heightIn(min = 56.dp).clip(RoundedCornerShape(panelCorner))
-                .background(skyNeutralSurface(dark)).openCorner(skyAccent(dark), leftFraction = 1f)
-                .clickable(role = Role.Button, onClick = openDiagnostics).padding(horizontal = 10.dp, vertical = 8.dp),
+            LayeredPanel(Modifier.fillMaxWidth(), frontModifier = Modifier.clickable(role = Role.Button, onClick = openDiagnostics)) {
+            Row(Modifier.fillMaxWidth().heightIn(min = 56.dp).padding(horizontal = 10.dp, vertical = 8.dp),
                 verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                Box(Modifier.size(44.dp).background(skyIconSurface(dark), RoundedCornerShape(panelCorner)),
+                Box(Modifier.size(44.dp).background(actionBlueBrush, RoundedCornerShape(layeredCorner)),
                     contentAlignment = Alignment.Center) {
-                    Icon(painterResource(R.drawable.ic_assessment), null, tint = skyAccent(dark))
+                    Icon(painterResource(R.drawable.ic_assessment), null, tint = layerGold)
                 }
-                OnGradientSurface(skyNeutralSurface(dark).copy(alpha = 1f)) {
-                    Column(Modifier.weight(1f)) {
-                        UiText("Свободное распознавание речи", fontWeight = FontWeight.Normal)
-                        UiText("Запись, текст и диагностика", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    }
-                    UiText("›", color = skyAccent(dark), style = MaterialTheme.typography.titleLarge)
+                Column(Modifier.weight(1f)) {
+                    UiText("Свободное распознавание речи", fontWeight = FontWeight.Normal)
+                    UiText("Запись, текст и диагностика", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
+                UiText("›", color = layerInk, style = MaterialTheme.typography.titleLarge)
+            }
             }
         }
     }

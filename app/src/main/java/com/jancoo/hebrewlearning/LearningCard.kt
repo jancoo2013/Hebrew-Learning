@@ -4,6 +4,11 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.ui.text.ExperimentalTextApi
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -57,40 +62,37 @@ internal fun LearningCard(
         }
         return
     }
-    val shape = RoundedCornerShape(22.dp)
     Column(
         Modifier.fillMaxWidth()
-            .testTag(if (family) "root-family-card" else "standalone-learning-card")
-            .clip(shape)
-            .border(1.dp, Color(0xFF63C9FF), shape)
-            .padding(14.dp),
+            .testTag(if (family) "root-family-card" else "standalone-learning-card"),
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(8.dp),
+        verticalArrangement = Arrangement.spacedBy((-10).dp),
     ) {
-        LearningCardIllustration(anchor.id)
-        LearningWordText(anchor, revealed)
+        LayeredPanel(Modifier.fillMaxWidth(), depth = 7.dp, corner = 12.dp, mark = false) {
+            Box(Modifier.fillMaxWidth().padding(7.dp), contentAlignment = Alignment.Center) {
+                LearningCardIllustration(anchor.id)
+            }
+        }
+        LayeredPanel(Modifier.fillMaxWidth(.92f).testTag("layered-learning-anchor"), blue = true, depth = 0.dp, corner = 8.dp) {
+            LearningWordText(anchor, revealed, modifier = Modifier.padding(horizontal = 12.dp,
+                vertical = 12.dp).padding(bottom = if (revealed && primary.isNotEmpty()) 12.dp else 0.dp),
+                onBlue = true)
+        }
         if (revealed && primary.isNotEmpty()) RelatedWords(primary)
     }
 }
 
 @Composable
-private fun RelatedWords(words: List<LearningCardWord>) {
-    val dark = referenceDark()
-    BoxWithConstraints(Modifier.fillMaxWidth().padding(top = 2.dp)) {
-        // Allow two compact columns only when both labels have room at the current font scale.
+internal fun RelatedWords(words: List<LearningCardWord>) {
+    BoxWithConstraints(Modifier.fillMaxWidth().padding(horizontal = 5.dp)) {
         val columns = if (maxWidth >= (280 * LocalDensity.current.fontScale).dp) 2 else 1
-        val rows = words.chunked(columns)
-        Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            for (row in rows) {
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            for (row in words.chunked(columns)) {
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(9.dp)) {
                     for (word in row) {
-                        OnGradientSurface(gradientRelatedSurface) {
-                            LearningWordText(
-                                word, revealed = true, compact = true,
-                                modifier = Modifier.weight(1f).clip(RoundedCornerShape(panelCorner))
-                                    .background(gradientRelatedSurface).openCorner(skyAccent(dark), 1f)
-                                    .padding(horizontal = 7.dp, vertical = 5.dp),
-                            )
+                        LayeredPanel(Modifier.weight(1f), depth = 0.dp) {
+                            LearningWordText(word, revealed = true, compact = true,
+                                modifier = Modifier.padding(horizontal = 7.dp, vertical = 10.dp))
                         }
                     }
                 }
@@ -106,40 +108,45 @@ internal fun annotatedLearningHebrew(word: LearningCardWord, rootColor: Color = 
     }
 }
 
+/** Keep root spans semantic, give only the verified non-root letters solar gold. */
+@OptIn(ExperimentalTextApi::class)
+internal fun solarLearningHebrew(word: LearningCardWord) = buildAnnotatedString {
+    append(word.hebrew)
+    if (word.rootIndices.isNotEmpty()) {
+        word.hebrew.indices.forEach { index ->
+            addStyle(if (index in word.rootIndices) SpanStyle(color = Color(0xFF9FDCFF))
+                else SpanStyle(brush = sunBrush), index, index + 1)
+        }
+    }
+}
+
 @Composable
-private fun LearningWordText(
+internal fun LearningWordText(
     word: LearningCardWord,
     revealed: Boolean,
     compact: Boolean = false,
     modifier: Modifier = Modifier,
+    onBlue: Boolean = false,
 ) {
-    val (tracked, background) = gradientTextBackdrop(modifier.fillMaxWidth())
-    val backdrop = if (compact) gradientRelatedSurface else background
-    val onLight = compact || (backdrop != Color.Unspecified && backdrop.luminance() >= .20f)
-    val ink = if (onLight) CardInk else TranslucentCardInk
-    val secondaryInk = if (onLight) SecondaryInk else TranslucentSecondaryInk
-    val baseRoot = if (onLight) RootBlue else TranslucentRootBlue
-    val rootColor = if (backdrop == Color.Unspecified) baseRoot else gradientContrastInk(baseRoot, backdrop)
-    val hebrew = remember(word, rootColor) { annotatedLearningHebrew(word, rootColor) }
-    Column(tracked, horizontalAlignment = Alignment.CenterHorizontally,
+    val ink = if (onBlue) Color.White else CardInk
+    val secondaryInk = if (onBlue) Color(0xFFD5EDF5) else SecondaryInk
+    val hebrew = remember(word, onBlue) {
+        if (onBlue) solarLearningHebrew(word) else annotatedLearningHebrew(word, layerInk)
+    }
+    Column(modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(2.dp)) {
         UiText(
             hebrew, Modifier.fillMaxWidth(), color = ink,
-            fontSize = (if (compact) 23 else 36).sp,
-            lineHeight = (if (compact) 29 else 44).sp,
+            fontSize = (if (compact) 25 else 38).sp,
+            lineHeight = (if (compact) 31 else 46).sp,
             fontWeight = FontWeight.Bold, textAlign = TextAlign.Center,
-            style = MaterialTheme.typography.titleLarge.copy(textDirection = TextDirection.Rtl, fontFamily = androidx.compose.ui.text.font.FontFamily.Default),
+            style = MaterialTheme.typography.titleLarge.copy(textDirection = TextDirection.Rtl,
+                fontFamily = androidx.compose.ui.text.font.FontFamily.Default),
         )
-        UiText(
-            word.pronunciation, Modifier.fillMaxWidth(), color = secondaryInk, textAlign = TextAlign.Center,
-            style = if (compact) MaterialTheme.typography.bodySmall else MaterialTheme.typography.titleMedium,
-        )
-        if (revealed) {
-            UiText(
-                word.translation, Modifier.fillMaxWidth(), color = ink, textAlign = TextAlign.Center,
-                fontWeight = FontWeight.Normal,
-                style = if (compact) MaterialTheme.typography.bodyMedium else MaterialTheme.typography.titleLarge,
-            )
-        }
+        UiText(word.pronunciation, Modifier.fillMaxWidth(), color = secondaryInk, textAlign = TextAlign.Center,
+            style = if (compact) MaterialTheme.typography.bodySmall else MaterialTheme.typography.titleMedium)
+        if (revealed) UiText(word.translation, Modifier.fillMaxWidth(), color = ink, textAlign = TextAlign.Center,
+            fontWeight = FontWeight.Normal,
+            style = if (compact) MaterialTheme.typography.bodyMedium else MaterialTheme.typography.titleLarge)
     }
 }

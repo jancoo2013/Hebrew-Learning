@@ -508,8 +508,8 @@ internal fun learningCardArt(wordId: String): Int? = if (isTextOnlyLearningCard(
 @Composable
 internal fun LearningCardIllustration(wordId: String) {
     BoxWithConstraints(
-        Modifier.widthIn(max = 304.dp).fillMaxWidth().aspectRatio(4f / 3f)
-            .clip(RoundedCornerShape(14.dp)).background(Color(0xFFE1E7ED)),
+        Modifier.widthIn(max = 360.dp).fillMaxWidth().aspectRatio(4f / 3f)
+            .clip(RoundedCornerShape(9.dp)).background(Color(0xFFE1E7ED)),
         contentAlignment = Alignment.Center,
     ) {
         val resource = learningCardArt(wordId)

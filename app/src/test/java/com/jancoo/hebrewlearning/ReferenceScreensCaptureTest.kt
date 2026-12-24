@@ -95,8 +95,9 @@ class ReferenceScreensCaptureTest {
             compose.waitUntil(30_000) {
                 compose.onAllNodes(hasTestTag("journey-start") and isEnabled()).fetchSemanticsNodes().size == 1
             }
-            compose.onAllNodes(hasTestTag("journey-start") and hasText("Обучение")).assertCountEquals(1)
+            compose.onAllNodes(hasTestTag("journey-start") and hasText("Начать обучение")).assertCountEquals(1)
             compose.onNodeWithTag("journey-start").assertIsEnabled()
+            compose.onNodeWithTag("layered-home-progress").assertIsDisplayed()
             screenshot(scenario, prefix + "03-home")
             val start = compose.onNodeWithTag("journey-start")
             start.performTouchInput { down(center) }
@@ -114,7 +115,7 @@ class ReferenceScreensCaptureTest {
             compose.waitUntil(30_000) { compose.onAllNodes(dialogBand).fetchSemanticsNodes().size == 1 }
             compose.onNode(dialogBand).assertIsDisplayed()
             compose.onNodeWithText("Готово").assertIsEnabled().performClick()
-            compose.onNodeWithText("Сложность 3 из 6").assertIsDisplayed()
+            compose.onNodeWithText("3 из 6").assertIsDisplayed()
             compose.onNodeWithContentDescription("Прогресс до следующей главы").assertExists()
             compose.onNodeWithText("Самостоятельное обучение по категориям").performScrollTo().performClick()
             waitFor("Категории слов")
@@ -144,6 +145,7 @@ class ReferenceScreensCaptureTest {
                 compose.onNodeWithText("ВОПРОС 0" + i + " / 02").performScrollTo()
                 if (!recognitionCaptured &&
                     compose.onAllNodesWithText("Выбери перевод").fetchSemanticsNodes().isNotEmpty()) {
+                    compose.onNodeWithTag("layered-question-prompt").assertIsDisplayed()
                     screenshot(scenario, prefix + "05-assessment")
                     recognitionCaptured = true
                 }
@@ -315,6 +317,7 @@ class ReferenceScreensCaptureTest {
             waitFor("כתבה")
             compose.onNodeWithTag("study-pronounce").assertIsEnabled()
             compose.waitUntil(10_000) { compose.onAllNodesWithTag("learning-card-art").fetchSemanticsNodes().size == 1 }
+            compose.onNodeWithTag("layered-learning-anchor").assertExists()
             screenshot(scenario, "HEB-approved-writing-gradient")
         }
     }

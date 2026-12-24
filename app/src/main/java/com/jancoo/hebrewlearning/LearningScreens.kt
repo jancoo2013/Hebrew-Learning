@@ -163,8 +163,7 @@ internal fun PlacementScreen(entries: List<VocabularyEntry>, difficultyBands: Ma
                 UiText("Данные проверки недоступны. Можно начать базовое обучение без оценки.")
                 ReferenceButton(onClick = { onComplete(0, intArrayOf(), intArrayOf()) }) { UiText("Начать обучение") }
             } else {
-                UiText("Выбери перевод")
-                ReferenceWordPrompt(entry.hebrew)
+                ReferenceWordPrompt(entry.hebrew, "Выбери перевод")
                 (question.options + "Не знаю").forEachIndexed { n, label ->
                     DesignAnswer(label, answer == n, n == question.correct, answer >= 0) {
                         if (answer < 0) answer = n

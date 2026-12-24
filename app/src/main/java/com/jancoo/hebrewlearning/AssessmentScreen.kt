@@ -294,10 +294,9 @@ internal fun RecognitionQuestion(entry: VocabularyEntry, question: PlacementQues
     val correct = question.options[question.correct]
     val options = remember(question, seed) { question.options.shuffled(Random(seed)) }
     var selected by rememberSaveable { mutableStateOf<String?>(null) }
-    UiText("Выбери перевод", Modifier.fillMaxWidth(), textAlign = TextAlign.Center, color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.titleMedium)
     // No illustration, transliteration or other answer clue before selection.
-    ReferenceWordPrompt(entry.hebrew)
-    Column(verticalArrangement = Arrangement.spacedBy(18.dp)) {
+    ReferenceWordPrompt(entry.hebrew, "Выбери перевод")
+    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
         options.forEach { option ->
             DesignAnswer(option, option == selected, option == correct, selected != null) {
                 if (selected == null) selected = option
@@ -311,7 +310,7 @@ internal fun RecognitionQuestion(entry: VocabularyEntry, question: PlacementQues
             finish(if (selected == correct) Outcome.CORRECT else Outcome.INCORRECT)
         }
     } else {
-        Spacer(Modifier.height(24.dp))
+        Spacer(Modifier.height(14.dp))
         AssessmentSkipButton(onClick = { finish(Outcome.SKIPPED) })
     }
 }

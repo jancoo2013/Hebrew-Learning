@@ -1,0 +1,99 @@
+package com.jancoo.hebrewlearning
+
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
+
+// Approved sunny-gold / azure layers, shared across the app.
+internal val layerBlue = Color(0xFF12688A)
+internal val layerBlueDeep = Color(0xFF154B68)
+internal val layerBlueBright = Color(0xFF43B6E3)
+internal val layerBlueBack = Color(0xFF178FBC)
+internal val layerPaper = Color(0xFFE8EDEF)
+internal val layerInk = Color(0xFF14598E)
+internal val layerGold = Color(0xFFFFD465)
+internal val layerGoldEdge = Color(0xFFE5A528)
+internal val layerGoldDark = Color(0xFFEDA432)
+internal val homeGraphite = Color(0xFF23272C)
+internal val sunBrush = Brush.verticalGradient(listOf(Color(0xFFFFF1AA), layerGold, layerGoldDark))
+internal val paperBrush = Brush.verticalGradient(listOf(Color(0xFFF8FAF9), Color(0xFFDFE4E7)))
+internal val blueBrush = Brush.linearGradient(listOf(Color(0xFF147CAA), Color(0xFF08668C), layerBlueDeep))
+internal val actionBlueBrush = Brush.linearGradient(listOf(layerBlueBright, layerBlueBack, Color(0xFF16698D)))
+internal val layeredCorner = 7.dp
+
+/** Short sunny corner mark, not a full rectangular border. */
+internal fun Modifier.sunCorner(): Modifier = drawBehind {
+    val x = 8.dp.toPx()
+    val y = 6.dp.toPx()
+    val r = 2.dp.toPx()
+    val path = Path().apply {
+        moveTo(x, y + 8.dp.toPx())
+        lineTo(x, y + r)
+        quadraticBezierTo(x, y, x + r, y)
+        lineTo((x + 44.dp.toPx()).coerceAtMost(size.width - 6.dp.toPx()), y)
+    }
+    drawPath(path, layerGoldEdge, style = Stroke(width = 2.dp.toPx(), cap = StrokeCap.Round))
+}
+
+/** The back layer is structural decoration only; the front is the full touch target. */
+@Composable
+internal fun LayeredPanel(
+    modifier: Modifier = Modifier,
+    blue: Boolean = false,
+    backing: Color = layerBlueBack,
+    depth: Dp = 7.dp,
+    corner: Dp = layeredCorner,
+    surface: Color? = null,
+    mark: Boolean = true,
+    frontModifier: Modifier = Modifier,
+    content: @Composable BoxScope.() -> Unit,
+) {
+    val shape = RoundedCornerShape(corner)
+    val inkSurface = surface ?: if (blue) layerBlue else layerPaper
+    Box(modifier.padding(end = depth, bottom = depth)) {
+        if (depth > 0.dp) Box(Modifier.matchParentSize().offset(depth, depth)
+            .shadow(8.dp, shape, clip = false, ambientColor = backing, spotColor = Color(0xFF10191F))
+            .background(backing, shape))
+        Box(Modifier.fillMaxWidth()
+            .shadow(6.dp, shape, clip = false, ambientColor = Color(0xFF425867), spotColor = Color(0xFF10191F))
+            .clip(shape)
+            .background(surface?.let { androidx.compose.ui.graphics.SolidColor(it) } ?: if (blue) blueBrush else paperBrush)
+            .then(if (!blue) Modifier.border(.6.dp, Color(0xFFF8FAFB), shape) else Modifier)
+            .then(if (mark) {
+                if (blue) Modifier.openCorner(Color(0xFF65C8EE), .82f) else Modifier.sunCorner()
+            } else Modifier)
+            .then(frontModifier)) {
+            OnGradientSurface(inkSurface) { content() }
+        }
+    }
+}
+
+/** Only the home screen has city scenery. Its lower tone matches the navigation. */
+@Composable
+internal fun HomeLayeredBackdrop(modifier: Modifier = Modifier) {
+    Box(modifier.background(Brush.verticalGradient(listOf(homeGraphite, Color(0xFF30353A), homeGraphite)))) {
+        Box(Modifier.fillMaxWidth().height(310.dp)) {
+            Image(painterResource(R.drawable.heb_r8_city), null, Modifier.matchParentSize(), contentScale = ContentScale.Crop)
+            Box(Modifier.matchParentSize().background(Brush.verticalGradient(
+                0f to Color(0xCC1B2431), .25f to Color(0x441D2630), .53f to Color(0x13262B31),
+                .77f to Color(0x80303439), 1f to Color(0xFF30353A))))
+        }
+    }
+}

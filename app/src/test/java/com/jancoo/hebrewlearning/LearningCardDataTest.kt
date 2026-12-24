@@ -32,6 +32,18 @@ class LearningCardDataTest {
     private fun unpointed(text: String) = text.filterNot { it in '\u0591'..'\u05C7' &&
         Character.getType(it) == Character.NON_SPACING_MARK.toInt() }
 
+    @Test fun solarLettersOnlyHighlightNonRootPositions() {
+        val word = LearningCardWord("sample", "לכתוב", "лихтов", "писать", listOf(1, 2, 4))
+        val annotated = solarLearningHebrew(word)
+        assertEquals(word.hebrew, annotated.text)
+        assertEquals(5, annotated.spanStyles.size)
+        for (span in annotated.spanStyles) {
+            if (span.start in word.rootIndices) assertEquals(androidx.compose.ui.graphics.Color(0xFF9FDCFF), span.item.color)
+            else assertEquals(androidx.compose.ui.graphics.Color.Unspecified, span.item.color)
+        }
+        assertTrue(solarLearningHebrew(word.copy(rootIndices = emptyList())).spanStyles.isEmpty())
+    }
+
     @Test fun allStandalonePresentationsMatchCanonicalVocabulary() {
         val entries = records(draft.resolve("hebrew-core-root-expanded.json"), "entries")
         val linguistic = records(draft.resolve("hebrew-linguistic-metadata-680.json"), "word_metadata")

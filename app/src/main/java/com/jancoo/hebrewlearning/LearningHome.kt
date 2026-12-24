@@ -152,40 +152,21 @@ internal fun LearningHome(catalog: Catalog, onOpen: (String) -> Unit, onSettings
 
 @Composable
 private fun CategoryTile(category: VocabularyCategory, tested: Int?, dark: Boolean, modifier: Modifier, onClick: () -> Unit) {
-    val shape = RoundedCornerShape(panelCorner)
     val source = Color(category.backgroundColor)
-    val border = Color(category.borderColor)
-    // Keep the approved category identity, but give bright colors depth.
-    val top = if (dark) lerp(source, Color(0xFF28292B), 0.58f) else lerp(source, Color.White, 0.12f)
-    val bottom = if (dark) lerp(border, Color(0xFF191A1C), 0.56f) else lerp(source, border, 0.33f)
-    // White text requires contrast at both ends of the gradient.
-    val whiteContrast = 1.05f / (maxOf(top.luminance(), bottom.luminance()) + 0.05f)
-    val darkText = Color(0xFF071526)
-    val darkContrast = (minOf(top.luminance(), bottom.luminance()) + 0.05f) / (darkText.luminance() + 0.05f)
-    val useWhite = whiteContrast >= 4.5f
-    val foreground = if (useWhite) Color.White else if (darkContrast >= 4.5f) darkText else Color.White
-    val needsScrim = !useWhite && darkContrast < 4.5f
-    val stops = if (needsScrim) listOf(lerp(top, Color.Black, 0.5f), lerp(bottom, Color.Black, 0.5f)) else listOf(top, bottom)
-    Column(modifier.heightIn(min = 90.dp)
-        .shadow(if (dark) 9.dp else 6.dp, shape, clip = false,
-            ambientColor = if (dark) source.copy(alpha = 0.42f) else Color(0xFF6788AA).copy(alpha = 0.25f),
-            spotColor = if (dark) source.copy(alpha = 0.55f) else Color(0xFF6788AA).copy(alpha = 0.30f))
-        .clip(shape)
-        .background(Brush.linearGradient(stops))
-        .openCorner(if (dark) source else border, .85f)
-        .clickable(role = Role.Button, onClick = onClick)
-        .padding(horizontal = 12.dp, vertical = 10.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(7.dp)) {
-            Box(Modifier.size(31.dp).background(foreground.copy(alpha = 0.12f), RoundedCornerShape(9.dp)), contentAlignment = Alignment.Center) {
-                Icon(painterResource(categoryIcon(category.id)), null, tint = foreground, modifier = Modifier.size(23.dp))
-            }
+    val backing = lerp(source, Color(0xFF597885), .20f)
+    LayeredPanel(modifier, backing = backing, depth = 6.dp,
+        frontModifier = Modifier.clickable(role = Role.Button, onClick = onClick)) {
+        Column(Modifier.fillMaxWidth().heightIn(min = 86.dp).padding(horizontal = 12.dp, vertical = 12.dp),
+            verticalArrangement = Arrangement.spacedBy(5.dp)) {
             Text(if (tested == null) "—/" + category.wordCount else tested.toString() + "/" + category.wordCount,
-                color = foreground, fontWeight = FontWeight.Normal, style = MaterialTheme.typography.bodySmall)
-        }
-        Text(categoryShortTitle(category), color = foreground, fontWeight = FontWeight.Normal, style = MaterialTheme.typography.titleSmall)
-        if (tested != null && category.wordCount > 0) {
-            Box(Modifier.fillMaxWidth().height(3.dp).clip(CircleShape).background(foreground.copy(alpha = 0.20f))) {
-                Box(Modifier.fillMaxHeight().fillMaxWidth((tested.toFloat() / category.wordCount).coerceIn(0f, 1f)).background(foreground.copy(alpha = 0.86f)))
+                color = layerInk, fontSize = 17.sp, fontWeight = FontWeight.Normal)
+            Text(categoryShortTitle(category), color = Color(0xFF344953), fontWeight = FontWeight.Normal,
+                style = MaterialTheme.typography.titleSmall)
+            if (tested != null && category.wordCount > 0) {
+                Box(Modifier.fillMaxWidth().height(3.dp).clip(CircleShape).background(Color(0xFFAEBAC0))) {
+                    Box(Modifier.fillMaxHeight().fillMaxWidth((tested.toFloat() / category.wordCount).coerceIn(0f, 1f))
+                        .background(layerBlueBack))
+                }
             }
         }
     }

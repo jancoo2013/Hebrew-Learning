@@ -172,12 +172,12 @@ class AppNavigationRegressionTest {
         ActivityScenario.launch(MainActivity::class.java).use { scenario ->
             compose.waitUntil(30_000) { compose.onAllNodes(hasTestTag("journey-start") and isEnabled()).fetchSemanticsNodes().size == 1 }
             compose.onNodeWithText("Мой путь в иврите").assertExists()
-            compose.onNodeWithText("Сложность 2 из 6").assertExists()
+            compose.onNodeWithText("2 из 6").assertExists()
             compose.onNodeWithContentDescription("Прогресс до следующей главы").assertExists()
             compose.onNodeWithTag("journey-start").assertExists()
             compose.onNodeWithText("Самостоятельное обучение по категориям").performScrollTo().performClick()
             compose.waitUntil(10_000) { compose.onAllNodesWithText("Категории слов").fetchSemanticsNodes().isNotEmpty() }
-            compose.onNodeWithText("Категории слов").assertIsDisplayed()
+            compose.onNodeWithText("Категории слов").performScrollTo().assertIsDisplayed()
             compose.onNodeWithText("Текущий этап: Слова").assertDoesNotExist()
             compose.onNode(hasText("Прогресс") and isSelectable()).performClick()
             compose.waitUntil(30_000) { compose.onAllNodesWithText("1 из 680 слов").fetchSemanticsNodes().isNotEmpty() }

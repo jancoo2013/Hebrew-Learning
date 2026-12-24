@@ -10,6 +10,11 @@ import android.speech.tts.Voice
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.material3.Icon
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.painterResource
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
@@ -215,7 +220,11 @@ internal fun PronunciationButton(entry: VocabularyEntry, speaker: OfflineHebrewS
                 speaker.speak(spokenHebrew(entry))
             }
         }, enabled = state != OfflineHebrewSpeaker.State.PREPARING, lightPanel = true,
-            modifier = Modifier.width(144.dp).testTag(tag)) {
+            modifier = Modifier.width(if (tag == "recall-listen") 144.dp else 180.dp).testTag(tag)) {
+            if (tag != "recall-listen") {
+                Icon(painterResource(R.drawable.ic_layered_speaker), null, tint = layerGold, modifier = Modifier.size(20.dp))
+                Spacer(Modifier.width(8.dp))
+            }
             UiText(if (state == OfflineHebrewSpeaker.State.SPEAKING) "Стоп" else label)
         }
     }

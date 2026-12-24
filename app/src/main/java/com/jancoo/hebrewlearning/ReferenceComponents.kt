@@ -34,6 +34,7 @@ import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
@@ -116,27 +117,26 @@ internal fun ReferenceButton(onClick: () -> Unit, modifier: Modifier = Modifier,
                              contentPadding: PaddingValues = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
                              interactionSource: MutableInteractionSource? = null,
                              content: @Composable RowScope.() -> Unit) {
-    val dark = referenceDark()
-    val accent = answerSky(dark)
-    val edge = if (enabled) accent else accent.copy(alpha = .35f)
-    val shape = RoundedCornerShape(panelCorner)
-    val surface = if (lightPanel) gradientPronounceSurface else if (gold) Color.Transparent else skyNeutralSurface(dark).copy(alpha = surfaceAlpha)
+    val shape = RoundedCornerShape(layeredCorner)
     val source = interactionSource ?: remember { MutableInteractionSource() }
     val held by source.collectIsPressedAsState()
     val pressed = enabled && held
-    val (tracked, pageColor) = gradientTextBackdrop(modifier)
-    val styled = tracked.heightIn(min = 48.dp).clip(shape)
+    val styled = modifier.heightIn(min = 48.dp)
+        .then(if (enabled) Modifier.referenceGlow(layerBlueBright, layeredCorner, .24f) else Modifier)
+        .shadow(6.dp, shape, clip = false, ambientColor = layerBlueBack, spotColor = layerBlueDeep)
+        .clip(shape)
         .semantics { this[ActionPressedKey] = pressed }
-        .then(if (pressed) Modifier.background(actionPressedFill) else
-            Modifier.background(surface).openCorner(edge, if (lightPanel) 1f else .75f))
+        .then(when {
+            pressed -> Modifier.background(actionPressedFill)
+            enabled -> Modifier.background(actionBlueBrush)
+            else -> Modifier.background(Color(0xFF53636D))
+        })
     Button(onClick = onClick, enabled = enabled, modifier = styled,
         shape = shape, interactionSource = source, contentPadding = contentPadding,
         colors = ButtonDefaults.buttonColors(containerColor = Color.Transparent,
-            contentColor = if (pressed) actionPressedInk else if (lightPanel) gradientInkDark else accent, disabledContainerColor = Color.Transparent,
-            disabledContentColor = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = .55f))) {
-        val inkSurface = if (pressed) actionPressedFill else if (lightPanel) gradientPronounceSurface
-            else if (gold) Color.Unspecified else if (pageColor == Color.Unspecified) surface.copy(alpha = 1f)
-            else androidx.compose.ui.graphics.lerp(pageColor, surface.copy(alpha = 1f), surface.alpha)
+            contentColor = if (pressed) actionPressedInk else Color.White,
+            disabledContainerColor = Color.Transparent, disabledContentColor = Color(0xFFD0D7DB))) {
+        val inkSurface = if (pressed) actionPressedFill else if (enabled) layerBlueDeep else Color(0xFF53636D)
         OnGradientSurface(inkSurface) {
             ProvideTextStyle(MaterialTheme.typography.labelLarge.copy(
                 fontSize = 20.sp, lineHeight = 24.sp, fontWeight = FontWeight.Normal
@@ -170,28 +170,31 @@ internal fun ReferenceMic(label: String, enabled: Boolean = true, recording: Boo
 }
 
 @Composable
-internal fun ReferenceWordPrompt(word: String) {
-    val dark = referenceDark()
+internal fun ReferenceWordPrompt(word: String, instruction: String? = null) {
     val hebrew = word.any { it in '\u0590'..'\u05FF' }
-    val ink = if (dark) Color(0xFFFFE6AC) else Color(0xFF7B500C)
-    Box(Modifier.fillMaxWidth().heightIn(min = 116.dp).padding(horizontal = 6.dp, vertical = 8.dp),
-        contentAlignment = Alignment.Center) {
-        UiText(word, Modifier.fillMaxWidth(), color = ink, fontSize = 48.sp, textAlign = TextAlign.Center,
-            fontFamily = if (hebrew) FontFamily.Default else russianUiFont, fontWeight = FontWeight.Normal,
-            style = MaterialTheme.typography.titleLarge.copy(
-                textDirection = if (hebrew) TextDirection.Rtl else TextDirection.Ltr,
-                shadow = if (dark) Shadow(Color(0xDDF3B03C), Offset.Zero, 12f) else null),
-            lineHeight = 58.sp)
+    LayeredPanel(Modifier.fillMaxWidth().padding(horizontal = 4.dp).testTag("layered-question-prompt"), blue = true, corner = 10.dp) {
+        Column(Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 12.dp),
+            horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            if (instruction != null) UiText(instruction, Modifier.fillMaxWidth(), color = Color.White,
+                textAlign = TextAlign.Center, style = MaterialTheme.typography.titleMedium)
+            Text(word, Modifier.fillMaxWidth(), color = layerGold, fontSize = if (hebrew) 44.sp else 32.sp,
+                textAlign = TextAlign.Center, fontFamily = if (hebrew) FontFamily.Default else russianUiFont,
+                fontWeight = if (hebrew) FontWeight.Bold else FontWeight.Normal,
+                style = MaterialTheme.typography.titleLarge.copy(
+                    textDirection = if (hebrew) TextDirection.Rtl else TextDirection.Ltr,
+                    shadow = Shadow(Color(0x99212A2D), Offset(0f, 2f), 3f)),
+                lineHeight = if (hebrew) 54.sp else 40.sp)
+        }
     }
 }
 
 @Composable
 internal fun AssessmentSkipButton(onClick: () -> Unit) {
-    ReferenceButton(onClick = onClick, modifier = Modifier.widthIn(min = 153.dp),
-        surfaceAlpha = .89f, contentPadding = PaddingValues(horizontal = 10.dp, vertical = 8.dp)) {
-        UiText("Пропустить")
-        Spacer(Modifier.width(8.dp))
-        UiText("→", fontSize = 18.sp)
+    Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+        ReferenceButton(onClick = onClick, modifier = Modifier.widthIn(min = 168.dp),
+            contentPadding = PaddingValues(horizontal = 18.dp, vertical = 8.dp)) {
+            UiText("Пропустить")
+        }
     }
 }
 

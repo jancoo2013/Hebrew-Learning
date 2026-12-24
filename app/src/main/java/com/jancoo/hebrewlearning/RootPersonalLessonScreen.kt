@@ -35,16 +35,18 @@ private const val ROOT_SESSION = "personal_session_v2"
 internal fun RootChoiceContent(question: RootChoiceQuestion, finish: (Outcome) -> Unit) {
     var selected by rememberSaveable(question.id, question.mode.name) { mutableStateOf<String?>(null) }
     val correct = question.options[question.correctIndex]
-    UiText(when (question.mode) {
+    val instruction = when (question.mode) {
         RootExerciseMode.CONTEXT_RECOGNITION -> "Выбери значение выделенного слова"
         RootExerciseMode.REVERSE -> "Выбери слово на иврите"
         else -> "Выбери перевод"
-    }, modifier = Modifier.fillMaxWidth(), textAlign = TextAlign.Center, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    }
     if (question.mode == RootExerciseMode.CONTEXT_RECOGNITION) {
         val start = requireNotNull(question.targetStart)
         val end = start + requireNotNull(question.targetLength)
         val highlight = skyAccent(referenceDark())
-        DesignPanel(neutral = true) {
+        LayeredPanel(Modifier.fillMaxWidth(), blue = true) {
+          Column(Modifier.fillMaxWidth().padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            UiText(instruction, Modifier.fillMaxWidth(), color = Color.White, textAlign = TextAlign.Center)
             UiText(buildAnnotatedString {
                 append(question.prompt.substring(0, start))
                 withStyle(SpanStyle(color = highlight, fontWeight = FontWeight.Bold)) {
@@ -53,9 +55,10 @@ internal fun RootChoiceContent(question: RootChoiceQuestion, finish: (Outcome) -
                 append(question.prompt.substring(end))
             }, modifier = Modifier.fillMaxWidth(), textAlign = TextAlign.Center,
                 style = MaterialTheme.typography.headlineSmall.copy(textDirection = TextDirection.Rtl))
+          }
         }
-    } else ReferenceWordPrompt(question.prompt)
-    Column(verticalArrangement = Arrangement.spacedBy(18.dp)) {
+    } else ReferenceWordPrompt(question.prompt, instruction)
+    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
         question.options.forEach { option ->
             DesignAnswer(option.text, selected == option.id, option.id == correct.id, selected != null) {
                 if (selected == null) selected = option.id
@@ -69,7 +72,7 @@ internal fun RootChoiceContent(question: RootChoiceQuestion, finish: (Outcome) -
             finish(if (selected == correct.id) Outcome.CORRECT else Outcome.INCORRECT)
         }
     } else {
-        Spacer(Modifier.height(24.dp))
+        Spacer(Modifier.height(14.dp))
         AssessmentSkipButton(onClick = { finish(Outcome.SKIPPED) })
     }
 }

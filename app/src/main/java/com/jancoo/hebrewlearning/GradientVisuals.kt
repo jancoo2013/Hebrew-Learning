@@ -41,6 +41,7 @@ internal val gradientPronounceSurface = Color(0xFFCFD2D6)
 internal val gradientInkDark = Color(0xFF18232A)
 internal val gradientInkLight = Color(0xFFF7F8FA)
 internal val LocalGradientHeight = compositionLocalOf { 0f }
+internal val LocalHomeGraphite = compositionLocalOf { false }
 private val LocalGradientSurface = compositionLocalOf { Color.Unspecified }
 
 internal fun gradientColorAt(fraction: Float): Color {
@@ -102,7 +103,9 @@ internal fun OnGradientSurface(surface: Color, content: @Composable () -> Unit) 
 internal fun gradientTextBackdrop(modifier: Modifier): Pair<Modifier, Color> {
     val height = LocalGradientHeight.current
     val fixed = LocalGradientSurface.current
+    val home = LocalHomeGraphite.current
     if (fixed != Color.Unspecified) return modifier to fixed
+    if (home) return modifier to homeGraphite
     if (height <= 0f) return modifier to Color.Unspecified
     var y by remember { mutableFloatStateOf(0f) }
     return modifier.onGloballyPositioned { layout ->
