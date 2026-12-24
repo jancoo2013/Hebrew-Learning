@@ -152,17 +152,15 @@ internal fun ProgressJourneyScene(onWords: () -> Unit) {
 @Composable
 private fun JourneyStartButton(onClick: () -> Unit, enabled: Boolean, modifier: Modifier) {
     val dark = referenceDark()
-    val shape = RoundedCornerShape(panelCorner)
-    val accent = Color(0xFF63D9F7)
-    val base = modifier.testTag("journey-start").heightIn(min = 48.dp)
-    val styled = if (dark && enabled) base.referenceGlow(accent, 24.dp, .65f)
-        .shadow(5.dp, shape, clip = false, ambientColor = accent, spotColor = accent)
-        .clip(shape).background(Brush.verticalGradient(listOf(Color(0xFF185C86), Color(0xFF123C58))))
-        .openCorner(accent, 1f)
-        else base
-    Button(onClick = onClick, enabled = enabled, modifier = styled, shape = shape,
-        colors = if (dark && enabled) ButtonDefaults.buttonColors(containerColor = Color.Transparent, contentColor = Color.White)
-            else ButtonDefaults.buttonColors(),
+    val accent = answerSky(dark)
+    val edge = if (enabled) accent else accent.copy(alpha = .35f)
+    Button(onClick = onClick, enabled = enabled,
+        modifier = modifier.testTag("journey-start").heightIn(min = 48.dp)
+            .background(skyNeutralSurface(dark).copy(alpha = .80f)).openCorner(edge, .75f),
+        shape = RoundedCornerShape(panelCorner),
+        colors = ButtonDefaults.buttonColors(containerColor = Color.Transparent, contentColor = accent,
+            disabledContainerColor = Color.Transparent,
+            disabledContentColor = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = .55f)),
         contentPadding = PaddingValues(horizontal = 8.dp, vertical = 6.dp)) {
         Text("Обучение", style = MaterialTheme.typography.labelLarge,
             textAlign = TextAlign.Center, fontWeight = FontWeight.Normal)

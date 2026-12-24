@@ -252,15 +252,15 @@ internal fun HebrewLearningApp(repository: CatalogRepository, speech: SpeechAtte
                 when {
                     placementError -> Column(Modifier.fillMaxSize().padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         Text("Не удалось сохранить или восстановить результаты начальной проверки.")
-                        Button(onClick = { placementError = false; placementRetry++ }) { Text("Повторить") }
+                        ReferenceButton(onClick = { placementError = false; placementRetry++ }) { Text("Повторить") }
                     }
                     !placementChecked || placementPending != null -> Column(Modifier.fillMaxSize().padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         CircularProgressIndicator()
                         Text(if (placementPending != null) "Сохраняем результаты…" else "Проверяем сохранённые данные…")
                     }
                     else -> when (val current = state) {
-                        is CatalogState.Ready -> if (!welcomeDone) WelcomeScreen(prefs.getString("learner_name", "").orEmpty()) { name ->
-                            if (prefs.edit().putString("learner_name", name).putBoolean("welcome_complete", true).commit()) welcomeDone = true
+                        is CatalogState.Ready -> if (!welcomeDone) WelcomeScreen {
+                            if (prefs.edit().putBoolean("welcome_complete", true).commit()) welcomeDone = true
                         } else PlacementScreen(current.catalog.entries, current.catalog.difficultyBands,
                             runtime = current.catalog.rootRuntime,
                             onCancel = if (retakingPlacement) ({ cancelRetest() }) else null) { level, wordNumbers, results ->
@@ -418,7 +418,7 @@ private fun CatalogStatus(message: Int, onRetry: (() -> Unit)? = null) {
     Column(Modifier.fillMaxSize().padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp), horizontalAlignment = Alignment.CenterHorizontally) {
         if (onRetry == null) CircularProgressIndicator()
         Text(stringResource(message))
-        if (onRetry != null) Button(onClick = onRetry) { Text(stringResource(R.string.retry)) }
+        if (onRetry != null) ReferenceButton(onClick = onRetry) { Text(stringResource(R.string.retry)) }
     }
 }
 
@@ -457,7 +457,7 @@ internal fun DictionaryList(catalog: Catalog, learnedIds: Set<String>, onOpen: (
         }
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             Box(Modifier.weight(1f)) {
-                OutlinedButton(onClick = { expanded = true }, shape = RoundedCornerShape(14.dp)) {
+                ReferenceButton(onClick = { expanded = true }) {
                     Text(catalog.categories.firstOrNull { it.id == selected }?.title ?: "Все категории")
                     Text("  ▾")
                 }
@@ -546,7 +546,7 @@ private fun SettingsContent(openDiagnostics: () -> Unit, onRetest: (() -> Unit)?
         if (onRetest != null) DesignPanel(neutral = true) {
             Text("Начальная проверка", color = skyAccent(dark), fontWeight = FontWeight.Normal)
             Text("Новая проверка уточнит стартовую сложность. История обучения сохранится.", style = MaterialTheme.typography.bodySmall)
-            Button(onClick = onRetest, modifier = Modifier.fillMaxWidth()) { Text("Пройти проверку") }
+            ReferenceButton(onClick = onRetest, modifier = Modifier.fillMaxWidth()) { Text("Пройти проверку") }
         }
         Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Text("Звук и озвучка", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Normal)

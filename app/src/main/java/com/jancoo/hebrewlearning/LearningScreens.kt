@@ -159,7 +159,7 @@ internal fun PlacementScreen(entries: List<VocabularyEntry>, difficultyBands: Ma
             LessonProgress(completedIds.size, PlacementCalibration.MAX_QUESTIONS, label = "Вопрос", continuous = true)
             if (unavailable || questions.size != 5 || question == null || entry == null) {
                 Text("Данные проверки недоступны. Можно начать базовое обучение без оценки.")
-                Button(onClick = { onComplete(0, intArrayOf(), intArrayOf()) }) { Text("Начать обучение") }
+                ReferenceButton(onClick = { onComplete(0, intArrayOf(), intArrayOf()) }) { Text("Начать обучение") }
             } else {
                 Text("Выбери перевод")
                 ReferenceWordPrompt(entry.hebrew)
@@ -460,7 +460,7 @@ internal fun StudySession(
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
         if (error) {
             Text("Не удалось загрузить или сохранить учебное занятие.")
-            Button(onClick = { error = false; retry++ }) { Text("Повторить") }
+            ReferenceButton(onClick = { error = false; retry++ }) { Text("Повторить") }
             return@Column
         }
         if (currentBand == 0 || ids.isEmpty()) { CircularProgressIndicator(); return@Column }
@@ -470,7 +470,7 @@ internal fun StudySession(
                 LessonProgress(ids.size - 1, ids.size)
                 Text("Просмотрено " + ids.size + " слов.")
             }
-            Button(onClick = {
+            ReferenceButton(onClick = {
                 if (prefs.edit().remove(sessionKey).remove(positionKey).remove(revealKey).commit()) onDone()
                 else error = true
             }, modifier = Modifier.fillMaxWidth()) { Text("Вернуться к обучению") }
@@ -512,7 +512,7 @@ internal fun StudySpeech(speech: SpeechAttempt, canRecord: () -> Boolean) {
     val phase = state?.phase ?: SpeechAttempt.Phase.IDLE
     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
         Text("Аудиообразец ещё не добавлен", modifier = Modifier.weight(1f).padding(vertical = 8.dp), style = MaterialTheme.typography.bodySmall)
-        Button(onClick = {
+        ReferenceButton(onClick = {
             if (phase == SpeechAttempt.Phase.RECORDING) speech.stop() else {
                 denied = false
                 if (context.checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) { if (canRecord()) speech.start() }

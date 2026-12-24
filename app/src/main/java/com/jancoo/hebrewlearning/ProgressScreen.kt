@@ -47,7 +47,7 @@ internal fun ProgressSection(catalog: Catalog, dictionaryOpen: Boolean, dictiona
         Column(Modifier.fillMaxSize().padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             if (result?.isFailure == true) DesignPanel {
                 Text("Не удалось прочитать историю. Данные не сброшены.")
-                Button(onClick = { retry++ }) { Text("Повторить") }
+                ReferenceButton(onClick = { retry++ }) { Text("Повторить") }
             } else {
                 CircularProgressIndicator()
                 Text("Загружаем прогресс…")
@@ -102,7 +102,7 @@ internal fun ProgressSection(catalog: Catalog, dictionaryOpen: Boolean, dictiona
         DesignPanel {
             Text("Изученные слова", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Normal)
             Text("${overview.learnedWords.size} слов: просмотренные в обучении и когда-либо подтверждённо знакомые по переводу.")
-            Button(onClick = onDictionary, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
+            ReferenceButton(onClick = onDictionary, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
                 Text("Открыть словарь  ›")
             }
         }

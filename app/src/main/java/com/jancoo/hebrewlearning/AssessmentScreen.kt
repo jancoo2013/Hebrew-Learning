@@ -188,7 +188,7 @@ internal fun AssessmentScreen(
         verticalArrangement = Arrangement.spacedBy(8.dp)) {
         if (error) {
             Text("Не удалось прочитать или сохранить учебный прогресс. Данные не сброшены.")
-            Button(onClick = { error = false; retry++ }) { Text("Повторить") }
+            ReferenceButton(onClick = { error = false; retry++ }) { Text("Повторить") }
             return@Column
         }
         if (shared == null || keys.isEmpty() || pending != null) {
@@ -252,7 +252,7 @@ internal fun AssessmentScreen(
                 Text("Распознанные устные ответы учитываются отдельно и не подтверждают качество произношения.",
                     style = MaterialTheme.typography.bodySmall)
             }
-            Button(onClick = { keys = arrayListOf(); index = 0; session = UUID.randomUUID().toString() },
+            ReferenceButton(onClick = { keys = arrayListOf(); index = 0; session = UUID.randomUUID().toString() },
                 modifier = Modifier.fillMaxWidth()) { Text("Новая проверка") }
             return@Column
         }
@@ -404,15 +404,15 @@ internal fun RecallQuestion(entry: VocabularyEntry, speech: SpeechAttempt, canRe
             if (measurements.isNotEmpty()) Text(measurements.replace(" | ", "\n"), style = MaterialTheme.typography.bodySmall)
         }
     }
-    if (busy) OutlinedButton(onClick = speech::cancel) { Text("Отменить") }
+    if (busy) ReferenceButton(onClick = speech::cancel) { Text("Отменить") }
     else if (!pendingPermission) {
         if (outcome != null) {
-            Button(onClick = {
+            ReferenceButton(onClick = {
                 speaker.stop()
                 finish(outcome)
             }, modifier = Modifier.fillMaxWidth()) { Text("Следующее задание") }
         } else {
-            OutlinedButton(onClick = { firstOutcome = Outcome.REVEALED.name }) { Text("Показать ответ") }
+            ReferenceButton(onClick = { firstOutcome = Outcome.REVEALED.name }) { Text("Показать ответ") }
             AssessmentSkipButton(onClick = { finish(Outcome.SKIPPED) })
         }
     }

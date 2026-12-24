@@ -100,20 +100,23 @@ internal fun DifficultyDialog(band: Int, enabled: Boolean, onChange: (Int) -> Un
         confirmButton = { TextButton(onClick = onClose, enabled = enabled) { Text("Готово") } })
 }
 
+/** Primary and secondary actions share the approved open-corner language.
+ * The historical gold flag identifies a primary action, not a filled amber panel. */
 @Composable
 internal fun ReferenceButton(onClick: () -> Unit, modifier: Modifier = Modifier,
                              enabled: Boolean = true, gold: Boolean = false,
                              content: @Composable RowScope.() -> Unit) {
     val dark = referenceDark()
+    val accent = answerSky(dark)
+    val edge = if (enabled) accent else accent.copy(alpha = .35f)
     val shape = RoundedCornerShape(panelCorner)
-    val fill = if (gold && enabled) Color(0xFFE8C78C) else sandstoneSurface(dark)
-    val ink = if (gold && enabled) Color(0xFF28241F) else MaterialTheme.colorScheme.onSurface
+    val surface = if (gold) Color.Transparent else skyNeutralSurface(dark).copy(alpha = .62f)
     Button(onClick = onClick, enabled = enabled,
         modifier = modifier.heightIn(min = 48.dp)
-            .background(if (gold && enabled) fill else skyNeutralSurface(dark)).openCorner(if (gold && enabled) answerGold(dark) else skyAccent(dark), 1f),
+            .background(surface).openCorner(edge, .75f),
         shape = shape, colors = ButtonDefaults.buttonColors(containerColor = Color.Transparent,
-            contentColor = ink, disabledContainerColor = Color.Transparent,
-            disabledContentColor = sandstoneSecondaryText(dark).copy(alpha = .7f)),
+            contentColor = accent, disabledContainerColor = Color.Transparent,
+            disabledContentColor = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = .55f)),
         content = content)
 }
 
@@ -171,8 +174,7 @@ internal fun AssessmentSkipButton(onClick: () -> Unit) {
 }
 
 @Composable
-internal fun WelcomeScreen(initialName: String, onContinue: (String) -> Unit) {
-    var name by rememberSaveable { mutableStateOf(initialName) }
+internal fun WelcomeScreen(onContinue: () -> Unit) {
     val dark = referenceDark()
     val colors = MaterialTheme.colorScheme
     BoxWithConstraints(Modifier.fillMaxSize().background(colors.background)) {
@@ -197,18 +199,12 @@ internal fun WelcomeScreen(initialName: String, onContinue: (String) -> Unit) {
             Spacer(Modifier.height(20.dp))
             HebrewText("ברוכים הבאים", Modifier.fillMaxWidth(), 32)
             Text("Добро пожаловать!", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Normal)
-            Spacer(Modifier.height((screenHeight * .24f).coerceAtMost(180.dp)))
-            Text("Введите своё имя", fontWeight = FontWeight.Normal)
-            OutlinedTextField(name, { name = it.take(60) }, Modifier.fillMaxWidth(),
-                singleLine = true, label = { Text("Имя (необязательно)") },
-                shape = RoundedCornerShape(26.dp),
-                colors = OutlinedTextFieldDefaults.colors(
-                    focusedContainerColor = colors.surface, unfocusedContainerColor = colors.surface))
-            Spacer(Modifier.height(14.dp))
-            ReferenceButton(onClick = { onContinue(name.trim()) }, modifier = Modifier.fillMaxWidth(.78f), gold = true) {
-                Text("Начать", fontWeight = FontWeight.Normal); Spacer(Modifier.width(12.dp)); Text("›", fontSize = 23.sp)
+            Spacer(Modifier.height((screenHeight * .40f).coerceAtMost(310.dp)))
+            ReferenceButton(onClick = onContinue, modifier = Modifier.fillMaxWidth(.78f), gold = true) {
+                Text("Начать", fontSize = 21.sp, fontWeight = FontWeight.Normal)
+                Spacer(Modifier.width(12.dp))
+                Text("→", fontSize = 23.sp)
             }
-            Text("Имя хранится только на этом устройстве.", style = MaterialTheme.typography.bodySmall, textAlign = TextAlign.Center)
         }
     }
 }

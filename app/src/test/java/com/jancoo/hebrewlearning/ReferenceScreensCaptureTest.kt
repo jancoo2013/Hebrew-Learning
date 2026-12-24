@@ -58,9 +58,11 @@ class ReferenceScreensCaptureTest {
     private fun captureWelcome(theme: Int, prefix: String) {
         val context = RuntimeEnvironment.getApplication()
         val prefs = context.getSharedPreferences("heb_ui", Context.MODE_PRIVATE)
-        assertTrue(prefs.edit().clear().putInt("theme", theme).putString("learner_name", "Ученик").commit())
+        assertTrue(prefs.edit().clear().putInt("theme", theme).commit())
         ActivityScenario.launch(MainActivity::class.java).use { scenario ->
             waitFor("Добро пожаловать!")
+            compose.onNodeWithText("Введите своё имя").assertDoesNotExist()
+            compose.onNodeWithText("Имя (необязательно)").assertDoesNotExist()
             screenshot(scenario, prefix + "01-welcome")
             compose.onNodeWithText("Начать").performScrollTo().performClick()
             waitFor("Как долго ты изучаешь иврит?")
@@ -68,7 +70,7 @@ class ReferenceScreensCaptureTest {
             listOf("Алеф", "Бет", "Гимель", "Далет", "Хе", "Вав").forEach { compose.onNodeWithText(it).assertDoesNotExist() }
             screenshot(scenario, prefix + "02-placement")
             assertTrue(prefs.getBoolean("welcome_complete", false))
-            assertEquals("Ученик", prefs.getString("learner_name", null))
+            assertFalse(prefs.contains("learner_name"))
             assertFalse(prefs.getBoolean("placement_complete", false))
             compose.onNodeWithText(PlacementCalibration.experienceLabels[1]).performScrollTo().performClick()
             compose.onNodeWithText("Начать проверку").performScrollTo().performClick()
