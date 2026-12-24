@@ -2,8 +2,12 @@ package com.jancoo.hebrewlearning
 
 import android.graphics.Bitmap
 import android.graphics.Canvas
+import android.graphics.Paint
+import android.graphics.Rect
 import android.view.View
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -12,6 +16,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.key
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -169,6 +174,114 @@ class LearningCardRenderingTest {
             assertCardText(example.hebrew, hebrew = true)
             assertCardText(example.pronunciation)
             example.numeral?.let { compose.onNodeWithText(it).assertExists() }
+        }
+    }
+
+    /** A55 regression: every production card is laid out and rendered at a compact
+     * mobile width, using the actual root-family and swipe components. The audit
+     * sheets are diagnostic thumbnails, not a replacement for the full-size captures. */
+    @Test
+    @Config(qualifiers = "w360dp-h800dp-xhdpi")
+    fun all627ProductionCardsHaveReadableContentAndUnclippedShadowSpace() {
+        val targets = catalog.entries.filter { hasLearningCard(it.id) }
+        assertEquals(627, targets.size)
+        val extras = loadStudyFamilyExtras(source.resolve("../app/src/main/assets/root-card-study-extras.json").readText(), families)
+        var id by mutableStateOf(targets.first().id)
+        lateinit var view: View
+        compose.setContent {
+            view = LocalView.current.rootView
+            val entry = catalog.entries.first { it.id == id }
+            val category = catalog.categories.first { it.id == entry.categoryId }
+            MaterialTheme(colorScheme = appColorScheme(true), typography = appTypography()) {
+                GradientEnvironment {
+                    Box(Modifier.fillMaxSize()) {
+                        GradientBackdrop(Modifier.matchParentSize())
+                        key(id) {
+                            Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp)) {
+                                LessonProgress(0, 5, continuous = true)
+                                androidx.compose.material3.Text("Новое слово")
+                                Spacer(Modifier.height(8.dp))
+                                StudyCardSwipe(onNext = {}) {
+                                    LearningWordCard(entry, category, true, studyContext = emptySet())
+                                }
+                                Spacer(Modifier.height(8.dp))
+                                ReferenceButton(onClick = {}) { UiText("Озвучить") }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        val directory = File(checkNotNull(System.getProperty("referenceScreensDir")), "card-audit")
+        check(directory.mkdirs() || directory.isDirectory)
+        val report = StringBuilder("word_id,related_count,art_loaded\n")
+        val cellW = 144
+        val cellH = 320
+        val columns = 8
+        val rows = 5
+        var sheet: Bitmap? = null
+        var sheetNo = 0
+        val paint = Paint(Paint.FILTER_BITMAP_FLAG)
+        try {
+            for ((index, word) in targets.withIndex()) {
+                compose.runOnIdle { id = word.id }
+                val family = findStudyFamily(word, families, extras)
+                val relatives = family?.studyPrimary(extras[word.id].orEmpty(), emptySet()).orEmpty()
+                val hasArt = learningCardArt(word.id) != null
+                if (hasArt) {
+                    compose.waitUntil(10_000) {
+                        compose.onAllNodesWithTag("learning-card-art").fetchSemanticsNodes().size == 1
+                    }
+                } else compose.onNodeWithTag("transparent-learning-card").assertExists()
+                compose.onNodeWithTag("study-swipe-card").assertExists()
+                // Inspect the shaped layouts, not just string data in the dictionary.
+                val expected = listOf(word.hebrew, word.pronunciation, word.translation) +
+                    relatives.flatMap { listOf(it.hebrew, it.pronunciation, it.translation) }
+                for (label in expected.distinct()) {
+                    val layouts = mutableListOf<TextLayoutResult>()
+                    compose.onAllNodesWithText(label).onFirst().performSemanticsAction(SemanticsActions.GetTextLayoutResult) { it(layouts) }
+                    val layout = layouts.single()
+                    val paragraph = layout.multiParagraph
+                    assertFalse("${word.id}: truncated text $label", paragraph.didExceedMaxLines)
+                    assertTrue("${word.id}: text exceeds width $label", paragraph.width <= layout.size.width + 1)
+                    assertTrue("${word.id}: text exceeds height $label", paragraph.height <= layout.size.height + 1)
+                }
+                if (relatives.size >= 2) {
+                    val left = compose.onNodeWithTag("related-word-" + relatives[0].id).performScrollTo().assertIsDisplayed().fetchSemanticsNode().boundsInRoot
+                    val right = compose.onNodeWithTag("related-word-" + relatives[1].id).assertIsDisplayed().fetchSemanticsNode().boundsInRoot
+                    assertTrue("${word.id}: equal related-tile heights", kotlin.math.abs(left.height - right.height) <= 1f)
+                    assertTrue("${word.id}: equal related-tile bottoms", kotlin.math.abs(left.bottom - right.bottom) <= 1f)
+                }
+                // Scroll to the action so the lower card edge and shadows are on-screen.
+                compose.onNodeWithText("Озвучить").performScrollTo().assertIsDisplayed()
+                report.append(word.id).append(',').append(relatives.size).append(',').append(hasArt).append('\n')
+                if (index % (columns * rows) == 0) {
+                    sheet = Bitmap.createBitmap(cellW * columns, cellH * rows, Bitmap.Config.ARGB_8888)
+                    sheet!!.eraseColor(android.graphics.Color.DKGRAY)
+                    sheetNo++
+                }
+                compose.runOnIdle {
+                    val bitmap = Bitmap.createBitmap(view.width, view.height, Bitmap.Config.ARGB_8888)
+                    try {
+                        view.draw(Canvas(bitmap))
+                        val cell = index % (columns * rows)
+                        val x = cell % columns * cellW
+                        val y = cell / columns * cellH
+                        Canvas(requireNotNull(sheet)).drawBitmap(bitmap, null, Rect(x, y, x+cellW-2, y+cellH-2), paint)
+                    } finally { bitmap.recycle() }
+                }
+                if ((index + 1) % (columns * rows) == 0 || index == targets.lastIndex) {
+                    val current = requireNotNull(sheet)
+                    File(directory, "audit-%02d.jpg".format(sheetNo)).outputStream().use {
+                        assertTrue(current.compress(Bitmap.CompressFormat.JPEG, 88, it))
+                    }
+                    current.recycle()
+                    sheet = null
+                }
+            }
+        } finally {
+            sheet?.recycle()
+            File(directory, "all-card-layouts.csv").writeText(report.toString())
         }
     }
 
