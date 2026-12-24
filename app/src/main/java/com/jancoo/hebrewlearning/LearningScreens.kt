@@ -243,13 +243,13 @@ internal fun PlacementResultScreen(result: AdaptivePlacementResult, onContinue: 
 
 @Composable
 internal fun DictionaryDetail(entry: VocabularyEntry, category: VocabularyCategory) {
+    val speaker = rememberOfflineHebrewSpeaker()
+    LaunchedEffect(entry.id) { speaker.stop() }
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         val example = textCardExamples[entry.id]
         if (example != null) {
             TransparentWordCard(LearningCardWord.from(entry), example, revealed = true)
-            DesignPanel {
-                Text("Озвучивание образца пока недоступно.", style = MaterialTheme.typography.bodySmall)
-            }
+            PronunciationButton(entry, speaker, tag = "dictionary-pronounce")
             return@Column
         }
         val ref = cardReferences[entry.id]
@@ -278,7 +278,7 @@ internal fun DictionaryDetail(entry: VocabularyEntry, category: VocabularyCatego
                 Text(ref.russian)
             }
             HorizontalDivider()
-            Text("Озвучивание образца пока недоступно.", style = MaterialTheme.typography.bodySmall)
+            PronunciationButton(entry, speaker, tag = "dictionary-pronounce")
         }
     }
 }

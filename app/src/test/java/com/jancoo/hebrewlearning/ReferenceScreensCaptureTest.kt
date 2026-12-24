@@ -160,6 +160,8 @@ class ReferenceScreensCaptureTest {
             screenshot(scenario, prefix + "07-dictionary")
             compose.onNodeWithText("яблоко").performScrollTo().performClick()
             waitFor("Пример")
+            compose.onNodeWithTag("dictionary-pronounce").assertExists().assertIsEnabled()
+            compose.onNodeWithText("Озвучивание образца пока недоступно.").assertDoesNotExist()
             screenshot(scenario, prefix + "08-word-detail")
             compose.onNode(hasText("Настройки") and isSelectable()).performClick()
             waitFor("Звук и озвучка")
