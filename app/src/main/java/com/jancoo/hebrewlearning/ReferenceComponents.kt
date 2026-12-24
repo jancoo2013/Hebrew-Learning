@@ -109,6 +109,7 @@ internal fun DifficultyDialog(band: Int, enabled: Boolean, onChange: (Int) -> Un
 /** Primary and secondary actions share the approved open-corner language.
  * The historical gold flag identifies a primary action, not a filled amber panel. */
 internal val ActionPressedKey = SemanticsPropertyKey<Boolean>("ActionPressed")
+internal val ActionPaperKey = SemanticsPropertyKey<Boolean>("ActionPaper")
 internal val actionPressedFill = Color(0xFF64D83D)
 internal val actionPressedInk = Color(0xFF14251A)
 
@@ -119,28 +120,30 @@ internal fun ReferenceButton(onClick: () -> Unit, modifier: Modifier = Modifier,
                              lightPanel: Boolean = false,
                              contentPadding: PaddingValues = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
                              interactionSource: MutableInteractionSource? = null,
+                             paperAction: Boolean = false,
                              content: @Composable RowScope.() -> Unit) {
     val shape = RoundedCornerShape(layeredCorner)
     val source = interactionSource ?: remember { MutableInteractionSource() }
     val held by source.collectIsPressedAsState()
     val pressed = enabled && held
     val styled = modifier.heightIn(min = 48.dp)
-        .then(if (enabled) Modifier.referenceGlow(layerBlueBright, layeredCorner, .24f) else Modifier)
-        .layerShadow(layeredCorner, layerBlueDeep, .90f)
+        .then(if (enabled && !paperAction) Modifier.referenceGlow(layerBlueBright, layeredCorner, .24f) else Modifier)
+        .layerShadow(layeredCorner, if (paperAction) Color(0xFF263B4D) else layerBlueDeep, if (paperAction) .60f else .90f)
         .shadow(4.dp, shape, clip = false, ambientColor = layerBlueBack, spotColor = layerBlueDeep)
         .clip(shape)
-        .semantics { this[ActionPressedKey] = pressed }
+        .semantics { this[ActionPressedKey] = pressed; this[ActionPaperKey] = paperAction }
         .then(when {
             pressed -> Modifier.background(actionPressedFill)
+            enabled && paperAction -> Modifier.background(paperBrush).border(.6.dp, Color(0xFFF8FAFB), shape)
             enabled -> Modifier.background(actionBlueBrush)
             else -> Modifier.background(Color(0xFF53636D))
         })
     Button(onClick = onClick, enabled = enabled, modifier = styled,
         shape = shape, interactionSource = source, contentPadding = contentPadding,
         colors = ButtonDefaults.buttonColors(containerColor = Color.Transparent,
-            contentColor = if (pressed) actionPressedInk else Color.White,
+            contentColor = if (pressed) actionPressedInk else if (paperAction) layerInk else Color.White,
             disabledContainerColor = Color.Transparent, disabledContentColor = Color(0xFFD0D7DB))) {
-        val inkSurface = if (pressed) actionPressedFill else if (enabled) layerBlueDeep else Color(0xFF53636D)
+        val inkSurface = if (pressed) actionPressedFill else if (enabled && paperAction) layerPaper else if (enabled) layerBlueDeep else Color(0xFF53636D)
         OnGradientSurface(inkSurface) {
             ProvideTextStyle(MaterialTheme.typography.labelLarge.copy(
                 fontSize = 20.sp, lineHeight = 24.sp, fontWeight = FontWeight.Normal

@@ -102,6 +102,51 @@ class ScreenInteractionRegressionTest {
         compose.runOnIdle { assertEquals(1, taps) }
     }
 
+    @Test fun recallHintPlaysCorrectHebrewAndCountsAsRevealedWhileSkipIsSeparate() {
+        val entry = VocabularyEntry("he-001", "home_objects", "בית", "ба́йит", "дом", "בַּיִת")
+        var question by mutableIntStateOf(0)
+        val played = mutableListOf<String>()
+        val results = mutableListOf<com.jancoo.hebrewlearning.adaptive.Outcome>()
+        compose.setContent {
+            MaterialTheme(colorScheme = appColorScheme(true), typography = appTypography()) {
+                val context = androidx.compose.ui.platform.LocalContext.current
+                val speech = remember { com.jancoo.hebrewlearning.asr.SpeechAttempt(context) }
+                Column(Modifier.fillMaxSize()) {
+                    key(question) {
+                        RecallQuestion(entry, speech, { true }, hintPlayback = { played.add(it) }) {
+                            results.add(it)
+                        }
+                    }
+                }
+            }
+        }
+        val listen = compose.onNodeWithTag("recall-hint")
+        val skip = compose.onNodeWithTag("recall-skip")
+        compose.onNodeWithText("Показать ответ").assertDoesNotExist()
+        listen.assertTextEquals("Прослушать ответ").assert(SemanticsMatcher.expectValue(ActionPaperKey, false))
+        skip.assertTextEquals("Пропустить").assert(SemanticsMatcher.expectValue(ActionPaperKey, true))
+        val l = listen.fetchSemanticsNode().boundsInRoot
+        val s = skip.fetchSemanticsNode().boundsInRoot
+        assertEquals(l.center.x, s.center.x, 1f)
+        assertEquals(l.width, s.width, 1f)
+        assertTrue(s.top > l.bottom)
+        listen.performClick()
+        compose.onNodeWithTag("recall-correct-word").assertTextEquals("בַּיִת")
+        compose.onNodeWithTag("recall-hint").assertDoesNotExist()
+        compose.runOnIdle { assertEquals(listOf("בַּיִת"), played); assertTrue(results.isEmpty()) }
+        compose.onNodeWithText("Следующее задание").performClick()
+        compose.runOnIdle {
+            assertEquals(listOf(com.jancoo.hebrewlearning.adaptive.Outcome.REVEALED), results)
+            question++
+        }
+        compose.onNodeWithTag("recall-skip").performClick()
+        compose.runOnIdle {
+            assertEquals(listOf("בַּיִת"), played)
+            assertEquals(listOf(com.jancoo.hebrewlearning.adaptive.Outcome.REVEALED,
+                com.jancoo.hebrewlearning.adaptive.Outcome.SKIPPED), results)
+        }
+    }
+
     @Test fun difficultyWheelTapsAndSwipesRespectLimitsAndDisableState() {
         var level by mutableIntStateOf(3)
         var enabled by mutableStateOf(true)

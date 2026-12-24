@@ -21,6 +21,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
@@ -283,7 +284,7 @@ internal fun AssessmentScreen(
             } else if (task.skill == Skill.RECOGNITION && question != null) {
                 RecognitionQuestion(entry, question, session.hashCode() + index, finish)
             } else if (task.skill == Skill.RECALL && entry.id in recallIds) {
-                RecallQuestion(entry, speech, canRecord, finish)
+                RecallQuestion(entry, speech, canRecord, finish = finish)
             } else UiText("Тип задания недоступен")
         }
     }
@@ -338,8 +339,29 @@ internal fun RecallAnswerFeedback(entry: VocabularyEntry, outcome: Outcome, spea
     }
 }
 
+/** The two pre-answer alternatives share alignment, not visual priority. */
 @Composable
-internal fun RecallQuestion(entry: VocabularyEntry, speech: SpeechAttempt, canRecord: () -> Boolean, finish: (Outcome) -> Unit) {
+internal fun RecallActions(onListen: () -> Unit, onSkip: () -> Unit) {
+    Column(Modifier.fillMaxWidth().padding(top = 4.dp, bottom = 12.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        ReferenceButton(onClick = onListen,
+            modifier = Modifier.widthIn(max = 248.dp).fillMaxWidth().testTag("recall-hint")) {
+            Icon(painterResource(R.drawable.ic_layered_speaker), null, tint = layerGold,
+                modifier = Modifier.size(20.dp))
+            Spacer(Modifier.width(8.dp))
+            UiText("Прослушать ответ")
+        }
+        ReferenceButton(onClick = onSkip, paperAction = true,
+            modifier = Modifier.widthIn(max = 248.dp).fillMaxWidth().testTag("recall-skip")) {
+            UiText("Пропустить")
+        }
+    }
+}
+
+@Composable
+internal fun RecallQuestion(entry: VocabularyEntry, speech: SpeechAttempt, canRecord: () -> Boolean,
+                            hintPlayback: ((String) -> Unit)? = null, finish: (Outcome) -> Unit) {
     var state by remember { mutableStateOf<SpeechAttempt.State?>(null) }
     var firstOutcome by rememberSaveable { mutableStateOf<String?>(null) }
     var pendingPermission by remember { mutableStateOf(false) }
@@ -371,7 +393,7 @@ internal fun RecallQuestion(entry: VocabularyEntry, speech: SpeechAttempt, canRe
         SpeechAttempt.Phase.LOADING -> "Подготовка микрофона"
         SpeechAttempt.Phase.RECORDING -> "Идёт запись"
         SpeechAttempt.Phase.RECOGNIZING -> "Распознаём речь"
-        else -> if (denied && outcome == null) "Микрофон недоступен. Можно открыть ответ." else null
+        else -> if (denied && outcome == null) "Микрофон недоступен. Можно прослушать ответ." else null
     }
     if (message != null) UiText(message, Modifier.semantics { liveRegion = LiveRegionMode.Polite })
     if (outcome != null) {
@@ -414,8 +436,17 @@ internal fun RecallQuestion(entry: VocabularyEntry, speech: SpeechAttempt, canRe
                 finish(outcome)
             }, modifier = Modifier.fillMaxWidth()) { UiText("Следующее задание") }
         } else {
-            ReferenceButton(onClick = { firstOutcome = Outcome.REVEALED.name }) { UiText("Показать ответ") }
-            AssessmentSkipButton(onClick = { finish(Outcome.SKIPPED) })
+            RecallActions(onListen = {
+                if (firstOutcome == null) {
+                    speech.stopPlayback()
+                    firstOutcome = Outcome.REVEALED.name
+                    val target = spokenHebrew(entry)
+                    if (hintPlayback != null) hintPlayback(target) else speaker.speak(target)
+                }
+            }, onSkip = {
+                speaker.stop()
+                finish(Outcome.SKIPPED)
+            })
         }
     }
 }
