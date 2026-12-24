@@ -30,6 +30,7 @@ class CourseStateTest {
             assertNull(state.quiz)
             state = CourseCodec.decode(CourseCodec.encode(state))
         }
+        assertEquals((0..2).map { ids.subList(it * 5, it * 5 + 5) }, state.archivedLessons().map { it.ids })
         val quiz = state.beginQuiz(ids.toSet(), session)
         assertEquals(ids.take(15), quiz.quiz!!.ids)
         assertEquals(15, quiz.pending.size)
@@ -53,5 +54,18 @@ class CourseStateTest {
         state = CourseCodec.decode(CourseCodec.encode(state))
         repeat(4) { state = state.move("home_objects", 1) }
         assertEquals(ids.subList(5, 10) + ids.take(5), state.pending)
+    }
+
+    @Test fun oldSaveKeepsExactLastLessonAndAllEarlierLearnedWordsWithoutInventingGroups() {
+        val old = CourseState(learned = ids.take(10), lessons = mapOf(PERSONAL_COURSE to CourseLesson(ids.subList(5, 10), 5)))
+        val oldEncoded = org.json.JSONObject(CourseCodec.encode(old)).apply { remove("completedLessons") }.toString()
+        val restored = CourseCodec.decode(oldEncoded)
+        assertEquals(old, restored)
+        assertEquals(listOf(ids.subList(5, 10), ids.take(5)), restored.reviewGroups(PERSONAL_COURSE) { null }.map { it.ids })
+        val next = restored.startLesson(PERSONAL_COURSE, ids)
+        assertEquals(ids.subList(5, 10), next.completedLessons.single().ids)
+        assertEquals(ids.subList(10, 15), next.lessons.getValue(PERSONAL_COURSE).ids)
+        assertEquals(restored.learned, next.learned)
+        assertEquals(restored.pending, next.pending)
     }
 }

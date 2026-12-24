@@ -2,7 +2,10 @@ package com.jancoo.hebrewlearning
 
 import android.content.Context
 import android.content.SharedPreferences
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.*
+import androidx.compose.ui.Alignment
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
@@ -40,14 +43,37 @@ internal data class CourseQuiz(val ids: List<String>, val session: String, val c
     val finished get() = cursor == ids.size
 }
 
+/** The exact completed lessons are retained independently of the active cursor. */
+internal data class CompletedCourseLesson(val scope: String, val ids: List<String>) {
+    init { require(scope.isNotBlank() && ids.size in 1..WORDS_PER_LESSON && ids.distinct() == ids) }
+}
+
+internal data class CourseReviewGroup(val title: String, val ids: List<String>)
+
 /** A single learning/checking policy for every level and every category. */
 internal data class CourseState(
     val learned: List<String> = emptyList(),
     val pending: List<String> = emptyList(),
     val lessons: Map<String, CourseLesson> = emptyMap(),
     val quiz: CourseQuiz? = null,
+    val completedLessons: List<CompletedCourseLesson> = emptyList(),
 ) {
     init { require(learned.distinct() == learned && pending.distinct() == pending && learned.containsAll(pending)) }
+
+    // Older installations stored only the latest lesson per scope. Preserve its actual
+    // completed IDs; never pretend to know the grouping of older individual exposures.
+    fun archivedLessons(): List<CompletedCourseLesson> =
+        (completedLessons + lessons.mapNotNull { (scope, lesson) ->
+            if (lesson.finished) CompletedCourseLesson(scope, lesson.ids) else null
+        }).distinctBy { it.scope to it.ids }
+
+    fun reviewGroups(scope: String, categoryOf: (String) -> String?): List<CourseReviewGroup> {
+        val saved = archivedLessons().filter { scope == PERSONAL_COURSE || it.scope == scope }
+        val groups = saved.mapIndexed { index, lesson -> CourseReviewGroup("Урок " + (index + 1), lesson.ids) }
+        val covered = saved.flatMap { it.ids }.toSet()
+        val old = learned.filter { it !in covered && (scope == PERSONAL_COURSE || categoryOf(it) == scope) }
+        return if (old.isEmpty()) groups else groups + CourseReviewGroup("Ранее изученные слова", old)
+    }
 
     fun nextWords(scope: String, orderedEligible: List<String>): List<String> {
         val reserved = lessons.filter { (key, lesson) -> key != scope && !lesson.finished }
@@ -58,7 +84,8 @@ internal data class CourseState(
     fun startLesson(scope: String, orderedEligible: List<String>): CourseState {
         if (lessons[scope]?.finished == false) return this
         val ids = nextWords(scope, orderedEligible)
-        return if (ids.isEmpty()) this else copy(lessons = lessons + (scope to CourseLesson(ids)))
+        return if (ids.isEmpty()) this else copy(lessons = lessons + (scope to CourseLesson(ids)),
+            completedLessons = archivedLessons())
     }
 
     fun move(scope: String, delta: Int): CourseState {
@@ -69,7 +96,9 @@ internal data class CourseState(
         // Only a completed lesson contributes to the cumulative optional quiz.
         val newWords = if (next.finished) lesson.ids.filter { it !in learned } else emptyList()
         return copy(learned = learned + newWords, pending = pending + newWords,
-            lessons = lessons + (scope to next))
+            lessons = lessons + (scope to next),
+            completedLessons = if (next.finished) (archivedLessons() + CompletedCourseLesson(scope, lesson.ids))
+                .distinctBy { it.scope to it.ids } else completedLessons)
     }
 
     fun beginQuiz(eligible: Set<String>, session: String): CourseState {
@@ -100,6 +129,11 @@ internal object CourseCodec {
                 put(scope, JSONObject().put("ids", JSONArray(lesson.ids)).put("cursor", lesson.cursor))
             }
         })
+        put("completedLessons", JSONArray().apply {
+            state.completedLessons.forEach { lesson ->
+                put(JSONObject().put("scope", lesson.scope).put("ids", JSONArray(lesson.ids)))
+            }
+        })
         put("quiz", state.quiz?.let {
             JSONObject().put("ids", JSONArray(it.ids)).put("session", it.session)
                 .put("cursor", it.cursor).put("correct", it.correct).put("matched", it.matched)
@@ -114,7 +148,12 @@ internal object CourseCodec {
             },
             obj.optJSONObject("quiz")?.let {
                 CourseQuiz(list(it, "ids"), it.getString("session"), it.getInt("cursor"), it.getInt("correct"), it.optInt("matched", 0))
-            })
+            },
+            obj.optJSONArray("completedLessons")?.let { records ->
+                List(records.length()) { index -> records.getJSONObject(index).let {
+                    CompletedCourseLesson(it.getString("scope"), list(it, "ids"))
+                } }
+            }.orEmpty())
     }
 }
 
@@ -171,6 +210,7 @@ internal fun CourseStudyScreen(
     var state by remember(scope) { mutableStateOf<CourseState?>(null) }
     var error by remember(scope) { mutableStateOf(false) }
     var retry by remember(scope) { mutableIntStateOf(0) }
+    var reviewOpen by rememberSaveable(scope) { mutableStateOf(false) }
     val band = prefs.getInt("difficulty_current", prefs.getInt("placement_band", 1)).coerceIn(1, 6)
     val ordered = remember(words, scope, band) { words.ordered(scope, band) }
     LaunchedEffect(scope, retry) {
@@ -180,6 +220,11 @@ internal fun CourseStudyScreen(
             if (next != saved) check(storage.save(next))
             next
         }.onSuccess { state = it }.onFailure { error = true }
+    }
+    val reviewState = state
+    if (reviewOpen && reviewState != null) {
+        CourseReviewScreen(catalog, reviewState, scope, speech, onClose = { reviewOpen = false })
+        return
     }
     Column(Modifier.fillMaxSize().testTag("course-study-screen").verticalScroll(rememberScrollState())
         .padding(horizontal = 16.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -196,6 +241,11 @@ internal fun CourseStudyScreen(
                 style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Normal)
             if (lesson?.finished == true) UiText("Изучено слов: " + lesson.ids.size)
             UiText("Слов для проверки: " + current.pending.size)
+            if (current.reviewGroups(scope) { words.byId[it]?.categoryId }.isNotEmpty()) {
+                ReferenceButton(onClick = { reviewOpen = true }, modifier = Modifier.fillMaxWidth()) {
+                    UiText("Пройденные уроки")
+                }
+            }
             if (current.pending.isNotEmpty() || current.learned.isNotEmpty()) {
                 ReferenceButton(onClick = { speech.cancel(); onCheck() }, modifier = Modifier.fillMaxWidth()) {
                     UiText("Проверка знаний")
@@ -212,7 +262,12 @@ internal fun CourseStudyScreen(
         }
         val entry = words.byId[lesson.ids[lesson.cursor]]
         if (entry == null) { UiText("Карточка из сохранённого урока недоступна."); return@Column }
-        LessonProgress(lesson.cursor, lesson.ids.size, continuous = true)
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Box(Modifier.weight(1f)) { LessonProgress(lesson.cursor, lesson.ids.size, continuous = true) }
+            if (current.reviewGroups(scope) { words.byId[it]?.categoryId }.isNotEmpty())
+                TextButton(onClick = { speaker.stop(); reviewOpen = true }) { UiText("Пройденные уроки") }
+        }
         UiText("Новое слово", style = MaterialTheme.typography.titleLarge)
         fun move(delta: Int) {
             if (state != current || error) return
@@ -248,6 +303,7 @@ internal fun CourseAssessmentScreen(catalog: Catalog, speech: SpeechAttempt, can
     val difficultyStore = remember(context) { SharedDifficultyStore(context) }
     var band by remember { mutableIntStateOf(prefs.getInt("difficulty_current", prefs.getInt("placement_band", 1)).coerceIn(1, 6)) }
     var bandBusy by remember { mutableStateOf(false) }
+    var reviewMode by rememberSaveable { mutableStateOf("") }
     LaunchedEffect(retry) {
         runCatching {
             val original = storage.load()
@@ -265,6 +321,19 @@ internal fun CourseAssessmentScreen(catalog: Catalog, speech: SpeechAttempt, can
             if (next != original) check(storage.save(next))
             next
         }.onSuccess { state = it }.onFailure { error = true }
+    }
+    val completedQuiz = state?.quiz?.takeIf { it.finished }
+    val sessionResults by produceState<List<Evidence>?>(null, completedQuiz?.session) {
+        value = completedQuiz?.let { q -> withContext(Dispatchers.IO) {
+            runCatching { progress.readSession(q.session) }.getOrNull()
+        } }
+    }
+    val mistakes = sessionResults?.let(::reviewMistakeIds).orEmpty()
+    val reviewState = state
+    if (reviewMode.isNotEmpty() && reviewState != null) {
+        CourseReviewScreen(catalog, reviewState, PERSONAL_COURSE, speech, mistakes = mistakes,
+            autoOpenMistakes = reviewMode == "mistakes", closeLabel = "Назад к проверке", onClose = { reviewMode = "" })
+        return
     }
     Column(Modifier.fillMaxSize().testTag("course-check-screen").verticalScroll(rememberScrollState()).padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -285,9 +354,6 @@ internal fun CourseAssessmentScreen(catalog: Catalog, speech: SpeechAttempt, can
             UiText("Проверка завершена", style = MaterialTheme.typography.headlineSmall)
             UiText("Верных переводов: " + quiz.correct)
             UiText("Устных совпадений: " + quiz.matched)
-            val sessionResults by produceState<List<Evidence>?>(null, quiz.session) {
-                value = withContext(Dispatchers.IO) { runCatching { progress.readSession(quiz.session) }.getOrNull() }
-            }
             sessionResults?.let { results ->
                 val errors = results.count { it.outcome == Outcome.INCORRECT || it.outcome == Outcome.TECHNICAL_RETRY }
                 UiText("Ошибок и неподтверждённых ответов: " + errors)
@@ -295,6 +361,16 @@ internal fun CourseAssessmentScreen(catalog: Catalog, speech: SpeechAttempt, can
                     " · Пропущено: " + results.count { it.outcome == Outcome.SKIPPED })
             }
             UiText("Проверено слов: " + quiz.ids.size)
+            if (mistakes.isNotEmpty()) {
+                ReferenceButton(onClick = { reviewMode = "mistakes" }, modifier = Modifier.fillMaxWidth()) {
+                    UiText("Повторить ошибки и пропуски")
+                }
+            }
+            if (current.learned.isNotEmpty()) {
+                ReferenceButton(onClick = { reviewMode = "history" }, modifier = Modifier.fillMaxWidth()) {
+                    UiText("Пройденные уроки")
+                }
+            }
             ReferenceButton(onClick = {
                 if (storage.save(current.copy(quiz = null))) onLearn() else error = true
             }, modifier = Modifier.fillMaxWidth(), gold = true) { UiText("Вернуться к обучению") }
@@ -360,6 +436,83 @@ internal fun CourseAssessmentScreen(catalog: Catalog, speech: SpeechAttempt, can
                 val question = words.legacyBank[id]
                 if (question != null) RecognitionQuestion(entry, question, quiz.session.hashCode() + quiz.cursor) { finish(it) }
                 else UiText("Задание недоступно: " + entry.hebrew)
+            }
+        }
+    }
+}
+
+
+/** Errors/reveals/skips from the completed check are review targets, never new evidence. */
+internal fun reviewMistakeIds(evidence: List<Evidence>): List<String> =
+    evidence.filter { it.outcome in setOf(Outcome.INCORRECT, Outcome.TECHNICAL_RETRY,
+        Outcome.REVEALED, Outcome.SKIPPED, Outcome.HINTED) }.map { it.wordId }.distinct()
+
+/** Read-only review with its own cursor. No writes to course progress, pending queue,
+ * quiz receipts, difficulty, or the learned-word counter. */
+@Composable
+internal fun CourseReviewScreen(catalog: Catalog, state: CourseState, course: String,
+    speech: SpeechAttempt, mistakes: List<String> = emptyList(), autoOpenMistakes: Boolean = false,
+    closeLabel: String = "Назад к обучению", onClose: () -> Unit) {
+    val speaker = rememberOfflineHebrewSpeaker()
+    val words = remember(catalog) { CourseWords(catalog) }
+    val groups = remember(state, course, mistakes, catalog) {
+        val previous = state.reviewGroups(course) { words.byId[it]?.categoryId }
+        val relevantErrors = mistakes.filter { it in state.learned }
+        val first = if (relevantErrors.isEmpty()) emptyList()
+            else listOf(CourseReviewGroup("Ошибки и пропуски", relevantErrors))
+        (first + previous).map { it.copy(ids = it.ids.filter { id -> id in words.byId && hasLearningCard(id) }) }
+            .filter { it.ids.isNotEmpty() }
+    }
+    var selected by rememberSaveable(course, autoOpenMistakes) { mutableIntStateOf(if (autoOpenMistakes && groups.firstOrNull()?.title == "Ошибки и пропуски") 0 else -1) }
+    var cursor by rememberSaveable(course, autoOpenMistakes) { mutableIntStateOf(0) }
+    val group = groups.getOrNull(selected)
+    val scroll = rememberScrollState()
+    fun stopAudio() { speech.cancel(); speaker.stop() }
+    fun back() {
+        stopAudio()
+        if (selected >= 0) { selected = -1; cursor = 0 } else onClose()
+    }
+    BackHandler { back() }
+    LaunchedEffect(selected, cursor) { scroll.scrollTo(0) }
+    Column(Modifier.fillMaxSize().testTag("course-review-screen").verticalScroll(scroll).padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        TextButton(onClick = { back() }) { UiText(if (group == null) closeLabel else "К списку уроков") }
+        if (group == null) {
+            UiText("Пройденные уроки", style = MaterialTheme.typography.headlineSmall)
+            UiText("Повторяй уже изученные слова в любом порядке. Прогресс не изменится.",
+                style = MaterialTheme.typography.bodyMedium)
+            if (groups.isEmpty()) UiText("Пока нет завершённых уроков.")
+            groups.forEachIndexed { index, item ->
+                ReferenceButton(onClick = { stopAudio(); selected = index; cursor = 0 },
+                    modifier = Modifier.fillMaxWidth().testTag("review-group-" + index)) {
+                    UiText(item.title + " · " + item.ids.size + " слов")
+                }
+            }
+            return@Column
+        }
+        val id = group.ids.getOrNull(cursor)
+        val entry = id?.let { words.byId[it] }
+        if (entry == null) {
+            UiText("Повторение завершено", style = MaterialTheme.typography.headlineSmall)
+            ReferenceButton(onClick = { back() }, modifier = Modifier.fillMaxWidth()) { UiText("К списку уроков") }
+            return@Column
+        }
+        UiText(group.title, style = MaterialTheme.typography.titleLarge)
+        LessonProgress(cursor, group.ids.size, label = "Повторение", continuous = true)
+        fun move(delta: Int) {
+            stopAudio()
+            cursor = (cursor + delta).coerceIn(0, group.ids.size)
+        }
+        StudyCardSwipe(onNext = { move(1) }, onPrevious = if (cursor > 0) ({ move(-1) }) else null) {
+            key(entry.id) {
+                LearningWordCard(entry, words.categories.getValue(entry.categoryId), true, studyContext = state.learned.toSet())
+            }
+        }
+        PronunciationButton(entry, speaker, tag = "review-pronounce")
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            ReferenceButton(onClick = { move(-1) }, enabled = cursor > 0, modifier = Modifier.weight(1f)) { UiText("Предыдущее") }
+            ReferenceButton(onClick = { move(1) }, modifier = Modifier.weight(1f)) {
+                UiText(if (cursor == group.ids.lastIndex) "Завершить" else "Дальше")
             }
         }
     }

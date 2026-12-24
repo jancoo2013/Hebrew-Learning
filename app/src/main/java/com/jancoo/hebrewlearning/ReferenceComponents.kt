@@ -206,25 +206,38 @@ internal fun AssessmentSkipButton(onClick: () -> Unit) {
 
 @Composable
 internal fun WelcomeScreen(onContinue: () -> Unit) {
-    val dark = referenceDark()
-    val colors = MaterialTheme.colorScheme
-    BoxWithConstraints(Modifier.fillMaxSize().background(colors.background)) {
+    BoxWithConstraints(Modifier.fillMaxSize().background(homeGraphite)) {
         val screenHeight = maxHeight
-        GradientBackdrop(Modifier.matchParentSize())
-        Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 18.dp, vertical = 18.dp),
-            horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            Spacer(Modifier.height(20.dp))
-            HebrewText("ברוכים הבאים", Modifier.fillMaxWidth(), 32)
-            UiText("Добро пожаловать!", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Normal)
-            Spacer(Modifier.height(12.dp))
-            Image(painterResource(R.drawable.heb_r8_welcome_path), null,
-                Modifier.fillMaxWidth(.82f).height((screenHeight * .34f).coerceAtMost(280.dp))
-                    .clip(RoundedCornerShape(14.dp)), contentScale = ContentScale.Fit)
-            Spacer(Modifier.height(10.dp))
-            ReferenceButton(onClick = onContinue, modifier = Modifier.fillMaxWidth(.78f), gold = true) {
-                UiText("Начать", fontSize = 21.sp, fontWeight = FontWeight.Normal)
-                Spacer(Modifier.width(12.dp))
-                UiText("→", fontSize = 23.sp)
+        HomeLayeredBackdrop(Modifier.matchParentSize())
+        CompositionLocalProvider(LocalHomeGraphite provides true) {
+            Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())
+                .padding(horizontal = 22.dp, vertical = 18.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                Spacer(Modifier.height((screenHeight * .22f).coerceIn(80.dp, 180.dp)))
+                LayeredPanel(Modifier.fillMaxWidth(), blue = true, corner = 12.dp) {
+                    Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 22.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        HebrewText("ברוכים הבאים", Modifier.fillMaxWidth(), 34, layerGold)
+                        UiText("Добро пожаловать!", Modifier.fillMaxWidth(), color = Color.White,
+                            style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Normal,
+                            textAlign = TextAlign.Center)
+                    }
+                }
+                LayeredPanel(Modifier.fillMaxWidth(.94f), depth = 5.dp) {
+                    Column(Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 16.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(5.dp)) {
+                        UiText("Мой путь в иврите", color = layerInk, style = MaterialTheme.typography.titleLarge,
+                            textAlign = TextAlign.Center)
+                        UiText("От первых слов к живому разговору.", color = Color(0xFF344953),
+                            style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.Center)
+                    }
+                }
+                Spacer(Modifier.height(6.dp))
+                ReferenceButton(onClick = onContinue, modifier = Modifier.fillMaxWidth(.76f), gold = true) {
+                    UiText("Начать", fontSize = 21.sp, fontWeight = FontWeight.Normal)
+                }
             }
         }
     }

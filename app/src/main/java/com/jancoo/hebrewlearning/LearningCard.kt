@@ -12,6 +12,8 @@ import androidx.compose.ui.text.ExperimentalTextApi
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
@@ -88,9 +90,9 @@ internal fun RelatedWords(words: List<LearningCardWord>) {
         val columns = if (maxWidth >= (280 * LocalDensity.current.fontScale).dp) 2 else 1
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             for (row in words.chunked(columns)) {
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(9.dp)) {
+                Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(9.dp)) {
                     for (word in row) {
-                        LayeredPanel(Modifier.weight(1f), depth = 0.dp) {
+                        LayeredPanel(Modifier.weight(1f).fillMaxHeight().testTag("related-word-" + word.id), depth = 0.dp, frontModifier = Modifier.fillMaxHeight()) {
                             LearningWordText(word, revealed = true, compact = true,
                                 modifier = Modifier.padding(horizontal = 7.dp, vertical = 10.dp))
                         }

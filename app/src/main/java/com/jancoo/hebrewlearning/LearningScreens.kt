@@ -370,7 +370,8 @@ internal fun StudyCardSwipe(
                 },
             )
         }) {
-        Box(Modifier.fillMaxWidth().graphicsLayer { translationX = offset }) { content() }
+        Box(Modifier.fillMaxWidth().graphicsLayer { translationX = offset }
+            .padding(start = 8.dp, end = 8.dp, top = 4.dp, bottom = 12.dp)) { content() }
     }
 }
 

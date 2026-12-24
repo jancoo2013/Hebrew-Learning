@@ -200,4 +200,39 @@ class AppNavigationRegressionTest {
             assertEquals(2, store.read().size)
         }
     }
+
+    @Test fun failedCheckCanReviewMistakesAndArchivedLessonsWithoutChangingEvidenceOrCourse() {
+        val context = RuntimeEnvironment.getApplication()
+        val prefs = context.getSharedPreferences("heb_ui", Context.MODE_PRIVATE)
+        val ids = listOf("he-001", "he-067")
+        val session = java.util.UUID.randomUUID().toString()
+        val initial = CourseState(learned = ids,
+            lessons = mapOf(PERSONAL_COURSE to CourseLesson(ids, 2)),
+            quiz = CourseQuiz(ids, session, cursor = 2, correct = 1),
+            completedLessons = listOf(CompletedCourseLesson(PERSONAL_COURSE, ids)))
+        assertTrue(prefs.edit().clear().putBoolean("placement_complete", true)
+            .putInt("placement_band", 2).putString(COURSE_PREF, CourseCodec.encode(initial)).commit())
+        val store = ProgressStore(context)
+        assertTrue(store.appendOnce(session+"-0", Evidence(ids[0], Skill.RECOGNITION, Prompt.TEXT_CHOICE, 1, Outcome.CORRECT)))
+        assertTrue(store.appendOnce(session+"-1", Evidence(ids[1], Skill.RECOGNITION, Prompt.TEXT_CHOICE, 2, Outcome.INCORRECT)))
+        val before = store.read()
+        ActivityScenario.launch(MainActivity::class.java).use {
+            waitForEnabledStart()
+            compose.onNodeWithText("Проверка").performClick()
+            compose.waitUntil(30_000) { compose.onAllNodesWithText("Повторить ошибки и пропуски").fetchSemanticsNodes().size == 1 }
+            compose.onNodeWithText("Повторить ошибки и пропуски").performScrollTo().performClick()
+            compose.onNodeWithTag("course-review-screen").assertExists()
+            compose.onNodeWithText("приходить").assertExists()
+            compose.onNodeWithText("К списку уроков").performScrollTo().performClick()
+            compose.onNodeWithTag("review-group-1").performScrollTo().performClick()
+            compose.onNodeWithText("дом").assertExists()
+            compose.onNodeWithTag("study-swipe-card").performScrollTo().performTouchInput { swipeLeft() }
+            compose.waitUntil(10_000) { compose.onAllNodesWithText("приходить").fetchSemanticsNodes().size == 1 }
+            compose.onNodeWithText("К списку уроков").performScrollTo().performClick()
+            compose.onNodeWithText("Назад к проверке").performScrollTo().performClick()
+            compose.onNodeWithText("Проверка завершена").assertExists()
+            assertEquals(initial, course(prefs))
+            assertEquals(before, store.read())
+        }
+    }
 }
