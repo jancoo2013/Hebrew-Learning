@@ -103,22 +103,29 @@ internal fun DesignAnswer(
     val dark = referenceDark()
     val success = showFeedback && answered && correct
     val failure = showFeedback && answered && selected && !correct
+    // All answer choices need the same visual treatment: per-row tone shifts
+    // would look like correctness feedback before the learner has answered.
+    val gradient = LocalGradientHeight.current > 0f
     val accent = when {
-        success -> if (dark) Color(0xFFA4D66B) else Color(0xFF20864D)
-        failure -> if (dark) Color(0xFFFFA0A8) else Color(0xFFBA4156)
-        else -> answerSky(dark)
+        success -> if (gradient) Color(0xFF082F1B) else if (dark) Color(0xFFA4D66B) else Color(0xFF20864D)
+        failure -> if (gradient) Color(0xFF611026) else if (dark) Color(0xFFFFA0A8) else Color(0xFFBA4156)
+        else -> if (gradient) Color(0xFF032746) else answerSky(dark)
     }
-    val (tracked, background) = gradientTextBackdrop(Modifier.fillMaxWidth().heightIn(min = 68.dp))
-    val visibleAccent = if (background == Color.Unspecified) accent else gradientContrastInk(accent, background)
-    Row(tracked.clip(RoundedCornerShape(panelCorner))
-        .openCorner(visibleAccent, .75f)
+    val edge = if (gradient && !success && !failure) Color(0xFF42B6EE) else accent
+    val density = LocalDensity.current
+    val shadow = if (gradient) androidx.compose.ui.graphics.Shadow(
+        Color(0x84DBE7EF), Offset(0f, with(density) { .7.dp.toPx() }),
+        with(density) { .95.dp.toPx() }) else null
+    val style = MaterialTheme.typography.bodyLarge.copy(shadow = shadow)
+    Row(Modifier.fillMaxWidth().heightIn(min = 68.dp).clip(RoundedCornerShape(panelCorner))
+        .openCorner(edge, .75f)
         .selectable(selected = selected, enabled = !answered, role = Role.RadioButton, onClick = onClick)
         .padding(horizontal = 21.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        UiText(label, color = visibleAccent, fontSize = 23.sp, fontWeight = FontWeight.Normal,
+        Text(label, color = accent, fontSize = 23.sp, fontWeight = FontWeight.Normal,
             fontFamily = if (label.any { it in '\u0590'..'\u05FF' }) FontFamily.Default else russianUiFont,
-            lineHeight = 29.sp, modifier = Modifier.weight(1f))
-        if (success || failure) UiText(if (success) "✓" else "×", color = visibleAccent, fontSize = 22.sp)
+            lineHeight = 29.sp, modifier = Modifier.weight(1f), style = style)
+        if (success || failure) Text(if (success) "✓" else "×", color = accent, fontSize = 22.sp, style = style)
     }
 }
 
