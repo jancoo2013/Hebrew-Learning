@@ -22,7 +22,7 @@ class OpenCornerStyleTest {
             val x = a.luminance(); val y = b.luminance()
             return (maxOf(x, y) + .05f) / (minOf(x, y) + .05f)
         }
-        assertEquals(Color(0xFF59C5FF), answerSky(true))
+        assertEquals(Color(0xFF55B2FA), answerSky(true))
         assertEquals(Color(0xFFEBAD4D), answerGold(true))
         listOf(Color(0xFF18191B), Color(0xFF39302D), Color(0xFF40382F)).forEach {
             assertTrue(ratio(answerSky(true), it) >= 4.5f)

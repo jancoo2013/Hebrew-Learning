@@ -116,7 +116,7 @@ internal fun solarLearningHebrew(word: LearningCardWord) = buildAnnotatedString 
     append(word.hebrew)
     if (word.rootIndices.isNotEmpty()) {
         word.hebrew.indices.forEach { index ->
-            addStyle(if (index in word.rootIndices) SpanStyle(color = Color(0xFF9FDCFF))
+            addStyle(if (index in word.rootIndices) SpanStyle(color = Color(0xFFA6D5FF))
                 else SpanStyle(brush = sunBrush), index, index + 1)
         }
     }
@@ -131,7 +131,7 @@ internal fun LearningWordText(
     onBlue: Boolean = false,
 ) {
     val ink = if (onBlue) Color.White else CardInk
-    val secondaryInk = if (onBlue) Color(0xFFD5EDF5) else SecondaryInk
+    val secondaryInk = if (onBlue) Color(0xFFDCEBFF) else SecondaryInk
     val hebrew = remember(word, onBlue) {
         if (onBlue) solarLearningHebrew(word) else annotatedLearningHebrew(word, layerInk)
     }

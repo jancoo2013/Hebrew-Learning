@@ -71,8 +71,8 @@ class MainActivity : ComponentActivity() {
 
 /** Shared production palette for the activity and screenshot harness. */
 internal fun appColorScheme(dark: Boolean): ColorScheme = if (dark) darkColorScheme(
-        primary = Color(0xFF65C5E4), onPrimary = Color(0xFF10282F),
-        primaryContainer = Color(0xFF23434A), onPrimaryContainer = Color(0xFFE0F2F4),
+        primary = Color(0xFF55B2FA), onPrimary = Color(0xFF10243F),
+        primaryContainer = Color(0xFF223D63), onPrimaryContainer = Color(0xFFE0EEFF),
         background = Color(0xFF23272C), onBackground = Color(0xFFE9E9E9),
         surface = Color(0xFF292A2C), onSurface = Color(0xFFE9E9E9),
         surfaceVariant = Color(0xFF37383A), onSurfaceVariant = Color(0xFFD0D0D0),

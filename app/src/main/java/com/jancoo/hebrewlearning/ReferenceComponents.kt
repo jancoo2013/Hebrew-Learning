@@ -66,7 +66,7 @@ internal fun sandstoneIconSurface(dark: Boolean) = if (dark) Color(0xFF3C3224) e
 internal fun sandstoneSecondaryText(dark: Boolean) = if (dark) Color(0xFFD6CFC2) else Color(0xFF544937)
 
 /** Neutral settings/assessment panels and a single saturated sky-blue accent. */
-internal fun skyAccent(dark: Boolean) = if (dark) Color(0xFF45B7F5) else Color(0xFF0C6096)
+internal fun skyAccent(dark: Boolean) = if (dark) Color(0xFF55B2FA) else Color(0xFF19599D)
 internal fun skyNeutralSurface(dark: Boolean) = if (dark) Color(0xE325282B) else Color(0xEBEEF0F2)
 internal fun skyNeutralBorder(dark: Boolean) = skyAccent(dark).copy(alpha = if (dark) .58f else .65f)
 internal fun skyIconSurface(dark: Boolean) = if (dark) Color(0xFF35393D) else Color(0xFFDCE7EF)

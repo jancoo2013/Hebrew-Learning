@@ -23,21 +23,21 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 
-// Approved sunny-gold / azure layers, shared across the app.
-internal val layerBlue = Color(0xFF12688A)
-internal val layerBlueDeep = Color(0xFF154B68)
-internal val layerBlueBright = Color(0xFF43B6E3)
-internal val layerBlueBack = Color(0xFF178FBC)
+// Sunny-gold / saturated sky-blue layers, shared across the app.
+internal val layerBlue = Color(0xFF195B9E)
+internal val layerBlueDeep = Color(0xFF163F78)
+internal val layerBlueBright = Color(0xFF55B2FA)
+internal val layerBlueBack = Color(0xFF287CCA)
 internal val layerPaper = Color(0xFFE8EDEF)
-internal val layerInk = Color(0xFF14598E)
+internal val layerInk = Color(0xFF19599D)
 internal val layerGold = Color(0xFFFFD465)
 internal val layerGoldEdge = Color(0xFFE5A528)
 internal val layerGoldDark = Color(0xFFEDA432)
 internal val homeGraphite = Color(0xFF23272C)
 internal val sunBrush = Brush.verticalGradient(listOf(Color(0xFFFFF1AA), layerGold, layerGoldDark))
 internal val paperBrush = Brush.verticalGradient(listOf(Color(0xFFF8FAF9), Color(0xFFDFE4E7)))
-internal val blueBrush = Brush.linearGradient(listOf(Color(0xFF147CAA), Color(0xFF08668C), layerBlueDeep))
-internal val actionBlueBrush = Brush.linearGradient(listOf(layerBlueBright, layerBlueBack, Color(0xFF16698D)))
+internal val blueBrush = Brush.linearGradient(listOf(Color(0xFF216BC0), Color(0xFF155CA8), layerBlueDeep))
+internal val actionBlueBrush = Brush.linearGradient(listOf(Color(0xFF2175C3), Color(0xFF1A64B5), Color(0xFF194E94)))
 internal val layeredCorner = 7.dp
 
 /** Short sunny corner mark, not a full rectangular border. */
@@ -98,7 +98,7 @@ internal fun LayeredPanel(
             .background(surface?.let { androidx.compose.ui.graphics.SolidColor(it) } ?: if (blue) blueBrush else paperBrush)
             .then(if (!blue) Modifier.border(.6.dp, Color(0xFFF8FAFB), shape) else Modifier)
             .then(if (mark) {
-                if (blue) Modifier.openCorner(Color(0xFF65C8EE), .82f) else Modifier.sunCorner()
+                if (blue) Modifier.openCorner(Color(0xFF68B5FF), .82f) else Modifier.sunCorner()
             } else Modifier)
             .then(frontModifier)) {
             OnGradientSurface(inkSurface) { content() }

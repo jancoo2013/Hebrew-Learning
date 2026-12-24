@@ -89,7 +89,7 @@ internal fun Modifier.openCorner(accent: Color, leftFraction: Float = .75f): Mod
         Offset(radius, y), Offset((size.width - radius).coerceAtLeast(radius), y), strokeWidth = 1.4.dp.toPx())
 }
 
-internal fun answerSky(dark: Boolean) = if (dark) Color(0xFF59C5FF) else Color(0xFF0C6096)
+internal fun answerSky(dark: Boolean) = if (dark) Color(0xFF55B2FA) else Color(0xFF19599D)
 internal fun answerGold(dark: Boolean) = if (dark) Color(0xFFEBAD4D) else Color(0xFF8C5A0B)
 
 @Composable

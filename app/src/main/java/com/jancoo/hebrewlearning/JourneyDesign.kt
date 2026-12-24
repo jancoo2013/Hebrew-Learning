@@ -82,7 +82,7 @@ internal fun JourneyChapterScale(chapter: ChapterProgress?, onBlue: Boolean = fa
             }, Modifier.weight(1f), style = MaterialTheme.typography.labelMedium, color = if (onBlue) Color(0xFFE7F4FA) else colors.onSurfaceVariant)
             UiText(if (percent == null) "—" else "$percent%", color = if (onBlue) layerGold else colors.primary, fontWeight = FontWeight.Normal)
         }
-        Box(Modifier.fillMaxWidth().height(5.dp).clip(shape).background(if (onBlue) Color(0xFF467F99) else colors.surfaceVariant)) {
+        Box(Modifier.fillMaxWidth().height(5.dp).clip(shape).background(if (onBlue) Color(0xFF426DAB) else colors.surfaceVariant)) {
             Box(Modifier.fillMaxHeight().fillMaxWidth((percent ?: 0) / 100f).clip(shape).background(if (onBlue) layerGold else colors.primary))
         }
     }
@@ -107,7 +107,7 @@ internal fun JourneyScene(onWords: () -> Unit, startEnabled: Boolean = true, dic
             verticalArrangement = Arrangement.spacedBy(9.dp)) {
             LayeredJourneyStage("Слова", "מילים",
                 if (dictionaryAction) "Открыть изученные слова" else "Доступно сейчас",
-                Color(0xFF137EAF), layerBlueBack, R.drawable.ic_layered_words,
+                Color(0xFF216BC0), layerBlueBack, R.drawable.ic_layered_words,
                 active = true, onClick = if (dictionaryAction) onWords else null)
             LayeredJourneyStage("Фразы", "משפטים", "Скоро в следующих версиях",
                 Color(0xFF497C61), Color(0xFF739A7F), R.drawable.ic_layered_phrases)
