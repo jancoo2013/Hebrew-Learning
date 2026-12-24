@@ -116,6 +116,11 @@ class AppNavigationRegressionTest {
                 compose.onNodeWithText("Пропустить").performScrollTo().performClick()
                 compose.waitUntil(30_000) { course(prefs).quiz?.cursor == i + 1 }
             }
+            // The last cursor is persisted before asynchronous difficulty and story refresh.
+            // Wait for the real completion UI, then assert the same exact saved evidence.
+            compose.waitUntil(30_000) {
+                compose.onAllNodesWithText("Проверка завершена").fetchSemanticsNodes().size == 1
+            }
             compose.onNodeWithText("Проверка завершена").assertExists()
             assertEquals(learned, store.readSession(quiz.session).map { it.wordId })
             assertTrue(course(prefs).pending.isEmpty())
