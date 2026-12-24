@@ -53,7 +53,11 @@ class ScreenInteractionRegressionTest {
         button.performTouchInput { cancel() }
         button.assert(idle)
         compose.runOnIdle { assertEquals(0, clicks) }
-        button.performClick()
+        button.performTouchInput { down(center) }
+        compose.mainClock.advanceTimeBy(200)
+        button.assert(pressed)
+        button.performTouchInput { up() }
+        button.assert(idle)
         compose.runOnIdle { assertEquals(1, clicks); enabled = false }
         button.performTouchInput { down(center); advanceEventTime(150); up() }
         button.assert(idle).assertIsNotEnabled()

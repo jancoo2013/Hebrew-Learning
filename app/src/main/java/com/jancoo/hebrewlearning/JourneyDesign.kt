@@ -37,31 +37,10 @@ import androidx.compose.ui.text.style.TextAlign
 
 import com.jancoo.hebrewlearning.adaptive.ChapterProgress
 
-/** Only the scenery is shaded. Content and controls are composed above it. */
+/** One continuous, approved neutral gradient. The journey art remains a separate content illustration. */
 @Composable
-internal fun JerusalemBackdrop(modifier: Modifier = Modifier, route: Boolean = false, showFoliage: Boolean = true) {
-    val colors = MaterialTheme.colorScheme
-    val dark = colors.background.luminance() < 0.2f
-    Box(modifier.background(colors.background)) {
-        if (dark) {
-            // A single image and a matching opaque-to-transparent scrim, never
-            // two hard-edged rectangular landscapes. The route artwork is separate.
-            Box(Modifier.fillMaxWidth().align(Alignment.BottomCenter)
-                .fillMaxHeight(if (route) 1f else .60f)) {
-                Image(painterResource(R.drawable.heb_r8_city), null,
-                    Modifier.matchParentSize(), contentScale = ContentScale.Crop)
-                Box(Modifier.matchParentSize().background(Brush.verticalGradient(
-                    0f to Color(0xFF18191B), .18f to Color(0xE618191B),
-                    .48f to Color(0xA418191B), .80f to Color(0x5018191B), 1f to Color(0xD618191B))))
-            }
-        } else {
-            Image(painterResource(R.drawable.heb_jerusalem_dusk), null,
-                Modifier.fillMaxWidth().align(Alignment.BottomCenter).fillMaxHeight(.48f), contentScale = ContentScale.Crop)
-            Box(Modifier.matchParentSize().background(Brush.verticalGradient(listOf(
-                colors.background.copy(alpha = .97f), colors.background.copy(alpha = .85f), colors.background.copy(alpha = .68f)))))
-        }
-        if (showFoliage) ReferenceFoliage(Modifier.align(Alignment.TopStart))
-    }
+internal fun JerusalemBackdrop(modifier: Modifier = Modifier, route: Boolean = false, showFoliage: Boolean = false) {
+    GradientBackdrop(modifier)
 }
 
 @Composable
@@ -70,18 +49,20 @@ internal fun JourneyHeader(band: Int?, onSettings: () -> Unit, onDifficulty: (()
     val dark = referenceDark()
     Column(Modifier.fillMaxWidth().statusBarsPadding().padding(top = 6.dp),
         horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(5.dp)) {
-        Text("Мой путь в иврите", Modifier.fillMaxWidth(), style = MaterialTheme.typography.headlineSmall,
+        UiText("Мой путь в иврите", Modifier.fillMaxWidth(), style = MaterialTheme.typography.headlineSmall,
             fontWeight = FontWeight.Normal, textAlign = TextAlign.Center)
         val shape = RoundedCornerShape(panelCorner)
-        Row(Modifier.background(skyNeutralSurface(dark))
+        Row(Modifier.clip(shape).background(skyNeutralSurface(dark))
             .openCorner(skyAccent(dark), 1f).semantics { contentDescription = "Ручная регулировка сложности" }
             .clickable(role = Role.Button, onClick = onDifficulty ?: onSettings)
             .heightIn(min = 40.dp).padding(horizontal = 16.dp, vertical = 6.dp),
             verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(7.dp)) {
-            Text("🏆", fontSize = 19.sp)
-            Text(if (band == null) "Сложность —" else "Сложность " + band + " из 6",
-                color = skyAccent(dark), fontWeight = FontWeight.Normal)
-            Text("›", color = colors.onSurface, fontSize = 23.sp)
+            OnGradientSurface(skyNeutralSurface(dark).copy(alpha = 1f)) {
+                UiText("🏆", fontSize = 19.sp)
+                UiText(if (band == null) "Сложность —" else "Сложность " + band + " из 6",
+                    color = skyAccent(dark), fontWeight = FontWeight.Normal)
+                UiText("›", color = colors.onSurface, fontSize = 23.sp)
+            }
         }
         JourneyChapterScale(chapter)
     }
@@ -96,12 +77,12 @@ internal fun JourneyChapterScale(chapter: ChapterProgress?) {
     Column(Modifier.fillMaxWidth().semantics { contentDescription = "Прогресс до следующей главы" },
         verticalArrangement = Arrangement.spacedBy(4.dp)) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-            Text(when {
+            UiText(when {
                 chapter == null -> "Следующая глава истории"
                 chapter.nextEpisode == null -> "Все главы открыты"
                 else -> "Следующая глава: " + chapter.nextEpisode + " из 5"
             }, Modifier.weight(1f), style = MaterialTheme.typography.labelMedium, color = colors.onSurfaceVariant)
-            Text(if (percent == null) "—" else "$percent%", color = colors.primary, fontWeight = FontWeight.Normal)
+            UiText(if (percent == null) "—" else "$percent%", color = colors.primary, fontWeight = FontWeight.Normal)
         }
         Box(Modifier.fillMaxWidth().height(10.dp).clip(shape).background(colors.surfaceVariant)
             .border(1.dp, colors.outline, shape).padding(1.dp)) {
@@ -154,7 +135,7 @@ private fun JourneyStartButton(onClick: () -> Unit, enabled: Boolean, modifier: 
     ReferenceButton(onClick = onClick, enabled = enabled,
         modifier = modifier.testTag("journey-start").heightIn(min = 48.dp), surfaceAlpha = .80f,
         contentPadding = PaddingValues(horizontal = 8.dp, vertical = 6.dp)) {
-        Text("Обучение", fontSize = 20.sp, lineHeight = 24.sp,
+        UiText("Обучение", fontSize = 20.sp, lineHeight = 24.sp,
             textAlign = TextAlign.Center, fontWeight = FontWeight.Normal)
     }
 }
@@ -223,11 +204,13 @@ private fun JourneyStage(title: String, hebrew: String, detail: String, accent: 
             else listOf(Color(0xFF424344), Color(0xFF272829))))
         .openCorner(accent.copy(alpha = if (active) 0.95f else 0.60f), 1f)
         .then(click).padding(12.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+        OnGradientSurface(Color(0xFF27383D)) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text(title, Modifier.weight(1f), color = Color(0xFFF0F0F0), fontWeight = FontWeight.Normal, style = MaterialTheme.typography.titleMedium)
-            Text(if (active) "›" else "🔒", color = accent, fontSize = 18.sp)
+            UiText(title, Modifier.weight(1f), color = Color(0xFFF0F0F0), fontWeight = FontWeight.Normal, style = MaterialTheme.typography.titleMedium)
+            UiText(if (active) "›" else "🔒", color = accent, fontSize = 18.sp)
         }
         HebrewText(hebrew, Modifier.fillMaxWidth(), 23, Color(0xFFF0F0F0))
-        Text(detail, color = Color(0xFFDDDEDF), style = MaterialTheme.typography.labelSmall)
+        UiText(detail, color = Color(0xFFDDDEDF), style = MaterialTheme.typography.labelSmall)
+        }
     }
 }

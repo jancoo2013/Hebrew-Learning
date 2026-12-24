@@ -60,7 +60,7 @@ internal fun answerFeedback(correct: Boolean, selected: Boolean, answered: Boole
 
 @Composable
 internal fun HebrewText(text: String, modifier: Modifier = Modifier, size: Int = 24, color: Color = MaterialTheme.colorScheme.onSurface) {
-    Text(text, modifier, color = color, fontSize = size.sp, textAlign = TextAlign.Center,
+    UiText(text, modifier, color = color, fontSize = size.sp, textAlign = TextAlign.Center,
         style = MaterialTheme.typography.titleLarge.copy(textDirection = TextDirection.Rtl, fontFamily = androidx.compose.ui.text.font.FontFamily.Default), lineHeight = (size + 8).sp)
 }
 
@@ -120,10 +120,10 @@ internal fun PlacementScreen(entries: List<VocabularyEntry>, difficultyBands: Ma
     LaunchedEffect(testing, index, quizIds) { placementScroll.scrollTo(0) }
     Column(Modifier.fillMaxSize().verticalScroll(placementScroll).padding(horizontal = 16.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
         if (!testing) {
-            if (onCancel != null) TextButton(onClick = onCancel) { Text("Отменить проверку") }
+            if (onCancel != null) TextButton(onClick = onCancel) { UiText("Отменить проверку") }
             DesignPanel {
-                Text("Как долго ты изучаешь иврит?", Modifier.fillMaxWidth(), style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Normal, textAlign = TextAlign.Center)
-                Text("Укажи свой опыт. Если ещё не изучал иврит, начнём сразу с первого урока. Для остальных — 10 вопросов, чтобы подобрать сложность.", color = MaterialTheme.colorScheme.onSurfaceVariant)
+                UiText("Как долго ты изучаешь иврит?", Modifier.fillMaxWidth(), style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Normal, textAlign = TextAlign.Center)
+                UiText("Укажи свой опыт. Если ещё не изучал иврит, начнём сразу с первого урока. Для остальных — 10 вопросов, чтобы подобрать сложность.", color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             PlacementCalibration.experienceLabels.forEachIndexed { n, label ->
                 val dark = referenceDark()
@@ -141,27 +141,29 @@ internal fun PlacementScreen(entries: List<VocabularyEntry>, difficultyBands: Ma
                             Text(listOf("0", "½", "1", "2", "2+")[n], color = Color.White, fontSize = 23.sp, fontWeight = FontWeight.Normal)
                         }
                         Spacer(Modifier.width(10.dp))
-                        Text(label, Modifier.weight(1f), fontWeight = FontWeight.Normal)
+                        OnGradientSurface(skyNeutralSurface(dark).copy(alpha = 1f)) {
+                            UiText(label, Modifier.weight(1f), fontWeight = FontWeight.Normal)
+                        }
                         RadioButton(n == level, onClick = null, modifier = Modifier.padding(start = 5.dp),
                             colors = RadioButtonDefaults.colors(selectedColor = answerGold(dark)))
                     }
                 }
             }
             ReferenceButton(onClick = { if (level == 0) onComplete(0, intArrayOf(), intArrayOf()) else startQuiz() },
-                modifier = Modifier.fillMaxWidth(), gold = true) { Text(if (level == 0) "Начать обучение" else "Начать проверку") }
+                modifier = Modifier.fillMaxWidth(), gold = true) { UiText(if (level == 0) "Начать обучение" else "Начать проверку") }
         } else {
             val question = questions.getOrNull(index)
             val entry = question?.let { entriesById[it.id] }
-            TextButton(onClick = { reset() }) { Text("Изменить опыт") }
-            Text("Начальная проверка", style = MaterialTheme.typography.headlineSmall)
-            Text(if (completedIds.size < 5) "Оцениваем словарный запас" else "Уточняем стартовую сложность",
+            TextButton(onClick = { reset() }) { UiText("Изменить опыт") }
+            UiText("Начальная проверка", style = MaterialTheme.typography.headlineSmall)
+            UiText(if (completedIds.size < 5) "Оцениваем словарный запас" else "Уточняем стартовую сложность",
                 style = MaterialTheme.typography.bodySmall)
             LessonProgress(completedIds.size, PlacementCalibration.MAX_QUESTIONS, label = "Вопрос", continuous = true)
             if (unavailable || questions.size != 5 || question == null || entry == null) {
-                Text("Данные проверки недоступны. Можно начать базовое обучение без оценки.")
-                ReferenceButton(onClick = { onComplete(0, intArrayOf(), intArrayOf()) }) { Text("Начать обучение") }
+                UiText("Данные проверки недоступны. Можно начать базовое обучение без оценки.")
+                ReferenceButton(onClick = { onComplete(0, intArrayOf(), intArrayOf()) }) { UiText("Начать обучение") }
             } else {
-                Text("Выбери перевод")
+                UiText("Выбери перевод")
                 ReferenceWordPrompt(entry.hebrew)
                 (question.options + "Не знаю").forEachIndexed { n, label ->
                     DesignAnswer(label, answer == n, n == question.correct, answer >= 0) {
@@ -170,7 +172,7 @@ internal fun PlacementScreen(entries: List<VocabularyEntry>, difficultyBands: Ma
                 }
                 if (answer >= 0) {
                     val correct = answer == question.correct
-                    Text(if (correct) "Правильно" else if (answer == question.options.size) "Правильный ответ: " + question.options[question.correct]
+                    UiText(if (correct) "Правильно" else if (answer == question.options.size) "Правильный ответ: " + question.options[question.correct]
                         else "Неверно. Правильный ответ: " + question.options[question.correct],
                         color = if (correct) Color(0xFFA4D66B) else MaterialTheme.colorScheme.onSurface)
                     LaunchedEffect(level, quizIds, index, answer) {
@@ -213,30 +215,30 @@ internal fun PlacementResultScreen(result: AdaptivePlacementResult, onContinue: 
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)) {
         DesignPanel {
-            Text("Результат начальной проверки", style = MaterialTheme.typography.headlineSmall,
+            UiText("Результат начальной проверки", style = MaterialTheme.typography.headlineSmall,
                 fontWeight = FontWeight.Normal)
-            Text("Рекомендуемая стартовая сложность", style = MaterialTheme.typography.titleMedium)
-            Text(result.suggestedBand.toString() + " из 6", color = MaterialTheme.colorScheme.primary,
+            UiText("Рекомендуемая стартовая сложность", style = MaterialTheme.typography.titleMedium)
+            UiText(result.suggestedBand.toString() + " из 6", color = MaterialTheme.colorScheme.primary,
                 fontWeight = FontWeight.Normal, style = MaterialTheme.typography.headlineLarge)
-            Text(when {
+            UiText(when {
                 result.answered == 0 -> "Проверка пропущена. Начнём с самых простых слов."
                 result.confirmedBand == null -> "Это предварительная рекомендация. Уточним её во время обучения."
                 else -> "Проверка подтвердила сложность " + result.confirmedBand + " из 6."
             })
         }
         if (result.answered > 0) DesignPanel {
-            Text("Правильных ответов: " + result.correct + " из " + result.answered)
-            Text("Неверных ответов: " + (result.answered - result.correct - result.unknown))
-            Text("Ответов «Не знаю»: " + result.unknown)
-            Text("Для подтверждения сложности нужно правильно ответить хотя бы на 4 из 5 уточняющих вопросов.",
+            UiText("Правильных ответов: " + result.correct + " из " + result.answered)
+            UiText("Неверных ответов: " + (result.answered - result.correct - result.unknown))
+            UiText("Ответов «Не знаю»: " + result.unknown)
+            UiText("Для подтверждения сложности нужно правильно ответить хотя бы на 4 из 5 уточняющих вопросов.",
                 style = MaterialTheme.typography.bodySmall)
         }
         DesignPanel {
-            Text("Что это значит", fontWeight = FontWeight.Normal)
-            Text("Это оценка стартовой сложности слов, а не официальный уровень иврита. Приложение будет уточнять её по результатам обучения.")
+            UiText("Что это значит", fontWeight = FontWeight.Normal)
+            UiText("Это оценка стартовой сложности слов, а не официальный уровень иврита. Приложение будет уточнять её по результатам обучения.")
         }
         ReferenceButton(onClick = onContinue, modifier = Modifier.fillMaxWidth(), gold = true) {
-            Text("Начать обучение")
+            UiText("Начать обучение")
         }
     }
 }
@@ -263,19 +265,21 @@ internal fun DictionaryDetail(entry: VocabularyEntry, category: VocabularyCatego
             if (art != null) Image(painterResource(art), null,
                 Modifier.weight(1f).aspectRatio(1f).clip(RoundedCornerShape(15.dp)), contentScale = ContentScale.Crop)
             Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
-                HebrewText(ref?.niqqud ?: entry.hebrewWithNiqqud ?: entry.hebrew, Modifier.fillMaxWidth(), 30, ink)
-                Text(entry.pronunciation, color = ink, textAlign = TextAlign.Center)
+                OnGradientSurface(Color(0xFFF8D19E)) {
+                    HebrewText(ref?.niqqud ?: entry.hebrewWithNiqqud ?: entry.hebrew, Modifier.fillMaxWidth(), 30, ink)
+                    UiText(entry.pronunciation, color = ink, textAlign = TextAlign.Center)
+                }
             }
         }
         DesignPanel {
-            Text("Перевод", fontWeight = FontWeight.Normal)
-            Text(entry.translation, style = MaterialTheme.typography.headlineSmall)
+            UiText("Перевод", fontWeight = FontWeight.Normal)
+            UiText(entry.translation, style = MaterialTheme.typography.headlineSmall)
             if (ref != null) {
                 HorizontalDivider()
-                Text("Пример", fontWeight = FontWeight.Normal)
+                UiText("Пример", fontWeight = FontWeight.Normal)
                 HebrewText(ref.example, Modifier.fillMaxWidth(), 23)
-                Text(ref.pronunciation, style = MaterialTheme.typography.bodySmall)
-                Text(ref.russian)
+                UiText(ref.pronunciation, style = MaterialTheme.typography.bodySmall)
+                UiText(ref.russian)
             }
             HorizontalDivider()
             PronunciationButton(entry, speaker, tag = "dictionary-pronounce")
@@ -389,7 +393,7 @@ internal fun StudySession(
     allCatalogIds: Set<String> = difficultyBands.keys,
     onDone: () -> Unit,
 ) {
-    if (entries.isEmpty()) { Text("Нет слов в категории"); return }
+    if (entries.isEmpty()) { UiText("Нет слов в категории"); return }
     val context = LocalContext.current
     val speaker = rememberOfflineHebrewSpeaker()
     val prefs = remember { context.getSharedPreferences("heb_ui", android.content.Context.MODE_PRIVATE) }
@@ -459,26 +463,26 @@ internal fun StudySession(
     }
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
         if (error) {
-            Text("Не удалось загрузить или сохранить учебное занятие.")
-            ReferenceButton(onClick = { error = false; retry++ }) { Text("Повторить") }
+            UiText("Не удалось загрузить или сохранить учебное занятие.")
+            ReferenceButton(onClick = { error = false; retry++ }) { UiText("Повторить") }
             return@Column
         }
         if (currentBand == 0 || ids.isEmpty()) { CircularProgressIndicator(); return@Column }
         if (index >= ids.size) {
             DesignPanel {
-                Text("Занятие завершено", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Normal)
+                UiText("Занятие завершено", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Normal)
                 LessonProgress(ids.size - 1, ids.size)
-                Text("Просмотрено " + ids.size + " слов.")
+                UiText("Просмотрено " + ids.size + " слов.")
             }
             ReferenceButton(onClick = {
                 if (prefs.edit().remove(sessionKey).remove(positionKey).remove(revealKey).commit()) onDone()
                 else error = true
-            }, modifier = Modifier.fillMaxWidth()) { Text("Вернуться к обучению") }
+            }, modifier = Modifier.fillMaxWidth()) { UiText("Вернуться к обучению") }
             return@Column
         }
         val entry = byId[ids[index]] ?: return@Column
         LessonProgress(index, ids.size)
-        Text("Текущая сложность: " + currentBand + " из 6", style = MaterialTheme.typography.bodySmall,
+        UiText("Текущая сложность: " + currentBand + " из 6", style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant)
         fun move(delta: Int) {
             // Ignore a stale gesture or a boundary swipe; only forward navigation records exposure.
@@ -511,7 +515,7 @@ internal fun StudySpeech(speech: SpeechAttempt, canRecord: () -> Boolean) {
     DisposableEffect(speech) { speech.observe { state = it }; onDispose { speech.detach() } }
     val phase = state?.phase ?: SpeechAttempt.Phase.IDLE
     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-        Text("Аудиообразец ещё не добавлен", modifier = Modifier.weight(1f).padding(vertical = 8.dp), style = MaterialTheme.typography.bodySmall)
+        UiText("Аудиообразец ещё не добавлен", modifier = Modifier.weight(1f).padding(vertical = 8.dp), style = MaterialTheme.typography.bodySmall)
         ReferenceButton(onClick = {
             if (phase == SpeechAttempt.Phase.RECORDING) speech.stop() else {
                 denied = false
@@ -519,14 +523,14 @@ internal fun StudySpeech(speech: SpeechAttempt, canRecord: () -> Boolean) {
                 else { pending = true; permission.launch(Manifest.permission.RECORD_AUDIO) }
             }
         }, enabled = !pending && phase != SpeechAttempt.Phase.LOADING && phase != SpeechAttempt.Phase.RECOGNIZING && state?.playing != true,
-            modifier = Modifier.weight(1f).heightIn(min = 48.dp)) { Text(if (phase == SpeechAttempt.Phase.RECORDING) "Стоп" else "Записать") }
+            modifier = Modifier.weight(1f).heightIn(min = 48.dp)) { UiText(if (phase == SpeechAttempt.Phase.RECORDING) "Стоп" else "Записать") }
     }
     when (phase) {
-        SpeechAttempt.Phase.LOADING -> Text("Подготовка микрофона")
-        SpeechAttempt.Phase.RECORDING -> Text("Идёт запись")
-        SpeechAttempt.Phase.RECOGNIZING -> Text("Обработка")
-        SpeechAttempt.Phase.FINISHED -> { state?.result?.text?.takeIf { it.isNotBlank() }?.let { HebrewText(it, Modifier.fillMaxWidth(), 20) }; if (state?.result?.text.isNullOrBlank()) Text("Речь не распознана") }
-        SpeechAttempt.Phase.IDLE -> if (denied) Text("Разреши доступ к микрофону") else Unit
+        SpeechAttempt.Phase.LOADING -> UiText("Подготовка микрофона")
+        SpeechAttempt.Phase.RECORDING -> UiText("Идёт запись")
+        SpeechAttempt.Phase.RECOGNIZING -> UiText("Обработка")
+        SpeechAttempt.Phase.FINISHED -> { state?.result?.text?.takeIf { it.isNotBlank() }?.let { HebrewText(it, Modifier.fillMaxWidth(), 20) }; if (state?.result?.text.isNullOrBlank()) UiText("Речь не распознана") }
+        SpeechAttempt.Phase.IDLE -> if (denied) UiText("Разреши доступ к микрофону") else Unit
     }
     RecordingPlayback(speech, state, alwaysVisible = true)
 }

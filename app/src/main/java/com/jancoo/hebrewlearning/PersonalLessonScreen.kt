@@ -156,24 +156,24 @@ private fun LegacyPersonalLessonScreen(catalog: Catalog, speech: SpeechAttempt, 
     Column(Modifier.fillMaxSize().testTag("personal-lesson-screen").verticalScroll(rememberScrollState()).padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp)) {
         if (error) {
-            Text("Не удалось сохранить занятие. Учебная история сохранена.", Modifier.testTag("personal-lesson-error"))
-            ReferenceButton(onClick = { error = false; retry++ }, modifier = Modifier.fillMaxWidth()) { Text("Повторить") }
+            UiText("Не удалось сохранить занятие. Учебная история сохранена.", Modifier.testTag("personal-lesson-error"))
+            ReferenceButton(onClick = { error = false; retry++ }, modifier = Modifier.fillMaxWidth()) { UiText("Повторить") }
             return@Column
         }
         if (steps.isEmpty() || pending != null || busy) {
             CircularProgressIndicator()
-            Text(if (pending != null) "Сохраняем результат…" else "Подбираем задания…")
+            UiText(if (pending != null) "Сохраняем результат…" else "Подбираем задания…")
             return@Column
         }
         if (index >= steps.size) {
-            Text("Занятие завершено", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Normal)
+            UiText("Занятие завершено", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Normal)
             val history = result
             if (history == null) { CircularProgressIndicator(); return@Column }
             DesignPanel {
-                Text("Новых слов: " + steps.count { it.mode == LessonMode.INTRO })
-                Text("Верных ответов: " + history.count { it.outcome == Outcome.CORRECT })
-                Text("Слова для повторения: " + history.filter { it.outcome in setOf(Outcome.INCORRECT, Outcome.REVEALED) }.map { it.wordId }.distinct().size)
-                Text("Устные совпадения: " + history.count { it.outcome == Outcome.ASR_MATCH })
+                UiText("Новых слов: " + steps.count { it.mode == LessonMode.INTRO })
+                UiText("Верных ответов: " + history.count { it.outcome == Outcome.CORRECT })
+                UiText("Слова для повторения: " + history.filter { it.outcome in setOf(Outcome.INCORRECT, Outcome.REVEALED) }.map { it.wordId }.distinct().size)
+                UiText("Устные совпадения: " + history.count { it.outcome == Outcome.ASR_MATCH })
             }
             ReferenceButton(enabled = !busy, gold = true, onClick = {
                 busy = true
@@ -184,7 +184,7 @@ private fun LegacyPersonalLessonScreen(catalog: Catalog, speech: SpeechAttempt, 
                     busy = false
                     if (cleared) onDone() else error = true
                 }
-            }, modifier = Modifier.fillMaxWidth()) { Text("Вернуться к обучению") }
+            }, modifier = Modifier.fillMaxWidth()) { UiText("Вернуться к обучению") }
             return@Column
         }
         val displayIndex = reviewIndex.takeIf { it in 0 until index && steps[it].mode == LessonMode.INTRO } ?: index
@@ -195,7 +195,7 @@ private fun LegacyPersonalLessonScreen(catalog: Catalog, speech: SpeechAttempt, 
             Column(Modifier.fillMaxWidth().testTag("personal-step-" + step.key), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             when (step.mode) {
                 LessonMode.INTRO -> {
-                    Text("Новое слово", style = MaterialTheme.typography.titleLarge)
+                    UiText("Новое слово", style = MaterialTheme.typography.titleLarge)
                     StudyCardSwipe(
                         onNext = {
                             if (displayIndex < index) reviewIndex = if (displayIndex + 1 < index) displayIndex + 1 else -1
@@ -213,7 +213,7 @@ private fun LegacyPersonalLessonScreen(catalog: Catalog, speech: SpeechAttempt, 
                     val correct = question.options[question.correct]
                     val options = remember(question, session, index) { question.options.shuffled(Random(session.hashCode() + index)) }
                     var selected by rememberSaveable { mutableStateOf<String?>(null) }
-                    Text("Выбери слово на иврите", style = MaterialTheme.typography.titleMedium)
+                    UiText("Выбери слово на иврите", style = MaterialTheme.typography.titleMedium)
                     ReferenceWordPrompt(entry.translation)
                     options.forEach { option ->
                         DesignAnswer(option, option == selected, option == correct, selected != null) {
@@ -221,7 +221,7 @@ private fun LegacyPersonalLessonScreen(catalog: Catalog, speech: SpeechAttempt, 
                         }
                     }
                     if (selected != null) {
-                        Text(if (selected == correct) "Правильно" else "Правильный ответ: " + correct)
+                        UiText(if (selected == correct) "Правильно" else "Правильный ответ: " + correct)
                         LaunchedEffect(selected) {
                             kotlinx.coroutines.delay(2000L)
                             advance(if (selected == correct) Outcome.CORRECT.name else Outcome.INCORRECT.name)

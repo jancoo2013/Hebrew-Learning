@@ -100,13 +100,13 @@ internal fun LearningHome(catalog: Catalog, onOpen: (String) -> Unit, onSettings
         verticalArrangement = Arrangement.spacedBy(if (dark) 7.dp else 12.dp)) {
         Column(Modifier.fillMaxWidth().padding(horizontal = if (dark) 10.dp else 16.dp), verticalArrangement = Arrangement.spacedBy(if (dark) 7.dp else 12.dp)) {
             JourneyHeader(shownBand, onSettings, onDifficulty = { if (shownBand != null) difficultyOpen = true }, chapter = current?.chapter)
-            if (manualError) Text("Не удалось сохранить сложность. Попробуй ещё раз.", color = MaterialTheme.colorScheme.error)
+            if (manualError) UiText("Не удалось сохранить сложность. Попробуй ещё раз.", color = MaterialTheme.colorScheme.error)
             JourneyScene(onWords = onPersonal, startEnabled = current != null)
             TextButton(onClick = { scope.launch { categoriesRequester.bringIntoView() } }, modifier = Modifier.fillMaxWidth()) {
-                Text("Самостоятельное обучение по категориям")
+                UiText("Самостоятельное обучение по категориям")
             }
             if (progress?.isFailure == true) TextButton(onClick = { retry++ }) {
-                Text("Не удалось загрузить прогресс. Повторить")
+                UiText("Не удалось загрузить прогресс. Повторить")
             }
             current?.resume?.let { lesson ->
                 Surface(
@@ -119,16 +119,16 @@ internal fun LearningHome(catalog: Catalog, onOpen: (String) -> Unit, onSettings
                     Row(Modifier.padding(14.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                         Icon(painterResource(categoryIcon(lesson.category.id)), null, tint = sandstoneAccent(dark), modifier = Modifier.size(30.dp))
                         Column(Modifier.weight(1f)) {
-                            Text("Продолжить занятие по категории", fontWeight = FontWeight.Normal)
-                            Text(lesson.category.title + " · " + lesson.completed + "/" + lesson.total, style = MaterialTheme.typography.bodySmall)
+                            UiText("Продолжить занятие по категории", fontWeight = FontWeight.Normal)
+                            UiText(lesson.category.title + " · " + lesson.completed + "/" + lesson.total, style = MaterialTheme.typography.bodySmall)
                         }
-                        Text("›", color = sandstoneAccent(dark), fontSize = 28.sp)
+                        UiText("›", color = sandstoneAccent(dark), fontSize = 28.sp)
                     }
                 }
             }
             Column(Modifier.bringIntoViewRequester(categoriesRequester), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                Text("Категории слов", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Normal)
-                Text("Проверено переводом / всего слов", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                UiText("Категории слов", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Normal)
+                UiText("Проверено переводом / всего слов", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             BoxWithConstraints(Modifier.fillMaxWidth()) {
                 val columns = if (maxWidth >= 300.dp && fontScale <= 1.25f) 2 else 1

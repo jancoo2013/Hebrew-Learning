@@ -101,7 +101,7 @@ abstract class PackageWordArt : DefaultTask() {
         check(target.mkdirs())
         val records = JsonSlurper().parse(inventory.get().asFile) as Map<*, *>
         // Existing owner artwork, approved reference images and text numerals take priority.
-        val localOverrides = setOf(82, 96, 131, 148, 150, 163, 196, 215, 223, 241, 242, 243, 244, 245, 246, 247, 248, 249, 250, 251, 253, 290, 291, 295, 342, 343, 344, 345, 413, 414, 416, 422, 555, 630)
+        val localOverrides = setOf(82, 131, 148, 150, 163, 196, 215, 223, 241, 242, 243, 244, 245, 246, 247, 248, 249, 250, 251, 253, 290, 291, 295, 342, 343, 344, 345, 413, 414, 416, 422, 555, 630)
         val copied = mutableSetOf<File>()
         for (row in (records["words"] as List<*>).filterIsInstance<Map<*, *>>().sortedBy { it["id"].toString() }) {
             val id = row["id"].toString().removePrefix("he-")

@@ -65,7 +65,7 @@ private fun HaloWord(word: LearningCardWord) {
 @Composable
 private fun BackdropLine(value: String, size: Int, rtl: Boolean = false, bold: Boolean = false) {
     val blur = with(LocalDensity.current) { 4.dp.toPx() }
-    Text(
+    UiText(
         value, Modifier.fillMaxWidth(), color = Color.White,
         style = TextStyle(
             fontSize = size.sp, lineHeight = (size + 7).sp,
@@ -73,7 +73,7 @@ private fun BackdropLine(value: String, size: Int, rtl: Boolean = false, bold: B
             fontFamily = if (rtl) androidx.compose.ui.text.font.FontFamily.Default else russianUiFont,
             textAlign = TextAlign.Center,
             textDirection = if (rtl) TextDirection.Rtl else TextDirection.Ltr,
-            shadow = Shadow(Color.Black, Offset(0f, blur / 3), blur),
+            shadow = if (LocalGradientHeight.current > 0f) null else Shadow(Color.Black, Offset(0f, blur / 3), blur),
         ),
     )
 }

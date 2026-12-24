@@ -214,17 +214,17 @@ internal fun PronunciationButton(entry: VocabularyEntry, speaker: OfflineHebrewS
                 beforePlay()
                 speaker.speak(spokenHebrew(entry))
             }
-        }, enabled = state != OfflineHebrewSpeaker.State.PREPARING,
+        }, enabled = state != OfflineHebrewSpeaker.State.PREPARING, lightPanel = true,
             modifier = Modifier.width(144.dp).testTag(tag)) {
-            Text(if (state == OfflineHebrewSpeaker.State.SPEAKING) "Стоп" else label)
+            UiText(if (state == OfflineHebrewSpeaker.State.SPEAKING) "Стоп" else label)
         }
     }
     when (state) {
-        OfflineHebrewSpeaker.State.PREPARING -> Text("Подготовка озвучки…", style = MaterialTheme.typography.bodySmall)
-        OfflineHebrewSpeaker.State.UNAVAILABLE -> Text(
+        OfflineHebrewSpeaker.State.PREPARING -> UiText("Подготовка озвучки…", style = MaterialTheme.typography.bodySmall)
+        OfflineHebrewSpeaker.State.UNAVAILABLE -> UiText(
             "На телефоне нет установленного офлайн-голоса иврита. Проверь настройки синтеза речи Android.",
             style = MaterialTheme.typography.bodySmall)
-        OfflineHebrewSpeaker.State.FAILED -> Text("Не удалось озвучить слово. Попробуй ещё раз.",
+        OfflineHebrewSpeaker.State.FAILED -> UiText("Не удалось озвучить слово. Попробуй ещё раз.",
             style = MaterialTheme.typography.bodySmall)
         else -> Unit
     }

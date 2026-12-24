@@ -79,7 +79,7 @@ internal fun SpeechDiagnosticScreen(speech: SpeechAttempt, canRecord: () -> Bool
         Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 8.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        TextButton(onClick = onBack) { Text(stringResource(R.string.speech_diagnostics_back)) }
+        TextButton(onClick = onBack) { UiText(stringResource(R.string.speech_diagnostics_back)) }
         Row(
             modifier = Modifier.toggleable(
                 value = autoEnd,
@@ -91,14 +91,14 @@ internal fun SpeechDiagnosticScreen(speech: SpeechAttempt, canRecord: () -> Bool
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             Checkbox(checked = autoEnd, onCheckedChange = null, enabled = ready && !permissionPending)
-            Text(stringResource(R.string.speech_diagnostics_auto))
+            UiText(stringResource(R.string.speech_diagnostics_auto))
         }
         if (status != null) {
-            Text(stringResource(status), modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite })
+            UiText(stringResource(status), modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite })
         }
         val transcript = result?.text.orEmpty()
         if (transcript.isNotBlank()) {
-            Text(
+            UiText(
                 text = transcript,
                 modifier = Modifier.fillMaxWidth().semantics { liveRegion = LiveRegionMode.Polite },
                 textAlign = TextAlign.Right,
@@ -125,10 +125,10 @@ internal fun SpeechDiagnosticScreen(speech: SpeechAttempt, canRecord: () -> Bool
         val measurements = state?.measurements.orEmpty()
         if (measurements.isNotEmpty()) {
             TextButton(onClick = { showMeasurements = !showMeasurements }) {
-                Text(stringResource(if (showMeasurements) R.string.speech_diagnostics_hide else R.string.speech_diagnostics_show))
+                UiText(stringResource(if (showMeasurements) R.string.speech_diagnostics_hide else R.string.speech_diagnostics_show))
             }
             if (showMeasurements) {
-                Text(measurements.replace(" | ", "\n"), style = MaterialTheme.typography.bodySmall)
+                UiText(measurements.replace(" | ", "\n"), style = MaterialTheme.typography.bodySmall)
             }
         }
     }
@@ -140,9 +140,9 @@ internal fun RecordingPlayback(speech: SpeechAttempt, state: SpeechAttempt.State
     val playing = state?.playing == true
     if (!available && !alwaysVisible) return
     ReferenceButton(enabled = available, onClick = if (playing) speech::stopPlayback else speech::play, modifier = Modifier.fillMaxWidth()) {
-        Text(stringResource(if (playing) R.string.speech_playback_stop else R.string.speech_playback_start))
+        UiText(stringResource(if (playing) R.string.speech_playback_stop else R.string.speech_playback_start))
     }
     if (state?.playbackFailed == true) {
-        Text(stringResource(R.string.speech_playback_error))
+        UiText(stringResource(R.string.speech_playback_error))
     }
 }

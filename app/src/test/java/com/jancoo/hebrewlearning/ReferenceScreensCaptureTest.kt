@@ -298,4 +298,25 @@ class ReferenceScreensCaptureTest {
             assertEquals(cards, evidence.map { it.wordId })
         }
     }
+    @Test fun approvedWritingCardUsesNewGradientAndUnstudiedRelatives() {
+        val context = RuntimeEnvironment.getApplication()
+        val prefs = context.getSharedPreferences("heb_ui", Context.MODE_PRIVATE)
+        val ids = listOf("he-096", "he-117", "he-413", "he-414", "he-365")
+        val state = CourseState(lessons = mapOf(PERSONAL_COURSE to CourseLesson(ids)))
+        assertTrue(prefs.edit().clear().putBoolean("placement_complete", true).putInt("placement_band", 2)
+            .putString(COURSE_PREF, CourseCodec.encode(state)).commit())
+        ActivityScenario.launch(MainActivity::class.java).use { scenario ->
+            compose.waitUntil(30_000) {
+                compose.onAllNodes(hasTestTag("journey-start") and isEnabled()).fetchSemanticsNodes().size == 1
+            }
+            compose.onNodeWithTag("journey-start").performScrollTo().performClick()
+            waitFor("писать")
+            waitFor("כתובת")
+            waitFor("כתבה")
+            compose.onNodeWithTag("study-pronounce").assertIsEnabled()
+            compose.waitUntil(10_000) { compose.onAllNodesWithTag("learning-card-art").fetchSemanticsNodes().size == 1 }
+            screenshot(scenario, "HEB-approved-writing-gradient")
+        }
+    }
+
 }

@@ -35,7 +35,7 @@ private const val ROOT_SESSION = "personal_session_v2"
 internal fun RootChoiceContent(question: RootChoiceQuestion, finish: (Outcome) -> Unit) {
     var selected by rememberSaveable(question.id, question.mode.name) { mutableStateOf<String?>(null) }
     val correct = question.options[question.correctIndex]
-    Text(when (question.mode) {
+    UiText(when (question.mode) {
         RootExerciseMode.CONTEXT_RECOGNITION -> "Выбери значение выделенного слова"
         RootExerciseMode.REVERSE -> "Выбери слово на иврите"
         else -> "Выбери перевод"
@@ -45,7 +45,7 @@ internal fun RootChoiceContent(question: RootChoiceQuestion, finish: (Outcome) -
         val end = start + requireNotNull(question.targetLength)
         val highlight = skyAccent(referenceDark())
         DesignPanel(neutral = true) {
-            Text(buildAnnotatedString {
+            UiText(buildAnnotatedString {
                 append(question.prompt.substring(0, start))
                 withStyle(SpanStyle(color = highlight, fontWeight = FontWeight.Bold)) {
                     append(question.prompt.substring(start, end))
@@ -63,7 +63,7 @@ internal fun RootChoiceContent(question: RootChoiceQuestion, finish: (Outcome) -
         }
     }
     if (selected != null) {
-        Text(if (selected == correct.id) "Правильно" else "Правильный ответ: " + correct.text)
+        UiText(if (selected == correct.id) "Правильно" else "Правильный ответ: " + correct.text)
         LaunchedEffect(selected) {
             kotlinx.coroutines.delay(2000L)
             finish(if (selected == correct.id) Outcome.CORRECT else Outcome.INCORRECT)
@@ -193,25 +193,25 @@ internal fun RootPersonalLessonScreen(catalog: Catalog, runtime: RootRuntime, sp
     Column(Modifier.fillMaxSize().testTag("personal-lesson-screen").verticalScroll(rememberScrollState()).padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp)) {
         if (error) {
-            Text("Не удалось открыть или сохранить занятие. История не сброшена.", Modifier.testTag("personal-lesson-error"))
-            ReferenceButton(onClick = { error = false; retry++ }, modifier = Modifier.fillMaxWidth()) { Text("Повторить") }
+            UiText("Не удалось открыть или сохранить занятие. История не сброшена.", Modifier.testTag("personal-lesson-error"))
+            ReferenceButton(onClick = { error = false; retry++ }, modifier = Modifier.fillMaxWidth()) { UiText("Повторить") }
             return@Column
         }
         val lesson = plan
         if (lesson == null || pending != null || busy) {
             CircularProgressIndicator()
-            Text(if (pending != null) "Сохраняем результат…" else "Подбираем задания…")
+            UiText(if (pending != null) "Сохраняем результат…" else "Подбираем задания…")
             return@Column
         }
         if (index >= lesson.steps.size) {
-            Text("Занятие завершено", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Normal)
+            UiText("Занятие завершено", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Normal)
             val history = result
             if (history == null) { CircularProgressIndicator(); return@Column }
             DesignPanel {
-                Text("Новых слов: " + lesson.newIds.size)
-                Text("Верных ответов: " + history.count { it.outcome == Outcome.CORRECT })
-                Text("Слова для повторения: " + history.filter { it.outcome in setOf(Outcome.INCORRECT, Outcome.REVEALED, Outcome.HINTED) }.map { it.wordId }.distinct().size)
-                Text("Устные совпадения: " + history.count { it.outcome == Outcome.ASR_MATCH })
+                UiText("Новых слов: " + lesson.newIds.size)
+                UiText("Верных ответов: " + history.count { it.outcome == Outcome.CORRECT })
+                UiText("Слова для повторения: " + history.filter { it.outcome in setOf(Outcome.INCORRECT, Outcome.REVEALED, Outcome.HINTED) }.map { it.wordId }.distinct().size)
+                UiText("Устные совпадения: " + history.count { it.outcome == Outcome.ASR_MATCH })
             }
             ReferenceButton(enabled = !busy, gold = true, onClick = {
                 busy = true
@@ -222,7 +222,7 @@ internal fun RootPersonalLessonScreen(catalog: Catalog, runtime: RootRuntime, sp
                     busy = false
                     if (cleared) onDone() else error = true
                 }
-            }, modifier = Modifier.fillMaxWidth()) { Text("Вернуться к обучению") }
+            }, modifier = Modifier.fillMaxWidth()) { UiText("Вернуться к обучению") }
             return@Column
         }
         val displayIndex = reviewIndex.takeIf { it in 0 until index && lesson.steps[it] is RootLessonStep.Introduction } ?: index
@@ -235,7 +235,7 @@ internal fun RootPersonalLessonScreen(catalog: Catalog, runtime: RootRuntime, sp
                 is RootLessonStep.Introduction -> {
                     val entry = byId.getValue(step.visibleIds.first())
                     val category = categories.getValue(entry.categoryId)
-                    Text(if (step.targetIds.size == 1) "Новое слово" else "Новые слова", style = MaterialTheme.typography.titleLarge)
+                    UiText(if (step.targetIds.size == 1) "Новое слово" else "Новые слова", style = MaterialTheme.typography.titleLarge)
                     StudyCardSwipe(
                         onNext = {
                             if (displayIndex < index) reviewIndex = if (displayIndex + 1 < index) displayIndex + 1 else -1
@@ -253,9 +253,9 @@ internal fun RootPersonalLessonScreen(catalog: Catalog, runtime: RootRuntime, sp
                     step.targetIds.mapNotNull { runtime.bank.items[it] }
                         .filter { it.mode == RootExerciseMode.CONTEXT_RECOGNITION }.forEach { item ->
                             DesignPanel {
-                                Text("Пример значения")
+                                UiText("Пример значения")
                                 HebrewText(item.prompt, Modifier.fillMaxWidth(), 22)
-                                Text(item.options.first().text)
+                                UiText(item.options.first().text)
                             }
                         }
                 }
@@ -265,7 +265,7 @@ internal fun RootPersonalLessonScreen(catalog: Catalog, runtime: RootRuntime, sp
                     } else {
                         val question = runtime.bank.choice(step.wordId, step.mode, session.hashCode().toLong() + index)
                         if (question != null) RootChoiceContent(question) { advance(it.name) }
-                        else Text("Задание недоступно")
+                        else UiText("Задание недоступно")
                     }
                 }
             }

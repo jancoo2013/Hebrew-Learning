@@ -45,7 +45,7 @@ internal fun AssessmentScreen(
     difficultyBands: Map<String, Int>,
     runtime: RootRuntime? = null,
 ) {
-    if (entries.isEmpty()) { Text("Нет слов для проверки"); return }
+    if (entries.isEmpty()) { UiText("Нет слов для проверки"); return }
     val context = LocalContext.current
     val store = remember(context.applicationContext) { ProgressStore(context.applicationContext) }
     val byId = remember(entries) { entries.associateBy { it.id } }
@@ -187,76 +187,79 @@ internal fun AssessmentScreen(
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 8.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp)) {
         if (error) {
-            Text("Не удалось прочитать или сохранить учебный прогресс. Данные не сброшены.")
-            ReferenceButton(onClick = { error = false; retry++ }) { Text("Повторить") }
+            UiText("Не удалось прочитать или сохранить учебный прогресс. Данные не сброшены.")
+            ReferenceButton(onClick = { error = false; retry++ }) { UiText("Повторить") }
             return@Column
         }
         if (shared == null || keys.isEmpty() || pending != null) {
             CircularProgressIndicator()
-            Text(if (pending == null) "Подбираем задания…" else "Сохраняем результат…")
+            UiText(if (pending == null) "Подбираем задания…" else "Сохраняем результат…")
             return@Column
         }
         if (index >= keys.size) {
-            Text("Проверка завершена", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Normal)
+            UiText("Проверка завершена", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Normal)
             val data = summary
             if (data == null) {
                 CircularProgressIndicator()
-                Text("Загружаем сохранённые результаты…")
+                UiText("Загружаем сохранённые результаты…")
                 return@Column
             }
             val (current, history) = data
             DesignPanel(neutral = true) {
-                Text("Текущая сложность: " + shared!!.band + " из 6",
+                UiText("Текущая сложность: " + shared!!.band + " из 6",
                     style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Normal)
-                Text("Уровень сохранён для обучения и следующей проверки.", style = MaterialTheme.typography.bodySmall)
+                UiText("Уровень сохранён для обучения и следующей проверки.", style = MaterialTheme.typography.bodySmall)
             }
-            val correct = current.count { it.outcome == Outcome.CORRECT }
-            val incorrect = current.count { it.outcome == Outcome.INCORRECT }
+            val counts = assessmentDisplayCounts(current)
+            val correct = counts.correctTranslation
+            val incorrect = counts.wrongTranslation
             val matched = current.count { it.outcome == Outcome.ASR_MATCH }
             val revealed = current.count { it.outcome == Outcome.REVEALED }
             val skipped = current.count { it.outcome == Outcome.SKIPPED }
             val technical = current.count { it.outcome == Outcome.TECHNICAL_RETRY }
             DesignPanel(neutral = true) {
-                Text("Сохранено результатов: " + current.size + " из " + keys.size, fontWeight = FontWeight.Normal)
+                UiText("Сохранено результатов: " + current.size + " из " + keys.size, fontWeight = FontWeight.Normal)
                 LessonProgress(keys.size - 1, keys.size)
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     Column(Modifier.weight(1f)) {
-                        Text(correct.toString(), color = Color(0xFF269E58), style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Normal)
-                        Text("Верных переводов", style = MaterialTheme.typography.bodySmall)
+                        UiText(correct.toString(), color = Color(0xFF269E58), style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Normal)
+                        UiText("Верных переводов", style = MaterialTheme.typography.bodySmall)
                     }
                     Column(Modifier.weight(1f)) {
-                        Text(incorrect.toString(), color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Normal)
-                        Text("Ошибок перевода", style = MaterialTheme.typography.bodySmall)
+                        UiText(incorrect.toString(), color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Normal)
+                        UiText("Ошибок перевода", style = MaterialTheme.typography.bodySmall)
                     }
                 }
                 HorizontalDivider()
-                Text("Устные ответы: совпадений " + matched)
-                Text("Ответ открыт: " + revealed + " · Пропущено: " + skipped)
-                Text("Распознавание не подтвердило ответ: " + technical)
-                Text("Всего ошибок и неподтверждённых ответов: " + (incorrect + technical))
+                UiText("Устные ответы: совпадений " + matched)
+                UiText("Ответ открыт: " + revealed + " · Пропущено: " + skipped)
+                UiText("Устные ответы: несовпадений " + counts.oralNonmatch)
+                UiText("Распознавание не подтвердило ответ: " + technical)
+                UiText("Всего ошибок и неподтверждённых ответов: " + counts.unsuccessful)
             }
             val weak = current.filter { it.outcome == Outcome.INCORRECT || it.outcome == Outcome.REVEALED }
                 .mapNotNull { byId[it.wordId] }.distinctBy { it.id }
             if (weak.isNotEmpty()) {
                 DesignPanel(accent = MaterialTheme.colorScheme.error, neutral = true) {
-                    Text("Слова для повторения", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Normal)
-                    weak.forEach { item -> Text(item.hebrew + " — " + item.translation) }
+                    UiText("Слова для повторения", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Normal)
+                    weak.forEach { item -> UiText(item.hebrew + " — " + item.translation) }
                 }
             }
             DesignPanel(neutral = true) {
-                Text("Общий прогресс", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Normal)
-                Text("Сохранено ответов за всё время: " + history.size)
-                Text("Слов с оценкой знания: " + history.filter {
-                    it.outcome == Outcome.CORRECT || it.outcome == Outcome.INCORRECT || it.outcome == Outcome.REVEALED
+                UiText("Общий прогресс", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Normal)
+                UiText("Сохранено ответов за всё время: " + history.size)
+                UiText("Слов с оценкой знания: " + history.filter {
+                    it.skill == Skill.RECOGNITION &&
+                        it.outcome in setOf(Outcome.CORRECT, Outcome.INCORRECT, Outcome.REVEALED)
                 }.map { it.wordId }.distinct().size + " из " + entries.size)
-                Text("Распознанные устные ответы учитываются отдельно и не подтверждают качество произношения.",
+                UiText("Распознанные устные ответы учитываются отдельно и не подтверждают качество произношения.",
                     style = MaterialTheme.typography.bodySmall)
             }
             ReferenceButton(onClick = { keys = arrayListOf(); index = 0; session = UUID.randomUUID().toString() },
-                modifier = Modifier.fillMaxWidth()) { Text("Новая проверка") }
+                modifier = Modifier.fillMaxWidth()) { UiText("Новая проверка") }
             return@Column
         }
-        if (entry == null || task == null) { Text("Слово недоступно"); return@Column }
+        if (entry == null || task == null) { UiText("Слово недоступно"); return@Column }
         val finish: (Outcome) -> Unit = { outcome ->
             if (pending == null) {
                 speech.cancel()
@@ -267,8 +270,8 @@ internal fun AssessmentScreen(
         AssessmentProgress(index, keys.size)
         DifficultyWheel(shared!!.band, manualRequest == null && difficultyBands.isNotEmpty(),
             onChange = { requested -> if (manualRequest == null) manualRequest = requested }, compact = true)
-        if (manualRequest != null) Text("Сохраняем уровень…", style = MaterialTheme.typography.bodySmall)
-        else if (plannedBand != shared!!.band) Text("Новый уровень применяется со следующего задания.", style = MaterialTheme.typography.bodySmall)
+        if (manualRequest != null) UiText("Сохраняем уровень…", style = MaterialTheme.typography.bodySmall)
+        else if (plannedBand != shared!!.band) UiText("Новый уровень применяется со следующего задания.", style = MaterialTheme.typography.bodySmall)
         Spacer(Modifier.height(12.dp))
         key(session, index) {
             val question = legacyBank[entry.id]
@@ -276,12 +279,12 @@ internal fun AssessmentScreen(
                 val mode = if (contextPrompt(entry.id)) RootExerciseMode.CONTEXT_RECOGNITION else RootExerciseMode.FORWARD
                 val rootQuestion = runtime.bank.choice(entry.id, mode, session.hashCode().toLong() + index)
                 if (rootQuestion != null) RootChoiceContent(rootQuestion, finish)
-                else Text("Тип задания недоступен")
+                else UiText("Тип задания недоступен")
             } else if (task.skill == Skill.RECOGNITION && question != null) {
                 RecognitionQuestion(entry, question, session.hashCode() + index, finish)
             } else if (task.skill == Skill.RECALL && entry.id in recallIds) {
                 RecallQuestion(entry, speech, canRecord, finish)
-            } else Text("Тип задания недоступен")
+            } else UiText("Тип задания недоступен")
         }
     }
 }
@@ -291,7 +294,7 @@ internal fun RecognitionQuestion(entry: VocabularyEntry, question: PlacementQues
     val correct = question.options[question.correct]
     val options = remember(question, seed) { question.options.shuffled(Random(seed)) }
     var selected by rememberSaveable { mutableStateOf<String?>(null) }
-    Text("Выбери перевод", Modifier.fillMaxWidth(), textAlign = TextAlign.Center, color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.titleMedium)
+    UiText("Выбери перевод", Modifier.fillMaxWidth(), textAlign = TextAlign.Center, color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.titleMedium)
     // No illustration, transliteration or other answer clue before selection.
     ReferenceWordPrompt(entry.hebrew)
     Column(verticalArrangement = Arrangement.spacedBy(18.dp)) {
@@ -302,7 +305,7 @@ internal fun RecognitionQuestion(entry: VocabularyEntry, question: PlacementQues
         }
     }
     if (selected != null) {
-        Text(if (selected == correct) "Правильно" else "Правильный ответ: " + correct)
+        UiText(if (selected == correct) "Правильно" else "Правильный ответ: " + correct)
         LaunchedEffect(selected) {
             kotlinx.coroutines.delay(2000L)
             finish(if (selected == correct) Outcome.CORRECT else Outcome.INCORRECT)
@@ -363,7 +366,7 @@ internal fun RecallQuestion(entry: VocabularyEntry, speech: SpeechAttempt, canRe
     val phase = state?.phase ?: SpeechAttempt.Phase.IDLE
     val busy = phase == SpeechAttempt.Phase.LOADING || phase == SpeechAttempt.Phase.RECORDING || phase == SpeechAttempt.Phase.RECOGNIZING
     val outcome = firstOutcome?.let(Outcome::valueOf)
-    Text(stringResource(R.string.assessment_prompt), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Normal)
+    UiText(stringResource(R.string.assessment_prompt), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Normal)
     ReferenceWordPrompt(entry.translation)
     val message = when (phase) {
         SpeechAttempt.Phase.LOADING -> "Подготовка микрофона"
@@ -371,14 +374,14 @@ internal fun RecallQuestion(entry: VocabularyEntry, speech: SpeechAttempt, canRe
         SpeechAttempt.Phase.RECOGNIZING -> "Распознаём речь"
         else -> if (denied && outcome == null) "Микрофон недоступен. Можно открыть ответ." else null
     }
-    if (message != null) Text(message, Modifier.semantics { liveRegion = LiveRegionMode.Polite })
+    if (message != null) UiText(message, Modifier.semantics { liveRegion = LiveRegionMode.Polite })
     if (outcome != null) {
         RecallAnswerFeedback(entry, outcome, speaker, beforeListen = speech::stopPlayback)
     }
     if (!busy && outcome == null) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Checkbox(checked = manualStop, onCheckedChange = { manualStop = it }, enabled = !pendingPermission)
-            Text("Останавливать запись вручную")
+            UiText("Останавливать запись вручную")
         }
     }
     when {
@@ -397,23 +400,34 @@ internal fun RecallQuestion(entry: VocabularyEntry, speech: SpeechAttempt, canRe
         TextButton(onClick = {
             if (showMeasurements) speech.stopPlayback()
             showMeasurements = !showMeasurements
-        }) { Text(if (showMeasurements) "Скрыть диагностику" else "Диагностика записи") }
+        }) { UiText(if (showMeasurements) "Скрыть диагностику" else "Диагностика записи") }
         if (showMeasurements) {
             if (speaker.state != OfflineHebrewSpeaker.State.SPEAKING &&
                 speaker.state != OfflineHebrewSpeaker.State.PREPARING) RecordingPlayback(speech, state)
-            if (measurements.isNotEmpty()) Text(measurements.replace(" | ", "\n"), style = MaterialTheme.typography.bodySmall)
+            if (measurements.isNotEmpty()) UiText(measurements.replace(" | ", "\n"), style = MaterialTheme.typography.bodySmall)
         }
     }
-    if (busy) ReferenceButton(onClick = speech::cancel) { Text("Отменить") }
+    if (busy) ReferenceButton(onClick = speech::cancel) { UiText("Отменить") }
     else if (!pendingPermission) {
         if (outcome != null) {
             ReferenceButton(onClick = {
                 speaker.stop()
                 finish(outcome)
-            }, modifier = Modifier.fillMaxWidth()) { Text("Следующее задание") }
+            }, modifier = Modifier.fillMaxWidth()) { UiText("Следующее задание") }
         } else {
-            ReferenceButton(onClick = { firstOutcome = Outcome.REVEALED.name }) { Text("Показать ответ") }
+            ReferenceButton(onClick = { firstOutcome = Outcome.REVEALED.name }) { UiText("Показать ответ") }
             AssessmentSkipButton(onClick = { finish(Outcome.SKIPPED) })
         }
     }
 }
+
+/** UI counts only; evidence and spaced-review rules are unchanged. */
+internal data class AssessmentDisplayCounts(val correctTranslation: Int, val wrongTranslation: Int,
+    val oralNonmatch: Int, val unsuccessful: Int)
+
+internal fun assessmentDisplayCounts(current: List<Evidence>) = AssessmentDisplayCounts(
+    current.count { it.skill == Skill.RECOGNITION && it.outcome == Outcome.CORRECT },
+    current.count { it.skill == Skill.RECOGNITION && it.outcome == Outcome.INCORRECT },
+    current.count { it.skill == Skill.RECALL && it.outcome == Outcome.INCORRECT },
+    current.count { it.outcome == Outcome.INCORRECT || it.outcome == Outcome.TECHNICAL_RETRY },
+)

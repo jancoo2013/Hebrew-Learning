@@ -56,7 +56,7 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge(
             statusBarStyle = SystemBarStyle.dark(android.graphics.Color.TRANSPARENT),
-            navigationBarStyle = SystemBarStyle.dark(android.graphics.Color.TRANSPARENT)
+            navigationBarStyle = SystemBarStyle.light(android.graphics.Color.TRANSPARENT, android.graphics.Color.TRANSPARENT)
         )
         // Migrate previous system/light preferences without touching learning history.
         getSharedPreferences("heb_ui", MODE_PRIVATE).edit().putInt("theme", 2).apply()
@@ -73,7 +73,7 @@ class MainActivity : ComponentActivity() {
 internal fun appColorScheme(dark: Boolean): ColorScheme = if (dark) darkColorScheme(
         primary = Color(0xFF65C5E4), onPrimary = Color(0xFF10282F),
         primaryContainer = Color(0xFF23434A), onPrimaryContainer = Color(0xFFE0F2F4),
-        background = Color(0xFF18191B), onBackground = Color(0xFFE9E9E9),
+        background = Color(0xFF23272C), onBackground = Color(0xFFE9E9E9),
         surface = Color(0xFF292A2C), onSurface = Color(0xFFE9E9E9),
         surfaceVariant = Color(0xFF37383A), onSurfaceVariant = Color(0xFFD0D0D0),
         secondary = Color(0xFFDEC46E), outline = Color(0xFF77797C))
@@ -96,6 +96,12 @@ private enum class Destination(val label: Int, val icon: Int, val accent: Long) 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun HebrewLearningApp(repository: CatalogRepository, speech: SpeechAttempt, canRecord: () -> Boolean,
+                              theme: Int, setTheme: (Int) -> Unit) {
+    GradientEnvironment { HebrewLearningAppContent(repository, speech, canRecord, theme, setTheme) }
+}
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun HebrewLearningAppContent(repository: CatalogRepository, speech: SpeechAttempt, canRecord: () -> Boolean,
                               theme: Int, setTheme: (Int) -> Unit) {
     val context = LocalContext.current
     val prefs = remember { context.getSharedPreferences("heb_ui", android.content.Context.MODE_PRIVATE) }
@@ -251,12 +257,12 @@ internal fun HebrewLearningApp(repository: CatalogRepository, speech: SpeechAtte
                 JerusalemBackdrop(Modifier.matchParentSize())
                 when {
                     placementError -> Column(Modifier.fillMaxSize().padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                        Text("Не удалось сохранить или восстановить результаты начальной проверки.")
-                        ReferenceButton(onClick = { placementError = false; placementRetry++ }) { Text("Повторить") }
+                        UiText("Не удалось сохранить или восстановить результаты начальной проверки.")
+                        ReferenceButton(onClick = { placementError = false; placementRetry++ }) { UiText("Повторить") }
                     }
                     !placementChecked || placementPending != null -> Column(Modifier.fillMaxSize().padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         CircularProgressIndicator()
-                        Text(if (placementPending != null) "Сохраняем результаты…" else "Проверяем сохранённые данные…")
+                        UiText(if (placementPending != null) "Сохраняем результаты…" else "Проверяем сохранённые данные…")
                     }
                     else -> when (val current = state) {
                         is CatalogState.Ready -> if (!welcomeDone) WelcomeScreen {
@@ -286,18 +292,18 @@ internal fun HebrewLearningApp(repository: CatalogRepository, speech: SpeechAtte
             if (!learningHome) TopAppBar(title = {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                     Icon(painterResource(destination.icon), null, tint = Color.Unspecified, modifier = Modifier.size(30.dp))
-                    Text(when {
+                    UiText(when {
                         diagnosticsOpen -> "Свободное распознавание речи"
                         destination == Destination.Dictionary && dictionaryOpen -> "Словарь"
                         else -> stringResource(destination.label)
                     }, fontWeight = FontWeight.Normal)
                 }
             }, navigationIcon = {
-                if (personalOpen || categoryId != null || dictionaryOpen || dictionaryId != null || diagnosticsOpen) TextButton(onClick = { back() }) { Text("Назад") }
-            }, colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.background))
+                if (personalOpen || categoryId != null || dictionaryOpen || dictionaryId != null || diagnosticsOpen) TextButton(onClick = { back() }) { UiText("Назад") }
+            }, colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent))
         },
         bottomBar = {
-            SquareNavigation(destination) { tab ->
+            OnGradientSurface(gradientStops.last().second) { SquareNavigation(destination) { tab ->
                 if (destination != tab || personalOpen || diagnosticsOpen || (tab == Destination.Dictionary && dictionaryOpen)) {
                     speech.cancel()
                     diagnosticsOpen = false
@@ -308,11 +314,10 @@ internal fun HebrewLearningApp(repository: CatalogRepository, speech: SpeechAtte
                     quizReturnCategory = null
                     destination = tab
                 }
-            }
+            } }
         }
     ) { padding ->
         Box(Modifier.fillMaxSize().padding(padding)) {
-            ReferenceFoliage(Modifier.align(Alignment.TopStart))
             destinationState.SaveableStateProvider(destination.name) {
                 when {
                     diagnosticsOpen -> SpeechDiagnosticScreen(speech, canRecord) { back() }
@@ -404,7 +409,7 @@ private fun SquareNavigation(destination: Destination, onSelect: (Destination) -
                     }
                 } else Icon(painterResource(tab.icon), null, tint = Color.Unspecified,
                     modifier = Modifier.size(41.dp))
-                Text(stringResource(tab.label), color = if (selected) {
+                UiText(stringResource(tab.label), color = if (selected) {
                     if (dark) accent else accent.copy(alpha = 1f)
                 } else colors.onSurface,
                     fontWeight = FontWeight.Normal, fontSize = 11.sp, textAlign = TextAlign.Center)
@@ -417,8 +422,8 @@ private fun SquareNavigation(destination: Destination, onSelect: (Destination) -
 private fun CatalogStatus(message: Int, onRetry: (() -> Unit)? = null) {
     Column(Modifier.fillMaxSize().padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp), horizontalAlignment = Alignment.CenterHorizontally) {
         if (onRetry == null) CircularProgressIndicator()
-        Text(stringResource(message))
-        if (onRetry != null) ReferenceButton(onClick = onRetry) { Text(stringResource(R.string.retry)) }
+        UiText(stringResource(message))
+        if (onRetry != null) ReferenceButton(onClick = onRetry) { UiText(stringResource(R.string.retry)) }
     }
 }
 
@@ -440,39 +445,39 @@ internal fun DictionaryList(catalog: Catalog, learnedIds: Set<String>, onOpen: (
     }
     Column(Modifier.fillMaxSize().padding(horizontal = 10.dp, vertical = 5.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
         Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(5.dp)) {
-            Text("Словарь иврита", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Normal)
+            UiText("Словарь иврита", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Normal)
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 FilterChip(selected = !allWords, onClick = { allWords = false },
-                    label = { Text("Изученные (${learnedIds.size})") }, modifier = Modifier.weight(1f))
+                    label = { UiText("Изученные (${learnedIds.size})") }, modifier = Modifier.weight(1f))
                 FilterChip(selected = allWords, onClick = { allWords = true },
-                    label = { Text("Все (${catalog.entries.size})") }, modifier = Modifier.weight(1f))
+                    label = { UiText("Все (${catalog.entries.size})") }, modifier = Modifier.weight(1f))
             }
-            Text(if (allWords) "Полный словарь" else "Просмотренные и подтверждённо знакомые слова",
+            UiText(if (allWords) "Полный словарь" else "Просмотренные и подтверждённо знакомые слова",
                 color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodySmall)
             OutlinedTextField(query, { query = it }, Modifier.fillMaxWidth(), singleLine = true,
-                shape = RoundedCornerShape(25.dp), label = { Text("Поиск слова") },
-                placeholder = { Text("Иврит или русский") }, colors = OutlinedTextFieldDefaults.colors(
+                shape = RoundedCornerShape(25.dp), label = { UiText("Поиск слова") },
+                placeholder = { UiText("Иврит или русский") }, colors = OutlinedTextFieldDefaults.colors(
                     focusedContainerColor = MaterialTheme.colorScheme.surface,
                     unfocusedContainerColor = MaterialTheme.colorScheme.surface))
         }
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             Box(Modifier.weight(1f)) {
                 ReferenceButton(onClick = { expanded = true }) {
-                    Text(catalog.categories.firstOrNull { it.id == selected }?.title ?: "Все категории")
-                    Text("  ▾")
+                    UiText(catalog.categories.firstOrNull { it.id == selected }?.title ?: "Все категории")
+                    UiText("  ▾")
                 }
                 DropdownMenu(expanded, { expanded = false }) {
-                    DropdownMenuItem(text = { Text("Все категории") }, onClick = { selected = ""; expanded = false })
-                    catalog.categories.forEach { c -> DropdownMenuItem(text = { Text(c.title) }, onClick = { selected = c.id; expanded = false }) }
+                    DropdownMenuItem(text = { UiText("Все категории") }, onClick = { selected = ""; expanded = false })
+                    catalog.categories.forEach { c -> DropdownMenuItem(text = { UiText(c.title) }, onClick = { selected = c.id; expanded = false }) }
                 }
             }
-            Text("${filtered.size} слов", style = MaterialTheme.typography.bodySmall)
+            UiText("${filtered.size} слов", style = MaterialTheme.typography.bodySmall)
         }
         if (filtered.isEmpty()) DesignPanel {
-            Text(if (!allWords && learnedIds.isEmpty()) "Пока нет изученных слов" else "Слова не найдены", fontWeight = FontWeight.Normal)
-            Text(if (!allWords && learnedIds.isEmpty()) "Слова появятся здесь по мере обучения." else "Измени запрос или сбрось фильтр.")
-            if (!allWords) TextButton(onClick = { allWords = true; query = ""; selected = "" }) { Text("Открыть все слова") }
-            else TextButton(onClick = { query = ""; selected = "" }) { Text("Очистить поиск") }
+            UiText(if (!allWords && learnedIds.isEmpty()) "Пока нет изученных слов" else "Слова не найдены", fontWeight = FontWeight.Normal)
+            UiText(if (!allWords && learnedIds.isEmpty()) "Слова появятся здесь по мере обучения." else "Измени запрос или сбрось фильтр.")
+            if (!allWords) TextButton(onClick = { allWords = true; query = ""; selected = "" }) { UiText("Открыть все слова") }
+            else TextButton(onClick = { query = ""; selected = "" }) { UiText("Очистить поиск") }
         }
         LazyColumn(verticalArrangement = Arrangement.spacedBy(4.dp), contentPadding = PaddingValues(top = 3.dp, bottom = 12.dp)) {
             items(filtered, key = VocabularyEntry::id) { entry ->
@@ -510,9 +515,11 @@ internal fun DictionaryList(catalog: Catalog, learnedIds: Set<String>, onOpen: (
                         }
                     }
                     Column(Modifier.weight(1f)) {
-                        HebrewText(entry.hebrew, Modifier, 22)
-                        Text(entry.translation, fontWeight = FontWeight.Normal)
-                        Text(entry.pronunciation, style = MaterialTheme.typography.bodySmall)
+                        OnGradientSurface(skyNeutralSurface(dark).copy(alpha = 1f)) {
+                            HebrewText(entry.hebrew, Modifier, 22)
+                            UiText(entry.translation, fontWeight = FontWeight.Normal)
+                            UiText(entry.pronunciation, style = MaterialTheme.typography.bodySmall)
+                        }
                     }
                     Box(Modifier.size(22.dp).clip(CircleShape)
                         .background(if (entry.id in learnedIds) Color(0xFF4E9829) else Color.Transparent)
@@ -532,24 +539,24 @@ private fun SettingsContent(openDiagnostics: () -> Unit, onRetest: (() -> Unit)?
         val placementPrefs = LocalContext.current.getSharedPreferences("heb_ui", android.content.Context.MODE_PRIVATE)
         val dark = referenceDark()
         if (placementPrefs.getBoolean("placement_v3_complete", false)) DesignPanel(neutral = true) {
-            Text("Начальная проверка словаря", color = skyAccent(dark), fontWeight = FontWeight.Normal)
+            UiText("Начальная проверка словаря", color = skyAccent(dark), fontWeight = FontWeight.Normal)
             val recommended = placementPrefs.getInt("placement_band", 1).coerceIn(1, 6)
             val confirmed = placementPrefs.getInt("placement_confirmed_band", 0)
-            Text("Рекомендуемая стартовая сложность: " + recommended + " из 6")
-            Text("Правильных ответов: " + placementPrefs.getInt("placement_score", 0) + " из " +
+            UiText("Рекомендуемая стартовая сложность: " + recommended + " из 6")
+            UiText("Правильных ответов: " + placementPrefs.getInt("placement_score", 0) + " из " +
                 placementPrefs.getInt("placement_answered", 0))
-            Text(if (confirmed == recommended) "Подтверждена короткой проверкой слов от простых к сложным."
+            UiText(if (confirmed == recommended) "Подтверждена короткой проверкой слов от простых к сложным."
                 else "Предварительная рекомендация, не подтверждённый диапазон.",
                 style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            Text("Текущую сложность можно выбрать на главной странице.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            UiText("Текущую сложность можно выбрать на главной странице.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
         if (onRetest != null) DesignPanel(neutral = true) {
-            Text("Начальная проверка", color = skyAccent(dark), fontWeight = FontWeight.Normal)
-            Text("Новая проверка уточнит стартовую сложность. История обучения сохранится.", style = MaterialTheme.typography.bodySmall)
-            ReferenceButton(onClick = onRetest, modifier = Modifier.fillMaxWidth()) { Text("Пройти проверку") }
+            UiText("Начальная проверка", color = skyAccent(dark), fontWeight = FontWeight.Normal)
+            UiText("Новая проверка уточнит стартовую сложность. История обучения сохранится.", style = MaterialTheme.typography.bodySmall)
+            ReferenceButton(onClick = onRetest, modifier = Modifier.fillMaxWidth()) { UiText("Пройти проверку") }
         }
         Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            Text("Звук и озвучка", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Normal)
+            UiText("Звук и озвучка", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Normal)
             Row(Modifier.fillMaxWidth().heightIn(min = 56.dp).clip(RoundedCornerShape(panelCorner))
                 .background(skyNeutralSurface(dark)).openCorner(skyAccent(dark), leftFraction = 1f)
                 .clickable(role = Role.Button, onClick = openDiagnostics).padding(horizontal = 10.dp, vertical = 8.dp),
@@ -558,11 +565,13 @@ private fun SettingsContent(openDiagnostics: () -> Unit, onRetest: (() -> Unit)?
                     contentAlignment = Alignment.Center) {
                     Icon(painterResource(R.drawable.ic_assessment), null, tint = skyAccent(dark))
                 }
-                Column(Modifier.weight(1f)) {
-                    Text("Свободное распознавание речи", fontWeight = FontWeight.Normal)
-                    Text("Запись, текст и диагностика", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                OnGradientSurface(skyNeutralSurface(dark).copy(alpha = 1f)) {
+                    Column(Modifier.weight(1f)) {
+                        UiText("Свободное распознавание речи", fontWeight = FontWeight.Normal)
+                        UiText("Запись, текст и диагностика", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                    UiText("›", color = skyAccent(dark), style = MaterialTheme.typography.titleLarge)
                 }
-                Text("›", color = skyAccent(dark), style = MaterialTheme.typography.titleLarge)
             }
         }
     }

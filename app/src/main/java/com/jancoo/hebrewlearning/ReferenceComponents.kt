@@ -49,8 +49,7 @@ import androidx.compose.ui.unit.sp
 
 @Composable
 internal fun ReferenceFoliage(modifier: Modifier = Modifier) {
-    if (referenceDark()) Image(painterResource(R.drawable.heb_ref_leaves), null,
-        modifier.size(78.dp, 82.dp), contentScale = ContentScale.Fit)
+    // No repeated decorative foliage on the approved neutral page background.
 }
 
 /** Shared matte panels: the approved Sandstone & Gold concept. The landscape
@@ -91,14 +90,14 @@ internal fun Modifier.referenceGlow(accent: Color, radius: Dp, strength: Float =
 @Composable
 internal fun DifficultyDialog(band: Int, enabled: Boolean, onChange: (Int) -> Unit, onClose: () -> Unit) {
     AlertDialog(onDismissRequest = { if (enabled) onClose() },
-        title = { Text("Сложность обучения") },
+        title = { OnGradientSurface(MaterialTheme.colorScheme.surface) { UiText("Сложность обучения") } },
         text = {
-            Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally,
+            OnGradientSurface(MaterialTheme.colorScheme.surface) { Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                Text("Изменение применяется к следующим заданиям и новым учебным занятиям.",
+                UiText("Изменение применяется к следующим заданиям и новым учебным занятиям.",
                     style = MaterialTheme.typography.bodyMedium)
                 DifficultyWheel(band, enabled, onChange)
-            }
+            } }
         },
         confirmButton = { TextButton(onClick = onClose, enabled = enabled) { Text("Готово") } })
 }
@@ -113,6 +112,7 @@ internal val actionPressedInk = Color(0xFF14251A)
 internal fun ReferenceButton(onClick: () -> Unit, modifier: Modifier = Modifier,
                              enabled: Boolean = true, gold: Boolean = false,
                              surfaceAlpha: Float = .62f,
+                             lightPanel: Boolean = false,
                              contentPadding: PaddingValues = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
                              interactionSource: MutableInteractionSource? = null,
                              content: @Composable RowScope.() -> Unit) {
@@ -120,22 +120,28 @@ internal fun ReferenceButton(onClick: () -> Unit, modifier: Modifier = Modifier,
     val accent = answerSky(dark)
     val edge = if (enabled) accent else accent.copy(alpha = .35f)
     val shape = RoundedCornerShape(panelCorner)
-    val surface = if (gold) Color.Transparent else skyNeutralSurface(dark).copy(alpha = surfaceAlpha)
+    val surface = if (lightPanel) gradientPronounceSurface else if (gold) Color.Transparent else skyNeutralSurface(dark).copy(alpha = surfaceAlpha)
     val source = interactionSource ?: remember { MutableInteractionSource() }
     val held by source.collectIsPressedAsState()
     val pressed = enabled && held
-    val styled = modifier.heightIn(min = 48.dp)
+    val (tracked, pageColor) = gradientTextBackdrop(modifier)
+    val styled = tracked.heightIn(min = 48.dp).clip(shape)
         .semantics { this[ActionPressedKey] = pressed }
         .then(if (pressed) Modifier.background(actionPressedFill) else
-            Modifier.background(surface).openCorner(edge, .75f))
+            Modifier.background(surface).openCorner(edge, if (lightPanel) 1f else .75f))
     Button(onClick = onClick, enabled = enabled, modifier = styled,
         shape = shape, interactionSource = source, contentPadding = contentPadding,
         colors = ButtonDefaults.buttonColors(containerColor = Color.Transparent,
-            contentColor = if (pressed) actionPressedInk else accent, disabledContainerColor = Color.Transparent,
+            contentColor = if (pressed) actionPressedInk else if (lightPanel) gradientInkDark else accent, disabledContainerColor = Color.Transparent,
             disabledContentColor = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = .55f))) {
-        ProvideTextStyle(MaterialTheme.typography.labelLarge.copy(
-            fontSize = 20.sp, lineHeight = 24.sp, fontWeight = FontWeight.Normal
-        )) { content() }
+        val inkSurface = if (pressed) actionPressedFill else if (lightPanel) gradientPronounceSurface
+            else if (gold) Color.Unspecified else if (pageColor == Color.Unspecified) surface.copy(alpha = 1f)
+            else androidx.compose.ui.graphics.lerp(pageColor, surface.copy(alpha = 1f), surface.alpha)
+        OnGradientSurface(inkSurface) {
+            ProvideTextStyle(MaterialTheme.typography.labelLarge.copy(
+                fontSize = 20.sp, lineHeight = 24.sp, fontWeight = FontWeight.Normal
+            )) { content() }
+        }
     }
 }
 
@@ -159,7 +165,7 @@ internal fun ReferenceMic(label: String, enabled: Boolean = true, recording: Boo
             else Icon(painterResource(R.drawable.ic_assessment), null,
                 modifier = Modifier.size(57.dp), tint = if (enabled) Color.White else Color(0xFF8A969E))
         }
-        Text(label, color = MaterialTheme.colorScheme.onSurface, fontWeight = FontWeight.Normal, textAlign = TextAlign.Center)
+        UiText(label, color = MaterialTheme.colorScheme.onSurface, fontWeight = FontWeight.Normal, textAlign = TextAlign.Center)
     }
 }
 
@@ -170,7 +176,7 @@ internal fun ReferenceWordPrompt(word: String) {
     val ink = if (dark) Color(0xFFFFE6AC) else Color(0xFF7B500C)
     Box(Modifier.fillMaxWidth().heightIn(min = 116.dp).padding(horizontal = 6.dp, vertical = 8.dp),
         contentAlignment = Alignment.Center) {
-        Text(word, Modifier.fillMaxWidth(), color = ink, fontSize = 48.sp, textAlign = TextAlign.Center,
+        UiText(word, Modifier.fillMaxWidth(), color = ink, fontSize = 48.sp, textAlign = TextAlign.Center,
             fontFamily = if (hebrew) FontFamily.Default else russianUiFont, fontWeight = FontWeight.Normal,
             style = MaterialTheme.typography.titleLarge.copy(
                 textDirection = if (hebrew) TextDirection.Rtl else TextDirection.Ltr,
@@ -183,9 +189,9 @@ internal fun ReferenceWordPrompt(word: String) {
 internal fun AssessmentSkipButton(onClick: () -> Unit) {
     ReferenceButton(onClick = onClick, modifier = Modifier.widthIn(min = 153.dp),
         surfaceAlpha = .89f, contentPadding = PaddingValues(horizontal = 10.dp, vertical = 8.dp)) {
-        Text("Пропустить")
+        UiText("Пропустить")
         Spacer(Modifier.width(8.dp))
-        Text("→", fontSize = 18.sp)
+        UiText("→", fontSize = 18.sp)
     }
 }
 
@@ -195,31 +201,21 @@ internal fun WelcomeScreen(onContinue: () -> Unit) {
     val colors = MaterialTheme.colorScheme
     BoxWithConstraints(Modifier.fillMaxSize().background(colors.background)) {
         val screenHeight = maxHeight
-        if (dark) {
-            // Images are scenery layers, not cards. Both edges fade into the same charcoal.
-            Box(Modifier.fillMaxWidth().height(screenHeight * .48f).offset(y = screenHeight * .10f)) {
-                Image(painterResource(R.drawable.heb_r8_city), null, Modifier.matchParentSize(), contentScale = ContentScale.Crop)
-                Box(Modifier.matchParentSize().background(Brush.verticalGradient(
-                    0f to colors.background, .22f to Color(0x4018191B),
-                    .67f to Color(0x3018191B), 1f to colors.background)))
-            }
-            Box(Modifier.fillMaxWidth().align(Alignment.BottomCenter).height(screenHeight * .25f)) {
-                Image(painterResource(R.drawable.heb_r8_welcome_path), null, Modifier.matchParentSize(), contentScale = ContentScale.Crop)
-                Box(Modifier.matchParentSize().background(Brush.verticalGradient(
-                    0f to colors.background, .35f to Color(0x7018191B), 1f to Color(0x3018191B))))
-            }
-            ReferenceFoliage(Modifier.align(Alignment.TopStart))
-        } else JerusalemBackdrop(Modifier.matchParentSize())
+        GradientBackdrop(Modifier.matchParentSize())
         Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 18.dp, vertical = 18.dp),
             horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Spacer(Modifier.height(20.dp))
             HebrewText("ברוכים הבאים", Modifier.fillMaxWidth(), 32)
-            Text("Добро пожаловать!", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Normal)
-            Spacer(Modifier.height((screenHeight * .40f).coerceAtMost(310.dp)))
+            UiText("Добро пожаловать!", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Normal)
+            Spacer(Modifier.height(12.dp))
+            Image(painterResource(R.drawable.heb_r8_welcome_path), null,
+                Modifier.fillMaxWidth(.82f).height((screenHeight * .34f).coerceAtMost(280.dp))
+                    .clip(RoundedCornerShape(14.dp)), contentScale = ContentScale.Fit)
+            Spacer(Modifier.height(10.dp))
             ReferenceButton(onClick = onContinue, modifier = Modifier.fillMaxWidth(.78f), gold = true) {
-                Text("Начать", fontSize = 21.sp, fontWeight = FontWeight.Normal)
+                UiText("Начать", fontSize = 21.sp, fontWeight = FontWeight.Normal)
                 Spacer(Modifier.width(12.dp))
-                Text("→", fontSize = 23.sp)
+                UiText("→", fontSize = 23.sp)
             }
         }
     }

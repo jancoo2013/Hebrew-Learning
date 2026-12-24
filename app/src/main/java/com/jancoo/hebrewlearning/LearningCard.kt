@@ -17,6 +17,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.SpanStyle
@@ -83,12 +84,14 @@ private fun RelatedWords(words: List<LearningCardWord>) {
             for (row in rows) {
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     for (word in row) {
-                        LearningWordText(
-                            word, revealed = true, compact = true,
-                            modifier = Modifier.weight(1f).clip(RoundedCornerShape(panelCorner))
-                                .background(skyNeutralSurface(dark)).openCorner(skyAccent(dark), 1f)
-                                .padding(horizontal = 7.dp, vertical = 5.dp),
-                        )
+                        OnGradientSurface(gradientRelatedSurface) {
+                            LearningWordText(
+                                word, revealed = true, compact = true,
+                                modifier = Modifier.weight(1f).clip(RoundedCornerShape(panelCorner))
+                                    .background(gradientRelatedSurface).openCorner(skyAccent(dark), 1f)
+                                    .padding(horizontal = 7.dp, vertical = 5.dp),
+                            )
+                        }
                     }
                 }
             }
@@ -110,27 +113,29 @@ private fun LearningWordText(
     compact: Boolean = false,
     modifier: Modifier = Modifier,
 ) {
-    val dark = referenceDark()
-    val hebrew = remember(word, compact, dark) {
-        annotatedLearningHebrew(word, if (compact && !dark) RootBlue else TranslucentRootBlue)
-    }
-    val ink = if (compact && !dark) CardInk else TranslucentCardInk
-    val secondaryInk = if (compact && !dark) SecondaryInk else TranslucentSecondaryInk
-    Column(modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally,
+    val (tracked, background) = gradientTextBackdrop(modifier.fillMaxWidth())
+    val backdrop = if (compact) gradientRelatedSurface else background
+    val onLight = compact || (backdrop != Color.Unspecified && backdrop.luminance() >= .20f)
+    val ink = if (onLight) CardInk else TranslucentCardInk
+    val secondaryInk = if (onLight) SecondaryInk else TranslucentSecondaryInk
+    val baseRoot = if (onLight) RootBlue else TranslucentRootBlue
+    val rootColor = if (backdrop == Color.Unspecified) baseRoot else gradientContrastInk(baseRoot, backdrop)
+    val hebrew = remember(word, rootColor) { annotatedLearningHebrew(word, rootColor) }
+    Column(tracked, horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(2.dp)) {
-        Text(
+        UiText(
             hebrew, Modifier.fillMaxWidth(), color = ink,
             fontSize = (if (compact) 23 else 36).sp,
             lineHeight = (if (compact) 29 else 44).sp,
             fontWeight = FontWeight.Bold, textAlign = TextAlign.Center,
             style = MaterialTheme.typography.titleLarge.copy(textDirection = TextDirection.Rtl, fontFamily = androidx.compose.ui.text.font.FontFamily.Default),
         )
-        Text(
+        UiText(
             word.pronunciation, Modifier.fillMaxWidth(), color = secondaryInk, textAlign = TextAlign.Center,
             style = if (compact) MaterialTheme.typography.bodySmall else MaterialTheme.typography.titleMedium,
         )
         if (revealed) {
-            Text(
+            UiText(
                 word.translation, Modifier.fillMaxWidth(), color = ink, textAlign = TextAlign.Center,
                 fontWeight = FontWeight.Normal,
                 style = if (compact) MaterialTheme.typography.bodyMedium else MaterialTheme.typography.titleLarge,

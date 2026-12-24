@@ -184,36 +184,36 @@ internal fun CourseStudyScreen(
     Column(Modifier.fillMaxSize().testTag("course-study-screen").verticalScroll(rememberScrollState())
         .padding(horizontal = 16.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         if (error) {
-            Text("Не удалось сохранить или открыть урок. Учебная история не сброшена.")
-            ReferenceButton(onClick = { error = false; retry++ }, modifier = Modifier.fillMaxWidth()) { Text("Повторить") }
+            UiText("Не удалось сохранить или открыть урок. Учебная история не сброшена.")
+            ReferenceButton(onClick = { error = false; retry++ }, modifier = Modifier.fillMaxWidth()) { UiText("Повторить") }
             return@Column
         }
         val current = state
         if (current == null) { CircularProgressIndicator(); return@Column }
         val lesson = current.lessons[scope]
         if (lesson == null || lesson.finished) {
-            Text(if (lesson?.finished == true) "Урок завершён" else "Новых слов больше нет",
+            UiText(if (lesson?.finished == true) "Урок завершён" else "Новых слов больше нет",
                 style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Normal)
-            if (lesson?.finished == true) Text("Изучено слов: " + lesson.ids.size)
-            Text("Слов для проверки: " + current.pending.size)
+            if (lesson?.finished == true) UiText("Изучено слов: " + lesson.ids.size)
+            UiText("Слов для проверки: " + current.pending.size)
             if (current.pending.isNotEmpty() || current.learned.isNotEmpty()) {
                 ReferenceButton(onClick = { speech.cancel(); onCheck() }, modifier = Modifier.fillMaxWidth()) {
-                    Text("Проверка знаний")
+                    UiText("Проверка знаний")
                 }
             }
             if (current.nextWords(scope, ordered).isNotEmpty()) {
                 ReferenceButton(onClick = {
                     val next = current.startLesson(scope, ordered)
                     if (storage.save(next)) state = next else error = true
-                }, modifier = Modifier.fillMaxWidth(), gold = true) { Text("Следующий урок") }
-            } else Text("Нет новых доступных карточек.")
-            TextButton(onClick = onDone, modifier = Modifier.fillMaxWidth()) { Text("Вернуться к обучению") }
+                }, modifier = Modifier.fillMaxWidth(), gold = true) { UiText("Следующий урок") }
+            } else UiText("Нет новых доступных карточек.")
+            TextButton(onClick = onDone, modifier = Modifier.fillMaxWidth()) { UiText("Вернуться к обучению") }
             return@Column
         }
         val entry = words.byId[lesson.ids[lesson.cursor]]
-        if (entry == null) { Text("Карточка из сохранённого урока недоступна."); return@Column }
+        if (entry == null) { UiText("Карточка из сохранённого урока недоступна."); return@Column }
         LessonProgress(lesson.cursor, lesson.ids.size, continuous = true)
-        Text("Новое слово", style = MaterialTheme.typography.titleLarge)
+        UiText("Новое слово", style = MaterialTheme.typography.titleLarge)
         fun move(delta: Int) {
             if (state != current || error) return
             val next = current.move(scope, delta)
@@ -269,35 +269,35 @@ internal fun CourseAssessmentScreen(catalog: Catalog, speech: SpeechAttempt, can
     Column(Modifier.fillMaxSize().testTag("course-check-screen").verticalScroll(rememberScrollState()).padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp)) {
         if (error) {
-            Text("Не удалось сохранить проверку. Ответы и история не удалены.")
-            ReferenceButton(onClick = { error = false; retry++ }, modifier = Modifier.fillMaxWidth()) { Text("Повторить") }
+            UiText("Не удалось сохранить проверку. Ответы и история не удалены.")
+            ReferenceButton(onClick = { error = false; retry++ }, modifier = Modifier.fillMaxWidth()) { UiText("Повторить") }
             return@Column
         }
         val current = state
         if (current == null || busy) { CircularProgressIndicator(); return@Column }
         val quiz = current.quiz
         if (quiz == null) {
-            Text("Сначала изучи новые слова", style = MaterialTheme.typography.headlineSmall)
-            ReferenceButton(onClick = onLearn, modifier = Modifier.fillMaxWidth(), gold = true) { Text("Начать обучение") }
+            UiText("Сначала изучи новые слова", style = MaterialTheme.typography.headlineSmall)
+            ReferenceButton(onClick = onLearn, modifier = Modifier.fillMaxWidth(), gold = true) { UiText("Начать обучение") }
             return@Column
         }
         if (quiz.finished) {
-            Text("Проверка завершена", style = MaterialTheme.typography.headlineSmall)
-            Text("Верных переводов: " + quiz.correct)
-            Text("Устных совпадений: " + quiz.matched)
+            UiText("Проверка завершена", style = MaterialTheme.typography.headlineSmall)
+            UiText("Верных переводов: " + quiz.correct)
+            UiText("Устных совпадений: " + quiz.matched)
             val sessionResults by produceState<List<Evidence>?>(null, quiz.session) {
                 value = withContext(Dispatchers.IO) { runCatching { progress.readSession(quiz.session) }.getOrNull() }
             }
             sessionResults?.let { results ->
                 val errors = results.count { it.outcome == Outcome.INCORRECT || it.outcome == Outcome.TECHNICAL_RETRY }
-                Text("Ошибок и неподтверждённых ответов: " + errors)
-                Text("Ответ открыт: " + results.count { it.outcome == Outcome.REVEALED } +
+                UiText("Ошибок и неподтверждённых ответов: " + errors)
+                UiText("Ответ открыт: " + results.count { it.outcome == Outcome.REVEALED } +
                     " · Пропущено: " + results.count { it.outcome == Outcome.SKIPPED })
             }
-            Text("Проверено слов: " + quiz.ids.size)
+            UiText("Проверено слов: " + quiz.ids.size)
             ReferenceButton(onClick = {
                 if (storage.save(current.copy(quiz = null))) onLearn() else error = true
-            }, modifier = Modifier.fillMaxWidth(), gold = true) { Text("Вернуться к обучению") }
+            }, modifier = Modifier.fillMaxWidth(), gold = true) { UiText("Вернуться к обучению") }
             return@Column
         }
         val id = quiz.ids[quiz.cursor]
@@ -305,7 +305,7 @@ internal fun CourseAssessmentScreen(catalog: Catalog, speech: SpeechAttempt, can
         val runtime = words.runtime
         val mode = runtime?.curriculum?.primaryMode(id)
         if (entry == null || id !in words.eligible) {
-            Text("Сохранённое слово больше недоступно для проверки.")
+            UiText("Сохранённое слово больше недоступно для проверки.")
             return@Column
         }
         val oral = quiz.cursor % 2 == 1 && words.canRecall(id)
@@ -355,11 +355,11 @@ internal fun CourseAssessmentScreen(catalog: Catalog, speech: SpeechAttempt, can
             else if (runtime != null && mode != null) {
                 val question = runtime.bank.choice(id, mode, quiz.session.hashCode().toLong() + quiz.cursor)
                 if (question != null) RootChoiceContent(question) { finish(it) }
-                else Text("Задание недоступно: " + entry.hebrew)
+                else UiText("Задание недоступно: " + entry.hebrew)
             } else {
                 val question = words.legacyBank[id]
                 if (question != null) RecognitionQuestion(entry, question, quiz.session.hashCode() + quiz.cursor) { finish(it) }
-                else Text("Задание недоступно: " + entry.hebrew)
+                else UiText("Задание недоступно: " + entry.hebrew)
             }
         }
     }

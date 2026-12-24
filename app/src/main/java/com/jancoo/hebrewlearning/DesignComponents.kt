@@ -42,11 +42,13 @@ internal fun DesignPanel(
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val dark = referenceDark()
+    val surface = skyNeutralSurface(dark)
     Column(modifier.fillMaxWidth()
-        .background(skyNeutralSurface(dark))
+        .clip(RoundedCornerShape(panelCorner)).background(surface)
         .openCorner(if (accent == Color.Unspecified) skyAccent(dark) else accent, 1f)
-        .padding(14.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp), content = content)
+        .padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        OnGradientSurface(surface.copy(alpha = 1f)) { content() }
+    }
 }
 
 @Composable
@@ -55,7 +57,7 @@ internal fun LessonProgress(index: Int, total: Int, label: String = "Слово"
     val dark = colors.background.luminance() < 0.2f
     val shape = RoundedCornerShape(8.dp)
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Text(label + " " + (index + 1).coerceAtMost(total) + " из " + total,
+        UiText(label + " " + (index + 1).coerceAtMost(total) + " из " + total,
             style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Normal)
         if (continuous) {
             Box(Modifier.fillMaxWidth().height(4.dp).background(colors.surfaceVariant)) {
@@ -79,9 +81,15 @@ internal fun LessonProgress(index: Int, total: Int, label: String = "Слово"
 internal fun Modifier.openCorner(accent: Color, leftFraction: Float = .75f): Modifier = drawBehind {
     val x = 1.dp.toPx()
     val y = 1.dp.toPx()
-    drawLine(accent, Offset(x, y), Offset(x, size.height * leftFraction), strokeWidth = 2.dp.toPx())
+    val radius = panelCorner.toPx().coerceAtMost(minOf(size.width, size.height) / 3)
+    val path = androidx.compose.ui.graphics.Path().apply {
+        moveTo(x, (size.height * leftFraction).coerceAtLeast(radius))
+        lineTo(x, radius)
+        quadraticBezierTo(x, y, radius, y)
+    }
+    drawPath(path, accent, style = androidx.compose.ui.graphics.drawscope.Stroke(width = 1.5.dp.toPx()))
     drawLine(Brush.horizontalGradient(listOf(accent, accent.copy(alpha = .30f))),
-        Offset(x, y), Offset(size.width, y), strokeWidth = 1.4.dp.toPx())
+        Offset(radius, y), Offset((size.width - radius).coerceAtLeast(radius), y), strokeWidth = 1.4.dp.toPx())
 }
 
 internal fun answerSky(dark: Boolean) = if (dark) Color(0xFF59C5FF) else Color(0xFF0C6096)
@@ -100,15 +108,17 @@ internal fun DesignAnswer(
         failure -> if (dark) Color(0xFFFFA0A8) else Color(0xFFBA4156)
         else -> answerSky(dark)
     }
-    Row(Modifier.fillMaxWidth().heightIn(min = 68.dp)
-        .openCorner(accent, .75f)
+    val (tracked, background) = gradientTextBackdrop(Modifier.fillMaxWidth().heightIn(min = 68.dp))
+    val visibleAccent = if (background == Color.Unspecified) accent else gradientContrastInk(accent, background)
+    Row(tracked.clip(RoundedCornerShape(panelCorner))
+        .openCorner(visibleAccent, .75f)
         .selectable(selected = selected, enabled = !answered, role = Role.RadioButton, onClick = onClick)
         .padding(horizontal = 21.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        Text(label, color = accent, fontSize = 23.sp, fontWeight = FontWeight.Normal,
+        UiText(label, color = visibleAccent, fontSize = 23.sp, fontWeight = FontWeight.Normal,
             fontFamily = if (label.any { it in '\u0590'..'\u05FF' }) FontFamily.Default else russianUiFont,
             lineHeight = 29.sp, modifier = Modifier.weight(1f))
-        if (success || failure) Text(if (success) "✓" else "×", color = accent, fontSize = 22.sp)
+        if (success || failure) UiText(if (success) "✓" else "×", color = visibleAccent, fontSize = 22.sp)
     }
 }
 
@@ -120,7 +130,7 @@ internal fun AssessmentProgress(index: Int, total: Int) {
     Row(Modifier.fillMaxWidth().heightIn(min = 38.dp).openCorner(skyAccent(dark), 1f)
         .padding(start = 12.dp, end = 8.dp, top = 7.dp, bottom = 5.dp),
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-        Text(buildAnnotatedString {
+        UiText(buildAnnotatedString {
             append("ВОПРОС ")
             withStyle(SpanStyle(color = answerSky(dark), fontSize = 16.sp)) { append(count.toString().padStart(2, '0')) }
             append(" / " + total.toString().padStart(2, '0'))
@@ -145,7 +155,7 @@ internal fun DifficultyWheel(level: Int, enabled: Boolean, onChange: (Int) -> Un
     val currentCallback by rememberUpdatedState(onChange)
     val threshold = with(LocalDensity.current) { 20.dp.toPx() }
     Row(modifier.fillMaxWidth().heightIn(min = 48.dp), verticalAlignment = Alignment.CenterVertically) {
-        Text(if (compact) "Сложность следующего урока" else "Сложность", Modifier.weight(1f),
+        UiText(if (compact) "Сложность следующего урока" else "Сложность", Modifier.weight(1f),
             fontSize = 12.sp, color = colors.onSurfaceVariant)
         Box(Modifier.width(53.dp).height(48.dp)
             .semantics { contentDescription = "Сложность " + current + " из 6" }
@@ -158,15 +168,15 @@ internal fun DifficultyWheel(level: Int, enabled: Boolean, onChange: (Int) -> Un
                     }) { change, dragAmount -> change.consume(); distance += dragAmount }
                 }
             }, contentAlignment = Alignment.Center) {
-            Text("$current / 6", fontSize = 14.sp, color = answerSky(dark), fontWeight = FontWeight.Normal)
+            UiText("$current / 6", fontSize = 14.sp, color = answerSky(dark), fontWeight = FontWeight.Normal)
         }
         TextButton(onClick = { onChange(current - 1) }, enabled = enabled && current > 1,
             modifier = Modifier.size(48.dp).semantics { contentDescription = "Понизить сложность на один уровень" },
             colors = ButtonDefaults.textButtonColors(contentColor = answerGold(dark)),
-            contentPadding = PaddingValues(0.dp)) { Text("−", fontSize = 24.sp, fontWeight = FontWeight.Normal) }
+            contentPadding = PaddingValues(0.dp)) { UiText("−", fontSize = 24.sp, fontWeight = FontWeight.Normal) }
         TextButton(onClick = { onChange(current + 1) }, enabled = enabled && current < 6,
             modifier = Modifier.size(48.dp).semantics { contentDescription = "Повысить сложность на один уровень" },
             colors = ButtonDefaults.textButtonColors(contentColor = answerGold(dark)),
-            contentPadding = PaddingValues(0.dp)) { Text("+", fontSize = 24.sp, fontWeight = FontWeight.Normal) }
+            contentPadding = PaddingValues(0.dp)) { UiText("+", fontSize = 24.sp, fontWeight = FontWeight.Normal) }
     }
 }

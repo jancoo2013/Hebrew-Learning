@@ -58,7 +58,7 @@ private val cardArtById = mapOf(
     "he-028" to R.drawable.heb_028,
     "he-042" to R.drawable.heb_042,
     "he-082" to R.drawable.heb_082,
-    "he-096" to R.drawable.heb_096,
+    "he-096" to R.drawable.heb_ready_096,
     "he-148" to R.drawable.heb_148,
     "he-163" to R.drawable.heb_163,
     "he-196" to R.drawable.heb_r8_apple,
