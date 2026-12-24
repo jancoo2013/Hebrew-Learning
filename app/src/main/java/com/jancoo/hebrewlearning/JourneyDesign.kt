@@ -151,18 +151,10 @@ internal fun ProgressJourneyScene(onWords: () -> Unit) {
 /** The only primary learning action, with the stage-one cyan accent and shared theme. */
 @Composable
 private fun JourneyStartButton(onClick: () -> Unit, enabled: Boolean, modifier: Modifier) {
-    val dark = referenceDark()
-    val accent = answerSky(dark)
-    val edge = if (enabled) accent else accent.copy(alpha = .35f)
-    Button(onClick = onClick, enabled = enabled,
-        modifier = modifier.testTag("journey-start").heightIn(min = 48.dp)
-            .background(skyNeutralSurface(dark).copy(alpha = .80f)).openCorner(edge, .75f),
-        shape = RoundedCornerShape(panelCorner),
-        colors = ButtonDefaults.buttonColors(containerColor = Color.Transparent, contentColor = accent,
-            disabledContainerColor = Color.Transparent,
-            disabledContentColor = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = .55f)),
+    ReferenceButton(onClick = onClick, enabled = enabled,
+        modifier = modifier.testTag("journey-start").heightIn(min = 48.dp), surfaceAlpha = .80f,
         contentPadding = PaddingValues(horizontal = 8.dp, vertical = 6.dp)) {
-        Text("Обучение", style = MaterialTheme.typography.labelLarge,
+        Text("Обучение", fontSize = 20.sp, lineHeight = 24.sp,
             textAlign = TextAlign.Center, fontWeight = FontWeight.Normal)
     }
 }

@@ -98,6 +98,13 @@ class ReferenceScreensCaptureTest {
             compose.onAllNodes(hasTestTag("journey-start") and hasText("Обучение")).assertCountEquals(1)
             compose.onNodeWithTag("journey-start").assertIsEnabled()
             screenshot(scenario, prefix + "03-home")
+            val start = compose.onNodeWithTag("journey-start")
+            start.performTouchInput { down(center) }
+            compose.mainClock.advanceTimeBy(200)
+            compose.waitUntil(5_000) { compose.onAllNodes(hasTestTag("journey-start") and SemanticsMatcher.expectValue(ActionPressedKey, true)).fetchSemanticsNodes().size == 1 }
+            screenshot(scenario, prefix + "03b-home-pressed")
+            start.performTouchInput { cancel() }
+            start.assert(SemanticsMatcher.expectValue(ActionPressedKey, false))
             compose.onNodeWithContentDescription("Ручная регулировка сложности").assertIsDisplayed().performClick()
             compose.onNodeWithContentDescription("Повысить сложность на один уровень").assertIsDisplayed().performClick()
             compose.waitUntil(30_000) { prefs.getInt("difficulty_current", 0) == 3 }

@@ -1,6 +1,8 @@
 package com.jancoo.hebrewlearning
 
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -35,6 +37,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.SemanticsPropertyKey
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
@@ -102,22 +105,38 @@ internal fun DifficultyDialog(band: Int, enabled: Boolean, onChange: (Int) -> Un
 
 /** Primary and secondary actions share the approved open-corner language.
  * The historical gold flag identifies a primary action, not a filled amber panel. */
+internal val ActionPressedKey = SemanticsPropertyKey<Boolean>("ActionPressed")
+internal val actionPressedFill = Color(0xFF64D83D)
+internal val actionPressedInk = Color(0xFF14251A)
+
 @Composable
 internal fun ReferenceButton(onClick: () -> Unit, modifier: Modifier = Modifier,
                              enabled: Boolean = true, gold: Boolean = false,
+                             surfaceAlpha: Float = .62f,
+                             contentPadding: PaddingValues = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
+                             interactionSource: MutableInteractionSource? = null,
                              content: @Composable RowScope.() -> Unit) {
     val dark = referenceDark()
     val accent = answerSky(dark)
     val edge = if (enabled) accent else accent.copy(alpha = .35f)
     val shape = RoundedCornerShape(panelCorner)
-    val surface = if (gold) Color.Transparent else skyNeutralSurface(dark).copy(alpha = .62f)
-    Button(onClick = onClick, enabled = enabled,
-        modifier = modifier.heightIn(min = 48.dp)
-            .background(surface).openCorner(edge, .75f),
-        shape = shape, colors = ButtonDefaults.buttonColors(containerColor = Color.Transparent,
-            contentColor = accent, disabledContainerColor = Color.Transparent,
-            disabledContentColor = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = .55f)),
-        content = content)
+    val surface = if (gold) Color.Transparent else skyNeutralSurface(dark).copy(alpha = surfaceAlpha)
+    val source = interactionSource ?: remember { MutableInteractionSource() }
+    val held by source.collectIsPressedAsState()
+    val pressed = enabled && held
+    val styled = modifier.heightIn(min = 48.dp)
+        .semantics { this[ActionPressedKey] = pressed }
+        .then(if (pressed) Modifier.background(actionPressedFill) else
+            Modifier.background(surface).openCorner(edge, .75f))
+    Button(onClick = onClick, enabled = enabled, modifier = styled,
+        shape = shape, interactionSource = source, contentPadding = contentPadding,
+        colors = ButtonDefaults.buttonColors(containerColor = Color.Transparent,
+            contentColor = if (pressed) actionPressedInk else accent, disabledContainerColor = Color.Transparent,
+            disabledContentColor = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = .55f))) {
+        ProvideTextStyle(MaterialTheme.typography.labelLarge.copy(
+            fontSize = 20.sp, lineHeight = 24.sp, fontWeight = FontWeight.Normal
+        )) { content() }
+    }
 }
 
 @Composable
@@ -162,14 +181,11 @@ internal fun ReferenceWordPrompt(word: String) {
 
 @Composable
 internal fun AssessmentSkipButton(onClick: () -> Unit) {
-    val dark = referenceDark()
-    Row(Modifier.heightIn(min = 48.dp).background(skyNeutralSurface(dark))
-        .openCorner(skyAccent(dark), 1f)
-        .clickable(role = Role.Button, onClick = onClick)
-        .padding(horizontal = 14.dp, vertical = 12.dp),
-        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-        Text("Пропустить", fontSize = 16.sp, color = answerSky(dark), fontWeight = FontWeight.Normal)
-        Text("→", fontSize = 19.sp, color = answerSky(dark))
+    ReferenceButton(onClick = onClick, modifier = Modifier.widthIn(min = 153.dp),
+        surfaceAlpha = .89f, contentPadding = PaddingValues(horizontal = 10.dp, vertical = 8.dp)) {
+        Text("Пропустить")
+        Spacer(Modifier.width(8.dp))
+        Text("→", fontSize = 18.sp)
     }
 }
 

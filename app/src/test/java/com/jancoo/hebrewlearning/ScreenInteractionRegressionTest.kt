@@ -32,6 +32,34 @@ class ScreenInteractionRegressionTest {
         (CatalogRepository { File(assets, it).inputStream() }.load() as CatalogState.Ready).catalog
     }
 
+    @Test fun actionButtonGlowsGreenOnlyWhilePressedAndRetainsDimensions() {
+        var clicks = 0
+        var enabled by mutableStateOf(true)
+        val pressed = SemanticsMatcher.expectValue(ActionPressedKey, true)
+        val idle = SemanticsMatcher.expectValue(ActionPressedKey, false)
+        compose.setContent {
+            MaterialTheme(colorScheme = appColorScheme(true), typography = appTypography()) {
+                ReferenceButton(onClick = { clicks++ }, enabled = enabled,
+                    modifier = Modifier.testTag("press-test")) { androidx.compose.material3.Text("Озвучить") }
+            }
+        }
+        val button = compose.onNodeWithTag("press-test")
+        button.assert(idle)
+        val bounds = button.fetchSemanticsNode().boundsInRoot
+        button.performTouchInput { down(center) }
+        compose.mainClock.advanceTimeBy(200)
+        button.assert(pressed)
+        assertEquals(bounds, button.fetchSemanticsNode().boundsInRoot)
+        button.performTouchInput { cancel() }
+        button.assert(idle)
+        compose.runOnIdle { assertEquals(0, clicks) }
+        button.performClick()
+        compose.runOnIdle { assertEquals(1, clicks); enabled = false }
+        button.performTouchInput { down(center); advanceEventTime(150); up() }
+        button.assert(idle).assertIsNotEnabled()
+        compose.runOnIdle { assertEquals(1, clicks) }
+    }
+
     @Test fun spokenFeedbackAlwaysShowsTargetAndOffersCompactListeningOnlyOnFailure() {
         val entry = VocabularyEntry("he-001", "home_objects", "בית", "ба́йит", "дом", "בַּיִת")
         var outcome by mutableStateOf(com.jancoo.hebrewlearning.adaptive.Outcome.INCORRECT)
