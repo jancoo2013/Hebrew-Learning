@@ -56,6 +56,24 @@ class CourseStateTest {
         assertEquals(ids.subList(5, 10) + ids.take(5), state.pending)
     }
 
+    @Test fun levelMapKeepsCompletedLessonNumbersWhenSimplerWordsArriveLater() {
+        assertEquals(listOf(1,1,2,2,3,3), (1..6).map(::courseLevelForBand))
+        val level1 = courseLevelScope(1)
+        val level2 = courseLevelScope(2)
+        var state = CourseState().startLesson(level2, ids.subList(5, 10))
+        repeat(5) { state = state.move(level2, 1) }
+        val old = completedMapLessons(state, ids.associateWith { 1 })
+        assertEquals(listOf("Урок 01"), old.map { it.group.title })
+        assertEquals(2, old.single().level)
+        state = state.startLesson(level1, ids.take(5))
+        repeat(5) { state = state.move(level1, 1) }
+        val later = completedMapLessons(CourseCodec.decode(CourseCodec.encode(state)), ids.associateWith { 1 })
+        assertEquals(old.single(), later.first())
+        assertEquals("Урок 02", later.last().group.title)
+        assertEquals(1, later.last().level)
+        assertEquals(ids.subList(5, 10) + ids.take(5), state.pending)
+    }
+
     @Test fun oldSaveKeepsExactLastLessonAndAllEarlierLearnedWordsWithoutInventingGroups() {
         val old = CourseState(learned = ids.take(10), lessons = mapOf(PERSONAL_COURSE to CourseLesson(ids.subList(5, 10), 5)))
         val oldEncoded = org.json.JSONObject(CourseCodec.encode(old)).apply { remove("completedLessons") }.toString()

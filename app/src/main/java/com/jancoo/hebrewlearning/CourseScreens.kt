@@ -4,6 +4,10 @@ import android.content.Context
 import android.content.SharedPreferences
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.clickable
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.unit.sp
 import androidx.compose.ui.Alignment
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.foundation.rememberScrollState
@@ -29,6 +33,23 @@ import kotlin.math.abs
 internal const val COURSE_PREF = "learning_course_v1"
 internal const val PERSONAL_COURSE = "all"
 internal const val WORDS_PER_LESSON = 5
+
+/** Three course sections, independent from the existing six fine-grained difficulty bands. */
+internal fun courseLevelForBand(band: Int): Int = (band.coerceIn(1, 6) + 1) / 2
+internal fun courseLevelScope(level: Int): String = "level:" + level.coerceIn(1, 3)
+internal fun courseScopeLevel(scope: String): Int? =
+    scope.takeIf { it.startsWith("level:") }?.substringAfter(':')?.toIntOrNull()?.takeIf { it in 1..3 }
+
+internal fun lessonMapLevel(scope: String, ids: List<String>, bands: Map<String, Int>): Int =
+    courseScopeLevel(scope) ?: courseLevelForBand(ids.firstOrNull()?.let { bands[it] } ?: 1)
+
+internal data class MapLesson(val group: CourseReviewGroup, val level: Int)
+internal fun completedMapLessons(state: CourseState, bands: Map<String, Int>): List<MapLesson> =
+    state.archivedLessons().mapIndexed { index, item ->
+        MapLesson(CourseReviewGroup("Урок " + (index + 1).toString().padStart(2, '0'), item.ids),
+            lessonMapLevel(item.scope, item.ids, bands))
+    }
+
 
 internal data class CourseLesson(val ids: List<String>, val cursor: Int = 0) {
     init { require(ids.size in 1..WORDS_PER_LESSON && ids.distinct() == ids && cursor in 0..ids.size) }
@@ -170,7 +191,12 @@ private class CourseWords(private val catalog: Catalog) {
     }.map { it.id }.toSet()
 
     fun ordered(scope: String, band: Int): List<String> = catalog.entries
-        .filter { it.id in eligible && (scope == PERSONAL_COURSE || it.categoryId == scope) }
+        .filter {
+            it.id in eligible && when (val level = courseScopeLevel(scope)) {
+                null -> scope == PERSONAL_COURSE || it.categoryId == scope
+                else -> courseLevelForBand(catalog.difficultyBands[it.id] ?: 1) == level
+            }
+        }
         .sortedWith(compareBy({ abs((catalog.difficultyBands[it.id] ?: 1) - band) },
             { catalog.difficultyBands[it.id] ?: 1 }))
         .map { it.id }
@@ -452,25 +478,25 @@ internal fun reviewMistakeIds(evidence: List<Evidence>): List<String> =
 @Composable
 internal fun CourseReviewScreen(catalog: Catalog, state: CourseState, course: String,
     speech: SpeechAttempt, mistakes: List<String> = emptyList(), autoOpenMistakes: Boolean = false,
-    closeLabel: String = "Назад к обучению", onClose: () -> Unit) {
+    closeLabel: String = "Назад к обучению", directGroup: CourseReviewGroup? = null, onClose: () -> Unit) {
     val speaker = rememberOfflineHebrewSpeaker()
     val words = remember(catalog) { CourseWords(catalog) }
-    val groups = remember(state, course, mistakes, catalog) {
+    val groups = remember(state, course, mistakes, catalog, directGroup) {
         val previous = state.reviewGroups(course) { words.byId[it]?.categoryId }
         val relevantErrors = mistakes.filter { it in state.learned }
         val first = if (relevantErrors.isEmpty()) emptyList()
             else listOf(CourseReviewGroup("Ошибки и пропуски", relevantErrors))
-        (first + previous).map { it.copy(ids = it.ids.filter { id -> id in words.byId && hasLearningCard(id) }) }
+        (directGroup?.let { listOf(it) } ?: (first + previous)).map { it.copy(ids = it.ids.filter { id -> id in words.byId && hasLearningCard(id) }) }
             .filter { it.ids.isNotEmpty() }
     }
-    var selected by rememberSaveable(course, autoOpenMistakes) { mutableIntStateOf(if (autoOpenMistakes && groups.firstOrNull()?.title == "Ошибки и пропуски") 0 else -1) }
-    var cursor by rememberSaveable(course, autoOpenMistakes) { mutableIntStateOf(0) }
+    var selected by rememberSaveable(course, autoOpenMistakes, directGroup?.title) { mutableIntStateOf(if (directGroup != null || (autoOpenMistakes && groups.firstOrNull()?.title == "Ошибки и пропуски")) 0 else -1) }
+    var cursor by rememberSaveable(course, autoOpenMistakes, directGroup?.title) { mutableIntStateOf(0) }
     val group = groups.getOrNull(selected)
     val scroll = rememberScrollState()
     fun stopAudio() { speech.cancel(); speaker.stop() }
     fun back() {
         stopAudio()
-        if (selected >= 0) { selected = -1; cursor = 0 } else onClose()
+        if (directGroup != null) onClose() else if (selected >= 0) { selected = -1; cursor = 0 } else onClose()
     }
     BackHandler { back() }
     LaunchedEffect(selected, cursor) { scroll.scrollTo(0) }
@@ -514,6 +540,160 @@ internal fun CourseReviewScreen(catalog: Catalog, state: CourseState, course: St
             ReferenceButton(onClick = { move(1) }, modifier = Modifier.weight(1f)) {
                 UiText(if (cursor == group.ids.lastIndex) "Завершить" else "Дальше")
             }
+        }
+    }
+}
+
+
+private data class CourseMapSnapshot(val state: CourseState, val overview: ProgressOverview, val band: Int)
+
+/** The map is read-only until a learner explicitly opens a new lesson. */
+@Composable
+internal fun CourseMapScreen(catalog: Catalog, speech: SpeechAttempt, onOpenLesson: (String) -> Unit,
+                             onCheck: () -> Unit) {
+    val context = LocalContext.current.applicationContext
+    val prefs = remember(context) { context.getSharedPreferences("heb_ui", Context.MODE_PRIVATE) }
+    val words = remember(catalog) { CourseWords(catalog) }
+    val storage = remember(prefs, words) { CoursePreferences(prefs, words.eligible) }
+    var retry by remember { mutableIntStateOf(0) }
+    var saveError by remember { mutableStateOf(false) }
+    val result by produceState<Result<CourseMapSnapshot>?>(null, catalog, retry) {
+        value = withContext(Dispatchers.IO) {
+            runCatching {
+                val course = storage.load()
+                val ids = catalog.entries.map { it.id }.toSet()
+                val viewed = ids.filter { prefs.getLong("viewed_" + it, -1L) >= 0L }.toSet() + course.learned.filter { it in ids }
+                val history = ProgressStore(context).read()
+                val band = SharedDifficultyStore(context).load(catalog.difficultyBands, history).band
+                CourseMapSnapshot(course, ProgressOverview.from(ids, viewed, history), band)
+            }
+        }
+    }
+    val snapshot = result?.getOrNull()
+    var openedLevel by rememberSaveable { mutableIntStateOf(0) }
+    var statsOpen by rememberSaveable { mutableStateOf(false) }
+    var reviewKey by rememberSaveable { mutableStateOf<String?>(null) }
+    if (snapshot == null) {
+        Column(Modifier.fillMaxSize().padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            if (result?.isFailure == true) {
+                UiText("Не удалось открыть уроки. Учебная история сохранена.")
+                ReferenceButton(onClick = { retry++ }) { UiText("Повторить") }
+            } else CircularProgressIndicator()
+        }
+        return
+    }
+    val course = snapshot.state
+    val completed = completedMapLessons(course, catalog.difficultyBands)
+    val covered = completed.flatMap { it.group.ids }.toSet()
+    val old = course.learned.filter { it !in covered && it in words.eligible }
+    val legacyGroups = (1..3).mapNotNull { level ->
+        val ids = old.filter { courseLevelForBand(catalog.difficultyBands[it] ?: 1) == level }
+        if (ids.isEmpty()) null else MapLesson(CourseReviewGroup("Ранее изученные слова", ids), level)
+    }
+    val allReviews = completed + legacyGroups
+    val review = allReviews.firstOrNull {
+        (if (it.group.title.startsWith("Урок ")) it.group.title else "legacy:" + it.level) == reviewKey
+    }
+    if (review != null) {
+        CourseReviewScreen(catalog, course, PERSONAL_COURSE, speech, directGroup = review.group, onClose = { reviewKey = null })
+        return
+    }
+    val preferred = courseLevelForBand(snapshot.band)
+    val expanded = if (openedLevel == 0) preferred else openedLevel
+    val active = course.lessons.filterValues { !it.finished }
+    val reserved = active.values.flatMap { it.ids }.toSet()
+    Column(Modifier.fillMaxSize().testTag("course-map-screen").verticalScroll(rememberScrollState())
+        .padding(horizontal = 14.dp, vertical = 12.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        UiText("Мои уроки", style = MaterialTheme.typography.headlineSmall)
+        UiText("Твой личный маршрут", style = MaterialTheme.typography.bodyMedium)
+        if (saveError) UiText("Не удалось открыть новый урок. Попробуй ещё раз.", color = MaterialTheme.colorScheme.error)
+        for (level in 1..3) {
+            val scope = courseLevelScope(level)
+            val title = listOf("Базовые слова", "Повседневное общение", "Более сложная лексика")[level-1]
+            val studied = course.learned.count { courseLevelForBand(catalog.difficultyBands[it] ?: 1) == level }
+            val available = words.ordered(scope, snapshot.band).filter { it !in course.learned && it !in reserved }
+            val running = active.filter { (key, lesson) -> lessonMapLevel(key, lesson.ids, catalog.difficultyBands) == level }
+            val isOpen = expanded == level
+            LayeredPanel(Modifier.fillMaxWidth().testTag("course-level-" + level), blue = isOpen,
+                frontModifier = Modifier.clickable(role = Role.Button) { openedLevel = if (isOpen) -1 else level }) {
+                Row(Modifier.fillMaxWidth().padding(14.dp), verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                        UiText("Уровень " + level, fontSize = 21.sp, color = if (isOpen) Color.White else layerInk)
+                        UiText(title, fontSize = 13.sp)
+                    }
+                    Column(horizontalAlignment = Alignment.End) {
+                        UiText(if (studied == 0 && running.isNotEmpty()) "В процессе" else if (studied == 0) "Не начат" else "$studied изучено",
+                            color = if (isOpen) layerGold else layerInk, fontSize = 15.sp)
+                        UiText(if (isOpen) "⌃" else "⌄", color = if (isOpen) layerGold else layerInk, fontSize = 22.sp)
+                    }
+                }
+            }
+            fun startNew() {
+                saveError = false
+                runCatching {
+                    val latest = storage.load()
+                    val next = latest.startLesson(scope, words.ordered(scope, snapshot.band))
+                    check(next.lessons[scope]?.finished == false)
+                    if (next != latest) check(storage.save(next))
+                }.onSuccess { speech.cancel(); onOpenLesson(scope) }.onFailure { saveError = true }
+            }
+            if (isOpen) {
+                allReviews.filter { it.level == level }.forEach { item ->
+                    val key = if (item.group.title.startsWith("Урок ")) item.group.title else "legacy:" + level
+                    MapLessonRow(item.group.title, item.group.ids.size.toString() + " слов изучено", "✓",
+                        tag = "map-review-" + key, onClick = { reviewKey = key })
+                }
+                running.forEach { (key, lesson) ->
+                    MapLessonRow("Текущий урок", "${lesson.cursor} из ${lesson.ids.size} изучено", "›", active = true,
+                        tag = "map-active-" + key, onClick = { speech.cancel(); onOpenLesson(key) })
+                }
+                if (available.isNotEmpty() && active[scope] == null) {
+                    MapLessonRow("Следующий урок", "${minOf(WORDS_PER_LESSON, available.size)} новых слов · ${available.size} доступно",
+                        "›", tag = "map-start-" + level, onClick = { startNew() })
+                } else if (available.isEmpty() && running.isEmpty()) UiText("Новых карточек пока нет.", Modifier.padding(horizontal = 12.dp))
+            } else if (level < preferred && available.isNotEmpty() && active[scope] == null) {
+                MapLessonRow("+ ${minOf(WORDS_PER_LESSON, available.size)} новых слов",
+                    "${available.size} доступно на уровне", "›", tag = "map-start-" + level, onClick = { startNew() })
+            }
+        }
+        if (course.learned.isNotEmpty()) ReferenceButton(onClick = onCheck, modifier = Modifier.fillMaxWidth()) {
+            UiText(if (course.pending.isNotEmpty()) "Проверить изученное (${course.pending.size})" else "Проверка знаний")
+        }
+        LayeredPanel(Modifier.fillMaxWidth(), frontModifier = Modifier.clickable(role = Role.Button) { statsOpen = !statsOpen }) {
+            Row(Modifier.fillMaxWidth().padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
+                UiText("Статистика обучения", Modifier.weight(1f), color = layerInk, fontSize = 18.sp)
+                UiText(if (statsOpen) "⌃" else "⌄", color = layerInk)
+            }
+        }
+        if (statsOpen) LayeredPanel(Modifier.fillMaxWidth(), depth = 0.dp) {
+            Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                val o = snapshot.overview
+                UiText("Проверено переводом: ${o.tested.size} из ${catalog.entries.size} слов")
+                UiText("Просмотрено в обучении: ${o.viewed.size}")
+                UiText("Узнано дважды с интервалом: ${o.confirmed.size}")
+                UiText("Устных совпадений: ${o.spokenMatches.size}")
+                UiText("Всего сохранённых ответов: ${o.answers}")
+                UiText("Охват проверки не равен проценту знания.", style = MaterialTheme.typography.bodySmall)
+            }
+        }
+        UiText("Маршрут растёт вместе со словарём", Modifier.align(Alignment.CenterHorizontally),
+            style = MaterialTheme.typography.bodySmall)
+    }
+}
+
+@Composable
+private fun MapLessonRow(title: String, detail: String, mark: String, active: Boolean = false,
+                         tag: String, onClick: () -> Unit) {
+    LayeredPanel(Modifier.fillMaxWidth().padding(horizontal = 10.dp).testTag(tag), blue = active, depth = 5.dp,
+        frontModifier = Modifier.clickable(role = Role.Button, onClick = onClick)) {
+        Row(Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 10.dp),
+            verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                UiText(title, fontSize = 18.sp, color = if (active) Color.White else layerInk)
+                UiText(detail, fontSize = 13.sp)
+            }
+            UiText(mark, color = if (active) layerGold else if (mark == "✓") Color(0xFF36734C) else layerInk, fontSize = 23.sp)
         }
     }
 }

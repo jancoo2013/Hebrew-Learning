@@ -179,25 +179,68 @@ class AppNavigationRegressionTest {
             compose.waitUntil(10_000) { compose.onAllNodesWithText("Категории слов").fetchSemanticsNodes().isNotEmpty() }
             compose.onNodeWithText("Категории слов").performScrollTo().assertIsDisplayed()
             compose.onNodeWithText("Текущий этап: Слова").assertDoesNotExist()
-            compose.onNode(hasText("Прогресс") and isSelectable()).performClick()
-            compose.waitUntil(30_000) { compose.onAllNodesWithText("1 из 680 слов").fetchSemanticsNodes().isNotEmpty() }
-            compose.onNodeWithText("Мой прогресс").assertExists()
-            compose.onNodeWithText("Открыть словарь  ›").performScrollTo().performClick()
+            compose.onAllNodes(hasText("Прогресс") and isSelectable()).assertCountEquals(0)
+            compose.onAllNodes(hasText("Настройки") and isSelectable()).assertCountEquals(0)
+            compose.onNode(hasText("Уроки") and isSelectable()).performClick()
+            compose.waitUntil(30_000) { compose.onAllNodesWithText("Мои уроки").fetchSemanticsNodes().isNotEmpty() }
+            (1..3).forEach { compose.onNodeWithText("Уровень " + it).assertExists() }
+            compose.onNodeWithText("Статистика обучения").performScrollTo().performClick()
+            compose.onNodeWithText("Проверено переводом: 1 из 680 слов").performScrollTo().assertIsDisplayed()
+            compose.onNode(hasText("Словарь") and isSelectable()).performClick()
+            compose.waitUntil(30_000) { compose.onAllNodesWithText("Словарь иврита").fetchSemanticsNodes().isNotEmpty() }
             compose.onNodeWithText("Изученные (1)").assertExists()
             compose.onNodeWithText("Все (680)").performClick()
             compose.onNodeWithText("Все (680)").assertIsSelected()
             compose.onNode(hasSetTextAction()).performTextInput("дом")
             compose.onNodeWithText("Все (680)").assertIsSelected()
-            compose.onNodeWithText("Назад").performClick()
-            compose.onNodeWithText("Мой прогресс").assertExists()
-            compose.onNodeWithText("Настройки").performClick()
+            compose.onNode(hasText("Главная") and isSelectable()).performClick()
+            waitForEnabledStart()
+            compose.onNodeWithContentDescription("Настройки").performScrollTo().performClick()
+            compose.onNodeWithText("Звук и озвучка").assertExists()
             compose.onNodeWithText("Светлая").assertDoesNotExist()
             compose.onNodeWithText("Тёмная").assertDoesNotExist()
             compose.onNodeWithText("Системная").assertDoesNotExist()
             compose.runOnIdle { assertEquals(2, prefs.getInt("theme", 0)) }
-            compose.onNode(hasText("Обучение") and isSelectable()).performClick()
+            compose.onNode(hasText("Главная") and isSelectable()).performClick()
             compose.waitUntil(30_000) { compose.onAllNodes(hasTestTag("journey-start") and isEnabled()).fetchSemanticsNodes().size == 1 }
             assertEquals(2, store.read().size)
+        }
+    }
+
+    @Test fun mapResumesExactHistoryAndStartsNewLevelLessonWithoutRenumbering() {
+        val context = RuntimeEnvironment.getApplication()
+        val prefs = context.getSharedPreferences("heb_ui", Context.MODE_PRIVATE)
+        val catalog = (com.jancoo.hebrewlearning.data.CatalogRepository(context.assets::open, true)
+            .load() as com.jancoo.hebrewlearning.data.CatalogState.Ready).catalog
+        val first = "he-001"
+        val completed = CompletedCourseLesson(PERSONAL_COURSE, listOf(first))
+        val original = CourseState(learned = listOf(first), completedLessons = listOf(completed))
+        assertTrue(prefs.edit().clear().putBoolean("placement_complete", true)
+            .putInt("placement_band", 1).putString(COURSE_PREF, CourseCodec.encode(original)).commit())
+        ActivityScenario.launch(MainActivity::class.java).use {
+            waitForEnabledStart()
+            compose.onNode(hasText("Уроки") and isSelectable()).performClick()
+            compose.waitUntil(30_000) { compose.onAllNodesWithText("Мои уроки").fetchSemanticsNodes().isNotEmpty() }
+            compose.onNodeWithText("Урок 01").performScrollTo().performClick()
+            compose.waitUntil(30_000) { compose.onAllNodesWithTag("study-swipe-card").fetchSemanticsNodes().isNotEmpty() }
+            compose.onNodeWithText("дом").assertExists()
+            compose.onNodeWithText("К списку уроков").performScrollTo().performClick()
+            compose.waitUntil(30_000) { compose.onAllNodesWithText("Мои уроки").fetchSemanticsNodes().isNotEmpty() }
+            assertEquals(original, course(prefs))
+            compose.onNodeWithText("Следующий урок").performScrollTo().performClick()
+            waitForCourse()
+            val saved = course(prefs)
+            val active = saved.lessons.getValue(courseLevelScope(1))
+            assertEquals(5, active.ids.size)
+            assertFalse(first in active.ids)
+            assertTrue(active.ids.all { courseLevelForBand(catalog.difficultyBands.getValue(it)) == 1 })
+            assertEquals(original.completedLessons, saved.archivedLessons())
+            assertEquals(original.learned, saved.learned)
+            compose.onNodeWithText("Назад").performClick()
+            compose.waitUntil(30_000) { compose.onAllNodesWithText("Текущий урок").fetchSemanticsNodes().isNotEmpty() }
+            compose.onNodeWithText("Текущий урок").performScrollTo().performClick()
+            waitForCourse()
+            assertEquals(active, course(prefs).lessons.getValue(courseLevelScope(1)))
         }
     }
 

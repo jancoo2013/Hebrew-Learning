@@ -35,7 +35,8 @@ internal fun ProgressSection(catalog: Catalog, dictionaryOpen: Boolean, dictiona
             runCatching {
                 val prefs = context.getSharedPreferences("heb_ui", android.content.Context.MODE_PRIVATE)
                 val ids = catalog.entries.map { it.id }.toSet()
-                val viewed = ids.filter { prefs.getLong("viewed_" + it, -1L) >= 0L }.toSet()
+                val learned = prefs.getString(COURSE_PREF, null)?.let(CourseCodec::decode)?.learned.orEmpty()
+                val viewed = ids.filter { prefs.getLong("viewed_" + it, -1L) >= 0L }.toSet() + learned.filter { it in ids }
                 val history = ProgressStore(context.applicationContext).read()
                 ProgressOverview.from(ids, viewed, history) to
                     SharedDifficultyStore(context.applicationContext).load(catalog.difficultyBands, history).band

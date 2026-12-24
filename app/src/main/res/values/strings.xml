@@ -2,6 +2,8 @@
 <resources xmlns:tools="http://schemas.android.com/tools" tools:locale="ru">
     <string name="app_name">Hebrew Learning</string>
     <string name="tab_study">Обучение</string>
+    <string name="tab_home">Главная</string>
+    <string name="tab_lessons">Уроки</string>
     <string name="tab_assessment">Проверка</string>
     <string name="assessment_prompt">Скажи на иврите</string>
     <string name="assessment_start">Начать запись</string>

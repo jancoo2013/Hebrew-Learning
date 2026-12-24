@@ -47,8 +47,14 @@ internal fun JerusalemBackdrop(modifier: Modifier = Modifier, route: Boolean = f
 internal fun JourneyHeader(band: Int?, onSettings: () -> Unit, onDifficulty: (() -> Unit)? = null, chapter: ChapterProgress? = null) {
     Column(Modifier.fillMaxWidth().statusBarsPadding().padding(top = 6.dp),
         horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        UiText("Мой путь в иврите", Modifier.fillMaxWidth(), color = Color.White,
-            style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Normal, textAlign = TextAlign.Center)
+        Box(Modifier.fillMaxWidth()) {
+            UiText("Мой путь в иврите", Modifier.fillMaxWidth().padding(horizontal = 40.dp), color = Color.White,
+                style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Normal, textAlign = TextAlign.Center)
+            IconButton(onClick = onSettings, modifier = Modifier.align(Alignment.CenterEnd).size(40.dp)) {
+                Icon(painterResource(R.drawable.heb_nav_settings), contentDescription = "Настройки",
+                    tint = Color.Unspecified, modifier = Modifier.size(28.dp))
+            }
+        }
         Spacer(Modifier.height(26.dp))
         LayeredPanel(Modifier.fillMaxWidth().testTag("layered-home-progress"), blue = true, corner = 10.dp) {
             Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp),

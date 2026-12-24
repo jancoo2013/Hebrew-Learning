@@ -86,10 +86,11 @@ internal fun appColorScheme(dark: Boolean): ColorScheme = if (dark) darkColorSch
         secondary = Color(0xFF486888), outline = Color(0xFF7B8DA5))
 
 private enum class Destination(val label: Int, val icon: Int, val accent: Long) {
-    Study(R.string.tab_study, R.drawable.heb_nav_study, 0xFF45B7F5),
+    Study(R.string.tab_home, R.drawable.heb_nav_study, 0xFF55B2FA),
+    Lessons(R.string.tab_lessons, R.drawable.heb_nav_lessons_new, 0xFF55B2FA),
     Assessment(R.string.tab_assessment, R.drawable.heb_nav_assessment, 0xFFFFD45B),
     // Retain the serialized enum name for compatibility with saved navigation state.
-    Dictionary(R.string.tab_progress, R.drawable.heb_nav_progress, 0xFFAA84FF),
+    Dictionary(R.string.tab_dictionary, R.drawable.heb_nav_dictionary_new, 0xFFD8C28D),
     Settings(R.string.tab_settings, R.drawable.heb_nav_settings, 0xFFB5C4D2),
 }
 
@@ -126,7 +127,9 @@ private fun HebrewLearningAppContent(repository: CatalogRepository, speech: Spee
     var categoryId by rememberSaveable { mutableStateOf<String?>(null) }
     var personalOpen by rememberSaveable { mutableStateOf(prefs.getBoolean("course_auto_open_pending", false)) }
     var dictionaryId by rememberSaveable { mutableStateOf<String?>(null) }
-    var dictionaryOpen by rememberSaveable { mutableStateOf(false) }
+    var lessonMapScope by rememberSaveable { mutableStateOf<String?>(null) }
+    var quizReturnMap by rememberSaveable { mutableStateOf(false) }
+    var quizReturnMapScope by rememberSaveable { mutableStateOf<String?>(null) }
     var quizReturnCategory by rememberSaveable { mutableStateOf<String?>(null) }
     LaunchedEffect(placed, placementPending, placementRetry, state) {
         if (placed) return@LaunchedEffect
@@ -200,28 +203,40 @@ private fun HebrewLearningAppContent(repository: CatalogRepository, speech: Spee
     fun openCourseCheck() {
         speech.cancel()
         quizReturnCategory = categoryId
+        quizReturnMap = destination == Destination.Lessons
+        quizReturnMapScope = lessonMapScope
         personalOpen = false
         categoryId = null
         destination = Destination.Assessment
     }
     fun returnToCourse() {
-        destination = Destination.Study
-        categoryId = quizReturnCategory
-        personalOpen = categoryId == null
+        if (quizReturnMap) {
+            destination = Destination.Lessons
+            lessonMapScope = quizReturnMapScope
+            personalOpen = false
+            categoryId = null
+        } else {
+            destination = Destination.Study
+            categoryId = quizReturnCategory
+            personalOpen = categoryId == null
+        }
         quizReturnCategory = null
+        quizReturnMap = false
+        quizReturnMapScope = null
     }
     fun back() {
         speech.cancel()
         when {
             diagnosticsOpen -> diagnosticsOpen = false
             destination == Destination.Dictionary && dictionaryId != null -> dictionaryId = null
-            destination == Destination.Dictionary && dictionaryOpen -> dictionaryOpen = false
+            destination == Destination.Lessons && lessonMapScope != null -> lessonMapScope = null
             personalOpen -> personalOpen = false
             categoryId != null -> categoryId = null
-            else -> destination = Destination.Study
+            destination == Destination.Assessment && quizReturnMap -> returnToCourse()
+            else -> { destination = Destination.Study; lessonMapScope = null; quizReturnMap = false; quizReturnMapScope = null }
         }
     }
-    BackHandler(enabled = placed && (diagnosticsOpen || dictionaryOpen || dictionaryId != null || categoryId != null || personalOpen || destination != Destination.Study)) { back() }
+    BackHandler(enabled = placed && (diagnosticsOpen || dictionaryId != null || lessonMapScope != null || categoryId != null || personalOpen || destination != Destination.Study)) { back() }
     fun cancelRetest() {
         if (retakingPlacement && placementPending == null) {
             retakingPlacement = false
@@ -295,24 +310,26 @@ private fun HebrewLearningAppContent(repository: CatalogRepository, speech: Spee
                     Icon(painterResource(destination.icon), null, tint = Color.Unspecified, modifier = Modifier.size(30.dp))
                     UiText(when {
                         diagnosticsOpen -> "Свободное распознавание речи"
-                        destination == Destination.Dictionary && dictionaryOpen -> "Словарь"
+                        destination == Destination.Study || (destination == Destination.Lessons && lessonMapScope != null) -> "Обучение"
                         else -> stringResource(destination.label)
                     }, fontWeight = FontWeight.Normal)
                 }
             }, navigationIcon = {
-                if (personalOpen || categoryId != null || dictionaryOpen || dictionaryId != null || diagnosticsOpen) TextButton(onClick = { back() }) { UiText("Назад") }
+                if (personalOpen || categoryId != null || dictionaryId != null || diagnosticsOpen || destination == Destination.Settings || (destination == Destination.Lessons && lessonMapScope != null)) TextButton(onClick = { back() }) { UiText("Назад") }
             }, colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent))
         },
         bottomBar = {
             OnGradientSurface(if (learningHome) homeGraphite else gradientStops.last().second) { SquareNavigation(destination) { tab ->
-                if (destination != tab || personalOpen || diagnosticsOpen || (tab == Destination.Dictionary && dictionaryOpen)) {
+                if (destination != tab || personalOpen || diagnosticsOpen || dictionaryId != null || lessonMapScope != null || categoryId != null) {
                     speech.cancel()
                     diagnosticsOpen = false
                     dictionaryId = null
-                    dictionaryOpen = false
+                    lessonMapScope = null
                     categoryId = null
                     personalOpen = false
                     quizReturnCategory = null
+                    quizReturnMap = false
+                    quizReturnMapScope = null
                     destination = tab
                 }
             } }
@@ -327,8 +344,9 @@ private fun HebrewLearningAppContent(repository: CatalogRepository, speech: Spee
                         onRetest = if (!prefs.getBoolean("placement_v3_complete", false)) ({
                             speech.cancel()
                             placementPending = null; placementError = false; placementChecked = false
-                            welcomeDone = true; categoryId = null; dictionaryId = null; dictionaryOpen = false
+                            welcomeDone = true; categoryId = null; dictionaryId = null; lessonMapScope = null
                             retakingPlacement = true
+                            lessonMapScope = null
                             destination = Destination.Study; placed = false
                         }) else null)
                     else -> when (val current = state) {
@@ -353,11 +371,19 @@ private fun HebrewLearningAppContent(repository: CatalogRepository, speech: Spee
                                             onCheck = { openCourseCheck() }, onDone = { categoryId = null })
                                     }
                                 }
+                                Destination.Lessons -> {
+                                    val selectedScope = lessonMapScope
+                                    if (selectedScope != null) key(selectedScope) {
+                                        CourseStudyScreen(catalog, selectedScope, speech, canRecord,
+                                            onCheck = { openCourseCheck() }, onDone = { lessonMapScope = null })
+                                    } else CourseMapScreen(catalog, speech, onOpenLesson = { lessonMapScope = it },
+                                        onCheck = { openCourseCheck() })
+                                }
                                 Destination.Assessment -> CourseAssessmentScreen(catalog, speech, canRecord) { returnToCourse() }
                                 Destination.Dictionary -> ProgressSection(
-                                    catalog, dictionaryOpen || dictionaryId != null, dictionaryId,
-                                    onDictionary = { dictionaryOpen = true },
-                                    onWord = { dictionaryOpen = true; dictionaryId = it },
+                                    catalog, true, dictionaryId,
+                                    onDictionary = {},
+                                    onWord = { dictionaryId = it },
                                 )
                                 Destination.Settings -> Unit
                             }
@@ -377,7 +403,7 @@ private fun SquareNavigation(destination: Destination, onSelect: (Destination) -
     Row(Modifier.fillMaxWidth().navigationBarsPadding().selectableGroup()
         .padding(horizontal = 5.dp, vertical = 4.dp),
         horizontalArrangement = Arrangement.spacedBy(3.dp)) {
-        Destination.entries.forEach { tab ->
+        Destination.entries.filter { it != Destination.Settings }.forEach { tab ->
             val selected = destination == tab
             val accent = Color(tab.accent)
             Column(Modifier.weight(1f).heightIn(min = 72.dp)
@@ -388,8 +414,9 @@ private fun SquareNavigation(destination: Destination, onSelect: (Destination) -
                 if (dark) {
                     val art = when (tab) {
                         Destination.Study -> R.drawable.heb_r8_nav_home
+                        Destination.Lessons -> R.drawable.heb_nav_lessons_new
                         Destination.Assessment -> R.drawable.heb_r8_nav_check
-                        Destination.Dictionary -> R.drawable.heb_r8_nav_progress
+                        Destination.Dictionary -> R.drawable.heb_nav_dictionary_new
                         Destination.Settings -> R.drawable.heb_r8_nav_settings
                     }
                     Box(Modifier.size(48.dp, 42.dp)
