@@ -213,12 +213,12 @@ internal fun PlacementResultScreen(result: AdaptivePlacementResult, onContinue: 
             UiText("Результат начальной проверки", style = MaterialTheme.typography.headlineSmall,
                 fontWeight = FontWeight.Normal)
             UiText("Рекомендуемая стартовая сложность", style = MaterialTheme.typography.titleMedium)
-            UiText(result.suggestedBand.toString() + " из 6", color = MaterialTheme.colorScheme.primary,
+            UiText(courseLevelForBand(result.suggestedBand).toString() + " из 3", color = MaterialTheme.colorScheme.primary,
                 fontWeight = FontWeight.Normal, style = MaterialTheme.typography.headlineLarge)
             UiText(when {
                 result.answered == 0 -> "Проверка пропущена. Начнём с самых простых слов."
                 result.confirmedBand == null -> "Это предварительная рекомендация. Уточним её во время обучения."
-                else -> "Проверка подтвердила сложность " + result.confirmedBand + " из 6."
+                else -> "Проверка подтвердила сложность " + courseLevelForBand(requireNotNull(result.confirmedBand)) + " из 3."
             })
         }
         if (result.answered > 0) DesignPanel {
@@ -476,7 +476,7 @@ internal fun StudySession(
         }
         val entry = byId[ids[index]] ?: return@Column
         LessonProgress(index, ids.size)
-        UiText("Текущая сложность: " + currentBand + " из 6", style = MaterialTheme.typography.bodySmall,
+        UiText("Текущая сложность: " + courseLevelForBand(currentBand) + " из 3", style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant)
         fun move(delta: Int) {
             // Ignore a stale gesture or a boundary swipe; only forward navigation records exposure.

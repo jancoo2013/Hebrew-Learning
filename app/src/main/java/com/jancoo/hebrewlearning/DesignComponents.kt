@@ -157,30 +157,31 @@ internal fun AssessmentProgress(index: Int, total: Int) {
 internal fun DifficultyWheel(level: Int, enabled: Boolean, onChange: (Int) -> Unit, modifier: Modifier = Modifier, compact: Boolean = false) {
     val colors = MaterialTheme.colorScheme
     val dark = referenceDark()
-    val current = level.coerceIn(1, 6)
+    val current = courseLevelForBand(level)
+    fun bandFor(target: Int) = courseBandForLevelChange(level, target)
     val currentCallback by rememberUpdatedState(onChange)
     val threshold = with(LocalDensity.current) { 20.dp.toPx() }
     Row(modifier.fillMaxWidth().heightIn(min = 48.dp), verticalAlignment = Alignment.CenterVertically) {
         UiText(if (compact) "Сложность следующего урока" else "Сложность", Modifier.weight(1f),
             fontSize = 12.sp, color = colors.onSurfaceVariant)
         Box(Modifier.width(53.dp).height(48.dp)
-            .semantics { contentDescription = "Сложность " + current + " из 6" }
-            .pointerInput(current, enabled, threshold) {
+            .semantics { contentDescription = "Сложность " + current + " из 3" }
+            .pointerInput(level, enabled, threshold) {
                 if (enabled) {
                     var distance = 0f
                     detectVerticalDragGestures(onDragStart = { distance = 0f }, onDragEnd = {
-                        if (distance <= -threshold && current < 6) currentCallback(current + 1)
-                        else if (distance >= threshold && current > 1) currentCallback(current - 1)
+                        if (distance <= -threshold && current < 3) currentCallback(bandFor(current + 1))
+                        else if (distance >= threshold && current > 1) currentCallback(bandFor(current - 1))
                     }) { change, dragAmount -> change.consume(); distance += dragAmount }
                 }
             }, contentAlignment = Alignment.Center) {
-            UiText("$current / 6", fontSize = 14.sp, color = answerSky(dark), fontWeight = FontWeight.Normal)
+            UiText("$current / 3", fontSize = 14.sp, color = answerSky(dark), fontWeight = FontWeight.Normal)
         }
-        TextButton(onClick = { onChange(current - 1) }, enabled = enabled && current > 1,
+        TextButton(onClick = { onChange(bandFor(current - 1)) }, enabled = enabled && current > 1,
             modifier = Modifier.size(48.dp).semantics { contentDescription = "Понизить сложность на один уровень" },
             colors = ButtonDefaults.textButtonColors(contentColor = answerGold(dark)),
             contentPadding = PaddingValues(0.dp)) { UiText("−", fontSize = 24.sp, fontWeight = FontWeight.Normal) }
-        TextButton(onClick = { onChange(current + 1) }, enabled = enabled && current < 6,
+        TextButton(onClick = { onChange(bandFor(current + 1)) }, enabled = enabled && current < 3,
             modifier = Modifier.size(48.dp).semantics { contentDescription = "Повысить сложность на один уровень" },
             colors = ButtonDefaults.textButtonColors(contentColor = answerGold(dark)),
             contentPadding = PaddingValues(0.dp)) { UiText("+", fontSize = 24.sp, fontWeight = FontWeight.Normal) }

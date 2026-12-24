@@ -172,7 +172,7 @@ class AppNavigationRegressionTest {
         ActivityScenario.launch(MainActivity::class.java).use { scenario ->
             compose.waitUntil(30_000) { compose.onAllNodes(hasTestTag("journey-start") and isEnabled()).fetchSemanticsNodes().size == 1 }
             compose.onNodeWithText("Мой путь в иврите").assertExists()
-            compose.onNodeWithText("2 из 6").assertExists()
+            compose.onNodeWithText("1 из 3").assertExists()
             compose.onNodeWithContentDescription("Прогресс до следующей главы").assertExists()
             compose.onNodeWithTag("journey-start").assertExists()
             compose.onNodeWithText("Самостоятельное обучение по категориям").performScrollTo().performClick()

@@ -159,17 +159,19 @@ class ScreenInteractionRegressionTest {
         }
         val up = compose.onNodeWithContentDescription("Повысить сложность на один уровень")
         val down = compose.onNodeWithContentDescription("Понизить сложность на один уровень")
-        repeat(3) { up.performClick() }
+        compose.onNodeWithContentDescription("Сложность 2 из 3").assertExists()
+        up.performClick()
         up.assertIsNotEnabled()
-        compose.onNodeWithContentDescription("Сложность 6 из 6").assertExists()
-        compose.onNodeWithContentDescription("Сложность 6 из 6").performTouchInput { swipeDown() }
-        compose.onNodeWithContentDescription("Сложность 5 из 6").assertExists()
-        repeat(4) { down.performClick() }
+        compose.onNodeWithContentDescription("Сложность 3 из 3").assertExists()
+        compose.onNodeWithContentDescription("Сложность 3 из 3").performTouchInput { swipeDown() }
+        compose.onNodeWithContentDescription("Сложность 2 из 3").assertExists()
+        down.performClick()
+        compose.onNodeWithContentDescription("Сложность 1 из 3").assertExists()
         down.assertIsNotEnabled()
         compose.runOnIdle { dark = true; enabled = false }
         up.assertIsNotEnabled()
         down.assertIsNotEnabled()
-        compose.runOnIdle { assertEquals(listOf(4,5,6,5,4,3,2,1), changes) }
+        compose.runOnIdle { assertEquals(listOf(5,4,2), changes) }
     }
 
     @Test fun answerLocksAfterFirstSelectionAndShowsFeedbackInBothThemes() {

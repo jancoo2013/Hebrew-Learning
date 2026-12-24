@@ -566,7 +566,7 @@ private fun SettingsContent(openDiagnostics: () -> Unit, onRetest: (() -> Unit)?
             UiText("Начальная проверка словаря", color = skyAccent(dark), fontWeight = FontWeight.Normal)
             val recommended = placementPrefs.getInt("placement_band", 1).coerceIn(1, 6)
             val confirmed = placementPrefs.getInt("placement_confirmed_band", 0)
-            UiText("Рекомендуемая стартовая сложность: " + recommended + " из 6")
+            UiText("Рекомендуемая стартовая сложность: " + courseLevelForBand(recommended) + " из 3")
             UiText("Правильных ответов: " + placementPrefs.getInt("placement_score", 0) + " из " +
                 placementPrefs.getInt("placement_answered", 0))
             UiText(if (confirmed == recommended) "Подтверждена короткой проверкой слов от простых к сложным."

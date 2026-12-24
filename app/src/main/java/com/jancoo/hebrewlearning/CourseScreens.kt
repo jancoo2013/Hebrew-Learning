@@ -36,6 +36,18 @@ internal const val WORDS_PER_LESSON = 5
 
 /** Three course sections, independent from the existing six fine-grained difficulty bands. */
 internal fun courseLevelForBand(band: Int): Int = (band.coerceIn(1, 6) + 1) / 2
+/** Manual changes move between visible groups, while preserving the saved fine band until changed.
+ * Enter the nearest internal band of the requested group. */
+internal fun courseBandForLevelChange(band: Int, level: Int): Int {
+    val old = band.coerceIn(1, 6)
+    val target = level.coerceIn(1, 3)
+    val current = courseLevelForBand(old)
+    return when {
+        target > current -> target * 2 - 1
+        target < current -> target * 2
+        else -> old
+    }
+}
 internal fun courseLevelScope(level: Int): String = "level:" + level.coerceIn(1, 3)
 internal fun courseScopeLevel(scope: String): Int? =
     scope.takeIf { it.startsWith("level:") }?.substringAfter(':')?.toIntOrNull()?.takeIf { it in 1..3 }

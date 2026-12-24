@@ -77,7 +77,7 @@ internal fun ProgressSection(catalog: Catalog, dictionaryOpen: Boolean, dictiona
             UiText("Текущий этап: Слова", fontWeight = FontWeight.Normal)
             UiText("Самооценка: " + (selfAssessment?.let { AdaptivePlacement.labels[it] } ?: "не указана"),
                 style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            UiText("Текущая сложность: " + band + " из 6", color = MaterialTheme.colorScheme.primary,
+            UiText("Текущая сложность: " + courseLevelForBand(band) + " из 3", color = MaterialTheme.colorScheme.primary,
                 fontWeight = FontWeight.Normal)
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
                 Box(Modifier.size(86.dp), contentAlignment = Alignment.Center) {

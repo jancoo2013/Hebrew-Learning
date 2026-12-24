@@ -207,7 +207,7 @@ internal fun AssessmentScreen(
             }
             val (current, history) = data
             DesignPanel(neutral = true) {
-                UiText("Текущая сложность: " + shared!!.band + " из 6",
+                UiText("Текущая сложность: " + courseLevelForBand(shared!!.band) + " из 3",
                     style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Normal)
                 UiText("Уровень сохранён для обучения и следующей проверки.", style = MaterialTheme.typography.bodySmall)
             }

@@ -56,6 +56,18 @@ class CourseStateTest {
         assertEquals(ids.subList(5, 10) + ids.take(5), state.pending)
     }
 
+    @Test fun visibleLevelsPreserveFineBandsAndEnterAdjacentGroup() {
+        for (band in 1..6) {
+            val group = courseLevelForBand(band)
+            assertEquals(band, courseBandForLevelChange(band, group))
+            for (target in 1..3) assertEquals(target, courseLevelForBand(courseBandForLevelChange(band, target)))
+        }
+        assertEquals(3, courseBandForLevelChange(2, 2))
+        assertEquals(5, courseBandForLevelChange(4, 3))
+        assertEquals(4, courseBandForLevelChange(5, 2))
+        assertEquals(2, courseBandForLevelChange(3, 1))
+    }
+
     @Test fun levelMapKeepsCompletedLessonNumbersWhenSimplerWordsArriveLater() {
         assertEquals(listOf(1,1,2,2,3,3), (1..6).map(::courseLevelForBand))
         val level1 = courseLevelScope(1)

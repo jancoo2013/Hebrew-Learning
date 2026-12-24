@@ -63,7 +63,7 @@ internal fun JourneyHeader(band: Int?, onSettings: () -> Unit, onDifficulty: (()
                     .clickable(role = Role.Button, onClick = onDifficulty ?: onSettings)
                     .heightIn(min = 44.dp), verticalAlignment = Alignment.CenterVertically) {
                     UiText("Сложность", Modifier.weight(1f), fontSize = 19.sp, color = Color.White)
-                    Text(if (band == null) "—" else "$band из 6", fontSize = 21.sp, color = layerGold)
+                    Text(if (band == null) "—" else "${courseLevelForBand(band)} из 3", fontSize = 21.sp, color = layerGold)
                     Text(" ›", fontSize = 23.sp, color = layerGold)
                 }
                 JourneyChapterScale(chapter, onBlue = true)
