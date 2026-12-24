@@ -11,6 +11,8 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
@@ -52,6 +54,23 @@ internal fun Modifier.sunCorner(): Modifier = drawBehind {
     drawPath(path, layerGoldEdge, style = Stroke(width = 2.dp.toPx(), cap = StrokeCap.Round))
 }
 
+/** Soft shadows drawn in both real Android and the screenshot renderer.
+ * The contiguous low-opacity rings are covered by the face itself; no touch bounds grow. */
+internal fun Modifier.layerShadow(corner: Dp, tint: Color = Color(0xFF091820), strength: Float = .9f): Modifier =
+    drawBehind {
+        val radius = corner.toPx()
+        val dy = 5.dp.toPx()
+        for (step in 12 downTo 1) {
+            val spread = (step * .8f).dp.toPx()
+            drawRoundRect(
+                color = tint.copy(alpha = strength * (.018f + (12 - step) * .003f)),
+                topLeft = Offset(-spread, dy - spread),
+                size = Size(size.width + spread * 2, size.height + spread * 2),
+                cornerRadius = CornerRadius(radius + spread),
+            )
+        }
+    }
+
 /** The back layer is structural decoration only; the front is the full touch target. */
 @Composable
 internal fun LayeredPanel(
@@ -69,10 +88,12 @@ internal fun LayeredPanel(
     val inkSurface = surface ?: if (blue) layerBlue else layerPaper
     Box(modifier.padding(end = depth, bottom = depth)) {
         if (depth > 0.dp) Box(Modifier.matchParentSize().offset(depth, depth)
-            .shadow(8.dp, shape, clip = false, ambientColor = backing, spotColor = Color(0xFF10191F))
+            .layerShadow(corner, strength = .95f)
+            .shadow(4.dp, shape, clip = false, ambientColor = backing, spotColor = Color(0xFF10191F))
             .background(backing, shape))
         Box(Modifier.fillMaxWidth()
-            .shadow(6.dp, shape, clip = false, ambientColor = Color(0xFF425867), spotColor = Color(0xFF10191F))
+            .layerShadow(corner, strength = if (depth > 0.dp) .72f else 1f)
+            .shadow(3.dp, shape, clip = false, ambientColor = Color(0xFF425867), spotColor = Color(0xFF10191F))
             .clip(shape)
             .background(surface?.let { androidx.compose.ui.graphics.SolidColor(it) } ?: if (blue) blueBrush else paperBrush)
             .then(if (!blue) Modifier.border(.6.dp, Color(0xFFF8FAFB), shape) else Modifier)

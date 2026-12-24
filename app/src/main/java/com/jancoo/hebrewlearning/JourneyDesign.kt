@@ -107,12 +107,12 @@ internal fun JourneyScene(onWords: () -> Unit, startEnabled: Boolean = true, dic
             verticalArrangement = Arrangement.spacedBy(9.dp)) {
             LayeredJourneyStage("Слова", "מילים",
                 if (dictionaryAction) "Открыть изученные слова" else "Доступно сейчас",
-                Color(0xFF137EAF), layerBlueBack, R.drawable.ic_study,
+                Color(0xFF137EAF), layerBlueBack, R.drawable.ic_layered_words,
                 active = true, onClick = if (dictionaryAction) onWords else null)
             LayeredJourneyStage("Фразы", "משפטים", "Скоро в следующих версиях",
-                Color(0xFF497C61), Color(0xFF739A7F), R.drawable.heb_cat_communication)
+                Color(0xFF497C61), Color(0xFF739A7F), R.drawable.ic_layered_phrases)
             LayeredJourneyStage("Живой диалог", "שיחה", "Скоро в следующих версиях",
-                Color(0xFF9C6B22), Color(0xFFBB9450), R.drawable.heb_cat_people_health)
+                Color(0xFF9C6B22), Color(0xFFBB9450), R.drawable.ic_layered_dialog)
             if (!dictionaryAction) {
                 Spacer(Modifier.height(3.dp))
                 JourneyStartButton(onWords, startEnabled, Modifier.fillMaxWidth(.72f))
@@ -137,7 +137,8 @@ private fun LayeredJourneyStage(title: String, hebrew: String, detail: String, i
             }
             Column(horizontalAlignment = Alignment.End) {
                 Text(hebrew, color = ink, fontSize = 17.sp, fontFamily = androidx.compose.ui.text.font.FontFamily.Default)
-                Text(if (active) "✓" else "🔒", color = if (active) Color(0xFF389A44) else Color(0xFF7B858A), fontSize = 14.sp)
+                if (active) Text("✓", color = Color(0xFF389A44), fontSize = 14.sp)
+                else Icon(painterResource(R.drawable.ic_layered_lock), null, modifier = Modifier.size(15.dp), tint = Color(0xFF7B858A))
             }
         }
     }

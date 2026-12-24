@@ -28,6 +28,9 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shadow
 import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.ExperimentalTextApi
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.lerp
@@ -123,7 +126,8 @@ internal fun ReferenceButton(onClick: () -> Unit, modifier: Modifier = Modifier,
     val pressed = enabled && held
     val styled = modifier.heightIn(min = 48.dp)
         .then(if (enabled) Modifier.referenceGlow(layerBlueBright, layeredCorner, .24f) else Modifier)
-        .shadow(6.dp, shape, clip = false, ambientColor = layerBlueBack, spotColor = layerBlueDeep)
+        .layerShadow(layeredCorner, layerBlueDeep, .90f)
+        .shadow(4.dp, shape, clip = false, ambientColor = layerBlueBack, spotColor = layerBlueDeep)
         .clip(shape)
         .semantics { this[ActionPressedKey] = pressed }
         .then(when {
@@ -169,6 +173,7 @@ internal fun ReferenceMic(label: String, enabled: Boolean = true, recording: Boo
     }
 }
 
+@OptIn(ExperimentalTextApi::class)
 @Composable
 internal fun ReferenceWordPrompt(word: String, instruction: String? = null) {
     val hebrew = word.any { it in '\u0590'..'\u05FF' }
@@ -177,7 +182,8 @@ internal fun ReferenceWordPrompt(word: String, instruction: String? = null) {
             horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(10.dp)) {
             if (instruction != null) UiText(instruction, Modifier.fillMaxWidth(), color = Color.White,
                 textAlign = TextAlign.Center, style = MaterialTheme.typography.titleMedium)
-            Text(word, Modifier.fillMaxWidth(), color = layerGold, fontSize = if (hebrew) 44.sp else 32.sp,
+            Text(buildAnnotatedString { append(word); addStyle(SpanStyle(brush = sunBrush), 0, length) },
+                Modifier.fillMaxWidth(), color = layerGold, fontSize = if (hebrew) 44.sp else 32.sp,
                 textAlign = TextAlign.Center, fontFamily = if (hebrew) FontFamily.Default else russianUiFont,
                 fontWeight = if (hebrew) FontWeight.Bold else FontWeight.Normal,
                 style = MaterialTheme.typography.titleLarge.copy(

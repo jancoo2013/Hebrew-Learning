@@ -128,12 +128,10 @@ internal fun PlacementScreen(entries: List<VocabularyEntry>, difficultyBands: Ma
             PlacementCalibration.experienceLabels.forEachIndexed { n, label ->
                 val dark = referenceDark()
                 val shape = RoundedCornerShape(panelCorner)
-                Surface(shape = shape, color = Color.Transparent,
-                    modifier = Modifier.fillMaxWidth().selectable(selected = n == level, role = Role.RadioButton, onClick = { level = n })) {
-                    Row(Modifier.heightIn(min = 48.dp).clip(shape)
-                        .background(skyNeutralSurface(dark))
-                        .openCorner(if (n == level) answerGold(dark) else skyAccent(dark), 1f)
-                        .padding(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                LayeredPanel(Modifier.fillMaxWidth(), depth = 4.dp, backing = if (n == level) layerGoldEdge else layerBlueBack,
+                    frontModifier = Modifier.selectable(selected = n == level, role = Role.RadioButton, onClick = { level = n })) {
+                    Row(Modifier.fillMaxWidth().heightIn(min = 48.dp).padding(horizontal = 8.dp, vertical = 9.dp),
+                        verticalAlignment = Alignment.CenterVertically) {
                         val badgeColor = listOf(Color(0xFF549A2D), Color(0xFF8463B6), Color(0xFF168ED0), Color(0xFF70A828), Color(0xFFD39321), Color(0xFF9B6450), Color(0xFF727F91))[n.coerceIn(0,6)]
                         Box(Modifier.size(44.dp).clip(RoundedCornerShape(12.dp))
                             .background(Brush.verticalGradient(listOf(lerp(badgeColor, Color.White, .24f), badgeColor)))
@@ -141,11 +139,9 @@ internal fun PlacementScreen(entries: List<VocabularyEntry>, difficultyBands: Ma
                             Text(listOf("0", "½", "1", "2", "2+")[n], color = Color.White, fontSize = 23.sp, fontWeight = FontWeight.Normal)
                         }
                         Spacer(Modifier.width(10.dp))
-                        OnGradientSurface(skyNeutralSurface(dark).copy(alpha = 1f)) {
-                            UiText(label, Modifier.weight(1f), fontWeight = FontWeight.Normal)
-                        }
+                        UiText(label, Modifier.weight(1f), fontWeight = FontWeight.Normal, color = layerInk)
                         RadioButton(n == level, onClick = null, modifier = Modifier.padding(start = 5.dp),
-                            colors = RadioButtonDefaults.colors(selectedColor = answerGold(dark)))
+                            colors = RadioButtonDefaults.colors(selectedColor = layerInk, unselectedColor = Color(0xFF586E78)))
                     }
                 }
             }
@@ -255,18 +251,14 @@ internal fun DictionaryDetail(entry: VocabularyEntry, category: VocabularyCatego
         }
         val ref = cardReferences[entry.id]
         val art = learningCardArt(entry.id)
-        val shape = RoundedCornerShape(24.dp)
-        val ink = Color(0xFF202627)
-        Row(Modifier.fillMaxWidth().then(if (referenceDark()) Modifier.referenceGlow(Color(0xFFFFC36B), 24.dp, .65f) else Modifier).clip(shape)
-            .background(Brush.verticalGradient(listOf(Color(0xFFFFE8C6), lerp(Color(category.backgroundColor), Color(0xFFF8D19E), if (entry.id == "he-196") .95f else .65f))))
-            .border(1.5.dp, Color(0xFFFFD28A), shape).padding(12.dp),
-            verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            if (art != null) Image(painterResource(art), null,
-                Modifier.weight(1f).aspectRatio(1f).clip(RoundedCornerShape(15.dp)), contentScale = ContentScale.Crop)
-            Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
-                OnGradientSurface(Color(0xFFF8D19E)) {
-                    HebrewText(ref?.niqqud ?: entry.hebrewWithNiqqud ?: entry.hebrew, Modifier.fillMaxWidth(), 30, ink)
-                    UiText(entry.pronunciation, color = ink, textAlign = TextAlign.Center)
+        LayeredPanel(Modifier.fillMaxWidth(), blue = true, corner = 10.dp) {
+            Row(Modifier.fillMaxWidth().padding(12.dp),
+                verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                if (art != null) Image(painterResource(art), null,
+                    Modifier.weight(1f).aspectRatio(1f).clip(RoundedCornerShape(8.dp)), contentScale = ContentScale.Crop)
+                Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
+                    HebrewText(ref?.niqqud ?: entry.hebrewWithNiqqud ?: entry.hebrew, Modifier.fillMaxWidth(), 30, layerGold)
+                    UiText(entry.pronunciation, color = Color.White, textAlign = TextAlign.Center)
                 }
             }
         }
