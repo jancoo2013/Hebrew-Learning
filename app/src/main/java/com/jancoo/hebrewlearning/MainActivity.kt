@@ -11,6 +11,7 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -280,7 +281,7 @@ internal fun HebrewLearningApp(repository: CatalogRepository, speech: SpeechAtte
     val learningHome = destination == Destination.Study && categoryId == null && !personalOpen && !diagnosticsOpen
     Box(Modifier.fillMaxSize()) {
     JerusalemBackdrop(Modifier.matchParentSize(), showFoliage = false)
-    Scaffold(containerColor = Color.Transparent,
+    Scaffold(containerColor = Color.Transparent, contentColor = MaterialTheme.colorScheme.onBackground,
         topBar = {
             if (!learningHome) TopAppBar(title = {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -386,7 +387,16 @@ private fun SquareNavigation(destination: Destination, onSelect: (Destination) -
                         Destination.Settings -> R.drawable.heb_r8_nav_settings
                     }
                     Box(Modifier.size(48.dp, 42.dp)
-                        .then(if (selected) Modifier.referenceGlow(accent, 12.dp, 1.5f) else Modifier),
+                        .then(if (selected) Modifier.drawBehind {
+                            val radius = maxOf(size.width, size.height) / 2f + 13.dp.toPx()
+                            drawCircle(Brush.radialGradient(
+                                0f to accent.copy(alpha = .90f),
+                                .61f to accent.copy(alpha = .76f),
+                                .82f to accent.copy(alpha = .26f),
+                                1f to accent.copy(alpha = 0f),
+                                center = center, radius = radius
+                            ), radius = radius, center = center)
+                        } else Modifier),
                         contentAlignment = Alignment.Center) {
                         androidx.compose.foundation.Image(painterResource(art), null,
                             Modifier.fillMaxSize().clip(RoundedCornerShape(11.dp)),

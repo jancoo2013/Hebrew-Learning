@@ -109,10 +109,12 @@ class ReferenceScreensCaptureTest {
             compose.onNodeWithContentDescription("Прогресс до следующей главы").assertExists()
             compose.onNodeWithText("Самостоятельное обучение по категориям").performScrollTo().performClick()
             waitFor("Категории слов")
+            compose.onNodeWithText("Еда и напитки").performScrollTo()
             screenshot(scenario, prefix + "03a-categories")
-            compose.onNodeWithText("Еда и напитки").performScrollTo().performClick()
+            compose.onNodeWithText("Еда и напитки").performClick()
             compose.waitUntil(30_000) { compose.onAllNodesWithTag("study-swipe-card").fetchSemanticsNodes().size == 1 }
             compose.onNodeWithText("Показать перевод").assertDoesNotExist()
+            compose.waitUntil(10_000) { compose.onAllNodesWithTag("learning-card-art-loading").fetchSemanticsNodes().isEmpty() }
             screenshot(scenario, prefix + "04-learning")
             compose.onNodeWithText("Назад").performClick()
             compose.waitUntil(30_000) {
@@ -148,7 +150,9 @@ class ReferenceScreensCaptureTest {
             compose.onNode(hasText("Прогресс") and isSelectable()).performClick()
             waitFor("Мой прогресс")
             screenshot(scenario, prefix + "09-progress")
-            compose.onNodeWithContentDescription("Открыть изученные слова").performScrollTo().performClick()
+            compose.onNodeWithContentDescription("Открыть изученные слова").performScrollTo()
+            screenshot(scenario, prefix + "09a-progress-details")
+            compose.onNodeWithContentDescription("Открыть изученные слова").performClick()
             waitFor("Словарь иврита")
             waitFor("яблоко")
             screenshot(scenario, prefix + "07-dictionary")
@@ -190,6 +194,7 @@ class ReferenceScreensCaptureTest {
             compose.onNodeWithText("Показать перевод").assertDoesNotExist()
             compose.onNodeWithText("Следующее слово").assertDoesNotExist()
             compose.onNodeWithTag("study-swipe-card").performScrollTo()
+            compose.waitUntil(10_000) { compose.onAllNodesWithTag("learning-card-art").fetchSemanticsNodes().size == 1 }
             screenshot(scenario, "HEB-09A-category-revealed")
             compose.onNodeWithTag("study-swipe-card").performTouchInput {
                 swipe(center, center.copy(x = center.x - 24f), durationMillis = 200)
@@ -275,6 +280,7 @@ class ReferenceScreensCaptureTest {
                 compose.waitUntil(30_000) { CourseCodec.decode(requireNotNull(prefs.getString(COURSE_PREF, null))).quiz?.cursor == i + 1 }
             }
             waitFor("Проверка завершена")
+            screenshot(scenario, prefix + "15-assessment-summary")
             val quiz = requireNotNull(CourseCodec.decode(requireNotNull(prefs.getString(COURSE_PREF, null))).quiz)
             assertEquals(cards, quiz.ids)
             val evidence = com.jancoo.hebrewlearning.adaptive.ProgressStore(context).readSession(quiz.session)

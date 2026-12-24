@@ -64,7 +64,7 @@ class LearningCardRenderingTest {
             val category = catalog.categories.first { it.id == entry.categoryId }
             val narrow = id in setOf("he-501", "he-677", "he-650")
             CompositionLocalProvider(LocalDensity provides Density(LocalDensity.current.density, if (narrow) 1.35f else 1f)) {
-                MaterialTheme(colorScheme = appColorScheme(true)) {
+                MaterialTheme(colorScheme = appColorScheme(true), typography = appTypography()) {
                     Box(Modifier.fillMaxSize()) {
                         JerusalemBackdrop(Modifier.matchParentSize())
                         Column(Modifier.width(if (narrow) 285.dp else 393.dp)
@@ -125,7 +125,7 @@ class LearningCardRenderingTest {
             view = LocalView.current.rootView
             val entry = catalog.entries.first { it.id == id }
             val category = catalog.categories.first { it.id == entry.categoryId }
-            MaterialTheme(colorScheme = appColorScheme(true)) {
+            MaterialTheme(colorScheme = appColorScheme(true), typography = appTypography()) {
                 Box(Modifier.fillMaxSize()) {
                     JerusalemBackdrop(Modifier.matchParentSize())
                     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp)) {
@@ -150,7 +150,7 @@ class LearningCardRenderingTest {
         compose.setContent {
             val entry = catalog.entries.first { it.id == id }
             val category = catalog.categories.first { it.id == entry.categoryId }
-            MaterialTheme(colorScheme = appColorScheme(true)) {
+            MaterialTheme(colorScheme = appColorScheme(true), typography = appTypography()) {
                 Column(Modifier.width(270.dp).verticalScroll(rememberScrollState())) {
                     WordCard(entry, category, show)
                 }
