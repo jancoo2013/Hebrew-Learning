@@ -321,7 +321,9 @@ internal fun StudyCardSwipe(
         }
     }
 
-    Box(Modifier.fillMaxWidth().clipToBounds().onSizeChanged { widthPx = it.width }.testTag("study-swipe-card")
+    // Clip the moving page only while it travels across the viewport. At rest the shadow must not be cut.
+    Box(Modifier.fillMaxWidth().then(if (settling || offset != 0f) Modifier.clipToBounds() else Modifier)
+        .onSizeChanged { widthPx = it.width }.testTag("study-swipe-card")
         .semantics {
             customActions = buildList {
                 add(CustomAccessibilityAction("Следующее слово") {
@@ -371,7 +373,7 @@ internal fun StudyCardSwipe(
             )
         }) {
         Box(Modifier.fillMaxWidth().graphicsLayer { translationX = offset }
-            .padding(start = 8.dp, end = 8.dp, top = 4.dp, bottom = 12.dp)) { content() }
+            .padding(start = 10.dp, end = 10.dp, top = 6.dp, bottom = 16.dp)) { content() }
     }
 }
 

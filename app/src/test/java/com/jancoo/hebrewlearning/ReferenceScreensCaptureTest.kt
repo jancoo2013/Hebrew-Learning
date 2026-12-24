@@ -303,7 +303,7 @@ class ReferenceScreensCaptureTest {
     @Test fun approvedWritingCardUsesNewGradientAndUnstudiedRelatives() {
         val context = RuntimeEnvironment.getApplication()
         val prefs = context.getSharedPreferences("heb_ui", Context.MODE_PRIVATE)
-        val ids = listOf("he-096", "he-067", "he-117", "he-413", "he-414")
+        val ids = listOf("he-096", "he-067", "he-154", "he-413", "he-414")
         val state = CourseState(lessons = mapOf(PERSONAL_COURSE to CourseLesson(ids)))
         assertTrue(prefs.edit().clear().putBoolean("placement_complete", true).putInt("placement_band", 2)
             .putString(COURSE_PREF, CourseCodec.encode(state)).commit())
@@ -327,6 +327,11 @@ class ReferenceScreensCaptureTest {
             assertTrue("Related tiles have matching row heights", kotlin.math.abs(left.height - right.height) <= 1f)
             assertTrue("Related tiles share bottom edge", kotlin.math.abs(left.bottom - right.bottom) <= 1f)
             screenshot(scenario, "HEB-coming-equal-related-tiles")
+            compose.onNodeWithTag("study-swipe-card").performScrollTo().performTouchInput { swipeLeft() }
+            waitFor("комната")
+            compose.waitUntil(10_000) { compose.onAllNodesWithTag("learning-card-art").fetchSemanticsNodes().size == 1 }
+            compose.onNodeWithTag("study-pronounce").assertExists()
+            screenshot(scenario, "HEB-room-unclipped-shadow")
         }
     }
 
