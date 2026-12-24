@@ -38,7 +38,7 @@ class LearningCardDataTest {
         assertEquals(word.hebrew, annotated.text)
         assertEquals(5, annotated.spanStyles.size)
         for (span in annotated.spanStyles) {
-            if (span.start in word.rootIndices) assertEquals(androidx.compose.ui.graphics.Color(0xFF9FDCFF), span.item.color)
+            if (span.start in word.rootIndices) assertEquals(androidx.compose.ui.graphics.Color(0xFFA6D5FF), span.item.color)
             else assertEquals(androidx.compose.ui.graphics.Color.Unspecified, span.item.color)
         }
         assertTrue(solarLearningHebrew(word.copy(rootIndices = emptyList())).spanStyles.isEmpty())
