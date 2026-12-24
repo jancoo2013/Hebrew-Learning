@@ -1,0 +1,133 @@
+name: HEB test APK with approved design (2026-12-24)
+on:
+  push:
+    branches: [build/heb-2026-12-24-design-test]
+    paths:
+      - '.github/workflows/heb-design-test-2026-12-24.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Verify exact source parent
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = "f31c7d261d2c52b58c5d0ff1d8fac05c09d8219f"
+      - name: Prepare Android SDK
+        shell: bash
+        run: |
+          set -euo pipefail
+          sdk="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-$RUNNER_TEMP/android-sdk}}"
+          manager="$(command -v sdkmanager || true)"
+          if [[ -z "$manager" ]]; then
+            manager="$(find "$sdk/cmdline-tools" -path '*/bin/sdkmanager' -type f -print -quit)"
+          fi
+          test -n "$manager"
+          echo "ANDROID_HOME=$sdk" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$sdk" >> "$GITHUB_ENV"
+          set +o pipefail
+          yes | "$manager" --sdk_root="$sdk" --licenses
+          set -o pipefail
+          "$manager" --sdk_root="$sdk" --install "platforms;android-35" "build-tools;35.0.0" "ndk;28.2.13676358" "cmake;3.22.1"
+          java -version
+      - name: Prepare verified speech dependencies
+        run: python3 diagnostics/embedded-speech/tools/prepare.py zipformer --work "$RUNNER_TEMP/heb-test"
+      - name: Verify approved gradient, learning cards and behavior first
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash ./gradlew :app:testDebugUnitTest -PhebModelBundle="$RUNNER_TEMP/heb-test/zipformer" --stacktrace
+          python3 - <<'PY'
+          import glob, xml.etree.ElementTree as E
+          suites=[E.parse(p).getroot() for p in glob.glob("app/build/test-results/testDebugUnitTest/TEST-*.xml")]
+          assert suites
+          totals={k:sum(int(s.get(k,0)) for s in suites) for k in ("tests","failures","errors","skipped")}
+          print(totals)
+          assert totals["tests"] >= 182 and not (totals["failures"] or totals["errors"] or totals["skipped"])
+          PY
+      - name: Upload test reports and actual screen previews
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: heb-design-test-reports
+          path: |
+            app/build/test-results/testDebugUnitTest/
+            app/build/reports/reference-screens/
+          if-no-files-found: warn
+          retention-days: 7
+      - name: Prepare isolated test application
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path("app/build.gradle.kts")
+          s=p.read_text()
+          old='applicationId = "com.jancoo.hebrewlearning"'
+          assert s.count(old)==1
+          p.write_text(s.replace(old,'applicationId = "com.jancoo.hebrewlearning.test20261224design"'))
+          p=Path("app/src/main/res/values/strings.xml")
+          s=p.read_text()
+          old='<string name="app_name">Hebrew Learning</string>'
+          assert s.count(old)==1
+          p.write_text(s.replace(old,'<string name="app_name">Hebrew Learning (дизайн)</string>'))
+          PY
+          git diff --stat
+      - name: Assemble and validate isolated APK
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash ./gradlew :app:assembleDebug -PhebModelBundle="$RUNNER_TEMP/heb-test/zipformer" --stacktrace
+          mkdir -p "$RUNNER_TEMP/heb-output"
+          apk="$RUNNER_TEMP/heb-output/Hebrew-Learning-2026-12-24-design-test.apk"
+          cp app/build/outputs/apk/debug/app-debug.apk "$apk"
+          tools="$ANDROID_HOME/build-tools/35.0.0"
+          "$tools/apksigner" verify --verbose --print-certs "$apk" | tee "$RUNNER_TEMP/heb-output/signature.txt"
+          "$tools/aapt" dump badging "$apk" | tee "$RUNNER_TEMP/heb-output/badging.txt"
+          grep -F "package: name='com.jancoo.hebrewlearning.test20261224design'" "$RUNNER_TEMP/heb-output/badging.txt"
+          "$tools/aapt" dump permissions "$apk" | tee "$RUNNER_TEMP/heb-output/permissions.txt"
+          if grep -q 'android.permission.INTERNET' "$RUNNER_TEMP/heb-output/permissions.txt"; then exit 1; fi
+          python3 - "$apk" <<'PY'
+          import sys,json,zipfile
+          with zipfile.ZipFile(sys.argv[1]) as z:
+              assert z.testzip() is None
+              names=set(z.namelist())
+              vocab=json.loads(z.read("assets/hebrew-core-root-expanded.json"))
+              assert vocab["entry_count"] == len(vocab["entries"]) == 680
+              assert "assets/root-card-study-extras.json" in names
+              families=json.loads(z.read("assets/root-card-presentation.json"))
+              assert len(families)==116
+              extras=json.loads(z.read("assets/root-card-study-extras.json"))
+              for family in families:
+                  members=family["words"][1:]+extras.get(family["anchor_id"],[])
+                  assert len({w["he"] for w in members if w["he"]!=family["words"][0]["he"]})>=2
+              assert "assets/models/zipformer/encoder.int8.onnx" in names
+              assert "lib/arm64-v8a/libheb_zipformer.so" in names
+              assert not any(n.startswith("assets/models/whisper/") or n.endswith("libheb_whisper.so") for n in names)
+              print("680 vocabulary entries, offline Zipformer, ARM64 verified")
+          PY
+          printf '%s\n' "source=f31c7d261d2c52b58c5d0ff1d8fac05c09d8219f" "build=$(git rev-parse HEAD)" > "$RUNNER_TEMP/heb-output/source.txt"
+          cd "$RUNNER_TEMP/heb-output"
+          sha256sum Hebrew-Learning-2026-12-24-design-test.apk | tee SHA256SUMS.txt
+      - name: Upload APK and validation
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: Hebrew-Learning-2026-12-24-design-test
+          path: |
+            ${{ runner.temp }}/heb-output/Hebrew-Learning-2026-12-24-design-test.apk
+            ${{ runner.temp }}/heb-output/SHA256SUMS.txt
+            ${{ runner.temp }}/heb-output/signature.txt
+            ${{ runner.temp }}/heb-output/badging.txt
+            ${{ runner.temp }}/heb-output/permissions.txt
+            ${{ runner.temp }}/heb-output/source.txt
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
