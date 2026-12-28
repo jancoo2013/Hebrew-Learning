@@ -100,3 +100,7 @@
 ## Утверждённый стиль диалогового интерфейса (2026-12-29)
 
 Перед проектированием или отрисовкой экранов диалога прочитай [правила оформления](design/reference/dialog-interface/README.md), открой и визуально изучи [утверждённый макет](design/reference/dialog-interface/approved-2026-12-29.png). Если их нет в текущей ветке, используй [референс на GitHub](https://github.com/jancoo2013/Hebrew-Learning/tree/design/tutor-avatar-2026-12-28/design/reference/dialog-interface). Передавай макет генератору вместе с обязательным референсом аватара, сохраняй согласованный стиль. Это визуальный референс, не готовый Android-интерфейс.
+
+## Утверждённый экран устной проверки (2026-12-29)
+
+Перед проектированием или отрисовкой устной проверки открой [макет](design/reference/assessment-interface/approved-oral-2026-12-29.png) и [правила](design/reference/assessment-interface/README.md). Если файлов нет в текущей ветке, открой [референс на GitHub](https://github.com/jancoo2013/Hebrew-Learning/tree/design/tutor-avatar-2026-12-28/design/reference/assessment-interface). Используй изображение как визуальный вход; не заменяй микрофон значком Play, сохрани одну переключаемую кнопку микрофон/Stop. Это дизайн, не готовая реализация.
