@@ -104,3 +104,7 @@
 ## Утверждённый экран устной проверки (2026-12-29)
 
 Перед проектированием или отрисовкой устной проверки открой [макет](design/reference/assessment-interface/approved-oral-2026-12-29.png) и [правила](design/reference/assessment-interface/README.md). Если файлов нет в текущей ветке, открой [референс на GitHub](https://github.com/jancoo2013/Hebrew-Learning/tree/design/tutor-avatar-2026-12-28/design/reference/assessment-interface). Используй изображение как визуальный вход; не заменяй микрофон значком Play, сохрани одну переключаемую кнопку микрофон/Stop. Это дизайн, не готовая реализация.
+
+## Единый референс иконок интерфейса (решение владельца 2026-12-29)
+
+Перед отрисовкой или переработкой иконок интерфейса открой [утверждённую серию](design/reference/interface-icons/approved-2026-12-29.png) и [правила](design/reference/interface-icons/README.md). Если файлов нет в текущей ветке, используй [референс на GitHub](https://github.com/jancoo2013/Hebrew-Learning/tree/design/tutor-avatar-2026-12-28/design/reference/interface-icons). Передавай изображение как визуальный вход; согласованный матовый металл, золотой круг, объём и тень применяются к новым и перерабатываемым иконкам, а не только к аудиокнопкам.
